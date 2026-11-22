@@ -2947,3 +2947,14 @@ html.font-accessible *::placeholder {
         padding-right: 0;
     }
 }
+
+/* Legal: вступні абзаци («…Website”).» і «By using the Website…») мають ту саму відстань 12px,
+   що й абзаци всередині розділів (.legal-section p + p) */
+.design-page .legal-copy > p {
+    margin: 0;
+    padding: 0;
+}
+
+.design-page .legal-copy > p + p {
+    margin-top: 12px;
+}
