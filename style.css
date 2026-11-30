@@ -3777,3 +3777,64 @@ body.design-page:not(.menu-open) .order-layout {
         height: 56px;
     }
 }
+
+/* ==========================================================
+   Стандартний текст Design side (як у Figma): 16px / 22px / -2%
+   Блок стоїть у кінці файлу і перекриває попередні значення.
+   Не входять: заголовки, великі підписи (caption), час/години,
+   вкладки й зміст Legal, EN/UA, Settings-кнопка, теги й дати карток, дні календаря.
+   ========================================================== */
+body.design-page .section-text,
+body.design-page .menu-link,
+body.design-page .menu-handle,
+body.design-page .pill,
+body.design-page .status,
+body.design-page .social-note,
+body.design-page .contacts-or,
+body.design-page .columns a,
+body.design-page .acc-body,
+body.design-page .skills,
+body.design-page .settings-row,
+body.design-page .search-result,
+body.design-page .tab,
+body.design-page .portfolio-type-toggle,
+body.design-page .portfolio-type-option,
+body.design-page .portfolio-sort-option,
+body.design-page .portfolio-case-filter,
+body.design-page .portfolio-industry-filter,
+body.design-page .portfolio-card-description,
+body.design-page .order-acc .acc-title,
+body.design-page .order-note,
+body.design-page .order-check,
+body.design-page .order-status,
+body.design-page .order-or,
+body.design-page .price-note,
+body.design-page .price-collab,
+body.design-page .price-table th,
+body.design-page .price-table td,
+body.design-page .price-empty,
+body.design-page .price-sub,
+body.design-page .price-sub-note,
+body.design-page .price-nda,
+body.design-page .price-nda-text,
+body.design-page .pay-copy,
+body.design-page .cal-or,
+body.design-page .cal-legend li,
+body.design-page .cal-notes p,
+body.design-page .collab-name,
+body.design-page .reviews-empty,
+body.design-page .legal-copy {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+/* Поля форми: рядок 22px, відступи 33 / 17, щоб висота лишилась 73px
+   і лінії полів далі збігались із лініями списку послуг */
+body.design-page .order-field,
+body.design-page .order-phone-mirror {
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    padding-top: 33px;
+    padding-bottom: 17px;
+}
