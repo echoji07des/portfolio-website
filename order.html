@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Service — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=note1">
     <script src="prefs.js"></script>
 </head>
 <!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
@@ -39,6 +39,10 @@
         <!-- Шеврон списку послуг (Bootstrap Icons, сітка 16 у блоці 24) -->
         <symbol id="i-chevron-down" viewBox="-4 -4 24 24" fill="none">
             <path fill="currentColor" fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+        </symbol>
+        <!-- Галочка обраного пункту спадного списку (та сама, що у фільтрах Portfolio) -->
+        <symbol id="i-select-tick" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13.8636L8 18L20 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
         <!-- Соцмережі (ті самі, що на головній та в Contacts) -->
         <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none">
@@ -179,9 +183,9 @@
 
                     <div class="acc order-acc">
 
-                        <div class="acc-item is-open">
+                        <div class="acc-item">
                             <h3 class="acc-heading">
-                                <button type="button" class="acc-head" id="order-uiux-head" aria-expanded="true" aria-controls="order-uiux">
+                                <button type="button" class="acc-head" id="order-uiux-head" aria-expanded="false" aria-controls="order-uiux">
                                     <span class="acc-title" data-i18n="portfolio.type.uiux">UI/UX &amp; Product design</span>
                                     <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
                                 </button>
@@ -229,8 +233,6 @@
                             </div>
                         </div>
 
-                        <!-- TODO: опис Graphic design і Illustration у макеті не показаний (списки згорнуті).
-                             Замініть <p data-i18n="order.soon"> на реальний текст і додайте його переклад у site.js. -->
                         <div class="acc-item">
                             <h3 class="acc-heading">
                                 <button type="button" class="acc-head" id="order-graphic-head" aria-expanded="false" aria-controls="order-graphic">
@@ -241,7 +243,18 @@
                             <div class="acc-panel" id="order-graphic" role="region" aria-labelledby="order-graphic-head">
                                 <div class="acc-inner">
                                     <div class="acc-body">
-                                        <p data-i18n="order.soon">Details coming soon.</p>
+                                        <p data-i18n="order.graphic.desc">I create print-ready designs—from business cards to large-format banners—alongside engaging digital assets like social media posts, Stories, and simple custom animations.</p>
+                                        <div>
+                                            <p class="order-list-title" data-i18n="order.graphic.list.title">In general, here is what I do:</p>
+                                            <ul>
+                                                <li data-i18n="order.graphic.polygraphy">Polygraphy Production</li>
+                                                <li data-i18n="order.graphic.digital">Digital Production</li>
+                                                <li data-i18n="order.graphic.illustration">Illustration (Vector + Raster)</li>
+                                                <li data-i18n="order.graphic.redesign">Redesign</li>
+                                                <li data-i18n="order.graphic.brand">Brand Identity</li>
+                                            </ul>
+                                        </div>
+                                        <p data-i18n="order.graphic.closing">I work across all niches, so you can confidently order designs from me—whether you run a medical center or a coffee shop.</p>
                                     </div>
                                 </div>
                             </div>
@@ -257,7 +270,8 @@
                             <div class="acc-panel" id="order-illustration" role="region" aria-labelledby="order-illustration-head">
                                 <div class="acc-inner">
                                     <div class="acc-body">
-                                        <p data-i18n="order.soon">Details coming soon.</p>
+                                        <p data-i18n="order.illustration.desc">I create custom vector and raster illustrations for any purpose— from wallpaper and packaging patterns to sticker sets, book illustrations, and apparel prints.</p>
+                                        <p data-i18n="order.illustration.tools">Proficient in Photoshop, Illustrator, Figma, and Procreate, I prepare print-ready illustrations and provide realistic mockups of the final product.</p>
                                     </div>
                                 </div>
                             </div>
@@ -269,15 +283,34 @@
                 </section>
 
                 <!-- ===== Контактна форма =====
-                     Без сервера форма відкриває лист у поштовій програмі (data-mailto).
-                     Щоб надсилати напряму, додайте до <form> data-endpoint="https://..." (Formspree, Getform тощо). -->
+                     Заявки надходять на пошту через сервіс FormSubmit (data-endpoint). Перший раз він надішле лист
+                     з кнопкою Activate — її треба натиснути одноразово. Якщо data-endpoint прибрати,
+                     форма відкриватиме лист у поштовій програмі відвідувача (data-mailto). -->
                 <section class="order-contact" aria-labelledby="order-form-title">
                     <h2 class="order-form-title" id="order-form-title" data-i18n="order.form.title">Contact Form</h2>
 
-                    <form class="order-form" id="order-form" novalidate data-mailto="bilan02233@gmail.com">
+                    <form class="order-form" id="order-form" novalidate data-endpoint="https://formsubmit.co/ajax/bilan02233@gmail.com" data-mailto="bilan02233@gmail.com">
+                        <!-- Пастка для ботів: людина її не бачить і не заповнює -->
+                        <input type="text" name="_honey" id="order-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                         <input class="order-field" id="order-name" name="name" type="text" autocomplete="name" required placeholder="Name*" data-i18n-placeholder="order.form.name" aria-label="Name*" data-i18n-aria="order.form.name">
                         <input class="order-field" id="order-email" name="email" type="email" autocomplete="email" required placeholder="E-mail*" data-i18n-placeholder="order.form.email" aria-label="E-mail*" data-i18n-aria="order.form.email">
                         <input class="order-field" id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 (__) ___ __ __" data-i18n-placeholder="order.form.phone" aria-label="+380 (__) ___ __ __" data-i18n-aria="order.form.phone">
+                        <!-- Бажане місце переписки: спадний список у стилі фільтра Design type на Portfolio (логіка — у order.js).
+                             Обране значення зберігається в прихованому input. -->
+                        <div class="order-select" id="order-select">
+                            <button type="button" class="order-field order-select-toggle" id="order-contact" aria-haspopup="listbox" aria-expanded="false" aria-controls="order-contact-menu" aria-required="true">
+                                <span class="order-select-label" id="order-contact-label">Preferred way to contact*</span>
+                                <svg class="portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="portfolio-type-menu order-select-menu" id="order-contact-menu" role="listbox" aria-label="Preferred way to contact" hidden>
+                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="email" data-label="E-mail"><span data-i18n="order.contact.email">E-mail</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="telegram" data-label="Telegram"><span data-i18n="order.contact.telegram">Telegram</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="discord" data-label="Discord"><span data-i18n="order.contact.discord">Discord</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="slack" data-label="Slack"><span data-i18n="order.contact.slack">Slack</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="instagram" data-label="Instagram"><span data-i18n="order.contact.instagram">Instagram</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                            </div>
+                            <input type="hidden" name="contact" id="order-contact-value">
+                        </div>
                         <textarea class="order-field order-field--area" id="order-task" name="task" rows="1" required placeholder="Description of Task*" data-i18n-placeholder="order.form.task" aria-label="Description of Task*" data-i18n-aria="order.form.task"></textarea>
 
                         <div class="order-consent">
@@ -303,13 +336,240 @@
                 </section>
 
             </div>
+
+            <!-- ===== Прайс-лист + Payment method =====
+                 Блок стоїть у звичайному потоці сторінки одразу під послугами/формою: коли вище розкривається
+                 список послуг, він разом із усім вмістом зсувається вниз. Заголовки «Price list» і «Payment method»
+                 вирівняні по верху; колонки збігаються з формою (ліворуч) і послугами (праворуч).
+                 Дані таблиці та категорії — у price.js. -->
+            <div class="order-layout order-pricing" id="price-list">
+
+                <section class="order-price" aria-labelledby="price-title">
+                    <h2 class="order-block-title" id="price-title" data-i18n="price.title">Price list</h2>
+
+                    <p class="price-note">
+                        <span class="price-note-lead" data-i18n="price.note.lead">*The listed prices are approximate and indicate the starting cost of my services.</span>
+                        <span data-i18n="price.note.rest">We will calculate and finalize the exact project budget together once we discuss all the details and tasks.</span>
+                    </p>
+
+                    <!-- Змінна категорія: той самий спадний список, що Design type у Portfolio -->
+                    <div class="portfolio-type-filter price-cat" id="price-cat">
+                        <button type="button" class="portfolio-type-toggle" id="price-cat-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="price-cat-menu" data-i18n-aria="price.category" aria-label="Price list category">
+                            <span id="price-cat-label">UI/UX &amp; Product design</span>
+                            <svg class="portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="portfolio-type-menu price-cat-menu" id="price-cat-menu" role="menu" hidden></div>
+                    </div>
+
+                    <p class="price-collab" id="price-collab"></p>
+
+                    <table class="price-table" id="price-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" data-i18n="price.col.service">Service</th>
+                                <th scope="col" data-i18n="price.col.price">Price</th>
+                                <th scope="col" data-i18n="price.col.details">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="price-rows"></tbody>
+                    </table>
+                    <div id="price-groups"></div>
+                    <p class="price-empty" id="price-empty" data-i18n="price.empty" hidden>Prices for this category will be added soon.</p>
+
+                    <div class="price-extra" id="price-extra" hidden>
+                        <h3 class="price-sub" data-i18n="price.additional">Additional</h3>
+                        <p class="price-sub-note" data-i18n="price.additional.note">Additional suggestions for the demonstration</p>
+                        <table class="price-table price-table--plain">
+                            <tbody id="price-extra-rows"></tbody>
+                        </table>
+                        <p class="price-dev-note" data-i18n="price.dev.note">If professional development is required, once the design is planned, I can connect you with a team of professional developers.</p>
+                    </div>
+
+                    <h3 class="price-nda" data-i18n="price.nda">NDA / Confidentiality Fee: +40% to the total project cost.</h3>
+                    <p class="price-nda-text" data-i18n="price.nda.text">By default, I reserve the right to showcase completed work in my portfolio. If you require strict confidentiality and prohibit publishing the project, a 40% fee applies as compensation for lost marketing value.</p>
+
+                    <h3 class="price-rev" data-i18n="price.rev.title">Revisions</h3>
+                    <div class="price-rev-text">
+                        <p data-i18n="price.rev.p1">The base price includes 3 rounds of minor revisions (replacing text or photos, adjusting details within the established style).</p>
+                        <p data-i18n="price.rev.p2">Changes to the overall concept, color scheme, or structure—or any substantial reworking of the concept after a stage has been approved—will incur an additional charge of 20% of the total order value for each new round of revisions.</p>
+                        <p class="price-rev-footnote" data-i18n="price.rev.footnote">*One round consists of a single, consolidated list of all comments on the current version of the layout, rather than multiple consecutive messages.</p>
+                    </div>
+                </section>
+
+                <section class="order-pay" aria-labelledby="pay-title">
+                    <h2 class="order-block-title" id="pay-title" data-i18n="pay.title">Payment method</h2>
+
+                    <div class="pay-copy">
+                        <p data-i18n="pay.p1">After you approve the sketch or layout, 100% upfront payment is due within 48 hours so I can jump straight into the final piece. If the payment takes a bit longer, no worries — the main stage will just be put on hold until it comes through.</p>
+                        <div>
+                            <p data-i18n="pay.banks">Banks I accept payments through</p>
+                            <ul class="pay-banks">
+                                <li>Payoneer</li>
+                                <li>PayPal</li>
+                                <li>Monobank</li>
+                                <li>Privat24</li>
+                            </ul>
+                        </div>
+                        <p data-i18n="pay.p2">I accept payment in US dollars, euros, and Ukrainian hryvnias, based on the current official NBU exchange rate. If a project remains unpaid for an extended period, it will simply be cancelled.</p>
+                    </div>
+
+                    <!-- FAQ: той самий список, що розкривається, що й Services (логіка в design.js) -->
+                    <div class="order-faq">
+                        <h2 class="order-block-title" id="faq-title" data-i18n="faq.title">FAQ</h2>
+                        <div class="acc order-acc" aria-labelledby="faq-title">
+
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="faq-1-head" aria-expanded="false" aria-controls="faq-1">
+                                        <span class="acc-title" data-i18n="faq.q1">How long does development take?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                </div>
+                            </div>
+
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="faq-2-head" aria-expanded="false" aria-controls="faq-2">
+                                        <span class="acc-title" data-i18n="faq.q2">What is required from me for development?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                </div>
+                            </div>
+
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="faq-3-head" aria-expanded="false" aria-controls="faq-3">
+                                        <span class="acc-title" data-i18n="faq.q3">Is there cooperation with the developers?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                </div>
+                            </div>
+
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="faq-4-head" aria-expanded="false" aria-controls="faq-4">
+                                        <span class="acc-title" data-i18n="faq.q4">Are we signing the contract?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+            <!-- ===== Public calendar (лише верстка) =====
+                 Зайнятість на днях поки не заповнюється: майбутня окрема програма може чіплятися до атрибута
+                 data-date="YYYY-MM-DD" на кожному .cal-day. Місяці будує calendar.js. -->
+            <div class="order-calendar" id="calendar">
+
+                <section class="cal-main" aria-labelledby="cal-title">
+                    <h2 class="order-block-title" id="cal-title" data-i18n="cal.title">Public calendar</h2>
+
+                    <p class="price-note">
+                        <span class="price-note-lead" data-i18n="cal.note.lead">*Important note: Even if my calendar looks fully booked, feel free to message me directly.</span>
+                        <span data-i18n="cal.note.rest">If you have a small task (such as a logo or a few ad creatives), I can take it on and deliver it within a tight timeframe outside of my main queue.</span>
+                    </p>
+
+                    <div class="cal" id="cal">
+                        <button type="button" class="cal-nav cal-nav--prev" id="cal-prev" aria-label="Previous month" data-i18n-aria="cal.prev">
+                            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                        </button>
+                        <button type="button" class="cal-nav cal-nav--next" id="cal-next" aria-label="Next month" data-i18n-aria="cal.next">
+                            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                        </button>
+                        <div class="cal-months" id="cal-months" role="group" aria-label="Public calendar" data-i18n-aria="cal.title"></div>
+                    </div>
+
+                    <div class="cal-info">
+                        <p class="status">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span data-i18n="about.open">Open to work</span>
+                        </p>
+                        <p class="availability" data-i18n="about.available">Available: Mon-fri (10:00 - 18:00)</p>
+                        <p class="local-time">
+                            <span data-i18n="time.label">Local time (Kyiv):</span>
+                            <span class="kyiv-time-copy">--:--</span>
+                        </p>
+                    </div>
+                </section>
+
+                <aside class="cal-side">
+                    <p class="caption" data-i18n="cta.connect">Let’s connect and build a product!</p>
+                    <div class="cal-actions">
+                        <a class="pill pill--lg" href="#order-form-title">
+                            <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                            <span data-i18n="cal.form">Fill out Form</span>
+                        </a>
+                        <span class="cal-or" data-i18n="products.or">or</span>
+                        <ul class="social-icons" aria-label="Social links">
+                            <li><a href="https://www.linkedin.com/in/angelina-bilan-2b3ba3410/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+                            <li><a href="https://www.instagram.com/echoji07des/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+                            <li><a href="https://t.me/angelinabilan" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></a></li>
+                        </ul>
+                    </div>
+
+                    <ul class="cal-legend">
+                        <li><span class="cal-badge cal-badge--design" aria-hidden="true">30</span><span data-i18n="cal.legend.design">The intensity of the red indicates the level of workload—the brighter the color, the more tasks there are.</span></li>
+                        <li><span class="cal-badge cal-badge--off" aria-hidden="true">30</span><span data-i18n="cal.legend.off">Weekend or vacation. Work on projects may continue, but not in an active mode. No new requests are accepted during this period.</span></li>
+                    </ul>
+
+                    <ul class="cal-notes">
+                        <li data-i18n="cal.note1">The project is added to the calendar after payment, as work begins.</li>
+                        <li data-i18n="cal.note2">Reservation is open for discussion.</li>
+                        <li data-i18n="cal.note3">I respond within 1–2 business days.</li>
+                        <li data-i18n="cal.note4">For an additional 30% of the project cost, I will prioritize your project and complete it faster.</li>
+                    </ul>
+                </aside>
+
+            </div>
+            <!-- ===== Collaborations =====
+                 Логотипи лежать у images/collabs/. Якщо файла ще немає, замість нього показується назва текстом (onerror). -->
+            <section class="order-collab" id="collaborations" aria-labelledby="collab-title">
+                <h2 class="order-block-title" id="collab-title" data-i18n="collab.title">Collaborations</h2>
+                <ul class="collab-list">
+                    <li class="collab-item">
+                        <img class="collab-logo" src="images/collabs/gd-cashmere.png" alt="GD Cashmere" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                        <span class="collab-name" hidden>GD Cashmere</span>
+                    </li>
+                    <li class="collab-item">
+                        <img class="collab-logo" src="images/collabs/garden-prostir.png" alt="Garden Prostir" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                        <span class="collab-name" hidden>Garden Prostir</span>
+                    </li>
+                    <li class="collab-item">
+                        <img class="collab-logo" src="images/collabs/commercial-beekeepers.png" alt="Громадська організація Комерційні бджолярі України" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                        <span class="collab-name" hidden>Громадська організація Комерційні бджолярі України</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- ===== Reviews (поки порожньо) ===== -->
+            <section class="order-reviews" id="reviews" aria-labelledby="reviews-title">
+                <h2 class="order-block-title" id="reviews-title" data-i18n="reviews.title">Reviews</h2>
+                <p class="reviews-empty" data-i18n="reviews.soon">Reviews will appear later...</p>
+            </section>
         </main>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=slack1"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
     <script src="order.js"></script>
+    <script src="price.js?v=price6"></script>
+    <script src="calendar.js?v=cal1"></script>
 </body>
 </html>

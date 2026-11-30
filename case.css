@@ -1,0 +1,188 @@
+/* ==========================================================
+   Сторінка кейсу (portfolio-olena-petrochenko.html)
+   Макет 1920: прев'ю 1183 x 1079, праворуч колонка ~616, проміжок 32.
+   Стандартний текст 16 / 22 / -2%.
+   ========================================================== */
+
+.design-page .case-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 96px;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .case-back:hover {
+    opacity: 0.6;
+}
+
+.design-page .case-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1183fr) minmax(0, 616fr);
+    gap: 32px;
+    margin: 32px 0 100px;
+}
+
+/* ---------- Прев'ю ---------- */
+
+.design-page .case-media {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.design-page .case-preview {
+    position: relative;
+    aspect-ratio: 1183 / 1079;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.design-page .case-scroll {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.design-page .case-scroll img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.design-page .case-shipped {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    background: var(--paper);
+    font-weight: 500;
+}
+
+.design-page .case-note {
+    margin-top: 16px;
+    padding-left: 4px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Права колонка ---------- */
+
+/* Низ колонки (статус і кнопка) стоїть на одному рівні з низом прев'ю: 38px = відступ і рядок примітки */
+.design-page .case-info {
+    container: case-info / inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    min-width: 0;
+    padding-bottom: 38px;
+}
+
+.design-page .case-title {
+    color: var(--ink);
+    font-size: clamp(32px, 10.4cqw, 64px);
+    font-weight: 100;
+    line-height: 1.1;
+    letter-spacing: -0.08em;
+    text-transform: uppercase;
+}
+
+.design-page .case-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+    margin-top: 12px;
+}
+
+.design-page .case-text p,
+.design-page .case-look {
+    color: rgba(46, 9, 8, 0.6);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .case-look {
+    margin-top: 44px;
+}
+
+.design-page .case-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+    list-style: none;
+}
+
+.design-page .case-socials a {
+    display: block;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    transition: opacity 0.2s ease;
+}
+
+.design-page .case-socials a:hover {
+    opacity: 0.55;
+}
+
+.design-page .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 28px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .case-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.design-page .case-footer .status {
+    margin-bottom: 24px;
+}
+
+.design-page .case-footer .availability {
+    margin-bottom: 12px;
+    color: rgba(46, 9, 8, 0.6);
+}
+
+/* Вузька область: прев'ю й опис одне під одним */
+@container about (max-width: 900px) {
+    .design-page .case-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .design-page .case-info {
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .design-page .case-back {
+        margin-top: 32px;
+    }
+
+    .design-page .case-preview {
+        aspect-ratio: 3 / 4;
+    }
+
+    .design-page .case-shipped {
+        left: 12px;
+        bottom: 12px;
+    }
+}
