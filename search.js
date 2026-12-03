@@ -1,11 +1,35 @@
 /* ==========================================================
-   Пошук: кнопка очищення + випадаючий список підказок.
-   Контент для пошуку ще не готовий, тому масив порожній і список
-   не показується. Коли з'являться сторінки, додайте записи:
-   { title: "Назва", side: "design" | "art", url: "сторінка.html" }
+   Site-wide keyword search.
+   Static entries cover pages and sections that are most useful to find.
+   Headings and portfolio cards on the current page are indexed as well.
    ========================================================== */
 
-const SUGGESTIONS = [];
+const SUGGESTIONS = [
+    { title: "Home", titleUk: "Головна", side: "design", url: "index.html", keywords: "home portfolio echoji07" },
+    { title: "Design Side", titleUk: "Дизайн-сторона", side: "design", url: "design.html", keywords: "designer about bio experience education skills tools ui ux" },
+    { title: "About me", titleUk: "Про мене", side: "design", url: "design.html#about", keywords: "about biography designer introduction" },
+    { title: "Experience", titleUk: "Досвід", side: "design", url: "design.html#experience", keywords: "experience work jobs career" },
+    { title: "Education", titleUk: "Освіта", side: "design", url: "design.html#education", keywords: "education courses university study" },
+    { title: "Skills & tools", titleUk: "Навички та інструменти", side: "design", url: "design.html#skills", keywords: "skills tools figma photoshop illustrator indesign" },
+    { title: "Contacts", titleUk: "Контакти", side: "design", url: "design.html#contacts", keywords: "contact email social telegram instagram linkedin" },
+    { title: "Portfolio", titleUk: "Портфоліо", side: "design", url: "portfolio.html", keywords: "projects cases commercial studies work ui ux product graphic illustration" },
+    { title: "VELOX", titleUk: "VELOX", side: "design", url: "portfolio.html", keywords: "velox fintech credit services study landing motion ui ux" },
+    { title: "GD Cashmere", titleUk: "GD Cashmere", side: "design", url: "portfolio.html", keywords: "gd cashmere e commerce clothing fashion redesign product premium" },
+    { title: "Olena Petrochenko", titleUk: "Олена Петроченко", side: "design", url: "portfolio-olena-petrochenko.html", keywords: "olena petrochenko senior ui ux personal website services mentoring consulting product" },
+    { title: "Urbanlife", titleUk: "Urbanlife", side: "design", url: "portfolio.html", keywords: "urbanlife real estate landing study ui ux" },
+    { title: "Order Service", titleUk: "Замовити послугу", side: "design", url: "order.html", keywords: "order service hire price pricing payment revision faq calendar contact" },
+    { title: "Services", titleUk: "Послуги", side: "design", url: "order.html#order-services", keywords: "services ui ux product design landing website audit" },
+    { title: "FAQ", titleUk: "Часті запитання", side: "design", url: "order.html#faq-title", keywords: "faq questions answers payment revisions deadline" },
+    { title: "Public calendar", titleUk: "Публічний календар", side: "design", url: "order.html#cal-title", keywords: "calendar availability schedule booking" },
+    { title: "Reviews", titleUk: "Відгуки", side: "design", url: "order.html#reviews-title", keywords: "reviews feedback testimonials" },
+    { title: "Products", titleUk: "Продукти", side: "design", url: "products.html", keywords: "products templates resources downloads" },
+    { title: "Legal", titleUk: "Правова інформація", side: "design", url: "legal.html", keywords: "legal privacy policy terms cookies disclaimer copyright dmca" },
+    { title: "Privacy Policy", titleUk: "Політика конфіденційності", side: "design", url: "legal.html#privacy-policy", keywords: "privacy personal data cookies gdpr" },
+    { title: "Terms of Service", titleUk: "Умови користування", side: "design", url: "legal.html#terms-of-service", keywords: "terms service agreement timelines revisions nda disputes" },
+    { title: "Disclaimer", titleUk: "Застереження", side: "design", url: "legal.html#disclaimer", keywords: "disclaimer availability liability results" },
+    { title: "Copyright / DMCA", titleUk: "Авторські права / DMCA", side: "design", url: "legal.html#copyright-dmca-policy-title", keywords: "copyright dmca takedown intellectual property" },
+    { title: "Artist Side", titleUk: "Арт-сторона", side: "art", url: "art.html", keywords: "artist art illustration illustration art side" }
+];
 
 // Підпис сторони береться з перекладів (site.js), щоб відповідати вибраній мові
 function sideLabel(side) {
@@ -14,34 +38,111 @@ function sideLabel(side) {
     return side === "art" ? "Artist side" : "Design side";
 }
 
+function normalizeText(value) {
+    return (value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+}
+
+function entryTitle(entry) {
+    const lang = window.SiteI18n && window.SiteI18n.getLang
+        ? window.SiteI18n.getLang()
+        : "en";
+    return lang === "uk" ? (entry.titleUk || entry.title) : entry.title;
+}
+
+function currentPageEntries() {
+    const entries = [];
+    const pageUrl = window.location.pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll("h1[id], h2[id], h3[id]").forEach(heading => {
+        const title = heading.textContent.trim();
+        if (!title) return;
+        entries.push({
+            title,
+            titleUk: title,
+            side: document.body.classList.contains("hub-page") ? "design" : "design",
+            url: pageUrl + "#" + heading.id,
+            keywords: heading.closest("section")?.textContent || title
+        });
+    });
+
+    document.querySelectorAll(".portfolio-card h2").forEach(heading => {
+        const card = heading.closest(".portfolio-card");
+        if (!heading.textContent.trim()) return;
+        const description = card.querySelector(".portfolio-card-description")?.textContent || "";
+        const tags = Array.from(card.querySelectorAll(".portfolio-card-tag-row span"))
+            .map(tag => tag.textContent)
+            .join(" ");
+        const title = heading.textContent.trim();
+        entries.push({
+            title,
+            titleUk: title,
+            side: "design",
+            url: card.querySelector(".portfolio-card-cta[href]")?.getAttribute("href") || "portfolio.html",
+            keywords: description + " " + tags
+        });
+    });
+
+    return entries;
+}
+
+const ALL_ENTRIES = SUGGESTIONS.concat(currentPageEntries());
+
 (function () {
     const box     = document.querySelector(".search");
     if (!box) return;
     const input   = box.querySelector(".search-input");
     const clear   = box.querySelector(".search-clear");
     const results = box.querySelector(".search-results");
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-expanded", "false");
+    input.setAttribute("aria-controls", "site-search-results");
+    results.id = "site-search-results";
+    results.setAttribute("role", "listbox");
 
     function render() {
         const q = input.value.trim().toLowerCase();
+        const normalizedQuery = normalizeText(q);
         clear.hidden = input.value.length === 0;
         results.innerHTML = "";
 
-        const found = q
-            ? SUGGESTIONS.filter(s => s.title.toLowerCase().includes(q))
+        const found = normalizedQuery
+            ? ALL_ENTRIES
+                .map(entry => {
+                    const title = entryTitle(entry);
+                    const haystack = normalizeText(
+                        title + " " + (entry.title || "") + " " + (entry.titleUk || "") + " " + (entry.keywords || "")
+                    );
+                    const terms = normalizedQuery.split(" ").filter(Boolean);
+                    const matches = terms.every(term => haystack.includes(term));
+                    if (!matches) return null;
+
+                    const normalizedTitle = normalizeText(title);
+                    const startsWithQuery = normalizedTitle.startsWith(normalizedQuery);
+                    const exactTitle = normalizedTitle === normalizedQuery;
+                    return { entry, title, score: exactTitle ? 0 : startsWithQuery ? 1 : 2 };
+                })
+                .filter(Boolean)
+                .sort((a, b) => a.score - b.score)
+                .slice(0, 8)
             : [];
 
-        found.forEach(s => {
+        found.forEach(({ entry }) => {
             const a = document.createElement("a");
             a.className = "search-result";
-            a.href = s.url;
+            a.href = entry.url;
 
             const title = document.createElement("span");
             title.className = "search-result-title";
-            title.textContent = s.title;
+            title.textContent = entryTitle(entry);
 
             const side = document.createElement("span");
             side.className = "search-result-side";
-            side.textContent = sideLabel(s.side);
+            side.textContent = sideLabel(entry.side);
 
             const arrow = document.createElement("img");
             arrow.className = "search-result-arrow";
@@ -53,9 +154,28 @@ function sideLabel(side) {
         });
 
         box.classList.toggle("is-open", found.length > 0);
+        input.setAttribute("aria-expanded", found.length > 0 ? "true" : "false");
     }
 
     input.addEventListener("input", render);
+
+    box.addEventListener("submit", event => {
+        event.preventDefault();
+        const first = results.querySelector(".search-result");
+        if (first) window.location.href = first.href;
+    });
+
+    input.addEventListener("keydown", event => {
+        if (event.key !== "ArrowDown" && event.key !== "Enter") return;
+        const links = Array.from(results.querySelectorAll(".search-result"));
+        if (!links.length) return;
+        event.preventDefault();
+        if (event.key === "Enter") {
+            window.location.href = links[0].href;
+        } else {
+            links[0].focus();
+        }
+    });
 
     clear.addEventListener("click", () => {
         input.value = "";
@@ -74,6 +194,8 @@ function sideLabel(side) {
     document.addEventListener("click", e => {
         if (!box.contains(e.target)) box.classList.remove("is-open");
     });
+
+    document.addEventListener("sitelanguagechange", render);
 
     input.addEventListener("focus", () => {
         if (results.children.length) box.classList.add("is-open");
