@@ -3277,8 +3277,46 @@ body.design-page:not(.menu-open) .order-layout {
     margin-top: 80px;
 }
 
-.design-page .order-faq .order-acc {
-    border-top: 1px solid var(--ink);
+/* Між заголовком FAQ і першим питанням — 12px */
+.design-page .order-faq .order-block-title {
+    margin-bottom: 12px;
+}
+
+.design-page .order-faq .acc-item:first-child .acc-head {
+    padding-top: 0;
+}
+
+/* ---------- Ширші блоки тексту (як на макеті): текст заповнює свою колонку ---------- */
+
+.design-page .row-main,
+.design-page .portfolio-intro,
+.design-page .order-intro,
+.design-page .section-text,
+.design-page .order-intro .section-text,
+.design-page .row-main[aria-labelledby="about"] .section-text,
+.design-page .section-text--muted,
+.design-page .acc-body,
+.design-page .order-acc .acc-body > p,
+.design-page .order-acc .order-flow-block,
+.design-page .legal-article,
+.design-page .price-note,
+.design-page .price-nda-text,
+.design-page .pay-copy,
+.design-page .cal-legend li,
+.design-page .cal-notes {
+    max-width: 740px;
+}
+
+/* На ноутбуці та ПК прайс отримує ширшу колонку */
+@container about (min-width: 901px) {
+    .design-page .order-pricing {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        column-gap: 64px;
+    }
+
+    .design-page .order-price {
+        max-width: 740px;
+    }
 }
 
 /* Вузька область: Price list і Payment method одне під одним */

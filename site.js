@@ -136,7 +136,10 @@
             "faq.q2": "What is required from me for development?",
             "faq.q3": "Is there cooperation with the developers?",
             "faq.q4": "Are we signing the contract?",
-            "faq.soon": "Answer coming soon.",
+            "faq.a1": "The estimated turnaround time is roughly 1 to 3–4 months, depending on the type and scope of your project. Deadlines are discussed individually.",
+            "faq.a2": "To kick off the project, please come with visual references and a clear idea of your goals so we use our time efficiently. Depending on the task, I may also need media files (photos/videos), ready-to-use copy, and documents. All details are discussed individually.",
+            "faq.a3": "If your project requires custom software development, I can connect you with a trusted team of developers. They will build the project for an additional fee, and I will ensure a smooth design handoff.",
+            "faq.a4": "Yes. Once the sketch (wireframe) is approved, I will send you a contract for electronic signature by both parties, outlining our mutual obligations as client and contractor.",
 
             "cal.title": "Public calendar",
             "cal.note.lead": "*Important note: Even if my calendar looks fully booked, feel free to message me directly.",
@@ -564,7 +567,10 @@
             "faq.q2": "Що потрібно від мене для розробки?",
             "faq.q3": "Чи є співпраця з розробниками?",
             "faq.q4": "Чи підписуємо ми договір?",
-            "faq.soon": "Відповідь незабаром.",
+            "faq.a1": "Орієнтовний термін виконання — приблизно від 1 до 3–4 місяців, залежно від типу та обсягу вашого проєкту. Дедлайни обговорюються індивідуально.",
+            "faq.a2": "Для старту проєкту, будь ласка, підготуйте візуальні референси та чітке уявлення про ваші цілі, щоб ми ефективно використали час. Залежно від завдання мені також можуть знадобитися медіафайли (фото/відео), готові тексти та документи. Усі деталі обговорюються індивідуально.",
+            "faq.a3": "Якщо ваш проєкт потребує індивідуальної програмної розробки, я можу познайомити вас із перевіреною командою розробників. Вони реалізують проєкт за додаткову плату, а я забезпечу злагоджену передачу дизайну.",
+            "faq.a4": "Так. Після затвердження ескізу (вайрфрейму) я надішлю вам договір для електронного підпису обома сторонами, у якому прописані наші взаємні зобов’язання як замовника та виконавця.",
 
             "cal.title": "Публічний календар",
             "cal.note.lead": "*Важлива примітка: навіть якщо мій календар виглядає повністю заповненим, сміливо пишіть мені напряму.",
