@@ -816,6 +816,51 @@ html:has(body.design-page) {
     transform: rotate(90deg);
 }
 
+/* Після першого блоку закрите меню: кнопка з'являється ліворуч унизу і лишається на екрані */
+.design-page:not(.menu-open) .menu-toggle.is-floating {
+    position: fixed;
+    top: auto;
+    bottom: 24px;
+    left: 24px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+    opacity: 0.5;
+    transition: opacity 0.25s ease;   /* без руху вбік: кнопка виїжджає лише знизу */
+    animation: menu-float-in 0.5s ease;
+}
+
+.design-page:not(.menu-open) .menu-toggle.is-floating:hover,
+.design-page:not(.menu-open) .menu-toggle.is-floating:focus-visible {
+    opacity: 1;
+}
+
+.design-page:not(.menu-open) .menu-toggle.is-floating.is-leaving {
+    animation: menu-float-out 0.5s ease forwards;
+    pointer-events: none;
+}
+
+.design-page:not(.menu-open) .menu-toggle.is-floating .icon {
+    inset: 11px;
+}
+
+@keyframes menu-float-in {
+    from { opacity: 0; translate: 0 72px; }
+    to   { translate: 0 0; }
+}
+
+@keyframes menu-float-out {
+    from { translate: 0 0; }
+    to   { opacity: 0; translate: 0 72px; }
+}
+
+/* Текст відкритого пункту можна натиснути, щоб згорнути */
+.design-page .acc-item.is-open .acc-body {
+    cursor: pointer;
+}
+
 /* ---------- Бічне меню (fixed: не гортається разом зі сторінкою) ---------- */
 
 .design-page .menu {
@@ -2803,6 +2848,26 @@ body.design-page:not(.menu-open) .order-layout {
     color: rgba(46, 9, 8, 0.6);
 }
 
+/* Блок під «Must read»: відступ 44px, заголовок капсом, текст 16 / 22 / -2% */
+.design-page .order-why {
+    margin-top: 44px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .order-why-title {
+    margin: 0 0 12px;
+    font: inherit;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.design-page .order-why-text {
+    color: rgba(46, 9, 8, 0.6);
+}
+
 /* ---------- Контактна форма ---------- */
 
 .design-page .order-contact {
@@ -2926,6 +2991,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .order-select .order-select-menu {
+    top: calc(100% - 1px);   /* верх списку лежить точно на лінії поля */
     left: 0;
     right: auto;
     width: 100%;
@@ -3406,10 +3472,19 @@ body.design-page:not(.menu-open) .order-layout {
 /* Між заголовком FAQ і першим питанням — 12px */
 .design-page .order-faq .order-block-title {
     margin-bottom: 12px;
+    line-height: 44px;
 }
 
-.design-page .order-faq .acc-item:first-child .acc-head {
-    padding-top: 0;
+/* Рядок FAQ за макетом: 68px разом із лінією, текст по центру, бокові відступи 24px */
+.design-page .order-faq .order-acc .acc-head {
+    align-items: center;
+    min-height: 67px;
+    padding: 12px 24px;
+}
+
+.design-page .order-faq .acc-chevron,
+.design-page .order-faq .acc-chevron .icon {
+    color: var(--ink);
 }
 
 /* ---------- Ширші блоки тексту (як на макеті): текст заповнює свою колонку ---------- */
@@ -3431,18 +3506,6 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .cal-legend li,
 .design-page .cal-notes {
     max-width: 740px;
-}
-
-/* На ноутбуці та ПК прайс отримує ширшу колонку */
-@container about (min-width: 901px) {
-    .design-page .order-pricing {
-        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        column-gap: 64px;
-    }
-
-    .design-page .order-price {
-        max-width: 740px;
-    }
 }
 
 /* Вузька область: Price list і Payment method одне під одним */
