@@ -2849,8 +2849,16 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 /* Блок під «Must read»: відступ 44px, заголовок капсом, текст 16 / 22 / -2% */
+.design-page .order-services {
+    align-self: stretch;      /* колонка послуг такої ж висоти, як форма */
+    display: flex;
+    flex-direction: column;
+}
+
 .design-page .order-why {
-    margin-top: 44px;
+    margin-top: auto;         /* низ абзацу тримається низу соцмереж */
+    margin-bottom: -5px;      /* базова лінія тексту на рівні низу іконок */
+    padding-top: 44px;        /* мінімальний відступ від «Must read» */
     font-size: 16px;
     font-weight: 300;
     line-height: 22px;
