@@ -35,6 +35,9 @@
     --icon: max(16px, calc(24 * var(--u)));
     /* відступ від країв екрана до кутових елементів (32 у макеті) */
     --edge: max(14px, calc(32 * var(--u)));
+
+    /* Відступ між блоками на сторінках сайту — 180px (макет Figma). Нові блоки робимо з var(--block-gap), не з цифрами. */
+    --block-gap: 180px;
 }
 
 * {
@@ -1162,7 +1165,7 @@ html:has(body.design-page) {
     margin-top: 32px;
     font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     text-wrap: pretty;
 }
@@ -1279,7 +1282,7 @@ html:has(body.design-page) {
 .design-page .columns a {
     font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
     text-decoration: underline;
@@ -1398,6 +1401,7 @@ html:has(body.design-page) {
     margin: 0;
     font-size: 16px;
     font-weight: 300;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: var(--ink);
 }
@@ -1488,7 +1492,7 @@ html:has(body.design-page) {
     padding-top: 12px;   /* однаковий відступ від заголовка (в один чи два рядки) */
     font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
     text-wrap: pretty;
@@ -1503,6 +1507,8 @@ html:has(body.design-page) {
     margin-top: 32px;
     font-size: 16px;
     font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
 }
 
 .design-page .skills ul {
@@ -2149,9 +2155,10 @@ html.font-accessible *::placeholder {
 .design-page .portfolio-card-description {
     margin-top: 8px;
     color: rgba(46, 9, 8, 0.6);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 1.4;
+    line-height: 22px;
+    letter-spacing: -0.02em;
 }
 
 .design-page .portfolio-card-footer {
@@ -2403,6 +2410,8 @@ html.font-accessible *::placeholder {
 .design-page .contacts-or {
     font-size: 16px;
     font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
 
@@ -2466,9 +2475,10 @@ html.font-accessible *::placeholder {
     padding: 0 6px 8px;
     border-bottom: 1px solid rgba(46, 9, 8, 0.12);
     color: var(--ink-soft);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
     line-height: 1.2;
+    letter-spacing: -0.02em;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -2528,16 +2538,13 @@ html.font-accessible *::placeholder {
     color: rgba(46, 9, 8, 0.6);
     font-size: 16px;
     font-weight: 300;
-    line-height: 1.35;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     text-wrap: pretty;
 }
 
 .design-page .legal-copy p {
     margin: 0;
-}
-
-.design-page #privacy-policy .legal-copy > p:first-of-type {
-    margin-bottom: 1.35em;
 }
 
 .design-page .legal-copy a {
@@ -2625,9 +2632,10 @@ html.font-accessible *::placeholder {
 
 .design-page .legal-toc a {
     color: var(--ink-soft);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 1.3;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     text-decoration: underline;
     text-underline-position: from-font;
 }
@@ -2788,9 +2796,10 @@ body.design-page:not(.menu-open) .order-layout {
 
 .design-page .order-note {
     margin: 24px 0 0;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: normal;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
 
@@ -2947,9 +2956,9 @@ body.design-page:not(.menu-open) .order-layout {
     align-items: center;
     gap: 8px;
     color: var(--ink-soft);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     cursor: pointer;
     transition: color 0.2s ease;
@@ -2996,9 +3005,10 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .order-status {
     margin: 12px 0 0;
     text-align: center;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
@@ -3013,9 +3023,10 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .order-or {
     margin: 24px 0 0;
     text-align: center;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
 
@@ -3062,6 +3073,17 @@ body.design-page:not(.menu-open) .order-layout {
     }
 }
 
+/* Legal: вступні абзаци («…Website”).» і «By using the Website…») мають ту саму відстань 12px,
+   що й абзаци всередині розділів (.legal-section p + p) */
+.design-page .legal-copy > p {
+    margin: 0;
+    padding: 0;
+}
+
+.design-page .legal-copy > p + p {
+    margin-top: 12px;
+}
+
 /* ==========================================================
    Order Service: Price list + Payment method + FAQ
    Блок іде одразу після .order-layout у звичайному потоці, тому разом з усім вмістом
@@ -3070,7 +3092,8 @@ body.design-page:not(.menu-open) .order-layout {
    ========================================================== */
 
 .design-page .order-pricing {
-    margin-top: 80px;
+    margin-top: var(--block-gap);
+    margin-bottom: var(--block-gap);
 }
 
 /* Нижній відступ 120 лишається тільки після прайсу (послуги/форма вище мають менший) */
@@ -3081,8 +3104,13 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .order-price {
     grid-column: 1;
     grid-row: 1;
-    min-width: 0;
-    max-width: 527px;   /* лівий край — разом із заголовком сторінки (без зсуву під «E», як у форми) */
+    min-width: 0;   /* лівий край — разом із заголовком сторінки (без зсуву під «E», як у форми) */
+}
+
+/* Ліва колонка ширша (720), щоб рядки таблиці були в 2 рядки, як у макеті:
+   ціна «$350 – $500 (main page)» в один рядок, опис — у два. Права колонка та сама (558), що у послуг. */
+.design-page .order-pricing {
+    grid-template-columns: minmax(0, 720px) minmax(0, 558px);
 }
 
 .design-page .order-pay {
@@ -3106,9 +3134,9 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .price-note {
     max-width: 440px;
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
@@ -3132,9 +3160,10 @@ body.design-page:not(.menu-open) .order-layout {
 
 .design-page .price-collab {
     margin: 8px 0 28px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
 
@@ -3152,29 +3181,33 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .price-table th {
-    padding: 0 12px 16px 0;
-    border-bottom: 1px solid var(--ink);
+    padding: 0 16px 16px;
     text-align: left;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
-.design-page .price-table th:nth-child(1) { width: 30%; }
-.design-page .price-table th:nth-child(2) { width: 32%; }
+.design-page .price-table th:nth-child(1),
+.design-page .price-table--plain td:nth-child(1) { width: 26%; }
+
+.design-page .price-table th:nth-child(2),
+.design-page .price-table--plain td:nth-child(2) { width: 34%; }
 
 .design-page .price-table td {
-    padding: 20px 12px 20px 0;
+    padding: 32px 16px 16px;   /* верх 32, боки та низ 16 — для всіх категорій */
     border-bottom: 1px solid rgba(46, 9, 8, 0.12);
     vertical-align: middle;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
 }
 
 .design-page .price-name {
+    white-space: pre-line;
     font-size: 16px;
     color: var(--ink);
 }
@@ -3188,11 +3221,67 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .price-line-note {
+    display: inline-block;   /* у вузькій колонці підпис переноситься цілим */
     color: rgba(46, 9, 8, 0.6);
 }
 
+/* Примітка під заголовком Price list: два рядки, як у макеті */
+.design-page .order-price .price-note {
+    max-width: 660px;
+}
+
+/* ---------- Graphic Design: таблиці з назвами ---------- */
+
+.design-page .price-group-title {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .price-table + .price-group-title,
+.design-page .price-group-note + .price-group-title {
+    margin-top: 80px;
+}
+
+.design-page .price-cell--off {
+    color: rgba(46, 9, 8, 0.24);
+}
+
+.design-page .price-group-note {
+    max-width: 650px;
+    margin: 16px 0 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgba(46, 9, 8, 0.6);
+}
+
+@container about (min-width: 641px) {
+    .design-page .price-table--digital td:nth-child(1) { width: 21%; }
+    .design-page .price-table--digital td:nth-child(2) { width: 25%; }
+    .design-page .price-table--digital td:nth-child(3) { width: 26%; }
+
+    .design-page .price-table--brand { width: 78%; }
+    .design-page .price-table--brand td:nth-child(1) { width: 27%; }
+    .design-page .price-table--brand td:nth-child(2) { width: 32%; }
+}
+
+/* Коли підпису співпраці немає, таблиця не прилипає до списку категорій */
+.design-page .price-collab[hidden] + .price-table {
+    margin-top: 28px;
+}
+
+/* Текст блоку Additional вирівняний з текстом у таблиці */
+.design-page .price-extra > :not(table) {
+    padding-left: 16px;
+}
+
 .design-page .price-details {
-    padding-right: 0;
     color: rgba(46, 9, 8, 0.6);
 }
 
@@ -3200,9 +3289,10 @@ body.design-page:not(.menu-open) .order-layout {
     margin: 0;
     padding: 24px 0;
     border-top: 1px solid var(--ink);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
 
@@ -3210,36 +3300,72 @@ body.design-page:not(.menu-open) .order-layout {
     margin: 48px 0 4px;
     font-size: 16px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
 .design-page .price-sub-note {
     margin: 0 0 16px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
 
-.design-page .price-table--plain {
-    border-top: 1px solid var(--ink);
+/* Текстові блоки під таблицею: 44px перед кожним блоком, 12px між заголовком і описом */
+.design-page .price-dev-note {
+    max-width: 650px;
+    margin: 44px 0 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgba(46, 9, 8, 0.6);
+}
+
+.design-page .price-rev {
+    margin: 44px 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--ink);
+}
+
+.design-page .price-rev-text {
+    max-width: 660px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .price-rev-text p + p {
+    margin-top: 12px;
+}
+
+.design-page .price-rev-text .price-rev-footnote {
+    margin-top: 30px;
+    color: rgba(46, 9, 8, 0.6);
 }
 
 .design-page .price-nda {
-    margin: 40px 0 8px;
+    margin: 44px 0 12px;
     font-size: 16px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
 .design-page .price-nda-text {
-    max-width: 440px;
+    max-width: 650px;   /* бокс закінчується на «strict» / «lost», як на макеті */
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
@@ -3253,7 +3379,7 @@ body.design-page:not(.menu-open) .order-layout {
     max-width: 460px;
     font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
@@ -3322,7 +3448,7 @@ body.design-page:not(.menu-open) .order-layout {
 /* Вузька область: Price list і Payment method одне під одним */
 @container about (max-width: 900px) {
     .design-page .order-pricing {
-        margin-top: 64px;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .design-page .order-price,
@@ -3346,7 +3472,7 @@ body.design-page:not(.menu-open) .order-layout {
     }
 
     .design-page .price-table tr {
-        padding: 20px 0;
+        padding: 32px 16px 16px;
         border-bottom: 1px solid rgba(46, 9, 8, 0.12);
     }
 
@@ -3361,6 +3487,36 @@ body.design-page:not(.menu-open) .order-layout {
 
     .design-page .price-cat .price-cat-menu {
         min-width: min(280px, calc(100vw - 32px));
+    }
+}
+
+/* Вузька область (наприклад, відкрите меню на невеликом екрані): три колонки були б надто вузькі,
+   тому рядки стають картками: послуга, ціна і опис одне під одним */
+@container about (max-width: 640px) {
+    .design-page .price-table,
+    .design-page .price-table tbody,
+    .design-page .price-table tr,
+    .design-page .price-table td {
+        display: block;
+    }
+
+    .design-page .price-table thead {
+        display: none;
+    }
+
+    .design-page .price-table tr {
+        padding: 32px 16px 16px;
+        border-bottom: 1px solid rgba(46, 9, 8, 0.12);
+    }
+
+    .design-page .price-table td {
+        width: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .design-page .price-table td + td {
+        margin-top: 8px;
     }
 }
 
@@ -3379,7 +3535,7 @@ body.design-page:not(.menu-open) .order-layout {
     justify-content: space-between;
     column-gap: 32px;
     align-items: start;
-    margin-bottom: 120px;
+    margin-bottom: var(--block-gap);
 }
 
 .design-page .cal-main,
@@ -3477,11 +3633,20 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .cal-info {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0;
     margin-top: 40px;
 }
 
+/* Відстані з макета: Open to work → Available = 24, Available → Local time = 12 */
 .design-page .cal-info .status {
+    margin: 0 0 24px;
+}
+
+.design-page .cal-info .availability {
+    margin: 0 0 12px;
+}
+
+.design-page .cal-info .local-time {
     margin: 0;
 }
 
@@ -3513,7 +3678,7 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .cal-legend {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
     margin: 48px 0 0;
     padding: 0;
     list-style: none;
@@ -3522,11 +3687,11 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .cal-legend li {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
-    max-width: 420px;
-    font-size: 14px;
+    gap: 24px;
+    max-width: 557px;
+    font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
@@ -3535,16 +3700,16 @@ body.design-page:not(.menu-open) .order-layout {
     flex: none;
     display: grid;
     place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
+    width: 32px;
+    height: 34px;
+    border-radius: 8px;
     border: 1px solid transparent;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 300;
     color: var(--paper);
 }
 
-.design-page .cal-badge--design       { background: var(--cal-design); }
+.design-page .cal-badge--design       { background: linear-gradient(180deg, #2E0908 0%, rgba(46, 9, 8, 0.4) 100%) border-box; }
 .design-page .cal-badge--illustration { background: var(--cal-illustration); }
 .design-page .cal-badge--off {
     background: transparent;
@@ -3556,15 +3721,16 @@ body.design-page:not(.menu-open) .order-layout {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: 360px;
-    margin-top: 40px;
+    max-width: 557px;
+    margin-top: 77px;   /* легенда → примітки = 77 у макеті */
+    padding-left: 24px;
+    list-style: disc;
 }
 
-.design-page .cal-notes p {
-    margin: 0;
-    font-size: 13px;
+.design-page .cal-notes li {
+    font-size: 16px;
     font-weight: 300;
-    line-height: 18px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.6);
 }
@@ -3585,7 +3751,11 @@ body.design-page:not(.menu-open) .order-layout {
    Order Service: Collaborations + Reviews
    ========================================================== */
 
-.design-page .order-collab,
+.design-page .order-collab {
+    margin-bottom: var(--block-gap);
+}
+
+/* Останній блок сторінки: далі вже нічого, тому нижній відступ звичайний (120), як на інших сторінках */
 .design-page .order-reviews {
     margin-bottom: 120px;
 }
@@ -3614,7 +3784,8 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .collab-name {
     font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.32);
 }
 
@@ -3626,12 +3797,16 @@ body.design-page:not(.menu-open) .order-layout {
     margin: 32px 0 0;
     font-size: 16px;
     font-weight: 300;
-    line-height: 20px;
+    line-height: 22px;
     letter-spacing: -0.02em;
     color: rgba(46, 9, 8, 0.32);
 }
 
 @media (max-width: 560px) {
+    :root {
+        --block-gap: 120px;   /* на телефоні 180 занадто більше */
+    }
+
     .design-page .collab-list {
         gap: 24px 40px;
     }

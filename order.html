@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Service — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<<<<<<< HEAD
     <link rel="stylesheet" href="style.css?v=wide1">
+=======
+    <link rel="stylesheet" href="style.css?v=note1">
+>>>>>>> 7531048a99c5be05d44ea5cf7d403aa7a7058efc
     <script src="prefs.js"></script>
 </head>
 <!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
@@ -306,7 +310,7 @@
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="email" data-label="E-mail"><span data-i18n="order.contact.email">E-mail</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="telegram" data-label="Telegram"><span data-i18n="order.contact.telegram">Telegram</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="discord" data-label="Discord"><span data-i18n="order.contact.discord">Discord</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
-                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="x" data-label="X"><span data-i18n="order.contact.x">X</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="slack" data-label="Slack"><span data-i18n="order.contact.slack">Slack</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="instagram" data-label="Instagram"><span data-i18n="order.contact.instagram">Instagram</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                             </div>
                             <input type="hidden" name="contact" id="order-contact-value">
@@ -373,6 +377,7 @@
                         </thead>
                         <tbody id="price-rows"></tbody>
                     </table>
+                    <div id="price-groups"></div>
                     <p class="price-empty" id="price-empty" data-i18n="price.empty" hidden>Prices for this category will be added soon.</p>
 
                     <div class="price-extra" id="price-extra" hidden>
@@ -381,10 +386,18 @@
                         <table class="price-table price-table--plain">
                             <tbody id="price-extra-rows"></tbody>
                         </table>
+                        <p class="price-dev-note" data-i18n="price.dev.note">If professional development is required, once the design is planned, I can connect you with a team of professional developers.</p>
                     </div>
 
                     <h3 class="price-nda" data-i18n="price.nda">NDA / Confidentiality Fee: +40% to the total project cost.</h3>
                     <p class="price-nda-text" data-i18n="price.nda.text">By default, I reserve the right to showcase completed work in my portfolio. If you require strict confidentiality and prohibit publishing the project, a 40% fee applies as compensation for lost marketing value.</p>
+
+                    <h3 class="price-rev" data-i18n="price.rev.title">Revisions</h3>
+                    <div class="price-rev-text">
+                        <p data-i18n="price.rev.p1">The base price includes 3 rounds of minor revisions (replacing text or photos, adjusting details within the established style).</p>
+                        <p data-i18n="price.rev.p2">Changes to the overall concept, color scheme, or structure—or any substantial reworking of the concept after a stage has been approved—will incur an additional charge of 20% of the total order value for each new round of revisions.</p>
+                        <p class="price-rev-footnote" data-i18n="price.rev.footnote">*One round consists of a single, consolidated list of all comments on the current version of the layout, rather than multiple consecutive messages.</p>
+                    </div>
                 </section>
 
                 <section class="order-pay" aria-labelledby="pay-title">
@@ -514,17 +527,16 @@
                     </div>
 
                     <ul class="cal-legend">
-                        <li><span class="cal-badge cal-badge--design" aria-hidden="true">30</span><span data-i18n="cal.legend.design">Red means I am busy with design projects</span></li>
-                        <li><span class="cal-badge cal-badge--illustration" aria-hidden="true">30</span><span data-i18n="cal.legend.illustration">Blue means a raster illustration project</span></li>
-                        <li><span class="cal-badge cal-badge--off" aria-hidden="true">30</span><span data-i18n="cal.legend.off">Days off or vacation. I may work on projects, but not in an active mode. New requests are not accepted during this period.</span></li>
+                        <li><span class="cal-badge cal-badge--design" aria-hidden="true">30</span><span data-i18n="cal.legend.design">The intensity of the red indicates the level of workload—the brighter the color, the more tasks there are.</span></li>
+                        <li><span class="cal-badge cal-badge--off" aria-hidden="true">30</span><span data-i18n="cal.legend.off">Weekend or vacation. Work on projects may continue, but not in an active mode. No new requests are accepted during this period.</span></li>
                     </ul>
 
-                    <div class="cal-notes">
-                        <p data-i18n="cal.note1">A project is added to the calendar after payment, since that is when the work begins</p>
-                        <p data-i18n="cal.note2">Booking is discussed individually</p>
-                        <p data-i18n="cal.note3">I reply within 1–2 business days</p>
-                        <p data-i18n="cal.note4">For an extra +30% of the project cost, I will make your project a priority and deliver it faster</p>
-                    </div>
+                    <ul class="cal-notes">
+                        <li data-i18n="cal.note1">The project is added to the calendar after payment, as work begins.</li>
+                        <li data-i18n="cal.note2">Reservation is open for discussion.</li>
+                        <li data-i18n="cal.note3">I respond within 1–2 business days.</li>
+                        <li data-i18n="cal.note4">For an additional 30% of the project cost, I will prioritize your project and complete it faster.</li>
+                    </ul>
                 </aside>
 
             </div>
@@ -556,12 +568,16 @@
         </main>
     </div>
 
+<<<<<<< HEAD
     <script src="site.js?v=faq1"></script>
+=======
+    <script src="site.js?v=slack1"></script>
+>>>>>>> 7531048a99c5be05d44ea5cf7d403aa7a7058efc
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
     <script src="order.js"></script>
-    <script src="price.js?v=price2"></script>
+    <script src="price.js?v=price6"></script>
     <script src="calendar.js?v=cal1"></script>
 </body>
 </html>
