@@ -214,6 +214,50 @@
     }
 }
 
+/* ---------- Кейс Velox ---------- */
+
+.design-page .velox-hero .case-preview { aspect-ratio: 1184 / 1136; }
+.design-page .velox-phone { aspect-ratio: 320 / 685; overflow-y: auto; scrollbar-width: none; margin-left: auto; }
+.design-page .velox-phone img { height: auto; }
+
+.design-page .velox-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1480fr) minmax(0, 320fr);
+    column-gap: 32px;
+    row-gap: 12px;
+    margin-bottom: 180px;
+}
+.design-page .velox-frame { overflow: hidden; border-radius: 12px; }
+.design-page .velox-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.design-page .velox-frame img[hidden] { display: none; }
+.design-page .velox-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.design-page .velox-text { color: rgba(46, 9, 8, 0.6); font-size: 16px; line-height: 22px; letter-spacing: -0.02em; }
+.design-page .velox-arrows { display: flex; justify-content: flex-end; gap: 32px; }
+.design-page .velox-arrow {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid var(--ink);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+.design-page .velox-arrow:disabled { opacity: 0.32; cursor: default; }
+.design-page .velox-arrow--prev .icon { transform: rotate(180deg); }
+.design-page .velox-dots { display: flex; justify-content: center; gap: 8px; min-height: 12px; }
+.design-page .velox-dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); opacity: 0.24; cursor: pointer; }
+.design-page .velox-dot[aria-current="true"] { opacity: 1; }
+.design-page .velox-row.is-single .velox-arrows,
+.design-page .velox-row.is-single .velox-dots { visibility: hidden; }
+
+@media (max-width: 900px) {
+    .design-page .velox-row { grid-template-columns: minmax(0, 1fr); margin-bottom: 56px; }
+    .design-page .velox-side { grid-row: 3; }
+    .design-page .velox-phone { margin-left: 0; }
+}
+
 /* ---------- Кейс Urbanlife ---------- */
 
 .design-page .urban-hero { margin-bottom: 96px; }
