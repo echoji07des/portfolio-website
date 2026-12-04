@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Service — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=note1">
+    <link rel="stylesheet" href="style.css?v=why2">
     <script src="prefs.js"></script>
 </head>
 <!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
@@ -21,6 +21,10 @@
         </symbol>
         <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
             <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Стрілка вниз для FAQ -->
+        <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v18M4.5 13.5 12 21l7.5-7.5" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
         </symbol>
         <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
             <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
@@ -280,6 +284,11 @@
                     </div>
 
                     <p class="order-note" data-i18n="order.mustRead">*Must read!</p>
+
+                    <div class="order-why">
+                        <h3 class="order-why-title" data-i18n="order.why.title">Why is it better to hire a designer for your needs?</h3>
+                        <p class="order-why-text" data-i18n="order.why.text">AI is evolving, yet it cannot replace human critical thinking and precision in details. It won't build intuitive UX, prep materials for print and production, and often creates visual noise instead of highlighting what truly matters. A neural network can generate visuals, but only a human specialist can ensure a customer doesn't get lost, remembers the brand, and trusts it.</p>
+                    </div>
                 </section>
 
                 <!-- ===== Контактна форма =====
@@ -422,11 +431,11 @@
                                 <h3 class="acc-heading">
                                     <button type="button" class="acc-head" id="faq-1-head" aria-expanded="false" aria-controls="faq-1">
                                         <span class="acc-title" data-i18n="faq.q1">How long does development take?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
                                     </button>
                                 </h3>
                                 <div class="acc-panel" id="faq-1" role="region" aria-labelledby="faq-1-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a1">The estimated turnaround time is roughly 1 to 3–4 months, depending on the type and scope of your project. Deadlines are discussed individually.</p></div></div>
                                 </div>
                             </div>
 
@@ -434,11 +443,11 @@
                                 <h3 class="acc-heading">
                                     <button type="button" class="acc-head" id="faq-2-head" aria-expanded="false" aria-controls="faq-2">
                                         <span class="acc-title" data-i18n="faq.q2">What is required from me for development?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
                                     </button>
                                 </h3>
                                 <div class="acc-panel" id="faq-2" role="region" aria-labelledby="faq-2-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a2">To kick off the project, please come with visual references and a clear idea of your goals so we use our time efficiently. Depending on the task, I may also need media files (photos/videos), ready-to-use copy, and documents. All details are discussed individually.</p></div></div>
                                 </div>
                             </div>
 
@@ -446,11 +455,11 @@
                                 <h3 class="acc-heading">
                                     <button type="button" class="acc-head" id="faq-3-head" aria-expanded="false" aria-controls="faq-3">
                                         <span class="acc-title" data-i18n="faq.q3">Is there cooperation with the developers?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
                                     </button>
                                 </h3>
                                 <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a3">If your project requires custom software development, I can connect you with a trusted team of developers. They will build the project for an additional fee, and I will ensure a smooth design handoff.</p></div></div>
                                 </div>
                             </div>
 
@@ -458,11 +467,11 @@
                                 <h3 class="acc-heading">
                                     <button type="button" class="acc-head" id="faq-4-head" aria-expanded="false" aria-controls="faq-4">
                                         <span class="acc-title" data-i18n="faq.q4">Are we signing the contract?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"/></svg></span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
                                     </button>
                                 </h3>
                                 <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.soon">Answer coming soon.</p></div></div>
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a4">Yes. Once the sketch (wireframe) is approved, I will send you a contract for electronic signature by both parties, outlining our mutual obligations as client and contractor.</p></div></div>
                                 </div>
                             </div>
 
@@ -564,10 +573,10 @@
         </main>
     </div>
 
-    <script src="site.js?v=slack1"></script>
+    <script src="site.js?v=why1"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
-    <script src="design.js"></script>
+    <script src="design.js?v=acc1"></script>
     <script src="order.js"></script>
     <script src="price.js?v=price6"></script>
     <script src="calendar.js?v=cal1"></script>

@@ -42,6 +42,33 @@
         // При відкритті сторінки меню завжди відкрите
         setOpen(true);
 
+        // Коли перший блок сторінки прокручено, кнопка переходить ліворуч униз (стилі — .is-floating)
+        const firstBlock = document.querySelector("main > :first-child");
+        let leaveTimer = null;
+        function updateFloating() {
+            if (!firstBlock) return;
+            if (firstBlock.getBoundingClientRect().bottom <= 0) {
+                clearTimeout(leaveTimer);
+                leaveTimer = null;
+                toggle.classList.add("is-floating");
+                toggle.classList.remove("is-leaving");
+            } else if (toggle.classList.contains("is-floating") && !leaveTimer) {
+                // Спершу плавно ховаємо, а тоді повертаємо кнопку на місце (500ms = тривалість анімації в CSS)
+                toggle.classList.add("is-leaving");
+                leaveTimer = setTimeout(() => {
+                    // На місце повертаємо миттєво, без «проїзду» збоку
+                    toggle.style.transition = "none";
+                    toggle.classList.remove("is-floating", "is-leaving");
+                    void toggle.offsetWidth;
+                    toggle.style.transition = "";
+                    leaveTimer = null;
+                }, 500);
+            }
+        }
+        window.addEventListener("scroll", updateFloating, { passive: true });
+        window.addEventListener("resize", updateFloating);
+        updateFloating();
+
         toggle.addEventListener("click", () => {
             setOpen(!body.classList.contains("menu-open"));
         });
@@ -77,6 +104,21 @@
     // не закриває попередні, тож можна відкрити хоч усі одразу.
 
     (function initAccordions() {
+        // Клік по тексту відкритого пункту теж згортає його
+        document.querySelectorAll(".acc-body").forEach(text => {
+            text.addEventListener("click", e => {
+                // Посилання й кнопки працюють як завжди; виділення тексту не згортає пункт
+                if (e.target.closest("a, button, input, select, textarea, label")) return;
+                if (String(window.getSelection())) return;
+                const item = text.closest(".acc-item");
+                const head = item && item.querySelector(".acc-head");
+                if (!head || head.getAttribute("aria-expanded") !== "true") return;
+                head.click();
+                // Якщо заголовок лишився вище екрана — повертаємось до нього
+                if (head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: "start" });
+            });
+        });
+
         document.querySelectorAll(".acc-head").forEach(head => {
             head.addEventListener("click", () => {
                 const open = head.getAttribute("aria-expanded") !== "true";
