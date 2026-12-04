@@ -16,7 +16,7 @@ const SUGGESTIONS = [
     { title: "VELOX", titleUk: "VELOX", side: "design", url: "portfolio.html", keywords: "velox fintech credit services study landing motion ui ux" },
     { title: "GD Cashmere", titleUk: "GD Cashmere", side: "design", url: "portfolio.html", keywords: "gd cashmere e commerce clothing fashion redesign product premium" },
     { title: "Olena Petrochenko", titleUk: "Олена Петроченко", side: "design", url: "portfolio-olena-petrochenko.html", keywords: "olena petrochenko senior ui ux personal website services mentoring consulting product" },
-    { title: "Urbanlife", titleUk: "Urbanlife", side: "design", url: "portfolio.html", keywords: "urbanlife real estate landing study ui ux" },
+    { title: "Urbanlife", titleUk: "Urbanlife", side: "design", url: "portfolio-urbanlife.html", keywords: "urbanlife real estate landing study ui ux" },
     { title: "Order Service", titleUk: "Замовити послугу", side: "design", url: "order.html", keywords: "order service hire price pricing payment revision faq calendar contact" },
     { title: "Services", titleUk: "Послуги", side: "design", url: "order.html#order-services", keywords: "services ui ux product design landing website audit" },
     { title: "FAQ", titleUk: "Часті запитання", side: "design", url: "order.html#faq-title", keywords: "faq questions answers payment revisions deadline" },

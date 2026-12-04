@@ -21,7 +21,7 @@
 
 .design-page .case-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1183fr) minmax(0, 616fr);
+    grid-template-columns: minmax(0, 1184fr) minmax(0, 616fr);
     gap: 32px;
     margin: 32px 0 100px;
 }
@@ -36,7 +36,10 @@
 
 .design-page .case-preview {
     position: relative;
-    aspect-ratio: 1183 / 1079;
+    width: 100%;
+    max-width: 1184px;
+    aspect-ratio: 1184 / 760;
+    flex-shrink: 0;
     overflow: hidden;
     border: 1px solid var(--ink);
     border-radius: 12px;
@@ -46,6 +49,11 @@
 .design-page .case-scroll {
     height: 100%;
     overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.design-page .case-scroll::-webkit-scrollbar {
+    display: none;
 }
 
 .design-page .case-scroll img {
@@ -58,7 +66,7 @@
     position: absolute;
     left: 22px;
     bottom: 22px;
-    background: var(--paper);
+    background: transparent;
     font-weight: 500;
 }
 
@@ -152,7 +160,25 @@
     gap: 24px;
 }
 
+.design-page .case-footer {
+    justify-content: flex-end;
+}
+
+.design-page .case-footer > div {
+    width: 280px;
+    max-width: 100%;
+    text-align: left;
+}
+
+.design-page .case-footer .availability,
+.design-page .case-footer .local-time {
+    font-size: 14px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
 .design-page .case-footer .status {
+    justify-content: flex-end;
     margin-bottom: 24px;
 }
 
@@ -177,12 +203,80 @@
         margin-top: 32px;
     }
 
-    .design-page .case-preview {
-        aspect-ratio: 3 / 4;
+    .design-page .case-footer .availability,
+    .design-page .case-footer .local-time {
+        white-space: normal;
     }
 
     .design-page .case-shipped {
         left: 12px;
         bottom: 12px;
     }
+}
+
+/* ---------- Кейс Urbanlife ---------- */
+
+.design-page .urban-hero { margin-bottom: 96px; }
+.design-page .urban-hero .case-preview { aspect-ratio: 1184 / 1176; }
+.design-page .urban-hero .case-info { padding-bottom: 0; }
+.design-page .urban-order { align-self: flex-start; width: max-content; }
+.design-page .urban-hero .urban-order { margin-bottom: 40px; }
+
+.design-page .urban-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.design-page .urban-bottom .availability,
+.design-page .urban-bottom .local-time { font-size: 14px; text-transform: uppercase; }
+.design-page .urban-bottom .availability { margin: 24px 0 12px; color: rgba(46, 9, 8, 0.6); }
+
+.design-page .urban-phone {
+    width: min(320px, 100%);
+    aspect-ratio: 320 / 685;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 32px;
+}
+
+.design-page .urban-phone img,
+.design-page .urban-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.design-page .urban-guide { row-gap: 16px; margin-top: 0; }
+
+.design-page .urban-guide-title {
+    grid-column: 1 / -1;
+    color: var(--ink);
+    font-size: 32px;
+    font-weight: 200;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+}
+
+.design-page .urban-shots {
+    display: grid;
+    grid-template-columns: minmax(0, 594fr) minmax(0, 578fr);
+    gap: 12px;
+}
+
+.design-page .urban-column { display: flex; flex-direction: column; gap: 12px; }
+.design-page .urban-shot { overflow: hidden; border: 1px solid var(--ink); border-radius: 12px; }
+.design-page .urban-shot--tall { aspect-ratio: 594 / 1114; align-self: start; border: 0; }
+
+.design-page .urban-story { display: flex; flex-direction: column; align-items: flex-start; }
+.design-page .urban-story .case-text { margin-top: 0; gap: 22px; }
+.design-page .urban-story .urban-order { margin-top: 24px; }
+.design-page .urban-story .urban-result { max-width: 321px; margin-top: auto; padding-top: 32px; }
+
+@media (max-width: 560px) {
+    .design-page .urban-hero { margin-bottom: 56px; }
+    .design-page .urban-shots { grid-template-columns: minmax(0, 1fr); }
 }
