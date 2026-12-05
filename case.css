@@ -336,7 +336,8 @@
 }
 
 .design-page .urban-column { display: flex; flex-direction: column; gap: 12px; }
-.design-page .urban-shot { overflow: hidden; border: 1px solid var(--ink); border-radius: 12px; }
+/* Обводка й заокруглення вже є в самих картинках */
+.design-page .urban-shot { overflow: hidden; border-radius: 12px; }
 .design-page .urban-shot--tall { aspect-ratio: 594 / 1114; align-self: start; border: 0; }
 
 .design-page .urban-story { display: flex; flex-direction: column; align-items: flex-start; }
@@ -344,8 +345,25 @@
 .design-page .urban-story .urban-order { margin-top: 24px; }
 .design-page .urban-story .urban-result { max-width: 321px; margin-top: auto; padding-top: 32px; }
 
+/* Екрани лендингу під стайлгайдом */
+.design-page .urban-screens {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 100px;
+}
+
+.design-page .urban-screens img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+}
+
 @media (max-width: 560px) {
     .design-page .urban-hero { margin-bottom: 56px; }
+    .design-page .urban-screens { margin-bottom: 56px; }
     .design-page .urban-shots { grid-template-columns: minmax(0, 1fr); }
 }
 
