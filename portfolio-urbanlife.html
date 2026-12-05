@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="case.css">
     <script src="prefs.js"></script>
 </head>
-<body class="design-page case-page menu-open">
+<body class="design-page case-page urban-page menu-overlay menu-open">
 
     <svg class="sprite" id="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <symbol id="i-burger" viewBox="0 0 24 24" fill="none">
@@ -179,8 +179,10 @@
                                 <span id="kyiv-time">--:--</span>
                             </p>
                         </div>
-                        <!-- Мобільна версія: поклади експорт з Figma у images/urbanlife/mobile.png (320 x 685) -->
-                        <div class="urban-phone"><img src="images/urbanlife/mobile.png" alt="Urbanlife mobile version" onerror="this.parentElement.hidden=true;"></div>
+                        <!-- Мобільна версія того самого прототипу гортається всередині телефона -->
+                        <div class="urban-phone">
+                            <iframe src="urban-life/index.html" title="Urbanlife mobile prototype" loading="lazy"></iframe>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -24,7 +24,7 @@
 
 :root {
     --u: min(calc(100vw / 1920), calc(100vh / 1080));
-    --cream: #FFF2E3;
+    --cream: #FFFCF9;
     --red-bg: #270001;
     --blue-bg: #08072F;
     --red-ink: #2E0908;   /* текст кнопки на Design side */
@@ -167,7 +167,7 @@ body.hub-page::after {
     margin: 0;
 }
 
-/* Inter Light, 14 / 18, letter-spacing 0.04em, колір #FFF2E3 */
+/* Inter Light, 14 / 18, letter-spacing 0.04em, колір #FFFCF9 */
 .hero-desc {
     width: calc(526 * var(--u));
     max-width: 100%;
@@ -236,7 +236,7 @@ body.hub-page::after {
 
 .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 242, 227, 0.25);
+    box-shadow: 0 6px 20px rgba(255, 252, 249, 0.25);
 }
 
 /* ---------- Навігаційні «таблетки» з іконками ---------- */
@@ -299,7 +299,7 @@ body.hub-page::after {
     line-height: 1.2;
     text-transform: uppercase;
     white-space: nowrap;
-    color: rgba(255, 242, 227, 0.32);
+    color: rgba(255, 252, 249, 0.32);
     cursor: default;
 }
 
@@ -325,13 +325,13 @@ body.hub-page::after {
     font-size: max(11px, calc(14 * var(--u)));
     letter-spacing: -0.02em;
     line-height: 1.2;
-    color: rgba(255, 242, 227, 0.24);
+    color: rgba(255, 252, 249, 0.24);
     cursor: pointer;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .lang-btn:hover {
-    color: rgba(255, 242, 227, 0.6);
+    color: rgba(255, 252, 249, 0.6);
 }
 
 .lang-btn.is-active {
@@ -365,7 +365,7 @@ body.hub-page .settings {
 
 body.design-page .settings {
     --s-ink: #2E0908;               /* червоний, 100% */
-    --s-bg: #FFF9F3;
+    --s-bg: #FFFCF9;
     --s-btn: #2E0908;
     --s-fs: 14px;
 }
@@ -534,7 +534,7 @@ body.design-page .settings-panel {
 
 .socials a {
     display: block;
-    color: rgba(255, 242, 227, 0.6);
+    color: rgba(255, 252, 249, 0.6);
     transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -730,7 +730,7 @@ body.sub-page p {
    ========================================================== */
 
 body.design-page {
-    --paper: #FFF9F3;
+    --paper: #FFFCF9;
     --ink: #2E0908;
     --ink-soft: rgba(46, 9, 8, 0.32);
     --menu-w: clamp(340px, 20.8334vw, 400px);   /* 400 у макеті 1920 */

@@ -286,6 +286,13 @@
     border-radius: 32px;
 }
 
+.design-page .urban-phone iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 .design-page .urban-phone img,
 .design-page .urban-shot img {
     display: block;
@@ -323,4 +330,24 @@
 @media (max-width: 560px) {
     .design-page .urban-hero { margin-bottom: 56px; }
     .design-page .urban-shots { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Меню поверх сторінки (Urbanlife): не зсуває фрейм із прототипом */
+.design-page.menu-overlay.menu-open .page {
+    margin-left: 0;
+}
+
+.design-page.menu-overlay.menu-open .topbar {
+    padding-left: var(--toggle-space);
+}
+
+.design-page.menu-overlay .menu {
+    box-shadow: 8px 0 24px rgba(46, 9, 8, 0.12);
+}
+
+/* Urbanlife: від низу кнопки Home Page до Go Back — 80px (кнопка закінчується за 24px до низу шапки) */
+@media (min-width: 561px) {
+    .design-page.urban-page .case-back {
+        margin-top: 56px;
+    }
 }
