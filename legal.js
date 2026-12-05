@@ -56,11 +56,18 @@
             return;
         }
 
-        /* Початок другого слова заголовка («PAGE»); якщо слово одне — початок заголовка */
-        var tNode = textNode(title);
-        var tText = tNode ? tNode.data : '';
-        var wordAt = tText.search(/\s\S/);
-        var pLeft = inkLeft(title, wordAt === -1 ? 0 : wordAt + 1);
+        /* Початок слова «PAGE» у заголовку. Міряємо завжди по англійському тексту «Legal Page»
+           (невидима копія в один рядок): український заголовок переноситься на два рядки,
+           і тоді друге слово стоїть біля лівого краю — текст зсувався б. Тепер відступ однаковий для всіх мов. */
+        var probe = title.cloneNode(false);
+        probe.removeAttribute('id');
+        probe.removeAttribute('data-i18n');
+        probe.setAttribute('aria-hidden', 'true');
+        probe.textContent = 'Legal Page';
+        probe.style.cssText += ';position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none;';
+        title.parentNode.insertBefore(probe, title.nextSibling);
+        var pLeft = inkLeft(probe, 'Legal '.length);
+        probe.remove();
 
         var layoutLeft = layout.getBoundingClientRect().left;
 

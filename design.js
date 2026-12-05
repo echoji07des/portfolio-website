@@ -39,8 +39,8 @@
             sessionStorage.removeItem(scrollKey);
         }
 
-        // При відкритті сторінки меню завжди відкрите
-        setOpen(true);
+        // При відкритті сторінки меню відкрите; на сторінках проєктів (case-page) — закрите
+        setOpen(!body.classList.contains("case-page"));
 
         // Коли перший блок сторінки прокручено, кнопка переходить ліворуч униз (стилі — .is-floating)
         const firstBlock = document.querySelector("main > :first-child");

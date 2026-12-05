@@ -749,6 +749,20 @@ html:has(body.design-page) {
     height: auto;
 }
 
+/* Смуги прокрутки сховані на всьому сайті (гортання працює як і раніше) */
+html,
+body,
+* {
+    scrollbar-width: none;          /* Firefox, новий Chrome */
+    -ms-overflow-style: none;       /* старий Edge */
+}
+
+::-webkit-scrollbar {
+    display: none;                  /* Chrome, Safari, Edge */
+    width: 0;
+    height: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     html:has(body.design-page) {
         scroll-behavior: smooth;
@@ -2230,6 +2244,19 @@ html.font-accessible *::placeholder {
     transition: width 0.25s ease, gap 0.25s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
+/* Уся картка клікабельна: невидимий шар посилання «Take a Look» розтягується на всю картку.
+   Наведення на будь-яке місце картки розгортає кнопку. Картка без сторінки (span, а не a) не клікається. */
+.design-page a.portfolio-card-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.design-page .portfolio-card:has(a.portfolio-card-cta) {
+    cursor: pointer;
+}
+
 .design-page .portfolio-card-cta-label {
     max-width: 0;
     overflow: hidden;
@@ -3268,7 +3295,7 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .price-table--plain td:nth-child(1) { width: 26%; }
 
 .design-page .price-table th:nth-child(2),
-.design-page .price-table--plain td:nth-child(2) { width: 34%; }
+.design-page .price-table--plain td:nth-child(2) { width: 38%; }   /* було 34%: колонка Details трохи далі від ціни */
 
 .design-page .price-table td {
     padding: 32px 16px 16px;   /* верх 32, боки та низ 16 — для всіх категорій */
@@ -3292,10 +3319,10 @@ body.design-page:not(.menu-open) .order-layout {
 
 .design-page .price-line {
     display: block;
+    white-space: nowrap;     /* ціна і підпис у дужках завжди в одному рядку */
 }
 
 .design-page .price-line-note {
-    display: inline-block;   /* у вузькій колонці підпис переноситься цілим */
     color: rgba(46, 9, 8, 0.6);
 }
 
@@ -3614,8 +3641,12 @@ body.design-page:not(.menu-open) .order-layout {
     min-width: 0;
 }
 
-/* Права колонка стоїть на рівні заголовка «Public calendar» */
+/* Права колонка стоїть на рівні заголовка «Public calendar» і тягнеться на всю висоту лівої,
+   щоб примітки (cal-notes) стояли внизу, на рівні рядка Local time */
 .design-page .cal-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
     padding-top: 10px;
 }
 
@@ -3750,7 +3781,7 @@ body.design-page:not(.menu-open) .order-layout {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    margin: 48px 0 0;
+    margin: 48px 0 77px;   /* 77 — мінімальна відстань до приміток, як у макеті */
     padding: 0;
     list-style: none;
 }
@@ -3793,7 +3824,7 @@ body.design-page:not(.menu-open) .order-layout {
     flex-direction: column;
     gap: 12px;
     max-width: 557px;
-    margin-top: 77px;   /* легенда → примітки = 77 у макеті */
+    margin-top: auto;   /* притискається до низу колонки (на рівень Local time) */
     padding-left: 24px;
     list-style: disc;
 }

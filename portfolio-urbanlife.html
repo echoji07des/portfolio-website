@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="case.css">
     <script src="prefs.js"></script>
 </head>
-<body class="design-page case-page urban-page menu-overlay menu-open">
+<body class="design-page case-page urban-page menu-overlay">
 
     <svg class="sprite" id="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <symbol id="i-burger" viewBox="0 0 24 24" fill="none">
@@ -146,10 +146,13 @@
 
                 <div class="case-info">
                     <div>
-                        <a class="pill pill--lg pill--primary urban-order" href="order.html">
-                            <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                            <span data-i18n="cta.order">Order Service</span>
-                        </a>
+                        <div class="urban-top">
+                            <a class="pill pill--lg pill--primary urban-order" href="order.html">
+                                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                                <span data-i18n="cta.order">Order Service</span>
+                            </a>
+                            <time class="case-date" datetime="2026-04-14">14.04.2026</time>
+                        </div>
                         <h1 class="case-title">Urbanlife</h1>
                         <div class="case-text">
                             <p data-i18n="case.urban.p1">is a real estate platform offering rentals and sales across all property types, from city apartments to private houses. For this concept project, my goal was to design a clean, high-converting landing page that simplifies property search and drives user inquiries.</p>
