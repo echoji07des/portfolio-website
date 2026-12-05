@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="case.css">
     <script src="prefs.js"></script>
 </head>
-<body class="design-page case-page">
+<body class="design-page case-page velox-page">
 
     <!-- ===== SVG-спрайт іконок. Іконки соцмереж підтягує case.js зі спрайта index.html ===== -->
     <svg class="sprite" id="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -35,6 +35,16 @@
         <symbol id="i-contrast" viewBox="-3 -3 30 30" fill="none">
             <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
             <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-slide-arrow" viewBox="0 0 24 24" fill="none">
+            <path d="M4 12H20M11.6 4L20 12L11.6 20" stroke="currentColor" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 100 100">
+            <path d="M65 48.268C66.3333 49.0378 66.3333 50.9622 65 51.732L44 63.8564C42.6667 64.6262 41 63.664 41 62.1244V37.8756C41 36.336 42.6667 35.3738 44 36.1436L65 48.268Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 100 100">
+            <rect x="37" y="33" width="10" height="34" rx="2" fill="currentColor"/>
+            <rect x="53" y="33" width="10" height="34" rx="2" fill="currentColor"/>
         </symbol>
         <symbol id="i-search" viewBox="0 0 24 24" fill="none">
             <path d="M21 20L16.7501 15.7425M19.1053 10.0526C19.1053 12.1883 18.2569 14.2365 16.7467 15.7467C15.2365 17.2569 13.1883 18.1053 11.0526 18.1053C8.91694 18.1053 6.86872 17.2569 5.35856 15.7467C3.8484 14.2365 3 12.1883 3 10.0526C3 7.91694 3.8484 5.86872 5.35856 4.35856C6.86872 2.8484 8.91694 2 11.0526 2C13.1883 2 15.2365 2.8484 16.7467 4.35856C18.2569 5.86872 19.1053 7.91694 19.1053 10.0526Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -135,12 +145,17 @@
                 <span data-i18n="case.back">Go Back</span>
             </a>
 
-            <div class="case-layout urban-hero velox-hero">
+            <!--
+                Медіа сторінки лежать у images/velox/. Скрипт velox.js сам шукає файл для кожного місця
+                у порядку: .mp4 → .webm → .png → .jpg → .webp. Відео показується першим кадром
+                з кнопкою запуску; пробіл або клік по відео — запустити / зупинити.
+            -->
+            <div class="case-layout velox-hero">
                 <figure class="case-media">
                     <div class="case-preview">
                         <div class="case-scroll" tabindex="0">
-                            <img src="images/velox/preview-1.png" alt="Velox landing page, first screen" onerror="this.onerror=null; this.src='images/velox.png';">
-                            <img src="images/velox/preview-2.png" alt="Velox landing page, continued" onerror="this.remove();">
+                            <div class="velox-media" data-src="images/velox/preview-1" data-alt="Velox landing page, first screen" style="--w: 1184; --h: 767;"></div>
+                            <div class="velox-media" data-src="images/velox/preview-2" data-alt="Velox landing page, continued" style="--w: 1184; --h: 721;"></div>
                         </div>
                     </div>
                 </figure>
@@ -180,42 +195,44 @@
                                 <span id="kyiv-time">--:--</span>
                             </p>
                         </div>
-                        <div class="urban-phone velox-phone" tabindex="0"><img src="images/velox/mobile.png" alt="Velox mobile version" onerror="this.parentElement.hidden=true;"></div>
+                        <div class="urban-phone velox-phone" tabindex="0">
+                            <div class="velox-media" data-src="images/velox/mobile" data-alt="Velox mobile version" style="--w: 320; --h: 1144;"></div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <section class="velox-row" data-slides="dashboard" data-max="5">
-                <div class="velox-frame" style="aspect-ratio: 1480 / 999"><img src="images/velox/dashboard-1.png" alt="Velox user dashboard"></div>
+            <section class="velox-row" data-slides="dashboard" data-max="5" data-alt="Velox user dashboard" style="--w: 1480; --h: 999;">
+                <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
                     <div class="velox-arrows">
-                        <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                        <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
+                        <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                     </div>
                 </div>
                 <div class="velox-dots"></div>
             </section>
 
-            <section class="velox-row" data-slides="login" data-max="6">
-                <div class="velox-frame" style="aspect-ratio: 1468 / 991"><img src="images/velox/login-1.png" alt="Velox sign in screen with an input error"></div>
+            <section class="velox-row" data-slides="login" data-max="6" data-alt="Velox sign in screen with an input error" style="--w: 1468; --h: 991;">
+                <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
                     <div class="velox-arrows">
-                        <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                        <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
+                        <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                     </div>
                 </div>
                 <div class="velox-dots"></div>
             </section>
 
-            <section class="velox-row" data-slides="error404" data-max="3">
-                <div class="velox-frame" style="aspect-ratio: 1468 / 1200"><img src="images/velox/error404-1.png" alt="Velox 404 page"></div>
+            <section class="velox-row" data-slides="error404" data-max="3" data-alt="Velox 404 page" style="--w: 1468; --h: 1200;">
+                <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
                     <div class="velox-arrows">
-                        <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                        <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                        <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
+                        <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                     </div>
                 </div>
                 <div class="velox-dots"></div>

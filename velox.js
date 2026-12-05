@@ -1,34 +1,225 @@
 /* ==========================================================
-   Кейс Velox: слайдери. Слайди називаються <name>-1.png, <name>-2.png ...
-   у images/velox/. Показуються лише ті файли, що реально є.
+   Кейс Velox: медіа, слайдери й відео.
+
+   Куди класти файли — images/velox/:
+     preview-1, preview-2            — головне прев'ю (прокручується)
+     mobile                          — телефон праворуч
+     dashboard-1 … dashboard-5       — слайдер 1
+     login-1 … login-6               — слайдер 2
+     error404-1 … error404-3         — слайдер 3
+   Розширення будь-яке з: .mp4, .webm (відео) або .png, .jpg, .webp (картинка).
+   Якщо є і відео, і картинка з тим самим ім'ям — береться відео.
+
+   Відео стоїть на першому кадрі з кнопкою Play. Запуск і зупинка:
+   кнопка, один клік по відео або пробіл (керує відео, яке зараз
+   найбільше видно на екрані). Під час відтворення кнопка паузи
+   прихована й з'являється при наведенні.
+
+   Поки файлів немає, на їхніх місцях видно підписані заглушки.
+   Якщо в слайдері є хоч один файл — показуються лише наявні.
    ========================================================== */
 
 (function () {
     "use strict";
 
+    const DIR_EXT = [
+        ["video", "mp4"], ["video", "webm"],
+        ["image", "png"], ["image", "jpg"], ["image", "webp"]
+    ];
+
+    const t = key => (window.SiteI18n ? window.SiteI18n.t(key) : key);
+    const players = [];
+
+    /* ---------- Пошук файлу ---------- */
+
+    function probe(kind, url) {
+        return new Promise(resolve => {
+            if (kind === "video") {
+                const video = document.createElement("video");
+                video.muted = true;
+                video.defaultMuted = true;
+                video.playsInline = true;
+                video.loop = true;
+                video.preload = "auto";
+                video.setAttribute("muted", "");
+                video.setAttribute("playsinline", "");
+                video.addEventListener("loadedmetadata", () => resolve(video), { once: true });
+                video.addEventListener("error", () => resolve(null), { once: true });
+                // #t=0.001 — щоб браузер (і Safari теж) намалював перший кадр
+                video.src = url + "#t=0.001";
+            } else {
+                const img = new Image();
+                img.decoding = "async";
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = url;
+            }
+        });
+    }
+
+    // Перевіряємо всі розширення паралельно, беремо перше за пріоритетом
+    function find(base) {
+        return Promise.all(DIR_EXT.map(([kind, ext]) => probe(kind, base + "." + ext)))
+            .then(found => {
+                const hit = found.find(Boolean) || null;
+                found.forEach(el => { if (el && el !== hit && el.tagName === "VIDEO") el.removeAttribute("src"); });
+                return hit;
+            });
+    }
+
+    /* ---------- Збирання слота ---------- */
+
+    function placeholder(slot, base, w, h) {
+        slot.classList.add("is-empty");
+        const label = document.createElement("span");
+        label.className = "velox-ph";
+        const name = document.createElement("b");
+        name.textContent = base.split("/").pop();
+        const meta = document.createElement("span");
+        meta.textContent = w + " × " + h + " · .mp4 / .png";
+        label.append(name, meta);
+        slot.replaceChildren(label);
+    }
+
+    function fill(slot, el, alt) {
+        slot.classList.remove("is-empty");
+        if (el.tagName === "IMG") {
+            el.alt = alt;
+            slot.replaceChildren(el);
+            return;
+        }
+        slot.classList.add("is-video");
+        el.setAttribute("aria-label", alt);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "velox-play";
+        button.setAttribute("aria-keyshortcuts", "Space");
+        button.innerHTML =
+            '<svg class="velox-play-icon velox-play-icon--play" aria-hidden="true"><use href="#i-play"/></svg>' +
+            '<svg class="velox-play-icon velox-play-icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>';
+        slot.replaceChildren(el, button);
+
+        const player = { slot, video: el, button };
+        players.push(player);
+
+        button.addEventListener("click", () => toggle(el));
+        el.addEventListener("click", () => toggle(el));
+        el.addEventListener("play", () => sync(player));
+        el.addEventListener("pause", () => sync(player));
+        sync(player);
+    }
+
+    function makeSlot(base, w, h, alt) {
+        const slot = document.createElement("div");
+        slot.className = "velox-media";
+        slot.style.setProperty("--w", w);
+        slot.style.setProperty("--h", h);
+        slot.dataset.src = base;
+        slot.dataset.alt = alt;
+        return slot;
+    }
+
+    /* ---------- Відтворення ---------- */
+
+    function toggle(video) {
+        if (video.paused) {
+            // Одночасно грає лише одне відео
+            players.forEach(p => { if (p.video !== video) p.video.pause(); });
+            const playing = video.play();
+            if (playing) playing.catch(() => {});
+        } else {
+            video.pause();
+        }
+    }
+
+    function sync(player) {
+        const playing = !player.video.paused;
+        player.slot.classList.toggle("is-playing", playing);
+        player.button.setAttribute("aria-label", t(playing ? "velox.pause" : "velox.play"));
+        player.button.title = t("velox.hint");
+    }
+
+    document.addEventListener("sitelanguagechange", () => players.forEach(sync));
+
+    // Відео, яке найбільше видно у вікні (з урахуванням прокрутки всередині прев'ю)
+    function visibleArea(el) {
+        if (el.closest("[hidden]")) return 0;
+        let r = el.getBoundingClientRect();
+        let top = Math.max(r.top, 0);
+        let bottom = Math.min(r.bottom, window.innerHeight);
+        let left = Math.max(r.left, 0);
+        let right = Math.min(r.right, window.innerWidth);
+        const clip = el.closest(".case-scroll, .velox-phone");
+        if (clip) {
+            const c = clip.getBoundingClientRect();
+            top = Math.max(top, c.top); bottom = Math.min(bottom, c.bottom);
+            left = Math.max(left, c.left); right = Math.min(right, c.right);
+        }
+        return Math.max(0, bottom - top) * Math.max(0, right - left);
+    }
+
+    function currentPlayer() {
+        let best = null;
+        let bestArea = 0;
+        players.forEach(p => {
+            const area = visibleArea(p.video);
+            if (area > bestArea) { best = p; bestArea = area; }
+        });
+        // Відео має займати помітну частину екрана, інакше пробіл просто гортає сторінку
+        const enough = Math.min(window.innerWidth * window.innerHeight * 0.15, best ? best.video.clientWidth * best.video.clientHeight * 0.5 : 0);
+        return best && bestArea >= enough ? best : null;
+    }
+
+    document.addEventListener("keydown", event => {
+        if (event.code !== "Space" && event.key !== " ") return;
+        if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+        // Пробіл у полях, кнопках і посиланнях працює як зазвичай
+        if (event.target.closest && event.target.closest("input, textarea, select, button, a, [contenteditable], [role='switch']")) return;
+        const player = currentPlayer();
+        if (!player) return;
+        event.preventDefault();
+        toggle(player.video);
+    });
+
+    /* ---------- Окремі слоти (прев'ю, телефон) ---------- */
+
+    document.querySelectorAll(".velox-media[data-src]").forEach(slot => {
+        const style = getComputedStyle(slot);
+        const w = style.getPropertyValue("--w").trim();
+        const h = style.getPropertyValue("--h").trim();
+        find(slot.dataset.src).then(el => {
+            if (el) fill(slot, el, slot.dataset.alt || "");
+            else placeholder(slot, slot.dataset.src, w, h);
+        });
+    });
+
+    /* ---------- Слайдери ---------- */
+
     document.querySelectorAll(".velox-row[data-slides]").forEach(row => {
         const name = row.dataset.slides;
         const max = Number(row.dataset.max) || 1;
+        const alt = row.dataset.alt || "";
+        const style = getComputedStyle(row);
+        const w = style.getPropertyValue("--w").trim();
+        const h = style.getPropertyValue("--h").trim();
         const frame = row.querySelector(".velox-frame");
         const dots = row.querySelector(".velox-dots");
         const prev = row.querySelector("[data-step='-1']");
         const next = row.querySelector("[data-step='1']");
-        const alt = frame.querySelector("img").alt;
         let index = 0;
 
-        function load(n) {
-            return new Promise(resolve => {
-                const img = new Image();
-                img.onload = () => resolve(img);
-                img.onerror = () => resolve(null);
-                img.src = "images/velox/" + name + "-" + n + ".png";
-                img.alt = alt;
-            });
-        }
+        const bases = Array.from({ length: max }, (_, i) => "images/velox/" + name + "-" + (i + 1));
 
-        Promise.all(Array.from({ length: max }, (_, i) => load(i + 1))).then(results => {
-            const slides = results.filter(Boolean);
-            if (!slides.length) return;
+        Promise.all(bases.map(find)).then(found => {
+            const any = found.some(Boolean);
+            const slides = [];
+            bases.forEach((base, i) => {
+                if (any && !found[i]) return;
+                const slot = makeSlot(base, w, h, alt);
+                if (found[i]) fill(slot, found[i], alt);
+                else placeholder(slot, base, w, h);
+                slides.push(slot);
+            });
             frame.replaceChildren(...slides);
 
             const buttons = slides.map((_, i) => {
@@ -43,7 +234,11 @@
 
             function show(i) {
                 index = Math.max(0, Math.min(i, slides.length - 1));
-                slides.forEach((s, k) => { s.hidden = k !== index; });
+                slides.forEach((s, k) => {
+                    s.hidden = k !== index;
+                    const video = s.querySelector("video");
+                    if (video && k !== index) video.pause();
+                });
                 buttons.forEach((b, k) => b.setAttribute("aria-current", k === index ? "true" : "false"));
                 prev.disabled = index === 0;
                 next.disabled = index === slides.length - 1;
