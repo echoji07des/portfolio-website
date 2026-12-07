@@ -359,14 +359,33 @@
 .design-page .velox-play-icon { grid-area: 1 / 1; width: 100%; height: 100%; }
 .design-page .velox-play-icon--pause { display: none; }
 
-/* Під час відтворення кнопка паузи прихована, з'являється при наведенні */
-.design-page .velox-media.is-playing .velox-play { opacity: 0; }
+/* До першого запуску видно Play. Після нього кнопка (і Play, і Pause) ховається
+   й на 1,5 с з'являється після кліку чи руху миші (клас is-awake ставить velox.js) */
+.design-page .velox-media.was-started .velox-play { opacity: 0; }
+.design-page .velox-media.was-started.is-awake .velox-play,
+.design-page .velox-media.was-started .velox-play:focus-visible { opacity: 1; }
 .design-page .velox-media.is-playing .velox-play-icon--play { display: none; }
 .design-page .velox-media.is-playing .velox-play-icon--pause { display: block; }
-.design-page .velox-media.is-playing:hover .velox-play,
-.design-page .velox-media.is-playing .velox-play:focus-visible { opacity: 1; }
-@media (hover: none) {
-    .design-page .velox-media.is-playing:hover .velox-play { opacity: 0; }
+
+/* Дашборд: відео показується цілком, без обрізання.
+   По боках — теплий градієнт у кольорах відео, а краї самого відео м'яко розчиняються в ньому,
+   тож кадр виглядає як розширений формат без чорних смуг. */
+.design-page .velox-row[data-slides="dashboard"] .velox-media.is-video {
+    background:
+        radial-gradient(70% 45% at 50% 0%, rgba(74, 28, 8, 0.55), transparent 70%),
+        radial-gradient(45% 60% at 100% 100%, rgba(66, 20, 4, 0.6), transparent 72%),
+        radial-gradient(45% 60% at 0% 100%, rgba(48, 14, 3, 0.5), transparent 72%),
+        radial-gradient(35% 50% at 100% 20%, rgba(40, 14, 5, 0.35), transparent 70%),
+        #000;
+}
+.design-page .velox-row[data-slides="dashboard"] .velox-media > video {
+    /* Ширина за пропорціями самого відео, по центру: тоді маска розчиняє саме краї кадру */
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
 }
 
 /* ---------- Слайдери ---------- */
@@ -422,6 +441,11 @@
     cursor: pointer;
 }
 .design-page .velox-dot[aria-current="true"] { background: var(--ink); box-shadow: none; }
+/* Дашборд: кадр не вищий за екран (мінус 112px = ~38px зверху + крапки 24+12 + ~38px знизу; відстань 180px між блоками не змінюється), ширина зменшується пропорційно */
+.design-page .velox-row[data-slides="dashboard"] .velox-frame,
+.design-page .velox-row[data-slides="dashboard"] .velox-dots {
+    max-width: calc((100vh - 112px) * var(--w) / var(--h));
+}
 .design-page .velox-row.is-single .velox-arrows,
 .design-page .velox-row.is-single .velox-dots { visibility: hidden; }
 

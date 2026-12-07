@@ -258,6 +258,9 @@ svg { display: block; flex: none; }
 .tip-row span { color: var(--w32); }
 .tip-row i { width: 14px; height: 0; border-top: 1px solid var(--peach); }
 .tip-row i.tip-dash { border-top: 1px dashed rgba(255, 255, 255, .54); }
+/* Як на відео: пунктир «минулий місяць», вертикаль, точка й підказка з'являються лише при наведенні на графік */
+.line-last, .hover-line, .hover-dot, .tip { opacity: 0; transition: opacity .25s var(--ease); }
+.chart:hover .line-last, .chart:hover .hover-line, .chart:hover .hover-dot, .chart:hover .tip { opacity: 1; }
 
 .repay-stats { left: 24px; top: 294px; width: 650px; display: flex; gap: 60px; align-items: flex-start; }
 .stat { width: 124px; display: flex; flex-direction: column; gap: 12px; }

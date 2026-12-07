@@ -49,7 +49,7 @@
             "settings.theme": "Light / Dark theme",
 
             "about.open": "Open to work",
-            "about.available": "Available: Mon-fri (10:00 - 18:00)",
+            "about.available": "Available: Mon-fri (10AM - 6PM)",
             "about.p1": "Hi! I’m Angelina, a UI/UX & Product Designer who turns ideas into user-friendly, profitable digital products. I design intuitive websites and iOS/Android apps, combining modern aesthetics with seamless usability gained under Senior Designer mentorship.",
             "about.p2": "Beyond digital interfaces, I create impactful graphic design, including branding, print, media, and custom illustrations. My Graphic Design degree and 9 years of art school bring a sharp sense of color, composition, and detail to every project. With B1–B2 English, I collaborate smoothly with international clients and global teams.",
 

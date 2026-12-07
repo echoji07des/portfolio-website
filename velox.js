@@ -103,10 +103,20 @@
         const player = { slot, video: el, button };
         players.push(player);
 
-        button.addEventListener("click", () => toggle(el));
+        // Після першого запуску кнопка з'являється лише на 1,5 с (після кліку, пробілу чи руху миші) і ховається
+        let hideTimer = 0;
+        function wake() {
+            slot.classList.add("is-awake");
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => slot.classList.remove("is-awake"), 1500);
+        }
+        slot.addEventListener("mousemove", () => { if (slot.classList.contains("was-started")) wake(); });
+        slot.addEventListener("mouseleave", () => { clearTimeout(hideTimer); slot.classList.remove("is-awake"); });
+
+        button.addEventListener("click", () => { toggle(el); button.blur(); });
         el.addEventListener("click", () => toggle(el));
-        el.addEventListener("play", () => sync(player));
-        el.addEventListener("pause", () => sync(player));
+        el.addEventListener("play", () => { slot.classList.add("was-started"); wake(); sync(player); });
+        el.addEventListener("pause", () => { wake(); sync(player); });
         sync(player);
     }
 
