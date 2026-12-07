@@ -367,10 +367,10 @@
 .design-page .velox-media.is-playing .velox-play-icon--play { display: none; }
 .design-page .velox-media.is-playing .velox-play-icon--pause { display: block; }
 
-/* Дашборд: відео показується цілком, без обрізання.
+/* Слайдери: відео показується цілком, без обрізання.
    По боках — теплий градієнт у кольорах відео, а краї самого відео м'яко розчиняються в ньому,
    тож кадр виглядає як розширений формат без чорних смуг. */
-.design-page .velox-row[data-slides="dashboard"] .velox-media.is-video {
+.design-page .velox-frame .velox-media.is-video {
     background:
         radial-gradient(70% 45% at 50% 0%, rgba(74, 28, 8, 0.55), transparent 70%),
         radial-gradient(45% 60% at 100% 100%, rgba(66, 20, 4, 0.6), transparent 72%),
@@ -378,7 +378,7 @@
         radial-gradient(35% 50% at 100% 20%, rgba(40, 14, 5, 0.35), transparent 70%),
         #000;
 }
-.design-page .velox-row[data-slides="dashboard"] .velox-media > video {
+.design-page .velox-frame .velox-media > video {
     /* Ширина за пропорціями самого відео, по центру: тоді маска розчиняє саме краї кадру */
     width: auto;
     max-width: 100%;
@@ -390,23 +390,48 @@
 
 /* ---------- Слайдери ---------- */
 
+/* Макет 1920: кадр 1185 (800 або 969 заввишки) + колонка 616, як у головному блоці.
+   У колонці по центру: текст угорі, телефон 292 × 600, стрілки на рівні низу кадру. Крапки на 16 нижче. */
 .design-page .velox-row {
     display: grid;
-    grid-template-columns: minmax(0, 1480fr) minmax(0, 320fr);
+    grid-template-columns: minmax(0, 1184fr) minmax(0, 616fr);
     column-gap: 32px;
-    row-gap: 24px;
+    row-gap: 16px;
     margin-bottom: 180px;
 }
 .design-page .velox-frame {
-    width: calc(var(--w) / 1480 * 100%);
+    width: 100%;
     aspect-ratio: var(--w) / var(--h);
     overflow: hidden;
     border-radius: 12px;
 }
 .design-page .velox-frame > .velox-media { width: 100%; height: 100%; aspect-ratio: auto; }
-.design-page .velox-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.design-page .velox-text { color: rgba(46, 9, 8, 0.6); font-size: 16px; line-height: 22px; letter-spacing: -0.02em; }
-.design-page .velox-arrows { display: flex; justify-content: flex-end; gap: 32px; }
+.design-page .velox-side { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; }
+.design-page .velox-text { width: 100%; max-width: 386px; color: rgba(46, 9, 8, 0.6); font-size: 16px; line-height: 22px; letter-spacing: -0.02em; }
+.design-page .velox-arrows { display: flex; justify-content: center; gap: 32px; }
+
+/* Телефон: картинка макета вже з заокругленими кутами, довга — гортається всередині */
+.design-page .velox-mob {
+    flex: none;
+    width: min(292px, 100%);
+    aspect-ratio: 292 / 600;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    border-radius: 30px;
+    background: #000;
+}
+.design-page .velox-mob--404 { aspect-ratio: 292 / 596; }
+.design-page .velox-mob::-webkit-scrollbar { display: none; }
+.design-page .velox-mob > img,
+.design-page .velox-mob > video { display: block; width: 100%; height: auto; }
+.design-page .velox-mob.is-empty {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
 .design-page .velox-arrow {
     display: grid;
     place-items: center;
@@ -427,7 +452,7 @@
     display: flex;
     justify-content: center;
     gap: 8px;
-    width: calc(var(--w) / 1480 * 100%);
+    width: 100%;
     min-height: 12px;
 }
 .design-page .velox-dot {
@@ -441,10 +466,12 @@
     cursor: pointer;
 }
 .design-page .velox-dot[aria-current="true"] { background: var(--ink); box-shadow: none; }
-/* Дашборд: кадр не вищий за екран (мінус 112px = ~38px зверху + крапки 24+12 + ~38px знизу; відстань 180px між блоками не змінюється), ширина зменшується пропорційно */
+/* Дашборд і вхід: кадр не вищий за екран (мінус ~38px зверху, крапки 16+12 і ~38px знизу), ширина зменшується пропорційно */
 .design-page .velox-row[data-slides="dashboard"] .velox-frame,
-.design-page .velox-row[data-slides="dashboard"] .velox-dots {
-    max-width: calc((100vh - 112px) * var(--w) / var(--h));
+.design-page .velox-row[data-slides="dashboard"] .velox-dots,
+.design-page .velox-row[data-slides="login"] .velox-frame,
+.design-page .velox-row[data-slides="login"] .velox-dots {
+    max-width: calc((100vh - 104px) * var(--w) / var(--h));
 }
 .design-page .velox-row.is-single .velox-arrows,
 .design-page .velox-row.is-single .velox-dots { visibility: hidden; }

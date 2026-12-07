@@ -235,6 +235,24 @@
         });
     });
 
+    /* ---------- Телефон біля слайдера (292 × 600, гортається) ----------
+       data-src — одна або кілька назв через кому; картинки стають одна під одною. */
+
+    document.querySelectorAll(".velox-mob[data-src]").forEach(box => {
+        const bases = box.dataset.src.split(",").map(s => s.trim()).filter(Boolean);
+        const alt = box.dataset.alt || "";
+        Promise.all(bases.map(find)).then(found => {
+            const els = found.filter(Boolean);
+            if (!els.length) { placeholder(box, bases[0], 292, 600); return; }
+            box.classList.remove("is-empty");
+            els.forEach((el, i) => {
+                if (el.tagName === "IMG") el.alt = i === 0 ? alt : "";
+                else { el.setAttribute("aria-label", alt); el.autoplay = true; el.play().catch(() => {}); }
+            });
+            box.replaceChildren(...els);
+        });
+    });
+
     /* ---------- Слайдери ---------- */
 
     document.querySelectorAll(".velox-row[data-slides]").forEach(row => {
