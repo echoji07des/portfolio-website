@@ -7,6 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="lightbox.css">
     <script src="prefs.js"></script>
 </head>
 <body class="design-page case-page velox-page">
@@ -206,7 +207,10 @@
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
-                    <div class="velox-mob" data-src="images/velox/dashboard-mob" data-alt="Velox dashboard, mobile"></div>
+                    <!-- Телефон — живий прототип velox/dashboard-mobile/ (ширина 360): гортається, бургер відкриває меню -->
+                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;">
+                        <iframe src="velox/dashboard-mobile/index.html" title="Velox dashboard prototype, mobile" loading="lazy"></iframe>
+                    </div>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                         <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
@@ -228,12 +232,15 @@
                 <div class="velox-dots"></div>
             </section>
 
-            <section class="velox-row" data-slides="error404" data-max="1" data-alt="Velox 404 page" style="--w: 1185; --h: 969;">
+            <!-- Кадр 404 — живий прототип velox/404/ (сторінка 1920 × 1308, тож рамка 1185 × 807 вміщує її цілком) -->
+            <section class="velox-row" data-slides="error404" data-max="1" data-proto="velox/404/index.html" data-proto-w="1920" data-proto-title="Velox 404 page prototype" data-alt="Velox 404 page" style="--w: 1185; --h: 807;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
-                    <!-- Телефон гортається: два фрагменти макета йдуть один під одним -->
-                    <div class="velox-mob velox-mob--404" data-src="images/velox/error404-mob-1, images/velox/error404-mob-2" data-alt="Velox 404 page, mobile"></div>
+                    <!-- Телефон — живий прототип velox/404-mobile/ (ширина 360), гортається й клікається -->
+                    <div class="velox-mob velox-mob--404 velox-proto velox-proto--mobile" style="--proto-w: 360;">
+                        <iframe src="velox/404-mobile/index.html" title="Velox 404 page prototype, mobile" loading="lazy"></iframe>
+                    </div>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                         <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
@@ -249,6 +256,7 @@
     <script src="settings.js"></script>
     <script src="design.js"></script>
     <script src="case.js"></script>
+    <script src="lightbox.js"></script>
     <script src="velox.js"></script>
 </body>
 </html>

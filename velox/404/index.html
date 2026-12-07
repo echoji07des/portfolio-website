@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta name="robots" content="noindex">
+    <title>Velox — 404 desktop prototype</title>
+    <link rel="stylesheet" href="../desktop/css/style.css">
+    <link rel="stylesheet" href="404.css">
+</head>
+<body>
+
+<!-- Сторінка 404 (макет Figma «404 desktop», 1920 × 1308). Хедер і футер — ті самі, що в десктопному прототипі;
+     посилання ведуть на головну сторінку прототипу (../desktop/index.html). -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 90 24">
+        <path d="M39.9082 15.4777C39.91 12.6779 39.0866 10.4238 37.4378 8.71526C35.7872 7.00858 33.6454 6.15248 31.0088 6.15065C28.5257 6.14881 26.4616 6.99939 24.8128 8.70423C23.164 10.4091 22.3405 12.553 22.3369 15.1359C22.3333 17.7189 23.1586 19.7544 24.8092 21.4317C26.4598 23.109 28.5979 23.9486 31.2237 23.9504C32.9158 23.9504 34.3533 23.7685 35.5849 23.1623C36.8166 22.556 39.482 20.3919 39.7439 18.5438L35.2003 18.5401C34.2901 19.7287 32.7659 20.2192 31.1966 20.2174C29.8837 20.2174 28.8038 19.8592 27.9587 19.1482C27.1135 18.4372 26.5934 17.4801 26.4002 16.2768L39.8938 16.2897L39.91 15.4813L39.9082 15.4777ZM26.5844 12.9296C27.0575 11.8824 27.5722 11.1513 28.1284 10.7379C29.0133 10.0747 30.0409 9.74403 31.2111 9.74587C32.291 9.74587 33.2373 10.0435 34.0535 10.635C34.8698 11.2266 35.417 11.9945 35.6933 12.9388L26.5844 12.9296Z" fill="currentColor"/>
+        <path d="M47.9329 0.029377H43.7324V23.9118H47.9329V0.029377Z" fill="currentColor"/>
+        <path d="M67.9616 10.7343C67.1832 9.3748 66.0997 8.29825 64.7109 7.50462C63.3222 6.71099 61.8378 6.31233 60.2576 6.3105C58.0725 6.30866 56.1384 7.06923 54.4553 8.59036C52.5356 10.3393 51.5749 12.5254 51.5713 15.1507C51.5695 17.6014 52.4164 19.6847 54.1122 21.3987C55.8079 23.1145 57.8558 23.9725 60.2576 23.9762C61.8883 23.9762 63.3818 23.5904 64.7362 22.8151C66.0907 22.0398 67.1615 20.9614 67.9471 19.5836C68.7327 18.2058 69.1263 16.7232 69.1282 15.1378C69.13 13.5524 68.7417 12.0956 67.9634 10.7361L67.9616 10.7343ZM63.5823 18.6816C62.7082 19.5965 61.6138 20.0539 60.2974 20.0521C58.9809 20.0502 57.8955 19.5965 57.0395 18.6908C56.1817 17.7851 55.7537 16.6001 55.7555 15.1378C55.7573 13.6755 56.1926 12.5512 57.0612 11.6418C57.9298 10.7306 59.017 10.2768 60.3226 10.2787C61.6283 10.2805 62.7552 10.7306 63.6112 11.6326C64.469 12.5346 64.897 13.7049 64.8951 15.147C64.8933 16.5891 64.4563 17.7667 63.5823 18.6816Z" fill="currentColor"/>
+        <path d="M0 23.9192L5.41948 23.9247L28.1249 0.0422639L22.7398 0.0367584C11.2976 12.0441 5.63257 17.9816 0 23.9192Z" fill="currentColor"/>
+        <path d="M4.83898 3.8147e-06H0.168945V23.9339H4.83898V3.8147e-06Z" fill="currentColor"/>
+        <path d="M70.7168 6.28854C72.3421 6.28854 74.1498 6.29222 75.7751 6.29222C79.8167 12.1949 83.8583 18.0975 87.8998 24.0001C86.2745 24.0001 84.4668 23.9965 82.8415 23.9965C78.8 18.0938 74.7584 12.1912 70.7168 6.28854Z" fill="currentColor"/>
+        <path d="M74.5601 23.9375C73.0269 23.9375 70.4806 23.9339 68.9492 23.932C72.8138 19.5487 76.7001 15.1653 84.5521 6.30129L89.5996 6.3068C81.7476 15.1709 77.8848 19.5542 74.0202 23.9375H74.5601Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-person" viewBox="0 0 20 20">
+        <path d="M10 2C8.93913 2 7.92172 2.42143 7.17157 3.17157C6.42143 3.92172 6 4.93913 6 6C6 7.06087 6.42143 8.07828 7.17157 8.82843C7.92172 9.57857 8.93913 10 10 10C11.0609 10 12.0783 9.57857 12.8284 8.82843C13.5786 8.07828 14 7.06087 14 6C14 4.93913 13.5786 3.92172 12.8284 3.17157C12.0783 2.42143 11.0609 2 10 2ZM7 6C7 5.20435 7.31607 4.44129 7.87868 3.87868C8.44129 3.31607 9.20435 3 10 3C10.7956 3 11.5587 3.31607 12.1213 3.87868C12.6839 4.44129 13 5.20435 13 6C13 6.79565 12.6839 7.55871 12.1213 8.12132C11.5587 8.68393 10.7956 9 10 9C9.20435 9 8.44129 8.68393 7.87868 8.12132C7.31607 7.55871 7 6.79565 7 6ZM5.009 11C4.7456 10.9988 4.48456 11.0497 4.24087 11.1496C3.99718 11.2496 3.77564 11.3968 3.58896 11.5826C3.40229 11.7684 3.25417 11.9893 3.1531 12.2325C3.05203 12.4758 3 12.7366 3 13C3 14.691 3.833 15.966 5.135 16.797C6.417 17.614 8.145 18 10 18C11.855 18 13.583 17.614 14.865 16.797C16.167 15.967 17 14.69 17 13C17 12.4696 16.7893 11.9609 16.4142 11.5858C16.0391 11.2107 15.5304 11 15 11H5.009ZM4 13C4 12.447 4.448 12 5.009 12H15C15.2652 12 15.5196 12.1054 15.7071 12.2929C15.8946 12.4804 16 12.7348 16 13C16 14.309 15.378 15.284 14.327 15.953C13.257 16.636 11.735 17 10 17C8.265 17 6.743 16.636 5.673 15.953C4.623 15.283 4 14.31 4 13Z" fill="currentColor"/>
+    </symbol>
+    <!-- шеврон «вниз» 12×6; повертаємо через CSS -->
+    <symbol id="i-chev" viewBox="0 0 12 6">
+        <path d="M6 4.97458L0.766818 0.124569C0.724645 0.0846386 0.674576 0.0530701 0.619509 0.0316901C0.564442 0.0103106 0.505469 -0.000455856 0.446005 1.43051e-05C0.38654 0.000484943 0.327763 0.0121827 0.273077 0.034431C0.21839 0.0566792 0.168879 0.0890355 0.127408 0.129628C0.0859375 0.170221 0.053331 0.218244 0.0314755 0.270917C0.00962003 0.323591 -0.00105048 0.379871 8.14938e-05 0.436499C0.00121347 0.493126 0.0141255 0.548978 0.0380702 0.600821C0.062015 0.652665 0.096517 0.69947 0.13958 0.73853L5.68638 5.87867C5.77034 5.95647 5.88286 6 6 6C6.11714 6 6.22966 5.95647 6.31362 5.87867L11.8604 0.73853C11.9035 0.69947 11.938 0.652665 11.9619 0.600821C11.9859 0.548978 11.9988 0.493126 11.9999 0.436499C12.0011 0.379871 11.9904 0.323591 11.9685 0.270917C11.9467 0.218244 11.9141 0.170221 11.8726 0.129628C11.8311 0.0890355 11.7816 0.0566792 11.7269 0.034431C11.6722 0.0121827 11.6135 0.000484943 11.554 1.43051e-05C11.4945 -0.000455856 11.4356 0.0103106 11.3805 0.0316901C11.3254 0.0530701 11.2754 0.0846386 11.2332 0.124569L6 4.97458Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 16C13.0609 16 14.0783 15.5786 14.8284 14.8284C15.5786 14.0783 16 13.0609 16 12C16 10.9391 15.5786 9.92172 14.8284 9.17157C14.0783 8.42143 13.0609 8 12 8C10.9391 8 9.92172 8.42143 9.17157 9.17157C8.42143 9.92172 8 10.9391 8 12C8 13.0609 8.42143 14.0783 9.17157 14.8284C9.92172 15.5786 10.9391 16 12 16Z" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 16V8C3 6.67392 3.52678 5.40215 4.46447 4.46447C5.40215 3.52678 6.67392 3 8 3H16C17.3261 3 18.5979 3.52678 19.5355 4.46447C20.4732 5.40215 21 6.67392 21 8V16C21 17.3261 20.4732 18.5979 19.5355 19.5355C18.5979 20.4732 17.3261 21 16 21H8C6.67392 21 5.40215 20.4732 4.46447 19.5355C3.52678 18.5979 3 17.3261 3 16Z"/>
+        <path d="M17.5 6.51002L17.51 6.49902" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24">
+        <path d="M16.6002 5.82C15.9167 5.03953 15.5401 4.0374 15.5402 3H12.4502V15.4C12.4268 16.0712 12.1437 16.7071 11.6605 17.1735C11.1773 17.6399 10.5318 17.9004 9.86016 17.9C8.44016 17.9 7.26016 16.74 7.26016 15.3C7.26016 13.58 8.92016 12.29 10.6302 12.82V9.66C7.18016 9.2 4.16016 11.88 4.16016 15.3C4.16016 18.63 6.92016 21 9.85016 21C12.9902 21 15.5402 18.45 15.5402 15.3V9.01C16.7932 9.90985 18.2975 10.3926 19.8402 10.39V7.3C19.8402 7.3 17.9602 7.39 16.6002 5.82Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24" fill="none">
+        <path d="M9.77 8.515C12 6.703 15.214 7.67 15.593 10.65C15.996 13.813 15.193 16.32 12.073 16.32C9.178 16.32 9.267 13.8 9.267 13.8C9.267 11.1 13.856 10.74 16.529 12.09C21.429 15.24 17.865 21 12.519 21C8.09 21 4.5 18.75 4.5 12C4.5 5.25 8.09 3 12.52 3C15.645 3 18.464 4.626 19.5 7.879" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24">
+        <path d="M12 4.25C14.214 4.25 16.571 4.401 18.248 4.537C19.082 4.59979 19.8671 4.95504 20.4648 5.54011C21.0625 6.12518 21.4344 6.9025 21.515 7.735C21.635 8.969 21.75 10.538 21.75 12C21.75 13.462 21.634 15.03 21.515 16.265C21.4344 17.0975 21.0625 17.8748 20.4648 18.4599C19.8671 19.045 19.082 19.4002 18.248 19.463C16.571 19.599 14.214 19.75 12 19.75C9.786 19.75 7.429 19.599 5.752 19.463C4.91797 19.4002 4.13289 19.045 3.53519 18.4599C2.9375 17.8748 2.56557 17.0975 2.485 16.265C2.365 15.03 2.25 13.462 2.25 12C2.25 10.538 2.366 8.97 2.485 7.735C2.56557 6.9025 2.9375 6.12518 3.53519 5.54011C4.13289 4.95504 4.91797 4.59979 5.752 4.537C7.429 4.401 9.786 4.25 12 4.25ZM10.9 9.056C10.8088 9.00332 10.7053 8.9756 10.5999 8.97562C10.4945 8.97563 10.3911 9.00339 10.2998 9.0561C10.2086 9.1088 10.1329 9.1846 10.0802 9.27587C10.0276 9.36713 9.99993 9.47065 10 9.576V14.425C10 14.887 10.5 15.175 10.9 14.945L15.1 12.52C15.1914 12.4674 15.2673 12.3916 15.3201 12.3003C15.3729 12.209 15.4007 12.1055 15.4007 12C15.4007 11.8945 15.3729 11.791 15.3201 11.6997C15.2673 11.6084 15.1914 11.5326 15.1 11.48L10.9 9.056Z" fill="currentColor"/>
+    </symbol>
+</svg>
+
+<div class="page page--404" id="top">
+
+    <div class="bg" aria-hidden="true">
+        <div class="bg-curtain bg-curtain--top"></div>
+    </div>
+
+    <!-- ===== Хедер ===== -->
+    <header class="header">
+        <a class="header-logo" href="../desktop/index.html" aria-label="Velox, main page"><svg><use href="#i-logo"/></svg></a>
+
+        <nav class="nav glass-pill" aria-label="Main">
+            <span class="nav-indicator" aria-hidden="true" style="opacity:0"></span>
+            <a class="nav-link" href="../desktop/index.html" data-nav="top">Home</a>
+            <!-- Усі пункти, крім Home, ведуть на цю ж сторінку 404 -->
+            <a class="nav-link" href="index.html" data-nav="about">About us</a>
+            <a class="nav-link" href="index.html" data-nav="services">Services</a>
+            <a class="nav-link" href="index.html" data-nav="contacts">Contacts</a>
+            <a class="nav-link" href="index.html" data-nav="support">Support</a>
+            <a class="nav-link" href="index.html" data-nav="events">Events</a>
+        </nav>
+
+        <div class="header-right">
+            <div class="lang" id="lang">
+                <button type="button" class="lang-btn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-current">ENG</span>
+                    <svg class="lang-chev"><use href="#i-chev"/></svg>
+                </button>
+                <ul class="lang-menu glass-card" role="listbox">
+                    <li role="option" aria-selected="true" data-lang="ENG">English</li>
+                    <li role="option" aria-selected="false" data-lang="UKR">Українська</li>
+                    <li role="option" aria-selected="false" data-lang="POL">Polski</li>
+                </ul>
+            </div>
+            <button type="button" class="account" data-toast="Sign in is not part of this prototype">
+                My Account
+                <svg><use href="#i-person"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== 404 ===== -->
+    <section class="s-404">
+        <p class="hero-above">Sorry but page not found</p>
+        <h1 class="e404-code" aria-label="Error 404">404</h1>
+        <p class="lead lead--sm e404-lead">The link might be broken, but your financial progress isn't.<br>Let’s get you back on track to your goals.</p>
+        <a class="btn btn--primary e404-back" href="../desktop/index.html">Go back</a>
+    </section>
+
+    <!-- ===== Футер ===== -->
+    <footer class="footer" id="contacts">
+        <a class="footer-logo" href="../desktop/index.html" aria-label="Velox, main page"><svg><use href="#i-logo"/></svg></a>
+
+        <form class="notify footer-notify" id="notify-footer" novalidate>
+            <div class="notify-head notify-head--tight">
+                <h3 class="notify-title">Get drop alerts</h3>
+                <p class="lead lead--sm">Receive monthly updates on new credit products and premium rates.</p>
+            </div>
+            <div class="notify-fields">
+                <label class="field"><input type="email" name="email" placeholder="E-mail" autocomplete="email" required></label>
+            </div>
+            <button type="submit" class="btn btn--primary">Notify Me</button>
+            <p class="form-done" hidden>Subscribed! The first alert arrives next month.</p>
+        </form>
+
+        <div class="footer-legal">
+            <p>© 2026 Velox Financial Technologies, Inc. All rights reserved.</p>
+            <p class="muted">Loans offered are subject to qualification criteria, credit reviews, and safe-borrowing guidelines. Services may not be available in all jurisdictions.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Footer">
+            <div class="footer-col footer-col--main">
+                <a href="#" data-toast="Sign in is not part of this prototype">My Account</a>
+                <a href="../desktop/index.html#contacts">Contacts</a>
+                <a href="../desktop/index.html#about">About Us</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Services</p>
+                <a href="../desktop/index.html#services">Credit products</a><a href="../desktop/index.html#call-form">Consultation</a><a href="../desktop/index.html#loan">Loan calculator</a><a href="../desktop/index.html#support">Prolongation</a><a href="../desktop/index.html#support">Early repayment</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-col-title">Support</p>
+                <a href="../desktop/index.html#support">FAQ</a><a href="../desktop/index.html#about">Licenses</a><a href="../desktop/index.html#support">Help</a><a href="../desktop/index.html#support">All documents</a><a href="../desktop/index.html#loan">Requirements</a>
+            </div>
+            <div class="footer-col footer-col--events">
+                <p class="footer-col-title">Events</p>
+                <a href="../desktop/index.html#events">Referral programs</a><a href="../desktop/index.html#events">Univeraries</a><a href="../desktop/index.html#events">Raffles</a><a href="../desktop/index.html#events">Promo codes</a>
+            </div>
+        </nav>
+
+        <a class="footer-contact footer-mail" href="mailto:velox@gmail.com" data-toast="velox@gmail.com — demo contact">velox@gmail.com</a>
+        <a class="footer-contact footer-phone" href="tel:+14552945618" data-toast="+1 (455) 294-56-18 — demo contact">+1 (455) 294-56-18</a>
+
+        <div class="socials">
+            <a href="../desktop/index.html#contacts" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+            <a href="../desktop/index.html#contacts" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+            <a href="../desktop/index.html#contacts" aria-label="Threads"><svg><use href="#i-threads"/></svg></a>
+            <a href="../desktop/index.html#contacts" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
+        </div>
+
+        <div class="footer-policies">
+            <a href="../desktop/index.html#contacts">Privacy Policy</a><a href="../desktop/index.html#contacts">Terms of Use</a><a href="../desktop/index.html#contacts">Licennse Info</a><a href="../desktop/index.html#contacts">HIPAA &amp; Security</a>
+        </div>
+
+        <a class="to-top" href="#top">To the Top <svg><use href="#i-chev"/></svg></a>
+    </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="404.js"></script>
+</body>
+</html>

@@ -12,8 +12,9 @@
    Якщо є і відео, і картинка з тим самим ім'ям — береться відео.
 
    Відео стоїть на першому кадрі з кнопкою Play. Запуск і зупинка:
-   кнопка, один клік по відео або пробіл (керує відео, яке зараз
-   найбільше видно на екрані). Під час відтворення кнопка паузи
+   кнопка або пробіл (керує відео, яке зараз
+   найбільше видно на екрані). Клік по самому відео відкриває його
+   в переглядачі (lightbox.js). Під час відтворення кнопка паузи
    прихована й з'являється при наведенні.
 
    Поки файлів немає, на їхніх місцях видно підписані заглушки.
@@ -114,7 +115,7 @@
         slot.addEventListener("mouseleave", () => { clearTimeout(hideTimer); slot.classList.remove("is-awake"); });
 
         button.addEventListener("click", () => { toggle(el); button.blur(); });
-        el.addEventListener("click", () => toggle(el));
+        // Клік по самому відео відкриває його в переглядачі (lightbox.js); запуск на місці — кнопкою або пробілом
         el.addEventListener("play", () => { slot.classList.add("was-started"); wake(); sync(player); });
         el.addEventListener("pause", () => { wake(); sync(player); });
         sync(player);

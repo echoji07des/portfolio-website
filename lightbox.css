@@ -1,0 +1,76 @@
+/* Переглядач фото та відео (lightbox)
+   Розміри взято з кадру «Gallerey» 1920×1080: медіа з відступом 76px зверху/знизу,
+   шеврони 36×72, лінія 2px, центр стрілки ~64px від краю. */
+.lb{
+  --lb-pad-y:76px; --lb-side:272px; --lb-arrow-w:36px; --lb-arrow-h:72px; --lb-arrow-x:28px;
+  --lb-ease:cubic-bezier(.2,.7,.2,1);
+  position:fixed; inset:0; z-index:9999; overflow:hidden;
+  display:grid; place-items:center;
+  background:rgba(8,8,8,.74);
+  -webkit-backdrop-filter:blur(22px) saturate(.9); backdrop-filter:blur(22px) saturate(.9);
+  opacity:0; transition:opacity .32s var(--lb-ease);
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+.lb.is-open{opacity:1}
+.lb[hidden]{display:none}
+
+.lb__stage{position:absolute; inset:0; display:grid; place-items:center}
+.lb__frame{
+  position:relative; display:grid; place-items:center;
+  max-width:calc(100vw - 2 * var(--lb-side)); max-height:calc(100vh - 2 * var(--lb-pad-y));
+  will-change:transform,opacity;
+}
+.lb__media{
+  display:block; max-width:calc(100vw - 2 * var(--lb-side)); max-height:calc(100vh - 2 * var(--lb-pad-y));
+  width:auto; height:auto; object-fit:contain;
+  transform-origin:50% 50%;
+  transition:transform .38s var(--lb-ease);
+  -webkit-user-drag:none; user-select:none;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+}
+img.lb__media{cursor:zoom-in}
+video.lb__media{background:#000; outline:none}
+
+/* Приближене фото: долоня, при перетягуванні — стиснута долоня */
+.lb.is-zoomed img.lb__media{cursor:grab; box-shadow:none}
+.lb.is-dragging img.lb__media{cursor:grabbing; transition:none}
+.lb.is-zoomed .lb__frame{max-width:none; max-height:none}
+
+/* Векторні стрілки — лінія 2px */
+.lb__arrow{
+  position:absolute; top:50%; z-index:2;
+  width:calc(var(--lb-arrow-w) + 36px); height:calc(var(--lb-arrow-h) + 36px);
+  margin-top:calc((var(--lb-arrow-h) + 36px) / -2);
+  display:grid; place-items:center; padding:0; border:0; background:none;
+  color:#fff; cursor:pointer; opacity:.9; filter:drop-shadow(0 0 6px rgba(0,0,0,.55));
+  transition:opacity .2s, transform .2s var(--lb-ease);
+}
+.lb__arrow svg{width:var(--lb-arrow-w); height:var(--lb-arrow-h); overflow:visible}
+.lb__arrow path{fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke}
+.lb__arrow--prev{left:var(--lb-arrow-x)}
+.lb__arrow--next{right:var(--lb-arrow-x)}
+.lb__arrow:hover{opacity:1}
+.lb__arrow--prev:hover{transform:translateX(-3px)}
+.lb__arrow--next:hover{transform:translateX(3px)}
+.lb__arrow:focus-visible{outline:2px solid rgba(255,255,255,.7); outline-offset:-6px; border-radius:12px}
+.lb__arrow[disabled]{opacity:.18; cursor:default; transform:none}
+.lb.is-single .lb__arrow{display:none}
+
+/* Поява / перехід між слайдами */
+.lb__frame.is-enter{opacity:0; transform:translateX(var(--lb-dx,0)) scale(.97)}
+.lb__frame.is-anim{transition:transform .38s var(--lb-ease), opacity .3s var(--lb-ease)}
+
+@media (max-width:1200px){ .lb{--lb-side:150px; --lb-arrow-x:16px} }
+@media (max-width:760px){
+  .lb{--lb-side:12px; --lb-pad-y:64px; --lb-arrow-w:16px; --lb-arrow-h:32px; --lb-arrow-x:0px}
+  .lb__arrow{top:auto; bottom:8px; margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .lb,.lb__media,.lb__frame.is-anim,.lb__arrow{transition:none!important}
+}
+
+/* На сторінках кейсів фото й відео відкриваються кліком */
+.case-page main img,
+.case-page main video{cursor:zoom-in}
+.case-page main [data-lb-ignore] img,
+.case-page main img[data-lb-ignore]{cursor:auto}
