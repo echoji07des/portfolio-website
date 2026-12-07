@@ -256,6 +256,29 @@
 .design-page .velox-hero .case-socials { margin-top: 12px; }
 .design-page .velox-hero .case-tags { margin-top: 32px; line-height: normal; }
 
+/* Живий прототип у рамці: iframe має ширину макета (--proto-w) і зменшується до ширини рамки.
+   Масштаб --s ставить velox.js; висота iframe = висота рамки / масштаб. */
+.design-page .velox-proto {
+    --s: calc(1184 / 1920);
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+.design-page .velox-proto--mobile { --s: calc(320 / 360); }
+.design-page .velox-phone.velox-proto { overflow: hidden; }
+.design-page .velox-proto > iframe,
+.design-page .urban-phone.velox-proto > iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: calc(var(--proto-w) * 1px);
+    height: calc(100% / var(--s));
+    border: 0;
+    transform: scale(var(--s));
+    transform-origin: 0 0;
+}
+
 .design-page .velox-phone {
     aspect-ratio: 320 / 685;
     overflow-y: auto;

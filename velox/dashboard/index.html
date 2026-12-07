@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1600">
+    <title>Velox — Dashboard</title>
+    <link rel="preload" href="../desktop/fonts/HelveticaNeueCyr-Thin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../desktop/fonts/HelveticaNeueCyr-Light.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chev" viewBox="0 0 6 12"><path d="M5.5.5 .6 6l4.9 5.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></g></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3m8-3v3"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></g></symbol>
+    <symbol id="i-act" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M17 12h-2l-2 5l-2-10l-2 5H7"/></g></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 36 36"><path fill="currentColor" d="M21.89 4H7.83A1.88 1.88 0 0 0 6 5.91v24.18A1.88 1.88 0 0 0 7.83 32h20.34A1.88 1.88 0 0 0 30 30.09V11.92Zm-.3 2.49l6 5.9h-6ZM8 30V6h12v8h8v16Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17H5M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></g></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.912 2.064C12.728 12.032 12 12.672 12 13.5m.125 3.25H12m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"/></g></symbol>
+    <symbol id="i-copy" viewBox="-4 -4 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"/></symbol>
+    <symbol id="i-export" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M28 22v8H4v-8M16 4v20M8 12l8-8l8 8"/></symbol>
+    <symbol id="i-info" viewBox="-4 -4 32 32"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 11v5m0 5a9 9 0 1 1 0-18a9 9 0 0 1 0 18m.05-13v.1h-.1V8z"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path fill="currentColor" d="M17.984 3.128a.75.75 0 0 1 .202 1.041L7.057 20.67a.75.75 0 1 1-1.243-.84L16.943 3.332a.75.75 0 0 1 1.04-.203M6.5 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5M2.5 7a4 4 0 1 1 8 0a4 4 0 0 1-8 0M15 17a2.5 2.5 0 1 1 5 0a2.5 2.5 0 0 1-5 0m2.5-4a4 4 0 1 0 0 8a4 4 0 0 0 0-8" transform="translate(4.2 4.2) scale(.65)"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 10.4a8 8 0 0 1 15.3-1.6M19.7 13.6a8 8 0 0 1-15.3 1.6"/><path d="m20 5.6-.4 3.2-3.1-.6M4 18.4l.4-3.2 3.1.6"/><path d="M13.7 9.6c-.3-.6-1-1-1.7-1-1 0-1.8.6-1.8 1.4 0 1.9 3.6 1 3.6 2.9 0 .8-.8 1.5-1.8 1.5-.8 0-1.5-.4-1.8-1M12 7.6v1m0 6.3v1"/></g></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 7.4h5.6M9.6 7.4 8.2 4.3c1.2.5 2.5.5 3.8 0 1.3.5 2.6.5 3.8 0l-1.4 3.1"/><path d="M9.6 7.4C6.8 9 5 12 5 14.6 5 17.9 7.4 19.6 12 19.6s7-1.7 7-5c0-2.6-1.8-5.6-4.6-7.2"/><path d="m9.6 13.6 1.7 1.7 3.2-3.3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m4 12l6 6L20 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 7 4"><path d="M3.5 0 7 4H0Z" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 7 4"><path d="M3.5 4 0 0h7Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="stage" id="stage">
+    <!-- Фон: штори як на головній сторінці, приглушені чорним шаром -->
+    <div class="bg" aria-hidden="true">
+        <div class="bg-curtain"></div>
+        <div class="bg-shade"></div>
+        <div class="bg-glow bg-glow--r"></div>
+        <div class="bg-glow bg-glow--l"></div>
+    </div>
+
+    <!-- ===== Бічна панель ===== -->
+    <aside class="side glass">
+        <button class="back" type="button" data-toast="Returning to the main page">
+            <svg class="chev"><use href="#i-chev"/></svg><span>Go back</span>
+        </button>
+
+        <div class="profile">
+            <img class="avatar" src="img/avatar.png" alt="Alex Morgan" width="40" height="40">
+            <div class="profile-details">
+                <p class="profile-name">Alex Morgan</p>
+                <div class="profile-id">
+                    <span>ID: 481024</span>
+                    <button class="icon-btn copy" type="button" aria-label="Copy ID"><svg><use href="#i-copy"/></svg></button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav" aria-label="Dashboard">
+            <div class="nav-group">
+                <a class="nav-item is-active" href="#" data-nav="overview"><svg><use href="#i-dash"/></svg><span>Overview</span></a>
+                <div class="loans is-open" id="loans">
+                    <a class="nav-item nav-item--loans" href="#" data-toggle="loans" aria-expanded="true"><svg><use href="#i-wallet"/></svg><span>My Loans</span><svg class="chev chev--toggle"><use href="#i-chev"/></svg></a>
+                    <div class="sub">
+                        <div class="sub-inner">
+                            <span class="tree" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <a class="sub-item" href="#" data-nav="main">Main loan</a>
+                            <a class="sub-item" href="#" data-nav="study">Study loan</a>
+                            <a class="sub-item" href="#" data-nav="business">Business loan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-group">
+                <a class="nav-item" href="#" data-nav="payments"><svg><use href="#i-cal"/></svg><span>Payments</span></a>
+                <a class="nav-item" href="#" data-nav="score"><svg><use href="#i-act"/></svg><span>Credit Score</span></a>
+                <a class="nav-item" href="#" data-nav="cards"><svg><use href="#i-card"/></svg><span>Cards</span></a>
+                <a class="nav-item" href="#" data-nav="docs"><svg><use href="#i-doc"/></svg><span>Documents</span></a>
+            </div>
+        </nav>
+
+        <div class="nav nav--bottom">
+            <a class="nav-item" href="#" data-nav="settings"><svg><use href="#i-settings"/></svg><span>Settings</span></a>
+            <a class="nav-item" href="#" data-nav="help"><svg><use href="#i-help"/></svg><span>Help</span></a>
+        </div>
+    </aside>
+
+    <!-- ===== Заголовок ===== -->
+    <h1 class="title">Welcome in, Alex</h1>
+    <button class="download" type="button"><span>Download statement PDF</span><svg><use href="#i-export"/></svg></button>
+
+    <!-- ===== KPI ===== -->
+    <section class="kpis">
+        <div class="kpi kpi--score">
+            <h2 class="kpi-title">Monthly credit score</h2>
+            <div class="kpi-row">
+                <p class="kpi-value" data-count="724">724</p>
+                <span class="badge badge--up"><svg><use href="#i-up"/></svg>12 pts</span>
+            </div>
+            <div class="kpi-foot"><span class="muted">out of 850</span><span class="good">Good standing</span></div>
+        </div>
+        <div class="kpi kpi--debt">
+            <div class="kpi-head"><h2 class="kpi-title">Total debt</h2><span class="kpi-note">Active obligations</span></div>
+            <div class="kpi-row">
+                <p class="kpi-value" data-count="24350" data-prefix="$">$24,350</p>
+                <span class="badge badge--down"><svg><use href="#i-down"/></svg>3.4%</span>
+            </div>
+            <p class="muted">Total amount of all active loans</p>
+        </div>
+        <div class="kpi kpi--pay">
+            <div class="kpi-head"><h2 class="kpi-title">Monthly payment</h2><span class="badge badge--due"><i></i>Due soon</span></div>
+            <p class="kpi-value" data-count="1280" data-prefix="$">$1,280</p>
+            <p class="muted">Next autodeduct cycle on <b>Sep 15, 2026</b></p>
+        </div>
+    </section>
+
+    <!-- ===== Loan repayment ===== -->
+    <section class="card card--repay glass" id="repay">
+        <div class="repay-head">
+            <h2 class="card-title card-title--dim">Loan repayment</h2>
+            <div class="dd" data-dd="repay">
+                <button class="dd-btn" type="button" aria-haspopup="listbox"><span>3-month trend</span><svg class="chev chev--down"><use href="#i-chev"/></svg></button>
+                <ul class="dd-menu" role="listbox">
+                    <li role="option" data-v="1">1-month trend</li>
+                    <li role="option" data-v="3" class="is-sel">3-month trend</li>
+                    <li role="option" data-v="6">6-month trend</li>
+                </ul>
+            </div>
+        </div>
+        <div class="repay-total">
+            <p class="repay-value">$6,450</p>
+            <div class="repay-delta"><span class="badge badge--up"><svg><use href="#i-up"/></svg><b>34.3%</b></span><span class="muted">more than last month</span></div>
+        </div>
+        <div class="axis-y"><span>6.4k</span><span>4.7k</span><span>2.2k</span><span>0</span></div>
+        <div class="axis-x"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span></div>
+        <div class="chart" id="chart">
+            <svg class="chart-svg" viewBox="0 0 330 196" width="330" height="196">
+                <defs>
+                    <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ff8a2a" stop-opacity=".32"/>
+                        <stop offset=".55" stop-color="#ff6a00" stop-opacity=".1"/>
+                        <stop offset="1" stop-color="#ff6200" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <g class="grid"><path d="M0 14.5h330M0 66.5h330M0 117.5h330"/></g>
+                <path class="area" id="c-area" d=""/>
+                <path class="line-last" id="c-last" d=""/>
+                <path class="line-this" id="c-this" d=""/>
+            </svg>
+            <span class="hover-line" id="c-hline"></span>
+            <span class="hover-dot" id="c-dot"></span>
+            <div class="tip glass" id="c-tip">
+                <p class="tip-date">June 17, 2026</p>
+                <p class="tip-row"><i class="tip-solid"></i><b>$1,456</b><span>this month</span></p>
+                <p class="tip-row"><i class="tip-dash"></i><b>$3,270</b><span>last month</span></p>
+            </div>
+        </div>
+        <div class="repay-stats">
+            <div class="stat"><p class="stat-label"><svg><use href="#i-bag"/></svg>Principal Paid</p><p class="stat-value">$4,800</p></div>
+            <div class="stat"><p class="stat-label"><svg><use href="#i-percent"/></svg>Interest Paid</p><p class="stat-value">$1,650</p></div>
+            <div class="stat"><p class="stat-label"><svg><use href="#i-reload"/></svg>Average Monthly</p><p class="stat-value">$2,150</p></div>
+            <button class="icon-btn info" type="button" aria-label="About these numbers"><svg><use href="#i-info"/></svg>
+                <span class="info-pop">Totals for the selected period. Average Monthly is the mean payment across all active loans.</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== Loan tracking ===== -->
+    <section class="card card--track glass glass--dark">
+        <h2 class="card-title track-title">Loan tracking</h2>
+        <div class="dd dd--track" data-dd="track">
+            <button class="dd-btn" type="button" aria-haspopup="listbox"><span>3-month trend</span><svg class="chev chev--down"><use href="#i-chev"/></svg></button>
+            <ul class="dd-menu" role="listbox">
+                <li role="option" data-v="1">1-month trend</li>
+                <li role="option" data-v="3" class="is-sel">3-month trend</li>
+                <li role="option" data-v="6">6-month trend</li>
+            </ul>
+        </div>
+        <div class="track-view">
+            <div class="track-scroll" id="track-scroll">
+                <table class="track">
+                    <thead><tr>
+                        <th data-sort="id">ID</th><th data-sort="name">Name</th><th data-sort="value">Value</th><th data-sort="target">Target</th><th data-sort="tracking">Tracking</th>
+                    </tr></thead>
+                    <tbody id="track-body"></tbody>
+                </table>
+            </div>
+            <div class="scrollbar" aria-hidden="true"><span class="scrollbar-thumb" id="track-thumb"></span></div>
+        </div>
+    </section>
+
+    <!-- ===== Календар ===== -->
+    <section class="card card--cal glass glass--dark">
+        <button class="cal-nav cal-nav--prev" type="button" aria-label="Previous month"><svg class="chev"><use href="#i-chev"/></svg></button>
+        <p class="cal-title" id="cal-title">September 2026</p>
+        <button class="cal-nav cal-nav--next" type="button" aria-label="Next month"><svg class="chev"><use href="#i-chev"/></svg></button>
+        <div class="cal-body glass">
+            <div class="cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="cal-grid" id="cal-grid"></div>
+        </div>
+    </section>
+
+    <!-- ===== Credit score insights ===== -->
+    <section class="card card--ins glass glass--dark">
+        <h2 class="card-title card-title--s">Credit score insights</h2>
+        <p class="ins-text">Your score increased by 12 points thanks to your timely payment last month. To reach the "Excellent" level, reduce your overall credit utilization to 30%.</p>
+        <p class="ins-link">Learn more about how your score is calculated. <a href="#" data-toast="Opening Velox Support">Support</a></p>
+    </section>
+
+    <!-- ===== Payoff goal ===== -->
+    <section class="card card--goal glass glass--dark">
+        <h2 class="card-title card-title--s goal-title">Payoff goal</h2>
+        <span class="goal-badge">On track<svg><use href="#i-check"/></svg></span>
+        <svg class="gauge" viewBox="0 0 382 215" width="382" height="215" aria-hidden="true">
+            <defs>
+                <linearGradient id="g-gauge" gradientUnits="userSpaceOnUse" x1="65" y1="197" x2="197" y2="54">
+                    <stop offset="0" stop-color="#140902"/>
+                    <stop offset=".17" stop-color="#5f2a0c"/>
+                    <stop offset=".42" stop-color="#c4621f"/>
+                    <stop offset=".68" stop-color="#c48a47"/>
+                    <stop offset="1" stop-color="#c99853"/>
+                </linearGradient>
+                <linearGradient id="g-track" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="197">
+                    <stop offset="0" stop-color="#fff" stop-opacity=".07"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity=".025"/>
+                </linearGradient>
+            </defs>
+            <path class="gauge-track" d="M65 197 A132.1 133 0 0 1 329.2 197"/>
+            <path class="gauge-fill" id="gauge-fill" d="M65 197 A132.1 133 0 0 1 329.2 197"/>
+        </svg>
+        <div class="goal-center">
+            <p class="goal-pct"><span id="goal-pct">54</span>%</p>
+            <p class="goal-sum">$11,934 out of $24,350</p>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -146,17 +146,16 @@
             </a>
 
             <!--
-                Медіа сторінки лежать у images/velox/. Скрипт velox.js сам шукає файл для кожного місця
-                у порядку: .mp4 → .webm → .png → .jpg → .webp. Відео показується першим кадром
-                з кнопкою запуску; пробіл або клік по відео — запустити / зупинити.
+                Великий кадр угорі — живий прототип (velox/desktop/). Решта медіа лежить у images/velox/:
+                velox.js сам шукає файл для кожного місця у порядку .mp4 → .webm → .png → .jpg → .webp.
+                Відео показується першим кадром з кнопкою запуску; пробіл або клік по відео — запустити / зупинити.
             -->
             <div class="case-layout velox-hero">
+                <!-- Робочий прототип Velox (десктоп 1920) гортається й клікається всередині рамки.
+                     Сторінка прототипу має ширину 1920, velox.js масштабує її під ширину рамки. -->
                 <figure class="case-media">
-                    <div class="case-preview">
-                        <div class="case-scroll" tabindex="0">
-                            <div class="velox-media" data-src="images/velox/preview-1" data-alt="Velox landing page, first screen" style="--w: 1184; --h: 767;"></div>
-                            <div class="velox-media" data-src="images/velox/preview-2" data-alt="Velox landing page, continued" style="--w: 1184; --h: 721;"></div>
-                        </div>
+                    <div class="case-preview velox-proto velox-proto--desktop" style="--proto-w: 1920;">
+                        <iframe src="velox/desktop/index.html" title="Velox website prototype, desktop" loading="eager"></iframe>
                     </div>
                 </figure>
 
@@ -195,14 +194,15 @@
                                 <span id="kyiv-time">--:--</span>
                             </p>
                         </div>
-                        <div class="urban-phone velox-phone" tabindex="0">
-                            <div class="velox-media" data-src="images/velox/mobile" data-alt="Velox mobile version" style="--w: 320; --h: 1144;"></div>
+                        <!-- Робочий прототип мобільної версії (ширина 360) гортається й клікається в телефоні -->
+                        <div class="urban-phone velox-phone velox-proto velox-proto--mobile" style="--proto-w: 360;">
+                            <iframe src="velox/mobile/index.html" title="Velox website prototype, mobile" loading="lazy"></iframe>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <section class="velox-row" data-slides="dashboard" data-max="5" data-alt="Velox user dashboard" style="--w: 1480; --h: 999;">
+            <section class="velox-row" data-slides="dashboard" data-max="3" data-proto="velox/dashboard/index.html" data-proto-w="1600" data-proto-title="Velox dashboard prototype" data-alt="Velox user dashboard" style="--w: 1480; --h: 999;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>

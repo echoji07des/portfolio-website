@@ -1,10 +1,11 @@
 /* ==========================================================
    Кейс Velox: медіа, слайдери й відео.
 
+   Головне прев'ю — живий прототип velox/desktop/index.html (див. «Живі прототипи»).
    Куди класти файли — images/velox/:
-     preview-1, preview-2            — головне прев'ю (прокручується)
-     mobile                          — телефон праворуч
-     dashboard-1 … dashboard-5       — слайдер 1
+     (телефон праворуч — живий прототип velox/mobile/index.html)
+     слайдер 1: перший слайд — живий прототип velox/dashboard/index.html,
+     dashboard-2 (анімація, відео) і dashboard-3 (статична картинка)
      login-1 … login-6               — слайдер 2
      error404-1 … error404-3         — слайдер 3
    Розширення будь-яке з: .mp4, .webm (відео) або .png, .jpg, .webp (картинка).
@@ -181,6 +182,37 @@
         toggle(player.video);
     });
 
+    /* ---------- Живі прототипи в рамках ---------- */
+
+    // Сторінка прототипу має фіксовану ширину макета (--proto-w), рамка — гумову.
+    // Тож iframe зменшуємо: масштаб = ширина рамки / ширина макета.
+    const protos = Array.from(document.querySelectorAll(".velox-proto"));
+    function fitProto(box) {
+        const base = parseFloat(getComputedStyle(box).getPropertyValue("--proto-w")) || 1920;
+        const width = box.clientWidth;
+        if (width) box.style.setProperty("--s", String(width / base));
+    }
+    const ro = "ResizeObserver" in window ? new ResizeObserver(entries => entries.forEach(e => fitProto(e.target))) : null;
+    function watchProto(box) {
+        if (ro) ro.observe(box);
+        fitProto(box);
+    }
+    if (!ro) window.addEventListener("resize", () => document.querySelectorAll(".velox-proto").forEach(fitProto));
+    protos.forEach(watchProto);
+
+    // Слайд-прототип для слайдера (data-proto на рядку)
+    function makeProtoSlot(src, protoW, alt) {
+        const slot = document.createElement("div");
+        slot.className = "velox-media velox-proto velox-proto--slide";
+        slot.style.setProperty("--proto-w", protoW);
+        const frame = document.createElement("iframe");
+        frame.src = src;
+        frame.title = alt;
+        frame.loading = "lazy";
+        slot.append(frame);
+        return slot;
+    }
+
     /* ---------- Окремі слоти (прев'ю, телефон) ---------- */
 
     document.querySelectorAll(".velox-media[data-src]").forEach(slot => {
@@ -208,11 +240,15 @@
         const next = row.querySelector("[data-step='1']");
         let index = 0;
 
-        const bases = Array.from({ length: max }, (_, i) => "images/velox/" + name + "-" + (i + 1));
+        // Якщо в рядка є data-proto, перший слайд — живий прототип, а файли беруться з другого номера
+        const proto = row.dataset.proto;
+        const first = proto ? 2 : 1;
+        const bases = Array.from({ length: max - first + 1 }, (_, i) => "images/velox/" + name + "-" + (i + first));
 
         Promise.all(bases.map(find)).then(found => {
             const any = found.some(Boolean);
             const slides = [];
+            if (proto) slides.push(makeProtoSlot(proto, row.dataset.protoW || "1600", row.dataset.protoTitle || alt));
             bases.forEach((base, i) => {
                 if (any && !found[i]) return;
                 const slot = makeSlot(base, w, h, alt);
@@ -221,6 +257,7 @@
                 slides.push(slot);
             });
             frame.replaceChildren(...slides);
+            slides.filter(sl => sl.classList.contains("velox-proto")).forEach(watchProto);
 
             const buttons = slides.map((_, i) => {
                 const dot = document.createElement("button");
@@ -236,6 +273,7 @@
                 index = Math.max(0, Math.min(i, slides.length - 1));
                 slides.forEach((s, k) => {
                     s.hidden = k !== index;
+                    if (k === index && s.classList.contains("velox-proto")) fitProto(s);
                     const video = s.querySelector("video");
                     if (video && k !== index) video.pause();
                 });
