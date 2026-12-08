@@ -1,0 +1,30 @@
+/* ==========================================================
+   Velox — мобільна сторінка реєстрації (макет Figma «Sign Up mob», 360 × 953).
+   Основні стилі — ../signup/signup.css, тут лише розкладка під ширину 360.
+   ========================================================== */
+
+body { width: 360px; min-height: 953px; }
+.page.page--mob {
+    width: 360px;
+    height: 953px;
+    background:
+        radial-gradient(260px 220px at -40px 990px, rgba(120, 38, 6, .45), transparent 70%),
+        radial-gradient(300px 200px at 30px -60px, rgba(90, 28, 4, .45), transparent 70%),
+        #050302;
+}
+
+.mob-logo { position: absolute; left: 50%; top: 22px; z-index: 2; transform: translateX(-50%); width: 66px; height: 18px; animation: in .9s var(--ease) both; }
+.mob-logo svg { width: 66px; height: 18px; }
+
+.page--mob .auth { left: 20px; width: 320px; height: 953px; }
+.page--mob .switch { top: 89px; }
+.page--mob .auth-title { left: 20px; right: 20px; top: 187px; }
+.page--mob .form { top: 279px; width: 320px; }
+.page--mob .or { top: 821px; width: 320px; }
+.page--mob .socials { top: 873px; width: 320px; gap: 24px; }
+.page--mob .social { width: 56px; height: 56px; }
+.page--mob .done { top: 250px; width: 320px; }
+.page--mob .done h2 { font-size: 30px; line-height: 36px; }
+.page--mob .done p { font-size: 15px; }
+
+.page--mob ~ .toast { left: 50%; bottom: 24px; max-width: 320px; padding: 13px 20px; font-size: 14px; white-space: normal; text-align: center; }

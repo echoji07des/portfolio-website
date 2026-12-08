@@ -225,7 +225,10 @@
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
-                    <div class="velox-mob" data-src="images/velox/login-mob" data-alt="Velox sign in screen with an input error, mobile"></div>
+                    <!-- Телефон — живий прототип velox/signup-mobile/ (ширина 360), гортається й клікається -->
+                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;">
+                        <iframe src="velox/signup-mobile/index.html" title="Velox sign up prototype, mobile" loading="lazy"></iframe>
+                    </div>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                         <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
