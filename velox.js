@@ -6,8 +6,10 @@
      (телефон праворуч — живий прототип velox/mobile/index.html)
      слайдер 1: перший слайд — живий прототип velox/dashboard/index.html,
      dashboard-2 (анімація, відео) і dashboard-3 (статична картинка)
-     login-1 … login-6               — слайдер 2
-     error404-1 … error404-3         — слайдер 3
+     слайдер 2: перший слайд — живий прототип velox/signup/index.html,
+       далі login-1 (відео) … login-6
+     слайдер 3: перший слайд — живий прототип velox/404/index.html,
+       далі error404-2 … error404-6 (статичні фото); телефон — error404-mob
    Розширення будь-яке з: .mp4, .webm (відео) або .png, .jpg, .webp (картинка).
    Якщо є і відео, і картинка з тим самим ім'ям — береться відео.
 
@@ -88,6 +90,9 @@
         if (el.tagName === "IMG") {
             el.alt = alt;
             slot.replaceChildren(el);
+            // Фото, помітно вище за рамку слайдера, не обрізаємо, а гортаємо всередині
+            const w = parseFloat(slot.style.getPropertyValue("--w")), h = parseFloat(slot.style.getPropertyValue("--h"));
+            if (w && h && el.naturalHeight / el.naturalWidth > (h / w) * 1.05) slot.classList.add("is-tall");
             return;
         }
         slot.classList.add("is-video");
@@ -270,8 +275,9 @@
         let index = 0;
 
         // Якщо в рядка є data-proto, перший слайд — живий прототип, а файли беруться з другого номера
+        // (або з номера в data-first, якщо файли вже пронумеровано з одиниці)
         const proto = row.dataset.proto;
-        const first = proto ? 2 : 1;
+        const first = Number(row.dataset.first) || (proto ? 2 : 1);
         const bases = Array.from({ length: max - first + 1 }, (_, i) => "images/velox/" + name + "-" + (i + first));
 
         Promise.all(bases.map(find)).then(found => {
@@ -311,7 +317,7 @@
                 next.disabled = index === slides.length - 1;
             }
 
-            // З одним слайдом керування не потрібне
+            // З одним слайдом стрілки лишаються, але неактивні (клас — для стилів, якщо знадобиться)
             row.classList.toggle("is-single", slides.length < 2);
             prev.addEventListener("click", () => show(index - 1));
             next.addEventListener("click", () => show(index + 1));

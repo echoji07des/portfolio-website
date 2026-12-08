@@ -219,7 +219,9 @@
                 <div class="velox-dots"></div>
             </section>
 
-            <section class="velox-row" data-slides="login" data-max="6" data-alt="Velox sign in screen with an input error" style="--w: 1185; --h: 800;">
+            <!-- Перший слайд — живий прототип реєстрації velox/signup/ (полотно 1600 × 1080),
+                 далі файли images/velox/login-1 … login-6 (data-first="1": нумерація файлів з одиниці) -->
+            <section class="velox-row" data-slides="login" data-max="6" data-first="1" data-proto="velox/signup/index.html" data-proto-w="1600" data-proto-title="Velox sign up prototype" data-alt="Velox sign in screen with an input error" style="--w: 1185; --h: 800;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
@@ -232,15 +234,14 @@
                 <div class="velox-dots"></div>
             </section>
 
-            <!-- Кадр 404 — живий прототип velox/404/ (сторінка 1920 × 1308, тож рамка 1185 × 807 вміщує її цілком) -->
-            <section class="velox-row" data-slides="error404" data-max="1" data-proto="velox/404/index.html" data-proto-w="1920" data-proto-title="Velox 404 page prototype" data-alt="Velox 404 page" style="--w: 1185; --h: 807;">
+            <!-- Кадр 404: перший слайд — живий прототип velox/404/ (сторінка 1920 × 1308, тож рамка 1185 × 807 вміщує її цілком),
+                 далі статичні фото images/velox/error404-2 … error404-6. Довге фото гортається всередині рамки. -->
+            <section class="velox-row" data-slides="error404" data-max="6" data-proto="velox/404/index.html" data-proto-w="1920" data-proto-title="Velox 404 page prototype" data-alt="Velox 404 page" style="--w: 1185; --h: 807;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
-                    <!-- Телефон — живий прототип velox/404-mobile/ (ширина 360), гортається й клікається -->
-                    <div class="velox-mob velox-mob--404 velox-proto velox-proto--mobile" style="--proto-w: 360;">
-                        <iframe src="velox/404-mobile/index.html" title="Velox 404 page prototype, mobile" loading="lazy"></iframe>
-                    </div>
+                    <!-- Телефон — статичне фото мобільної 404 (images/velox/error404-mob), гортається всередині -->
+                    <div class="velox-mob velox-mob--404" data-src="images/velox/error404-mob" data-alt="Velox 404 page, mobile"></div>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                         <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>

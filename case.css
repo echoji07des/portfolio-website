@@ -473,8 +473,18 @@
 .design-page .velox-row[data-slides="login"] .velox-dots {
     max-width: calc((100vh - 104px) * var(--w) / var(--h));
 }
-.design-page .velox-row.is-single .velox-arrows,
-.design-page .velox-row.is-single .velox-dots { visibility: hidden; }
+/* Стрілки й крапки видно завжди; з одним слайдом стрілки просто неактивні */
+
+/* Фото, вище за рамку (наприклад, уся сторінка 404), гортається всередині рамки */
+.design-page .velox-frame > .velox-media.is-tall {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    background: #000;
+}
+.design-page .velox-frame > .velox-media.is-tall::-webkit-scrollbar { display: none; }
+.design-page .velox-frame > .velox-media.is-tall > img { height: auto; object-fit: initial; }
 
 @media (max-width: 900px) {
     .design-page .velox-hero { margin-bottom: 56px; }
