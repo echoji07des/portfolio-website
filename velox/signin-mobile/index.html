@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=360">
+    <meta name="robots" content="noindex">
+    <title>Velox — Sign In mobile prototype</title>
+    <link rel="preload" href="../desktop/fonts/HelveticaNeueCyr-Thin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../desktop/fonts/HelveticaNeueCyr-Light.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../signup/signup.css">
+    <link rel="stylesheet" href="../signin/signin.css">
+    <link rel="stylesheet" href="../signup-mobile/signup-mobile.css">
+    <link rel="stylesheet" href="signin-mobile.css">
+</head>
+<body>
+
+<!-- Сторінка входу (макет Figma «Sign In mob», 360 × 740).
+     Працює: перемикач (Sign Up веде на сторінку реєстрації), показ пароля, Remember me,
+     перевірка полів. Перша спроба входу показує стан помилки «Incorrect password» з макета,
+     після зміни пароля вхід вдається. Стилі й скрипт спільні з реєстрацією (../signup/). -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 90 24">
+        <path d="M39.9082 15.4777C39.91 12.6779 39.0866 10.4238 37.4378 8.71526C35.7872 7.00858 33.6454 6.15248 31.0088 6.15065C28.5257 6.14881 26.4616 6.99939 24.8128 8.70423C23.164 10.4091 22.3405 12.553 22.3369 15.1359C22.3333 17.7189 23.1586 19.7544 24.8092 21.4317C26.4598 23.109 28.5979 23.9486 31.2237 23.9504C32.9158 23.9504 34.3533 23.7685 35.5849 23.1623C36.8166 22.556 39.482 20.3919 39.7439 18.5438L35.2003 18.5401C34.2901 19.7287 32.7659 20.2192 31.1966 20.2174C29.8837 20.2174 28.8038 19.8592 27.9587 19.1482C27.1135 18.4372 26.5934 17.4801 26.4002 16.2768L39.8938 16.2897L39.91 15.4813L39.9082 15.4777ZM26.5844 12.9296C27.0575 11.8824 27.5722 11.1513 28.1284 10.7379C29.0133 10.0747 30.0409 9.74403 31.2111 9.74587C32.291 9.74587 33.2373 10.0435 34.0535 10.635C34.8698 11.2266 35.417 11.9945 35.6933 12.9388L26.5844 12.9296Z" fill="currentColor"/>
+        <path d="M47.9329 0.029377H43.7324V23.9118H47.9329V0.029377Z" fill="currentColor"/>
+        <path d="M67.9616 10.7343C67.1832 9.3748 66.0997 8.29825 64.7109 7.50462C63.3222 6.71099 61.8378 6.31233 60.2576 6.3105C58.0725 6.30866 56.1384 7.06923 54.4553 8.59036C52.5356 10.3393 51.5749 12.5254 51.5713 15.1507C51.5695 17.6014 52.4164 19.6847 54.1122 21.3987C55.8079 23.1145 57.8558 23.9725 60.2576 23.9762C61.8883 23.9762 63.3818 23.5904 64.7362 22.8151C66.0907 22.0398 67.1615 20.9614 67.9471 19.5836C68.7327 18.2058 69.1263 16.7232 69.1282 15.1378C69.13 13.5524 68.7417 12.0956 67.9634 10.7361L67.9616 10.7343ZM63.5823 18.6816C62.7082 19.5965 61.6138 20.0539 60.2974 20.0521C58.9809 20.0502 57.8955 19.5965 57.0395 18.6908C56.1817 17.7851 55.7537 16.6001 55.7555 15.1378C55.7573 13.6755 56.1926 12.5512 57.0612 11.6418C57.9298 10.7306 59.017 10.2768 60.3226 10.2787C61.6283 10.2805 62.7552 10.7306 63.6112 11.6326C64.469 12.5346 64.897 13.7049 64.8951 15.147C64.8933 16.5891 64.4563 17.7667 63.5823 18.6816Z" fill="currentColor"/>
+        <path d="M0 23.9192L5.41948 23.9247L28.1249 0.0422639L22.7398 0.0367584C11.2976 12.0441 5.63257 17.9816 0 23.9192Z" fill="currentColor"/>
+        <path d="M4.83898 3.8147e-06H0.168945V23.9339H4.83898V3.8147e-06Z" fill="currentColor"/>
+        <path d="M70.7168 6.28854C72.3421 6.28854 74.1498 6.29222 75.7751 6.29222C79.8167 12.1949 83.8583 18.0975 87.8998 24.0001C86.2745 24.0001 84.4668 23.9965 82.8415 23.9965C78.8 18.0938 74.7584 12.1912 70.7168 6.28854Z" fill="currentColor"/>
+        <path d="M74.5601 23.9375C73.0269 23.9375 70.4806 23.9339 68.9492 23.932C72.8138 19.5487 76.7001 15.1653 84.5521 6.30129L89.5996 6.3068C81.7476 15.1709 77.8848 19.5542 74.0202 23.9375H74.5601Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-flag-us" viewBox="0 0 24 24">
+        <path d="M23.63 4.66659C23.168 3.87259 22.318 3.33325 21.3333 3.33325H12V4.66659H23.63ZM0 16.6666H24V17.9999H0V16.6666ZM12 11.3333H24V12.6666H12V11.3333ZM12 8.66659H24V9.99992H12V8.66659ZM0 13.9999H24V15.3333H0V13.9999ZM2.66667 20.6666H21.3333C22.318 20.6666 23.168 20.1273 23.63 19.3333H0.37C0.832 20.1273 1.682 20.6666 2.66667 20.6666ZM12 5.99992H24V7.33325H12V5.99992Z" fill="#B22334"/>
+        <path d="M0.0453333 18.4527C0.0564444 18.515 0.0695556 18.5765 0.0846667 18.6374C0.102444 18.7041 0.122889 18.7699 0.146 18.8347C0.205333 19.0074 0.277333 19.1741 0.368 19.3301L0.37 19.3334H23.63L23.6313 19.3307C23.7217 19.174 23.7958 19.0085 23.8527 18.8367C23.8959 18.7114 23.9298 18.5831 23.954 18.4527C23.9813 18.3061 24 18.1554 24 18.0001H0C0 18.1554 0.0186667 18.3054 0.0453333 18.4527ZM0 15.3334H24V16.6667H0V15.3334ZM0 12.6667V14.0001H24V12.6667H12H0ZM12 10.0001H24V11.3334H12V10.0001ZM12 7.33341H24V8.66675H12V7.33341ZM0.0853333 5.36275C0.102 5.29475 0.125333 5.23008 0.146667 5.16475C0.123664 5.22993 0.103204 5.29598 0.0853333 5.36275ZM12 6.00008H24C24 5.84475 23.9813 5.69408 23.954 5.54675C23.9307 5.41615 23.8966 5.28771 23.852 5.16275C23.7951 4.99029 23.7207 4.82409 23.63 4.66675H12V6.00008Z" fill="#EEEEEE"/>
+        <path d="M12 3.33325H2.66667C1.95942 3.33325 1.28115 3.6142 0.781049 4.1143C0.280952 4.6144 0 5.29267 0 5.99992L0 12.6666H12V3.33325Z" fill="#3C3B6E"/>
+        <path d="M1.33398 5.15075L1.74598 5.45008L1.58865 5.93341L1.99998 5.63475L2.41198 5.93341L2.25465 5.45008L2.66665 5.15075H2.15732L1.99998 4.66675L1.84332 5.15075H1.33398ZM2.66732 6.48408L3.07932 6.78341L2.92198 7.26675L3.33332 6.96808L3.74532 7.26675L3.58798 6.78341L3.99998 6.48408H3.49065L3.33332 6.00008L3.17665 6.48408H2.66732ZM5.33398 6.48408L5.74599 6.78341L5.58865 7.26675L5.99998 6.96808L6.41198 7.26675L6.25465 6.78341L6.66665 6.48408H6.15732L5.99998 6.00008L5.84332 6.48408H5.33398ZM8.00065 6.48408L8.41265 6.78341L8.25532 7.26675L8.66665 6.96808L9.07865 7.26675L8.92132 6.78341L9.33332 6.48408H8.82399L8.66665 6.00008L8.50998 6.48408H8.00065ZM2.66732 9.15075L3.07932 9.45008L2.92198 9.93341L3.33332 9.63475L3.74532 9.93341L3.58798 9.45008L3.99998 9.15075H3.49065L3.33332 8.66675L3.17665 9.15075H2.66732ZM5.33398 9.15075L5.74599 9.45008L5.58865 9.93341L5.99998 9.63475L6.41198 9.93341L6.25465 9.45008L6.66665 9.15075H6.15732L5.99998 8.66675L5.84332 9.15075H5.33398ZM8.00065 9.15075L8.41265 9.45008L8.25532 9.93341L8.66665 9.63475L9.07865 9.93341L8.92132 9.45008L9.33332 9.15075H8.82399L8.66665 8.66675L8.50998 9.15075H8.00065ZM4.00065 5.15075L4.41265 5.45008L4.25532 5.93341L4.66665 5.63475L5.07865 5.93341L4.92132 5.45008L5.33332 5.15075H4.82398L4.66665 4.66675L4.50998 5.15075H4.00065ZM6.66732 5.15075L7.07932 5.45008L6.92198 5.93341L7.33332 5.63475L7.74532 5.93341L7.58799 5.45008L7.99998 5.15075H7.49065L7.33332 4.66675L7.17665 5.15075H6.66732ZM9.33398 5.15075L9.74599 5.45008L9.58865 5.93341L9.99998 5.63475L10.412 5.93341L10.2547 5.45008L10.6667 5.15075H10.1573L9.99998 4.66675L9.84332 5.15075H9.33398ZM1.33398 7.81741L1.74598 8.11675L1.58865 8.60008L1.99998 8.30141L2.41198 8.60008L2.25465 8.11675L2.66665 7.81741H2.15732L1.99998 7.33341L1.84332 7.81741H1.33398ZM4.25532 8.60008L4.66665 8.30141L5.07865 8.60008L4.92132 8.11675L5.33332 7.81741H4.82398L4.66665 7.33341L4.50998 7.81741H4.00065L4.41265 8.11675L4.25532 8.60008ZM6.66732 7.81741L7.07932 8.11675L6.92198 8.60008L7.33332 8.30141L7.74532 8.60008L7.58799 8.11675L7.99998 7.81741H7.49065L7.33332 7.33341L7.17665 7.81741H6.66732ZM9.33398 7.81741L9.74599 8.11675L9.58865 8.60008L9.99998 8.30141L10.412 8.60008L10.2547 8.11675L10.6667 7.81741H10.1573L9.99998 7.33341L9.84332 7.81741H9.33398ZM1.33398 10.4841L1.74598 10.7834L1.58865 11.2667L1.99998 10.9681L2.41198 11.2667L2.25465 10.7834L2.66665 10.4841H2.15732L1.99998 10.0001L1.84332 10.4841H1.33398ZM4.25532 11.2667L4.66665 10.9681L5.07865 11.2667L4.92132 10.7834L5.33332 10.4841H4.82398L4.66665 10.0001L4.50998 10.4841H4.00065L4.41265 10.7834L4.25532 11.2667ZM6.66732 10.4841L7.07932 10.7834L6.92198 11.2667L7.33332 10.9681L7.74532 11.2667L7.58799 10.7834L7.99998 10.4841H7.49065L7.33332 10.0001L7.17665 10.4841H6.66732ZM9.33398 10.4841L9.74599 10.7834L9.58865 11.2667L9.99998 10.9681L10.412 11.2667L10.2547 10.7834L10.6667 10.4841H10.1573L9.99998 10.0001L9.84332 10.4841H9.33398Z" fill="white"/>
+    </symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24">
+        <path d="M8.51414 9.89036H15.6963C16.1263 9.89036 16.3615 10.401 16.0726 10.7235L12.4781 14.8285C12.4306 14.8824 12.3722 14.9256 12.3068 14.9551C12.2413 14.9847 12.1703 15 12.0985 15C12.0267 15 11.9557 14.9847 11.8902 14.9551C11.8248 14.9256 11.7664 14.8824 11.7189 14.8285L8.12447 10.7235C7.84228 10.401 8.07072 9.89036 8.50071 9.89036H8.51414Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 13.2C4.2 8.6 7.9 6.4 12 6.4s7.8 2.2 10 6.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="12" cy="13.6" r="3.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24">
+        <path d="M2 13.2C4.2 8.6 7.9 6.4 12 6.4s7.8 2.2 10 6.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="12" cy="13.6" r="3.1" fill="currentColor"/>
+        <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-google" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 10.2H12.3v3.9h5.4c-.5 2.5-2.6 4.1-5.4 4.1-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.5 0 2.8.5 3.9 1.4l2.9-2.9C17.2 2.6 14.9 1.7 12.3 1.7 6.6 1.7 2 6.3 2 12.1s4.6 10.4 10.3 10.4c5.9 0 9.8-4.1 9.8-9.9 0-.8-.1-1.6-.5-2.4z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 1.9-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 22v-8.3h2.8l.4-3.3h-3.2V8.3c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.2v3.3H10V22h3.4z"/></symbol>
+</svg>
+
+<div class="page page--in page--mob" id="page">
+
+    <a class="mob-logo" href="../mobile/index.html" aria-label="Velox, main page"><svg><use href="#i-logo"/></svg></a>
+
+    <!-- ===== Ліва колонка: вхід ===== -->
+    <section class="auth" aria-label="Account">
+
+        <div class="switch" role="tablist" aria-label="Sign Up or Sign In">
+            <span class="switch-thumb" aria-hidden="true"></span>
+            <button type="button" class="switch-btn" role="tab" aria-selected="false" data-mode="up" data-href="../signup-mobile/index.html">Sign Up</button>
+            <button type="button" class="switch-btn" role="tab" aria-selected="true" data-mode="in">Sign In</button>
+        </div>
+
+        <div class="in-col">
+            <h1 class="in-title">Welcome back!</h1>
+
+            <form class="form-in" id="form-signin" novalidate>
+                <div class="in-fields">
+                    <label class="field"><input type="email" name="email" placeholder="E-mail" autocomplete="username" required><span class="field-err">Please enter a valid e-mail</span></label>
+                    <label class="field">
+                        <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+                        <button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg class="eye-on"><use href="#i-eye"/></svg><svg class="eye-off"><use href="#i-eye-off"/></svg></button>
+                        <span class="field-err">Please enter your password</span>
+                    </label>
+                </div>
+                <p class="in-error" id="in-error" role="alert" hidden>Incorrect password. Please try again.</p>
+
+                <div class="in-row">
+                    <a class="forgot-link" href="#" data-toast="We sent a reset link to your e-mail (demo)">Forgot password?</a>
+                    <label class="agree remember">
+                        <input type="checkbox" name="remember">
+                        <span class="box"><svg><use href="#i-tick"/></svg></span>
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn">Continue</button>
+            </form>
+
+            <p class="or">or</p>
+            <div class="socials">
+                <button type="button" class="social" aria-label="Continue with Google" data-toast="Google sign-in is not part of this prototype"><svg><use href="#i-google"/></svg></button>
+                <button type="button" class="social" aria-label="Continue with Apple" data-toast="Apple sign-in is not part of this prototype"><svg><use href="#i-apple"/></svg></button>
+                <button type="button" class="social" aria-label="Continue with Facebook" data-toast="Facebook sign-in is not part of this prototype"><svg><use href="#i-fb"/></svg></button>
+            </div>
+        </div>
+
+        <div class="done" id="done" hidden>
+            <div class="done-mark"><svg><use href="#i-tick"/></svg></div>
+            <h2 id="done-title">Welcome back!</h2>
+            <p id="done-text">You are signed in. Your dashboard is one click away.</p>
+            <button type="button" class="btn" id="again">Back to the form</button>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../signup/signup.js"></script>
+</body>
+</html>

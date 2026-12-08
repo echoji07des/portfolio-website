@@ -5,7 +5,9 @@
  * На сторінках кейсів (body.case-page) працює сам: будь-яке фото чи відео
  * в <main> відкривається кліком, і всі вони гортаються в порядку на сторінці
  * (разом зі схованими слайдами слайдерів). Живі прототипи в <iframe> сюди
- * не потрапляють — вони клікаються як і раніше. Щоб виключити картинку,
+ * не потрапляють — вони клікаються як і раніше. Замість прототипу в галереї можна
+ * показати статичну картинку: прихований елемент <span hidden data-lb-src="шлях">
+ * на місці прототипу (однакові картинки показуються лише раз). Щоб виключити картинку,
  * дайте їй або обгортці атрибут data-lb-ignore.
  *
  * Деінде можна позначити елемент вручну атрибутом data-lb.
@@ -22,7 +24,7 @@
 (function () {
   'use strict';
   var VIDEO_RE = /\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i;
-  var opts = { loop: false, selector: '[data-lb]', auto: '.case-page main img, .case-page main video' };
+  var opts = { loop: false, selector: '[data-lb]', auto: '.case-page main img, .case-page main video, .case-page main [data-lb-src]' };
   var root, stage, frame, prevBtn, nextBtn;
   var items = [], index = 0, media = null, opener = null, isOpen = false;
   var z = { s: 1, tx: 0, ty: 0 };          // стан зуму
@@ -65,6 +67,12 @@
 
   /* ---------- збір елементів ---------- */
   function describe(el) {
+    // Статична картинка замість прототипу (видно лише в переглядачі)
+    if (el.dataset.lbSrc) {
+      if (el.closest('[data-lb-ignore], .lb')) return null;
+      var box = el.closest('.velox-media, .velox-mob, figure') || el.parentNode;
+      return { el: el, src: el.dataset.lbSrc, type: 'image', alt: el.dataset.lbAlt || '', poster: '', thumb: box, loop: false };
+    }
     if (el.closest('[data-lb-ignore], .case-socials, .lb') || el.querySelector('iframe') || el.dataset.type === 'prototype') return null;
     if (!el.hasAttribute('data-lb') && el.closest('a[href]')) return null;              // картинка-посилання веде своєю дорогою
     if (el.tagName === 'IMG' && el.complete && el.naturalWidth && el.naturalWidth < 80) return null; // іконки
@@ -87,11 +95,15 @@
   function allSelector() { return opts.auto ? opts.selector + ', ' + opts.auto : opts.selector; }
 
   function collect(group) {
-    var out = [];
+    var out = [], seen = {};
     document.querySelectorAll(allSelector()).forEach(function (el) {
       if (groupOf(el) !== group) return;
       var d = describe(el);
-      if (d) out.push(d);
+      if (!d) return;
+      var abs = new URL(d.src, location.href).href.split('#')[0];
+      if (seen[abs]) return;                       // та сама картинка вдруге — пропускаємо
+      seen[abs] = true;
+      out.push(d);
     });
     return out;
   }

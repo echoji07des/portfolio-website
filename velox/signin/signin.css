@@ -1,0 +1,71 @@
+/* ==========================================================
+   Velox — сторінка входу (макет Figma «Sign In desktop», 1600 × 1080).
+   Основа — ../signup/signup.css; тут розкладка входу: колонка трохи
+   правіше, картка лівіше, елементи форми йдуть потоком, щоб
+   повідомлення про помилку відсувало все нижче, як у макеті.
+   ========================================================== */
+
+.page--in .auth { left: 155px; width: 466px; }
+.page--in .switch { top: 237px; }
+.page--in .promo { left: 748px; }
+
+.in-col {
+    position: absolute;
+    left: 0;
+    top: 350px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: opacity .35s var(--ease);
+}
+.in-title {
+    margin: 0 -40px;
+    text-align: center;
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+}
+.form-in { margin-top: 36px; }
+.in-fields { display: flex; flex-direction: column; gap: 28px; }
+
+.in-error {
+    margin: 13px 0 0;
+    font-family: var(--ui);
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 300;
+    letter-spacing: .02em;
+    color: #f2675a;
+    animation: err-in .3s var(--ease) both;
+}
+@keyframes err-in { from { opacity: 0; transform: translateY(-4px); } }
+.page--in .field.is-wrong { border-color: rgba(242, 103, 90, .8); }
+
+.in-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 34px;
+    font-family: var(--ui);
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: .02em;
+}
+.forgot-link { color: var(--w60); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.forgot-link:hover { color: var(--w); }
+.page--in .remember { margin: 0; gap: 14px; color: var(--w80); font-size: 16px; letter-spacing: .02em; }
+.page--in .remember .box { width: 18px; height: 18px; background: transparent; box-shadow: inset 0 0 0 1.2px rgba(255, 255, 255, .6); }
+.page--in .remember input:checked + .box { background: rgba(255, 255, 255, .88); box-shadow: none; }
+
+.form-in .btn { margin-top: 30px; }
+
+/* «or» і соцмережі тут ідуть потоком за формою */
+.page--in .or { position: static; width: 100%; margin-top: 46px; }
+.page--in .socials { position: static; width: 100%; margin-top: 44px; gap: 24px; }
+.page--in .social { width: 56px; height: 56px; }
+
+.page--in .done { top: 330px; width: 466px; }
+.page--in.is-done .in-col { opacity: 0; pointer-events: none; visibility: hidden; }
+
+.page--in ~ .toast { left: 388px; }

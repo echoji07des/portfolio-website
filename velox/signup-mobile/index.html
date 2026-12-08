@@ -14,7 +14,7 @@
 
 <!-- Мобільна сторінка реєстрації (макет Figma «Sign Up mob», 360 × 953).
      Стилі й скрипт спільні з десктопом (../signup/), тут лише розкладка під 360.
-     Працює: перемикач Sign Up / Sign In, маска телефону, показ пароля, перевірка вимог до пароля,
+     Працює: перемикач (Sign In веде на сторінку входу ../signin/), маска телефону, показ пароля, перевірка вимог до пароля,
      згода з умовами, перевірка полів і екран «готово». Логотип веде на головну прототипу. -->
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-logo" viewBox="0 0 90 24">
@@ -59,8 +59,8 @@
 
         <div class="switch" role="tablist" aria-label="Sign Up or Sign In">
             <span class="switch-thumb" aria-hidden="true"></span>
-            <button type="button" class="switch-btn" role="tab" aria-selected="true" aria-controls="form-up" data-mode="up">Sign Up</button>
-            <button type="button" class="switch-btn" role="tab" aria-selected="false" aria-controls="form-in" data-mode="in">Sign In</button>
+            <button type="button" class="switch-btn" role="tab" aria-selected="true" data-mode="up">Sign Up</button>
+            <button type="button" class="switch-btn" role="tab" aria-selected="false" data-mode="in" data-href="../signin-mobile/index.html">Sign In</button>
         </div>
 
         <h1 class="auth-title" id="auth-title">Get started in a few simple steps</h1>
@@ -98,19 +98,6 @@
             <button type="submit" class="btn">Sign me Up</button>
         </form>
 
-        <!-- Вхід -->
-        <form class="form" id="form-in" novalidate hidden>
-            <div class="fields">
-                <label class="field"><input type="email" name="email" placeholder="E-mail" autocomplete="username" required><span class="field-err">Please enter a valid e-mail</span></label>
-                <label class="field">
-                    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
-                    <button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg class="eye-on"><use href="#i-eye"/></svg><svg class="eye-off"><use href="#i-eye-off"/></svg></button>
-                    <span class="field-err">Please enter your password</span>
-                </label>
-            </div>
-            <a class="forgot" href="#" data-toast="We sent a reset link to your e-mail (demo)">Forgot password?</a>
-            <button type="submit" class="btn">Sign me In</button>
-        </form>
 
         <p class="or">or</p>
         <div class="socials">

@@ -6,8 +6,8 @@
      (телефон праворуч — живий прототип velox/mobile/index.html)
      слайдер 1: перший слайд — живий прототип velox/dashboard/index.html,
      dashboard-2 (анімація, відео) і dashboard-3 (статична картинка)
-     слайдер 2: перший слайд — живий прототип velox/signup/index.html,
-       далі login-1 (відео) … login-6
+     слайдер 2: живі прототипи velox/signup/ і velox/signin/, далі login-1 (відео) … login-6;
+       телефон перемикається разом зі слайдом: signup-mobile → signin-mobile
      слайдер 3: перший слайд — живий прототип velox/404/index.html,
        далі error404-2 … error404-6 (статичні фото); телефон — error404-mob
    Розширення будь-яке з: .mp4, .webm (відео) або .png, .jpg, .webp (картинка).
@@ -217,7 +217,8 @@
     protos.forEach(watchProto);
 
     // Слайд-прототип для слайдера (data-proto на рядку)
-    function makeProtoSlot(src, protoW, alt) {
+    // stills — статичні картинки цього прототипу для галереї (lightbox.js): видно лише в переглядачі
+    function makeProtoSlot(src, protoW, alt, stills) {
         const slot = document.createElement("div");
         slot.className = "velox-media velox-proto velox-proto--slide";
         slot.style.setProperty("--proto-w", protoW);
@@ -226,6 +227,13 @@
         frame.title = alt;
         frame.loading = "lazy";
         slot.append(frame);
+        (stills || []).forEach(still => {
+            const ghost = document.createElement("span");
+            ghost.hidden = true;
+            ghost.dataset.lbSrc = still;
+            ghost.dataset.lbAlt = alt;
+            slot.append(ghost);
+        });
         return slot;
     }
 
@@ -276,14 +284,18 @@
 
         // Якщо в рядка є data-proto, перший слайд — живий прототип, а файли беруться з другого номера
         // (або з номера в data-first, якщо файли вже пронумеровано з одиниці)
-        const proto = row.dataset.proto;
-        const first = Number(row.dataset.first) || (proto ? 2 : 1);
+        // Кілька прототипів — через кому в data-proto (назви — через | у data-proto-title)
+        const protos = (row.dataset.proto || "").split(",").map(s => s.trim()).filter(Boolean);
+        const protoTitles = (row.dataset.protoTitle || "").split("|").map(s => s.trim());
+        const first = Number(row.dataset.first) || (protos.length ? 2 : 1);
         const bases = Array.from({ length: max - first + 1 }, (_, i) => "images/velox/" + name + "-" + (i + first));
 
         Promise.all(bases.map(find)).then(found => {
             const any = found.some(Boolean);
             const slides = [];
-            if (proto) slides.push(makeProtoSlot(proto, row.dataset.protoW || "1600", row.dataset.protoTitle || alt));
+            // data-proto-stills: картинки для галереї — для кожного прототипу через кому, всередині через пробіл
+            const stills = (row.dataset.protoStills || "").split(",").map(s => s.trim().split(/\s+/).filter(Boolean));
+            protos.forEach((src, i) => slides.push(makeProtoSlot(src, row.dataset.protoW || "1600", protoTitles[i] || protoTitles[0] || alt, stills[i])));
             bases.forEach((base, i) => {
                 if (any && !found[i]) return;
                 const slot = makeSlot(base, w, h, alt);
@@ -304,8 +316,20 @@
             });
             dots.replaceChildren(...buttons);
 
+            // Телефон біля слайдера може йти слідом за слайдом: data-mob — список сторінок через кому
+            // (для слайдів далі за кінцем списку лишається остання)
+            const mob = row.querySelector(".velox-mob[data-mob]");
+            const mobPages = mob ? mob.dataset.mob.split(",").map(s => s.trim()).filter(Boolean) : [];
+            function syncPhone() {
+                if (!mobPages.length) return;
+                const frameEl = mob.querySelector("iframe");
+                const src = mobPages[Math.min(index, mobPages.length - 1)];
+                if (frameEl && frameEl.getAttribute("src") !== src) frameEl.setAttribute("src", src);
+            }
+
             function show(i) {
                 index = Math.max(0, Math.min(i, slides.length - 1));
+                syncPhone();
                 slides.forEach((s, k) => {
                     s.hidden = k !== index;
                     if (k === index && s.classList.contains("velox-proto")) fitProto(s);
