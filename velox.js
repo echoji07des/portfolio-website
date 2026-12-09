@@ -1,6 +1,6 @@
 /* ==========================================================
    Кейс Velox: слайдери. Слайди називаються <name>-1.png, <name>-2.png ...
-   у images/velox/. Показуються лише ті файли, що реально є.
+   у images/velox/ (або в папці з data-dir). Показуються лише ті файли, що реально є.
    ========================================================== */
 
 (function () {
@@ -8,6 +8,7 @@
 
     document.querySelectorAll(".velox-row[data-slides]").forEach(row => {
         const name = row.dataset.slides;
+        const dir = row.dataset.dir || "images/velox/";
         const max = Number(row.dataset.max) || 1;
         const frame = row.querySelector(".velox-frame");
         const dots = row.querySelector(".velox-dots");
@@ -21,7 +22,7 @@
                 const img = new Image();
                 img.onload = () => resolve(img);
                 img.onerror = () => resolve(null);
-                img.src = "images/velox/" + name + "-" + n + ".png";
+                img.src = dir + name + "-" + n + ".png";
                 img.alt = alt;
             });
         }
