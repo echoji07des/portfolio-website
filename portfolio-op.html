@@ -7,9 +7,10 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="lightbox.css">
     <script src="prefs.js"></script>
 </head>
-<body class="design-page case-page menu-open">
+<body class="design-page case-page">
 
     <!-- ===== SVG-спрайт іконок (колір береться з currentColor).
          Іконки соцмереж підтягує case.js зі спрайта index.html ===== -->
@@ -138,15 +139,25 @@
 
             <div class="case-layout">
 
-                <!-- Прев'ю сайту: довгий скриншот гортається всередині рамки.
-                     Покладіть експорт із Figma як images/olena-petrochenko-preview.png.
-                     Поки файлу немає, показується картинка з картки портфоліо. -->
+                <!-- Прев'ю сайту: кадри з Figma один під одним, гортаються всередині рамки
+                     (це просто картинки, а не клікабельний прототип).
+                     data-dark — темний кадр: над ним кнопка Shipped Website стає бежевою.
+                     Frame4 поки пропущено: покладіть images/portfolio-op-frame4.jpg, і він з'явиться. -->
                 <figure class="case-media">
                     <div class="case-preview">
                         <div class="case-scroll" tabindex="0">
-                            <img src="images/portfolio-op-frame1.png" alt="Olena Petrochenko personal website"
+                            <img src="images/portfolio-op-frame1.jpg" alt="Olena Petrochenko personal website"
                                  onerror="this.onerror=null; this.src='images/olena-petrochenko.png';">
-                            <img src="images/portfolio-op-frame2.png" alt="" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame2.jpg" alt="" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame3.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame4.jpg" alt="" loading="lazy" onerror="this.remove();">
+                            <div class="case-gap" aria-hidden="true"></div>
+                            <img src="images/portfolio-op-frame5.jpg" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame6.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame7.jpg" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame8.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame9.jpg" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame10.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
                         </div>
                         <a class="pill case-shipped" href="https://olenapetrochenko.com/" target="_blank" rel="noopener noreferrer">
                             <span data-i18n="case.shipped">Shipped Website</span>
@@ -201,5 +212,6 @@
     <script src="settings.js"></script>
     <script src="design.js"></script>
     <script src="case.js"></script>
+    <script src="lightbox.js"></script>
 </body>
 </html>

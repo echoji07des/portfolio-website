@@ -1,22 +1,294 @@
 /* ==========================================================
+<<<<<<< HEAD
    Кейс Velox: слайдери. Слайди називаються <name>-1.png, <name>-2.png ...
    у images/velox/ (або в папці з data-dir). Показуються лише ті файли, що реально є.
+=======
+   Кейс Velox: медіа, слайдери й відео.
+
+   Головне прев'ю — живий прототип velox/desktop/index.html (див. «Живі прототипи»).
+   Куди класти файли — images/velox/:
+     (телефон праворуч — живий прототип velox/mobile/index.html)
+     слайдер 1: перший слайд — живий прототип velox/dashboard/index.html,
+     dashboard-2 (анімація, відео) і dashboard-3 (статична картинка)
+     слайдер 2: живі прототипи velox/signup/ і velox/signin/, далі login-1 (відео) … login-6;
+       телефон перемикається разом зі слайдом: signup-mobile → signin-mobile
+     слайдер 3: перший слайд — живий прототип velox/404/index.html,
+       далі error404-2 … error404-6 (статичні фото); телефон — error404-mob
+   Розширення будь-яке з: .mp4, .webm (відео) або .png, .jpg, .webp (картинка).
+   Якщо є і відео, і картинка з тим самим ім'ям — береться відео.
+
+   Відео стоїть на першому кадрі з кнопкою Play. Запуск і зупинка:
+   кнопка або пробіл (керує відео, яке зараз
+   найбільше видно на екрані). Клік по самому відео відкриває його
+   в переглядачі (lightbox.js). Під час відтворення кнопка паузи
+   прихована й з'являється при наведенні.
+
+   Поки файлів немає, на їхніх місцях видно підписані заглушки.
+   Якщо в слайдері є хоч один файл — показуються лише наявні.
+>>>>>>> 6274931c22260aac950fa2d15bdf860c78695e54
    ========================================================== */
 
 (function () {
     "use strict";
 
+    const DIR_EXT = [
+        ["video", "mp4"], ["video", "webm"],
+        ["image", "png"], ["image", "jpg"], ["image", "webp"]
+    ];
+
+    const t = key => (window.SiteI18n ? window.SiteI18n.t(key) : key);
+    const players = [];
+
+    /* ---------- Пошук файлу ---------- */
+
+    function probe(kind, url) {
+        return new Promise(resolve => {
+            if (kind === "video") {
+                const video = document.createElement("video");
+                video.muted = true;
+                video.defaultMuted = true;
+                video.playsInline = true;
+                video.loop = true;
+                video.preload = "auto";
+                video.setAttribute("muted", "");
+                video.setAttribute("playsinline", "");
+                video.addEventListener("loadedmetadata", () => resolve(video), { once: true });
+                video.addEventListener("error", () => resolve(null), { once: true });
+                // #t=0.001 — щоб браузер (і Safari теж) намалював перший кадр
+                video.src = url + "#t=0.001";
+            } else {
+                const img = new Image();
+                img.decoding = "async";
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = url;
+            }
+        });
+    }
+
+    // Перевіряємо всі розширення паралельно, беремо перше за пріоритетом
+    function find(base) {
+        return Promise.all(DIR_EXT.map(([kind, ext]) => probe(kind, base + "." + ext)))
+            .then(found => {
+                const hit = found.find(Boolean) || null;
+                found.forEach(el => { if (el && el !== hit && el.tagName === "VIDEO") el.removeAttribute("src"); });
+                return hit;
+            });
+    }
+
+    /* ---------- Збирання слота ---------- */
+
+    function placeholder(slot, base, w, h) {
+        slot.classList.add("is-empty");
+        const label = document.createElement("span");
+        label.className = "velox-ph";
+        const name = document.createElement("b");
+        name.textContent = base.split("/").pop();
+        const meta = document.createElement("span");
+        meta.textContent = w + " × " + h + " · .mp4 / .png";
+        label.append(name, meta);
+        slot.replaceChildren(label);
+    }
+
+    function fill(slot, el, alt) {
+        slot.classList.remove("is-empty");
+        if (el.tagName === "IMG") {
+            el.alt = alt;
+            slot.replaceChildren(el);
+            // Фото, помітно вище за рамку слайдера, не обрізаємо, а гортаємо всередині
+            const w = parseFloat(slot.style.getPropertyValue("--w")), h = parseFloat(slot.style.getPropertyValue("--h"));
+            if (w && h && el.naturalHeight / el.naturalWidth > (h / w) * 1.05) slot.classList.add("is-tall");
+            return;
+        }
+        slot.classList.add("is-video");
+        el.setAttribute("aria-label", alt);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "velox-play";
+        button.setAttribute("aria-keyshortcuts", "Space");
+        button.innerHTML =
+            '<svg class="velox-play-icon velox-play-icon--play" aria-hidden="true"><use href="#i-play"/></svg>' +
+            '<svg class="velox-play-icon velox-play-icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>';
+        slot.replaceChildren(el, button);
+
+        const player = { slot, video: el, button };
+        players.push(player);
+
+        // Після першого запуску кнопка з'являється лише на 1,5 с (після кліку, пробілу чи руху миші) і ховається
+        let hideTimer = 0;
+        function wake() {
+            slot.classList.add("is-awake");
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => slot.classList.remove("is-awake"), 1500);
+        }
+        slot.addEventListener("mousemove", () => { if (slot.classList.contains("was-started")) wake(); });
+        slot.addEventListener("mouseleave", () => { clearTimeout(hideTimer); slot.classList.remove("is-awake"); });
+
+        button.addEventListener("click", () => { toggle(el); button.blur(); });
+        // Клік по самому відео відкриває його в переглядачі (lightbox.js); запуск на місці — кнопкою або пробілом
+        el.addEventListener("play", () => { slot.classList.add("was-started"); wake(); sync(player); });
+        el.addEventListener("pause", () => { wake(); sync(player); });
+        sync(player);
+    }
+
+    function makeSlot(base, w, h, alt) {
+        const slot = document.createElement("div");
+        slot.className = "velox-media";
+        slot.style.setProperty("--w", w);
+        slot.style.setProperty("--h", h);
+        slot.dataset.src = base;
+        slot.dataset.alt = alt;
+        return slot;
+    }
+
+    /* ---------- Відтворення ---------- */
+
+    function toggle(video) {
+        if (video.paused) {
+            // Одночасно грає лише одне відео
+            players.forEach(p => { if (p.video !== video) p.video.pause(); });
+            const playing = video.play();
+            if (playing) playing.catch(() => {});
+        } else {
+            video.pause();
+        }
+    }
+
+    function sync(player) {
+        const playing = !player.video.paused;
+        player.slot.classList.toggle("is-playing", playing);
+        player.button.setAttribute("aria-label", t(playing ? "velox.pause" : "velox.play"));
+        player.button.title = t("velox.hint");
+    }
+
+    document.addEventListener("sitelanguagechange", () => players.forEach(sync));
+
+    // Відео, яке найбільше видно у вікні (з урахуванням прокрутки всередині прев'ю)
+    function visibleArea(el) {
+        if (el.closest("[hidden]")) return 0;
+        let r = el.getBoundingClientRect();
+        let top = Math.max(r.top, 0);
+        let bottom = Math.min(r.bottom, window.innerHeight);
+        let left = Math.max(r.left, 0);
+        let right = Math.min(r.right, window.innerWidth);
+        const clip = el.closest(".case-scroll, .velox-phone");
+        if (clip) {
+            const c = clip.getBoundingClientRect();
+            top = Math.max(top, c.top); bottom = Math.min(bottom, c.bottom);
+            left = Math.max(left, c.left); right = Math.min(right, c.right);
+        }
+        return Math.max(0, bottom - top) * Math.max(0, right - left);
+    }
+
+    function currentPlayer() {
+        let best = null;
+        let bestArea = 0;
+        players.forEach(p => {
+            const area = visibleArea(p.video);
+            if (area > bestArea) { best = p; bestArea = area; }
+        });
+        // Відео має займати помітну частину екрана, інакше пробіл просто гортає сторінку
+        const enough = Math.min(window.innerWidth * window.innerHeight * 0.15, best ? best.video.clientWidth * best.video.clientHeight * 0.5 : 0);
+        return best && bestArea >= enough ? best : null;
+    }
+
+    document.addEventListener("keydown", event => {
+        if (event.code !== "Space" && event.key !== " ") return;
+        if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+        // Пробіл у полях, кнопках і посиланнях працює як зазвичай
+        if (event.target.closest && event.target.closest("input, textarea, select, button, a, [contenteditable], [role='switch']")) return;
+        const player = currentPlayer();
+        if (!player) return;
+        event.preventDefault();
+        toggle(player.video);
+    });
+
+    /* ---------- Живі прототипи в рамках ---------- */
+
+    // Сторінка прототипу має фіксовану ширину макета (--proto-w), рамка — гумову.
+    // Тож iframe зменшуємо: масштаб = ширина рамки / ширина макета.
+    const protos = Array.from(document.querySelectorAll(".velox-proto"));
+    function fitProto(box) {
+        const base = parseFloat(getComputedStyle(box).getPropertyValue("--proto-w")) || 1920;
+        const width = box.clientWidth;
+        if (width) box.style.setProperty("--s", String(width / base));
+    }
+    const ro = "ResizeObserver" in window ? new ResizeObserver(entries => entries.forEach(e => fitProto(e.target))) : null;
+    function watchProto(box) {
+        if (ro) ro.observe(box);
+        fitProto(box);
+    }
+    if (!ro) window.addEventListener("resize", () => document.querySelectorAll(".velox-proto").forEach(fitProto));
+    protos.forEach(watchProto);
+
+    // Слайд-прототип для слайдера (data-proto на рядку)
+    // stills — статичні картинки цього прототипу для галереї (lightbox.js): видно лише в переглядачі
+    function makeProtoSlot(src, protoW, alt, stills) {
+        const slot = document.createElement("div");
+        slot.className = "velox-media velox-proto velox-proto--slide";
+        slot.style.setProperty("--proto-w", protoW);
+        const frame = document.createElement("iframe");
+        frame.src = src;
+        frame.title = alt;
+        frame.loading = "lazy";
+        slot.append(frame);
+        (stills || []).forEach(still => {
+            const ghost = document.createElement("span");
+            ghost.hidden = true;
+            ghost.dataset.lbSrc = still;
+            ghost.dataset.lbAlt = alt;
+            slot.append(ghost);
+        });
+        return slot;
+    }
+
+    /* ---------- Окремі слоти (прев'ю, телефон) ---------- */
+
+    document.querySelectorAll(".velox-media[data-src]").forEach(slot => {
+        const style = getComputedStyle(slot);
+        const w = style.getPropertyValue("--w").trim();
+        const h = style.getPropertyValue("--h").trim();
+        find(slot.dataset.src).then(el => {
+            if (el) fill(slot, el, slot.dataset.alt || "");
+            else placeholder(slot, slot.dataset.src, w, h);
+        });
+    });
+
+    /* ---------- Телефон біля слайдера (292 × 600, гортається) ----------
+       data-src — одна або кілька назв через кому; картинки стають одна під одною. */
+
+    document.querySelectorAll(".velox-mob[data-src]").forEach(box => {
+        const bases = box.dataset.src.split(",").map(s => s.trim()).filter(Boolean);
+        const alt = box.dataset.alt || "";
+        Promise.all(bases.map(find)).then(found => {
+            const els = found.filter(Boolean);
+            if (!els.length) { placeholder(box, bases[0], 292, 600); return; }
+            box.classList.remove("is-empty");
+            els.forEach((el, i) => {
+                if (el.tagName === "IMG") el.alt = i === 0 ? alt : "";
+                else { el.setAttribute("aria-label", alt); el.autoplay = true; el.play().catch(() => {}); }
+            });
+            box.replaceChildren(...els);
+        });
+    });
+
+    /* ---------- Слайдери ---------- */
+
     document.querySelectorAll(".velox-row[data-slides]").forEach(row => {
         const name = row.dataset.slides;
         const dir = row.dataset.dir || "images/velox/";
         const max = Number(row.dataset.max) || 1;
+        const alt = row.dataset.alt || "";
+        const style = getComputedStyle(row);
+        const w = style.getPropertyValue("--w").trim();
+        const h = style.getPropertyValue("--h").trim();
         const frame = row.querySelector(".velox-frame");
         const dots = row.querySelector(".velox-dots");
         const prev = row.querySelector("[data-step='-1']");
         const next = row.querySelector("[data-step='1']");
-        const alt = frame.querySelector("img").alt;
         let index = 0;
 
+<<<<<<< HEAD
         function load(n) {
             return new Promise(resolve => {
                 const img = new Image();
@@ -26,11 +298,31 @@
                 img.alt = alt;
             });
         }
+=======
+        // Якщо в рядка є data-proto, перший слайд — живий прототип, а файли беруться з другого номера
+        // (або з номера в data-first, якщо файли вже пронумеровано з одиниці)
+        // Кілька прототипів — через кому в data-proto (назви — через | у data-proto-title)
+        const protos = (row.dataset.proto || "").split(",").map(s => s.trim()).filter(Boolean);
+        const protoTitles = (row.dataset.protoTitle || "").split("|").map(s => s.trim());
+        const first = Number(row.dataset.first) || (protos.length ? 2 : 1);
+        const bases = Array.from({ length: max - first + 1 }, (_, i) => "images/velox/" + name + "-" + (i + first));
+>>>>>>> 6274931c22260aac950fa2d15bdf860c78695e54
 
-        Promise.all(Array.from({ length: max }, (_, i) => load(i + 1))).then(results => {
-            const slides = results.filter(Boolean);
-            if (!slides.length) return;
+        Promise.all(bases.map(find)).then(found => {
+            const any = found.some(Boolean);
+            const slides = [];
+            // data-proto-stills: картинки для галереї — для кожного прототипу через кому, всередині через пробіл
+            const stills = (row.dataset.protoStills || "").split(",").map(s => s.trim().split(/\s+/).filter(Boolean));
+            protos.forEach((src, i) => slides.push(makeProtoSlot(src, row.dataset.protoW || "1600", protoTitles[i] || protoTitles[0] || alt, stills[i])));
+            bases.forEach((base, i) => {
+                if (any && !found[i]) return;
+                const slot = makeSlot(base, w, h, alt);
+                if (found[i]) fill(slot, found[i], alt);
+                else placeholder(slot, base, w, h);
+                slides.push(slot);
+            });
             frame.replaceChildren(...slides);
+            slides.filter(sl => sl.classList.contains("velox-proto")).forEach(watchProto);
 
             const buttons = slides.map((_, i) => {
                 const dot = document.createElement("button");
@@ -42,15 +334,32 @@
             });
             dots.replaceChildren(...buttons);
 
+            // Телефон біля слайдера може йти слідом за слайдом: data-mob — список сторінок через кому
+            // (для слайдів далі за кінцем списку лишається остання)
+            const mob = row.querySelector(".velox-mob[data-mob]");
+            const mobPages = mob ? mob.dataset.mob.split(",").map(s => s.trim()).filter(Boolean) : [];
+            function syncPhone() {
+                if (!mobPages.length) return;
+                const frameEl = mob.querySelector("iframe");
+                const src = mobPages[Math.min(index, mobPages.length - 1)];
+                if (frameEl && frameEl.getAttribute("src") !== src) frameEl.setAttribute("src", src);
+            }
+
             function show(i) {
                 index = Math.max(0, Math.min(i, slides.length - 1));
-                slides.forEach((s, k) => { s.hidden = k !== index; });
+                syncPhone();
+                slides.forEach((s, k) => {
+                    s.hidden = k !== index;
+                    if (k === index && s.classList.contains("velox-proto")) fitProto(s);
+                    const video = s.querySelector("video");
+                    if (video && k !== index) video.pause();
+                });
                 buttons.forEach((b, k) => b.setAttribute("aria-current", k === index ? "true" : "false"));
                 prev.disabled = index === 0;
                 next.disabled = index === slides.length - 1;
             }
 
-            // З одним слайдом керування не потрібне
+            // З одним слайдом стрілки лишаються, але неактивні (клас — для стилів, якщо знадобиться)
             row.classList.toggle("is-single", slides.length < 2);
             prev.addEventListener("click", () => show(index - 1));
             next.addEventListener("click", () => show(index + 1));

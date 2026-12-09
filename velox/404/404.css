@@ -1,0 +1,46 @@
+/* Velox — сторінка 404 (макет Figma «404 desktop», 1920 × 1308).
+   Базові стилі (хедер, кнопки, футер, фон) — з ../desktop/css/style.css. */
+
+.page--404 { height: 1308px; }
+
+/* Перший екран: 743 px, далі футер 565 px */
+.s-404 { height: 743px; }
+.s-404 .hero-above { top: 176px; }
+
+.e404-code {
+    position: absolute;
+    left: 0;
+    top: 238px;
+    width: 1920px;
+    text-align: center;
+    font-size: 284px;
+    line-height: 280px;
+    font-weight: var(--thin);
+    letter-spacing: -0.04em;
+    color: var(--w);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+}
+
+.e404-lead {
+    position: absolute;
+    left: 660px;
+    top: 516px;
+    width: 600px;
+    text-align: center;
+}
+
+.e404-back {
+    position: absolute;
+    left: 50%;
+    top: 588px;
+    transform: translateX(-50%);
+}
+.e404-back:active { transform: translateX(-50%) translateY(1px) scale(.985); }
+
+/* Поява після завантаження */
+.s-404 > * { animation: e404-in .9s var(--ease) both; }
+.s-404 > :nth-child(2) { animation-delay: .08s; }
+.s-404 > :nth-child(3) { animation-delay: .16s; }
+.s-404 > :nth-child(4) { animation-delay: .24s; }
+@keyframes e404-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }

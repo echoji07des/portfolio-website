@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urban Life — Houses from fiduciary devs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..800;1,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Urban Life — 1:1 з макету Figma «Real estate» (1920 × 9315)
+   1rem = 1px макету при ширині вікна 1920px (масштабується з вікном)
+   Координати елементів: --x / --y — відступ від лівого краю сторінки
+   та від верху своєї секції, --w — ширина текстового блоку.
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:calc(100vw/1920);scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{font:400 16rem/normal Inter,sans-serif;font-optical-sizing:none;letter-spacing:-.04em;color:#2a2b2a;background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;border-radius:0;outline:0}
+button{cursor:pointer}
+.u{text-transform:uppercase}
+.g{color:#a0a0a0}
+.is{font-family:"Instrument Sans",Inter,sans-serif}
+
+/* секції та абсолютні координати з макету */
+.s{position:relative;width:100%}
+.a{position:absolute;left:calc(var(--x)*1rem);top:calc(var(--y)*1rem)}
+.wd{width:calc(var(--w)*1rem)}
+.r-al{text-align:right;transform:translateX(-100%)}
+
+/* заголовки секцій: Inter SemiBold 86/92, відступ першого рядка = 7 пробілів як у макеті */
+.h2{font-weight:600;font-size:86rem;line-height:92rem;letter-spacing:-.04em;text-transform:uppercase;white-space:pre-wrap}
+.note{padding-right:.09em;font-size:30rem;line-height:36rem;letter-spacing:-.09em;color:#a0a0a0;text-transform:uppercase;text-align:right}
+.muted16{font-size:16rem;line-height:20rem;color:#a0a0a0}
+
+/* кнопки з макету */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:24rem;height:84rem;padding:0 52rem;border-radius:4rem;font:italic 800 20rem/24rem Inter,sans-serif;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;transition:transform .3s,box-shadow .3s,background .3s,color .3s}
+.btn img{width:16rem;height:16rem}
+.btn-dark{background:#2a2b2a;color:#fff}
+.btn-dark:hover{transform:translateY(-4rem);box-shadow:0 12rem 24rem #0003}
+.btn-line{border:1px solid #2a2b2a;color:#2a2b2a}
+.btn-line:hover{background:#2a2b2a;color:#fff}
+.btn:active{transform:scale(.98)}
+
+/* ---------- 1. Головний екран ---------- */
+.hero{height:1070rem;overflow:hidden;color:#fff;background:#000}
+.hero .bg{position:absolute;left:-293rem;top:-523rem;width:2530rem;height:1683rem;max-width:none;object-fit:cover;animation:zoom 2.4s cubic-bezier(.2,.6,.2,1) both}
+.hero .shade{position:absolute;inset:0;background:rgba(0,0,0,.61)}
+@keyframes zoom{from{transform:scale(1.06)}}
+@keyframes rise{from{opacity:0;transform:translateY(40rem)}}
+.hero .in{animation:rise 1s cubic-bezier(.2,.6,.2,1) both}
+.logo{display:flex;align-items:center}
+.logo img{width:78rem;height:50rem}
+.logo b{position:absolute;left:98rem;top:11rem;font-size:24rem;font-weight:700;letter-spacing:0;white-space:nowrap}
+.nav a{font-size:16rem;line-height:normal;text-transform:uppercase;white-space:nowrap;transition:opacity .25s}
+.nav a:hover{opacity:.65}
+.nav .chev{width:24rem;height:24rem;transition:transform .3s}
+.nav .proj:hover .chev{transform:rotate(180deg)}
+.buy{display:flex;align-items:center;justify-content:center;width:66rem;height:38rem;border-radius:2rem;background:#fff;color:#2a2b2a!important;font-size:16rem;letter-spacing:0;text-transform:uppercase}
+.buy:hover{opacity:1!important;background:#e6e6e6}
+.menu img{width:32rem;height:32rem}
+.h1{font-weight:400;font-size:128rem;line-height:126rem;letter-spacing:-.07em;text-transform:uppercase}
+.wide{padding-right:.07em;font-size:128rem;line-height:122rem;letter-spacing:-.07em;text-transform:uppercase;text-align:right;white-space:nowrap}
+.stars{padding-left:.09em;font-weight:500;font-style:italic;font-size:100rem;line-height:126rem;letter-spacing:-.09em;text-align:center}
+.worktime{font-weight:500;font-size:30rem;line-height:normal;letter-spacing:-.04em;text-transform:uppercase;text-align:center}
+.times{padding-right:.06em;font-style:italic;font-size:80rem;line-height:86rem;letter-spacing:-.06em;text-transform:uppercase;text-align:right;white-space:nowrap}
+.book{width:345rem;height:82rem;padding:0;background:#fff;color:#2a2b2a;gap:23rem}
+.book:hover{transform:translateY(-4rem);box-shadow:0 14rem 30rem #0006}
+
+/* ---------- 2. Під головним екраном ---------- */
+.under{height:348rem}
+.search{width:424rem;height:64rem;border:2rem solid #a0a0a0;border-radius:100rem;transition:border-color .3s}
+.search:focus-within{border-color:#2a2b2a}
+.search input{position:absolute;left:30rem;top:0;width:330rem;height:60rem;font-weight:500;font-size:16rem;color:#2a2b2a}
+.search input::placeholder{color:#a0a0a0;opacity:1}
+.search button{position:absolute;right:2rem;top:2rem;width:56rem;height:56rem;border-radius:50%;transition:transform .3s}
+.search button:hover{transform:scale(1.06)}
+.search button img{width:56rem;height:56rem}
+
+/* ---------- 3. Топ-5 ---------- */
+.top5{height:1118rem}
+.choice{font-weight:700;font-style:italic;font-size:24rem;line-height:44rem;letter-spacing:-.09em;text-transform:uppercase;white-space:nowrap}
+.list{width:1440rem}
+.row{position:relative;display:block;width:100%;height:104rem;border-bottom:2rem solid #2a2b2a;text-align:left;transition:background .35s,color .35s}
+.row+.row{margin-top:-1rem}
+.row:first-child{border-top:2rem solid #2a2b2a}
+.row>*{position:absolute}
+.row .n{left:45rem;top:39rem;width:39rem;font-weight:500;font-size:20rem;line-height:24rem;letter-spacing:-.03em;color:#a0a0a0;text-align:center;transition:color .35s}
+.row .nm{left:123rem;top:42rem;text-transform:uppercase;white-space:nowrap}
+.row .yr{left:627rem;top:42rem;width:38rem;line-height:18rem;text-align:center}
+.row .tp{left:928rem;top:18rem;font-weight:700;text-transform:uppercase;white-space:nowrap}
+.row .ds{left:929rem;top:44rem;color:#a0a0a0;transition:color .35s}
+.row .ar{left:1360rem;top:38rem;width:28rem;height:28rem;transition:transform .35s,opacity .35s}
+.row .ar.w{opacity:0}
+.row.on,.list:hover .row:hover{background:#2a2b2a;color:#fff;border-bottom-color:#2a2b2a}
+.row.on .n,.list:hover .row:hover .n{color:#fff}
+.row.on .ds,.list:hover .row:hover .ds{color:#c5c5c5}
+.row.on .ar.w,.list:hover .row:hover .ar.w{opacity:1}
+.row.on .ar.d,.list:hover .row:hover .ar.d{opacity:0}
+.list:hover .row:hover .ar{transform:translateX(10rem)}
+.list:hover .row.on:not(:hover){background:none;color:#2a2b2a;border-bottom-color:#2a2b2a}
+.list:hover .row.on:not(:hover) .n{color:#a0a0a0}
+.list:hover .row.on:not(:hover) .ds{color:#a0a0a0}
+.list:hover .row.on:not(:hover) .ar.w{opacity:0}
+.list:hover .row.on:not(:hover) .ar.d{opacity:1}
+
+/* ---------- 4. Каталог ---------- */
+.catalog{height:2161rem}
+.pills{display:flex;gap:8rem}
+.pill{height:38rem;padding:0;border:1px solid #2a2b2a;border-radius:100rem;font-size:14rem;line-height:normal;white-space:nowrap;transition:background .25s,color .25s}
+.pill:hover{background:#2a2b2a1a}
+.pill.on{background:#2a2b2a;color:#fff}
+.addf{display:flex;align-items:center;gap:4rem;font-size:14rem;line-height:normal}
+.addf img{width:24rem;height:24rem;transition:transform .3s}
+.addf span{text-decoration:underline;text-decoration-thickness:8%;text-underline-offset:2rem}
+.addf[aria-expanded=true] img{transform:rotate(180deg)}
+.count{font-size:16rem;line-height:normal}
+.alltypes{font-weight:700;font-size:26rem;line-height:normal;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+.sort{width:242rem;height:44rem;border:1px solid #2a2b2a;border-radius:100rem}
+.sort>span{position:absolute;left:19.7rem;top:12rem;width:167.2rem;font-size:16rem;line-height:normal;white-space:pre;text-align:center}
+.sort>span b{text-transform:uppercase}
+.sort img{position:absolute;left:202.6rem;top:3.5rem;width:35.4rem;height:35.4rem;transition:transform .3s}
+.sort:hover img{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(3,464rem);gap:24rem}
+.card{position:relative;height:427rem;border-radius:4rem;overflow:hidden;color:#fff;text-align:left;isolation:isolate}
+.card .ph{position:absolute;inset:0;overflow:hidden;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.card .ph img{position:absolute;max-width:none}
+.card .ph img.cv{inset:0;width:100%;height:100%;object-fit:cover}
+.card:hover .ph{transform:scale(1.05)}
+.card .ov{position:absolute;inset:0;border-radius:6rem;background:linear-gradient(to bottom,rgba(0,0,0,0) 68.269%,rgba(0,0,0,.7))}
+.card .sh{position:absolute;left:0;top:285rem;width:100%;height:142rem;background:linear-gradient(-0.42deg,#000 4.11%,rgba(0,0,0,0) 98.85%)}
+.tag{position:absolute;top:24rem;height:46rem;display:flex;align-items:center;justify-content:center;border-radius:6rem;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6rem) saturate(1.15) brightness(1.08);backdrop-filter:blur(6rem) saturate(1.15) brightness(1.08);font-size:14rem;line-height:18rem;letter-spacing:-.01em;white-space:nowrap}
+.tag:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.18) 35%,rgba(255,255,255,.12) 65%,rgba(255,255,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.badge{position:absolute;left:29rem;top:82rem;height:30rem;display:flex;align-items:center;justify-content:center;border-radius:6rem;background:#fff;color:#2a2b2a;font-weight:600;font-size:14rem;line-height:14rem;letter-spacing:-.01em;white-space:nowrap}
+.card .tt{position:absolute;left:26rem;top:316rem;font-size:40rem;line-height:40rem;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap}
+.card .loc{position:absolute;left:25rem;top:368rem;width:20rem;height:20rem}
+.card .ad{position:absolute;left:49rem;top:369rem;font-size:14rem;line-height:18rem;color:#c5c5c5}
+.card .go{position:absolute;left:382rem;top:336rem;width:56rem;height:56rem;border-radius:50%;transition:transform .4s,background .4s}
+.card .go img{width:56rem;height:56rem}
+.card:hover .go{transform:rotate(45deg);background:rgba(255,255,255,.12)}
+
+/* ---------- 5. Цитата ---------- */
+.quote{height:717rem}
+.qt{font-weight:600;font-style:italic;font-size:86rem;line-height:92rem;letter-spacing:-.04em;text-transform:uppercase}
+.qt span{position:absolute;white-space:nowrap}
+.qi{position:absolute;overflow:hidden;border-radius:2rem;background:#7c7c7c}
+.qi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.qi:hover img{transform:scale(1.08)}
+.more{display:flex;align-items:center;gap:12rem;font-weight:600;font-size:16rem;line-height:22rem;white-space:nowrap}
+.more img{width:16rem;height:16rem;transition:transform .3s}
+.more:hover img{transform:translate(-3rem,3rem)}
+
+/* ---------- 6. Досягнення ---------- */
+.ach{height:1005rem}
+.num{font-weight:600;font-size:70rem;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
+.video{width:851rem;height:549rem;border-radius:4rem;overflow:hidden}
+.video>img{position:absolute;left:-213rem;top:-145rem;width:1256rem;height:810rem;max-width:none;object-fit:cover;transition:transform .8s}
+.video:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2)}
+.video:hover>img{transform:scale(1.04)}
+.video .play{position:absolute;left:390rem;top:239rem;width:72rem;height:72rem;border-radius:50%;z-index:1;transition:transform .3s,background .3s}
+.video .play img{width:72rem;height:72rem}
+.video:hover .play{transform:scale(1.1);background:rgba(255,255,255,.1)}
+
+/* ---------- 7. FAQ ---------- */
+.faq{display:flow-root;min-height:1378rem;padding-bottom:200rem}
+.faq .h2{position:absolute}
+.qa{position:relative;margin:252rem 0 0 829rem;width:851rem;display:flex;flex-direction:column;gap:20rem}
+.it{border-bottom:2rem solid #2a2b2a}
+.it>button{position:relative;display:block;width:100%;padding:26rem 24rem 24rem;text-align:left}
+.it>button span{display:block;min-height:58rem;font-weight:500;font-size:24rem;line-height:normal;letter-spacing:-.04em;text-transform:uppercase}
+.it>button img{position:absolute;left:802rem;top:37rem;width:24rem;height:24rem;transition:transform .45s cubic-bezier(.2,.6,.2,1)}
+.it.open>button img{transform:translateY(6rem) rotate(45deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.6,.2,1)}
+.ans>div{overflow:hidden}
+.ans p{width:707rem;margin:-6rem 24rem 0;padding-bottom:34rem;font-size:16rem;line-height:23rem;color:#a0a0a0;opacity:0;transition:opacity .3s}
+.it.open .ans{grid-template-rows:1fr}
+.it.open .ans p{opacity:1;transition-delay:.12s}
+.faqside{position:absolute;left:239rem;bottom:200rem;width:481rem}
+.faqside p{width:383rem;margin-bottom:44rem}
+.faqimg{position:relative;width:480rem;height:463rem;border-radius:4rem;overflow:hidden}
+.faqimg img{position:absolute;left:-303rem;top:-189rem;width:1034rem;height:659rem;max-width:none;object-fit:cover}
+
+/* ---------- 8. Персональне питання ---------- */
+.pq{height:766rem}
+.pq .stars2{padding-right:.09em;font-weight:300;font-style:italic;font-size:86rem;line-height:80rem;letter-spacing:-.09em;color:#a0a0a0;text-align:right;white-space:nowrap}
+.form{width:851rem;display:flex;flex-direction:column;gap:34rem}
+.form input{width:100%;height:96rem;padding:49rem 14rem 0;border-bottom:2rem solid #2a2b2a;font-size:24rem;line-height:24rem;letter-spacing:-.04em;text-transform:uppercase;color:#2a2b2a}
+.form input+input{height:95rem;padding-top:48rem}
+.form input::placeholder{color:#a0a0a0;opacity:1}
+.form input:focus::placeholder{opacity:.5}
+.sm-label{font-weight:500;font-size:16rem;line-height:24rem;white-space:nowrap}
+.soc{position:absolute;transition:transform .25s,opacity .25s}
+.soc:hover{transform:translateY(-3rem);opacity:.8}
+.soc img{width:100%;height:100%}
+
+/* ---------- 9. Футер ---------- */
+.foot{height:752rem;background:#2a2b2a;color:#fff}
+.foot .hd{font-weight:600;font-size:16rem;line-height:24rem;white-space:nowrap}
+.foot .lk{font-weight:500;font-size:16rem;line-height:24rem;color:#a0a0a0;white-space:nowrap;transition:color .25s}
+.foot a.lk:hover{color:#fff}
+.foot .ot{line-height:20rem;letter-spacing:0}
+.sub{width:378rem;height:64rem;border:2rem solid #fff;border-radius:40rem}
+.sub input{position:absolute;left:28rem;top:0;width:260rem;height:60rem;font-weight:500;font-size:16rem;color:#fff}
+.sub input::placeholder{color:#fff;opacity:1}
+.sub button{position:absolute;left:317.16rem;top:3rem;width:54rem;height:54rem;border-radius:50%;transition:transform .3s}
+.sub button:hover{transform:translateX(4rem)}
+.sub button img{width:54rem;height:54rem}
+.mail{font-weight:500;font-size:44rem;line-height:36rem;letter-spacing:-.04em;white-space:nowrap}
+.mail:hover{text-decoration:underline;text-decoration-thickness:2rem;text-underline-offset:6rem}
+.bottom{font-size:16rem;line-height:24rem;white-space:nowrap}
+
+/* поява при прокрутці */
+.js .rv{opacity:0;transform:translateY(40rem);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* елементи лише для мобільної версії (.mo) ховаються на десктопі */
+@media (min-width:601px){.mo{display:none!important}}
+
+/* ============================================================
+   Мобільна версія (≤600px) — 1:1 з макету Figma «Real estate mobile» (360 × 6683)
+   1rem = 1px макету при ширині 360px (масштабується з вікном).
+   --mx / --my — координати елемента від лівого краю та від верху своєї секції,
+   --mw — ширина блоку. .dk — лише десктоп, .mo — лише мобільна версія.
+   Іконки мобільної версії — SVG, експортовані з макету: img/icons/m/
+   ============================================================ */
+@media (max-width:600px){
+html{font-size:calc(100vw/360)}
+.dk{display:none!important}
+.s{padding:0}
+.a{left:calc(var(--mx,0)*1rem);top:calc(var(--my,0)*1rem)}
+[style*="--mw"]{width:calc(var(--mw)*1rem)!important}
+.r-al{transform:none}
+.h2{font-size:26rem;line-height:26rem!important;letter-spacing:-.04em;white-space:normal;text-indent:31rem}
+.note{display:none}
+.muted16{font-size:13rem;line-height:16rem!important;letter-spacing:-.04em}
+.btn{height:58rem;padding:0;gap:12rem;border-radius:2rem;font-size:14rem;line-height:16rem;letter-spacing:-.04em}
+.btn img{width:10rem;height:10rem}
+.btn-dark:hover{transform:translateY(-2rem);box-shadow:0 8rem 16rem #0003}
+.btn-line{border-width:1px}
+
+/* 1. Головний екран */
+.hero{height:680rem}
+.hero .bg{left:-366rem;top:-91rem;width:1160rem;height:771rem}
+.logo img.mo{width:136.67rem;height:20.77rem}
+.nav a:not(.buy){display:none!important}
+.buy{width:50rem;height:26rem;font-size:14rem;line-height:normal;border-radius:2rem}
+.menu img.mo{width:24rem;height:24rem}
+.h1{font-size:36rem;line-height:38rem;letter-spacing:-.07em}
+.stars{padding:0;font-weight:400;font-size:36rem;line-height:38rem;letter-spacing:-.09em;text-align:center;white-space:nowrap}
+.wide{padding:0;font-size:36rem;line-height:38rem;letter-spacing:-.07em;text-align:right;white-space:normal}
+.wide br,.under br{display:none}
+.worktime{font-weight:600;font-size:18rem;line-height:28rem;letter-spacing:-.04em;text-align:right}
+.times{padding:0;font-size:36rem;line-height:38rem;letter-spacing:-.06em;text-align:right;transform:none!important}
+.book{height:56rem}
+
+/* 2. Під головним екраном */
+.under{height:201rem}
+.search{width:328rem;height:52rem;border-width:1px}
+.search input{left:19rem;width:250rem;height:50rem;font-size:14rem;letter-spacing:-.04em}
+.search button{left:280rem;right:auto;top:3rem;width:44rem;height:44rem}
+.search button img{width:44rem;height:44rem}
+
+/* 3. Топ-5 */
+.top5{height:560rem}
+.top5 .h2{line-height:30rem!important}
+.choice{font-size:12rem;line-height:16rem;letter-spacing:-.04em}
+.row{height:68rem;border-bottom-width:1px}
+.row:first-child{border-top-width:1px}
+.row+.row{margin-top:0}
+.row .n{left:10rem;top:26rem;width:28rem;font-size:14rem;line-height:14rem;letter-spacing:-.03em}
+.row .nm{left:53rem;top:24rem;font-size:14rem;font-weight:500;line-height:normal}
+.row .yr,.row .tp,.row .ds,.row .ar.d,.row .ar.w{display:none}
+.row .ar.m{left:294rem;top:23rem;width:20rem;height:20rem}
+.row.on,.list:hover .row:hover,.list:hover .row.on:not(:hover){background:none;color:#2a2b2a;border-bottom-color:#2a2b2a}
+.row.on .n,.list:hover .row:hover .n{color:#a0a0a0}
+.list:hover .row:hover .ar.m{transform:translateX(4rem)}
+
+/* 4. Каталог */
+.catalog{height:1500rem}
+.catalog .h2{line-height:29rem!important}
+.pills{position:absolute;left:0;top:0;width:100%;height:0;display:block;z-index:3}
+.pill{position:absolute;left:calc(var(--mx)*1rem);top:calc(var(--my)*1rem);display:flex;align-items:center;justify-content:center;height:38rem;font-size:14rem;letter-spacing:-.04em}
+.pills.all{height:auto;display:flex;flex-wrap:wrap;gap:6rem;padding:203rem 16rem 14rem;background:linear-gradient(transparent 203rem,#fff 203rem)}
+.pills.all .pill.dk{display:flex!important;position:static;width:auto!important;padding:0 12rem}
+.pmore{display:flex;align-items:center;gap:2rem;height:24rem;font-size:14rem;line-height:normal;letter-spacing:-.04em;white-space:nowrap}
+.pmore img{width:24rem;height:24rem;transition:transform .3s}
+.pmore[aria-expanded=true] img{transform:rotate(180deg)}
+.addf{flex-direction:row-reverse;gap:4rem;font-size:14rem;letter-spacing:-.04em}
+.addf span{width:99rem}
+.count{font-size:13rem;letter-spacing:-.04em}
+.alltypes{font-size:16rem;line-height:22rem}
+.sort{display:none}
+.grid{grid-template-columns:328rem;gap:12rem}
+.card{height:240rem;border-radius:2rem}
+.card:nth-child(n+5){display:none}
+.card .ph img{object-fit:cover}
+.card:nth-child(2) .ph img{left:-183rem!important;top:-103rem!important;width:695rem!important;height:348rem!important}
+.card:nth-child(4) .ph img{left:-195rem!important;top:-43rem!important;width:574rem!important;height:382rem!important}
+.card .ov{bottom:auto;height:242rem}
+.card .sh{top:95rem!important;width:330rem;height:144rem!important;background:linear-gradient(-0.6deg,#000 4.11%,rgba(0,0,0,0) 98.85%)}
+.tag{top:14rem;left:auto!important;right:14rem;width:auto!important;height:32rem;padding:0 10rem;font-size:13rem;line-height:18rem;letter-spacing:-.04em}
+.tag+.tag{left:14rem!important;right:auto}
+.tag:before{display:none}
+.badge{left:14rem;top:58rem;width:auto!important;height:26rem;padding:0 12rem;font-size:12rem;line-height:14rem;letter-spacing:-.04em}
+.card .tt{left:12rem!important;top:165rem;font-size:24rem;line-height:20rem;letter-spacing:-.04em}
+.card .loc{left:11rem;top:195rem;width:14rem;height:14rem}
+.card .ad{left:29rem;top:195rem;font-size:13rem;line-height:14rem;letter-spacing:-.04em}
+.card .go{left:270rem;top:181rem;width:44rem;height:44rem}
+.card .go img{width:44rem;height:44rem}
+.btns{position:absolute;left:30rem;top:1371rem;width:300rem;display:flex;flex-direction:column;gap:8rem}
+.btns .btn{position:static;width:100%!important;border-radius:2rem!important}
+
+/* 5. Цитата */
+.quote{height:320rem}
+.qt,.qi{display:none}
+.qtm{font-weight:600;font-style:italic;font-size:26rem;line-height:26rem;letter-spacing:-.04em;text-transform:uppercase}
+.qtm span{display:block;white-space:nowrap}
+.qm{position:absolute;overflow:hidden;border-radius:2rem;background:#7c7c7c}
+.qm img{position:absolute;max-width:none;object-fit:cover}
+.more{font-size:13rem;line-height:22rem;gap:4rem}
+.more img{width:10rem;height:10rem}
+
+/* 6. Досягнення */
+.ach{height:730rem}
+.video{width:328rem;height:240rem}
+.video>img{left:-44rem;top:-14rem;width:415rem;height:268rem}
+.video .play{left:142rem;top:98rem;width:44rem;height:44rem}
+.video .play img{width:44rem;height:44rem}
+.num{font-size:44rem;line-height:38rem!important;text-align:left!important}
+.num.c{text-align:center!important}
+.num.l36{line-height:36rem!important}
+
+/* 7. FAQ */
+.faq{display:flex;flex-direction:column;min-height:0;padding:53rem 0 36rem}
+.faq .h2{position:static;order:1;margin-left:15rem}
+.faqside{display:contents}
+.faqside p{order:2;width:329rem;margin:12rem 0 0 15rem;font-size:13rem;line-height:16rem}
+.qa{order:3;margin:22rem 0 0 16rem;width:328rem;gap:0}
+.faqimg{order:4;width:328rem;height:139rem;margin:32rem 0 0 16rem;border-radius:2rem}
+.faqimg img{left:-49rem;top:-95rem;width:404rem;height:258rem}
+.it{border-bottom-width:1px}
+.it>button{display:flex;align-items:center;justify-content:space-between;padding:14rem 10rem}
+.it>button span{min-height:0;font-size:14rem}
+.it>button img{position:static;flex:none;width:20rem;height:20rem}
+.it.open>button img{transform:rotate(45deg)}
+.ans p{width:304rem;margin:0 10rem;padding:2rem 0 14rem;font-size:13rem;line-height:16rem;letter-spacing:-.04em}
+
+/* 8. Персональне питання */
+.pq{height:446rem}
+.pq .stars2{padding:0;font-weight:400;font-size:22rem;line-height:30rem;transform:none!important}
+.form{gap:0}
+.form input{height:45rem;padding:14rem 14rem 17rem;border-bottom:1px solid #000;font-size:14rem;line-height:14rem}
+.form input+input{height:61rem;padding-top:30rem;border-bottom-color:#2a2b2a}
+.pq .smw{display:none}
+
+/* 9. Футер */
+.foot{height:1347rem}
+.foot .a{left:0;width:360rem!important;text-align:center!important;white-space:normal}
+.foot .hd{font-size:16rem!important;line-height:24rem}
+.foot .lk{font-size:16rem;line-height:24rem}
+.foot .ot{line-height:20rem}
+.foot .addr{line-height:16rem}
+.foot .fl{left:16rem;width:auto!important}
+.foot .fl img{width:100.23rem;height:63rem}
+.foot .sub{left:16rem;width:328rem!important;height:52rem;border-width:1px;border-radius:30rem}
+.sub input{left:12rem;width:250rem;height:50rem;font-size:14rem;letter-spacing:-.04em;text-align:left}
+.sub button{left:279rem;top:3rem;width:44rem;height:44rem}
+.sub button img{width:44rem;height:44rem}
+.mail{font-size:32rem;line-height:28rem}
+.fsoc .soc:nth-child(1){left:47rem!important;top:1070rem!important}
+.fsoc .soc:nth-child(2){left:99rem!important;top:1067rem!important}
+.fsoc .soc:nth-child(3){left:157rem!important;top:1070rem!important}
+.fsoc .soc:nth-child(4){left:209rem!important;top:1067rem!important}
+.fsoc .soc:nth-child(5){left:267rem!important;top:1067rem!important}
+.foot .fbot .a{font-size:14rem!important;line-height:24rem;letter-spacing:-.04em!important}
+.foot .fbot .copy{left:16rem;width:328rem!important;font-size:13rem!important;line-height:16rem}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= 1. MAIN SCREEN ================= -->
+<header class="s hero">
+  <img class="bg" src="img/hero.jpg" alt="" fetchpriority="high">
+  <div class="shade"></div>
+
+  <a class="a logo" href="#" style="--x:240;--y:26;--mx:16;--my:19" aria-label="Urban Life — home"><img class="dk" src="img/icons/logo.svg" alt=""><b class="dk">URBAN LIFE</b><img class="mo" src="img/icons/m/logo.svg" alt=""></a>
+  <nav class="nav" aria-label="Main">
+    <a class="a" href="#footer" style="--x:1180;--y:41.96">contacts</a>
+    <a class="a proj" href="#catalog" style="--x:1308;--y:40;display:flex;align-items:center;gap:4rem"><span style="padding-top:2rem">projects</span><img class="chev" src="img/icons/chevron-down-white.svg" alt=""></a>
+    <a class="a" href="#catalog" style="--x:1460;--y:41.96">rent</a>
+    <a class="a buy" href="#catalog" style="--x:1544;--y:32;--mx:248;--my:17">buy</a>
+  </nav>
+  <button class="a menu" style="--x:1650;--y:35;--mx:322;--my:18" aria-label="Menu"><img class="dk" src="img/icons/menu.svg" alt=""><img class="mo" src="img/icons/m/menu.svg" alt=""></button>
+
+  <h1 class="a h1 in" style="--x:229;--y:164;width:848rem;animation-delay:.1s;--mx:13;--my:90;--mw:331">Houses from fiduciary<br>devs</h1>
+  <p class="a stars mo in" style="--mx:279;--my:161;--mw:69;animation-delay:.2s" aria-hidden="true">(***)</p>
+
+  <p class="a worktime in" style="--x:1437;--y:191;width:254rem;animation-delay:.25s;--mx:184;--my:520;--mw:159">Our work time:</p>
+  <p class="a times is in" style="--x:1678;--y:235;transform:translateX(-100%);animation-name:none;--mx:184;--my:552;--mw:159">08:30 AM<br>20:00 PM</p>
+  <a class="a btn book in" href="#question" style="--x:1335;--y:444;animation-delay:.35s;--mx:16;--my:404;--mw:328"><span>book consultation</span><img class="dk" src="img/icons/arrow-down-left-dark.svg" alt=""><img class="mo" src="img/icons/m/arrow-down-left-dark.svg" alt=""></a>
+
+  <p class="a stars in" style="--x:230;--y:624;width:198rem;animation-delay:.45s;--mx:12;--my:585;--mw:69">(***)</p>
+  <p class="a wide in" style="--x:568;--y:629;width:1114rem;animation-delay:.5s;--mx:16;--my:248;--mw:328">wide selection <br>of different <br>types of housing</p>
+</header>
+
+<main>
+<!-- ================= 2. UNDER MAIN ================= -->
+<section class="s under">
+  <p class="a muted16 g" style="--x:239;--y:86;width:452rem;line-height:normal;--mx:16;--my:33;--mw:328">*Discover a collection where architectural excellence meets personal comfort. We create spaces that don’t just <br>host your life but inspire your daily journey.</p>
+  <form class="a search" style="--x:1256;--y:84;--mx:16;--my:98" role="search" onsubmit="return false">
+    <input type="search" placeholder="Search new accommodation..." aria-label="Search new accommodation">
+    <button type="submit" aria-label="Search"><img class="dk" src="img/icons/search-button.svg" alt=""><img class="mo" src="img/icons/m/search.svg" alt=""></button>
+  </form>
+</section>
+
+<!-- ================= 3. TOP 5 ================= -->
+<section class="s top5">
+  <h2 class="a h2 rv" style="--x:234;--y:0;width:1147rem;--mx:14;--my:29;--mw:346">       Our new real estate projects available for purchase</h2>
+  <p class="a note rv" style="--x:1679;--y:196;width:194rem;transform:translateX(-100%)">*Explore and take it now</p>
+  <p class="a choice" style="--x:240;--y:348;--mx:16;--my:151">by Buyers' choice</p>
+  <div class="a list" style="--x:240;--y:401;--mx:16;--my:173;--mw:328">
+    <a class="row" href="#catalog"><span class="n is">#01</span><span class="nm">future Heaven</span><span class="yr is">2025</span><span class="tp">Lcd</span><span class="ds" style="width:308rem">Gated community with lush landscaping, top-tier security and terraces.</span><img class="ar d" src="img/icons/arrow-right-dark.svg" alt=""><img class="ar w" src="img/icons/arrow-right-white.svg" alt=""><img class="ar m mo" src="img/icons/m/arrow-right.svg" alt=""></a>
+    <a class="row on" href="#catalog"><span class="n is">#02</span><span class="nm">Symphony of Desires</span><span class="yr is">2020</span><span class="tp">duplex house</span><span class="ds" style="width:250rem">A perfect balance of privacy and aesthetics. Perfect for housing.</span><img class="ar d" src="img/icons/arrow-right-dark.svg" alt=""><img class="ar w" src="img/icons/arrow-right-white.svg" alt=""><img class="ar m mo" src="img/icons/m/arrow-right.svg" alt=""></a>
+    <a class="row" href="#catalog"><span class="n is">#03</span><span class="nm">Modern high-tech</span><span class="yr is">2023</span><span class="tp">Private house</span><span class="ds" style="width:294rem">Flat roofing, expansive floor-to-ceiling windows, and new industrial materials.</span><img class="ar d" src="img/icons/arrow-right-dark.svg" alt=""><img class="ar w" src="img/icons/arrow-right-white.svg" alt=""><img class="ar m mo" src="img/icons/m/arrow-right.svg" alt=""></a>
+    <a class="row" href="#catalog"><span class="n is">#04</span><span class="nm">Lumina Heights</span><span class="yr is">2022</span><span class="tp">lcd</span><span class="ds" style="width:303rem">Distinctive arched facade elements that add lightness to the massive house.</span><img class="ar d" src="img/icons/arrow-right-dark.svg" alt=""><img class="ar w" src="img/icons/arrow-right-white.svg" alt=""><img class="ar m mo" src="img/icons/m/arrow-right.svg" alt=""></a>
+    <a class="row" href="#catalog"><span class="n is">#05</span><span class="nm">The Azure Point</span><span class="yr is">2024</span><span class="tp">cottage</span><span class="ds" style="width:278rem">Large open-air terraces that blur the line between indoor living.</span><img class="ar d" src="img/icons/arrow-right-dark.svg" alt=""><img class="ar w" src="img/icons/arrow-right-white.svg" alt=""><img class="ar m mo" src="img/icons/m/arrow-right.svg" alt=""></a>
+  </div>
+</section>
+
+<!-- ================= 4. CATALOG ================= -->
+<section class="s catalog" id="catalog">
+  <h2 class="a h2 rv" style="--x:234;--y:0;width:1110rem;--mx:14;--my:33;--mw:330">       Choose comfortable property freely!</h2>
+  <div class="a pills" style="--x:240;--y:256" role="group" aria-label="Property type">
+    <button class="pill on" style="width:89rem;--mx:16;--my:115;--mw:91">All types</button><button class="pill dk" style="width:76rem">Condo</button><button class="pill" style="width:86rem;--mx:113;--my:115;--mw:85">Cottage</button><button class="pill dk" style="width:108rem">Townhouse</button><button class="pill" style="width:185rem;--mx:91;--my:159;--mw:185">Single-family detached</button><button class="pill dk" style="width:103rem">Apartment</button><button class="pill dk" style="width:100rem">Bungalow</button><button class="pill" style="width:136rem;--mx:204;--my:115;--mw:140">Terraced house</button><button class="pill" style="width:74rem;--mx:16;--my:159;--mw:69">Ranch</button><button class="pill dk" style="width:134rem">Semi-detached</button><button class="pill dk" style="width:95rem">Quadplex</button><button class="pill dk" style="width:128rem">Link-detached</button>
+  </div>
+  <button class="a pmore mo" style="--mx:292.5;--my:168" aria-expanded="false">more<img src="img/icons/m/chevron-down.svg" alt=""></button>
+  <button class="a addf" style="--x:240;--y:330;--mx:16;--my:221" aria-expanded="false"><img class="dk" src="img/icons/chevron-down-dark.svg" alt=""><img class="mo" src="img/icons/m/chevron-down.svg" alt=""><span>Additional filters</span></button>
+  <p class="a count g" style="--x:235;--y:418;width:82rem;text-align:center;--mx:14;--my:277;--mw:63">23 options</p>
+  <p class="a alltypes" style="--x:234;--y:446;width:150rem;text-align:center;--mx:15;--my:299;--mw:87">All types:</p>
+  <button class="a sort" style="--x:1438;--y:424"><span><b>Sort by: </b> Low to High</span><img src="img/icons/sort-button.svg" alt=""></button>
+
+  <div class="a grid" style="--x:240;--y:498;--mx:16;--my:343;--mw:328">
+    <a class="card rv" href="#question">
+      <span class="ph"><img class="cv" src="img/c1.jpg" alt="Prime Tower" loading="lazy"></span>
+      <span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:168rem">13/100 flats available</span><span class="tag" style="left:336rem;width:102rem">Apartment</span>
+      <span class="badge" style="width:58rem">NEW</span>
+      <span class="tt">Prime tower</span><img class="loc dk" src="img/icons/location.svg" alt=""><img class="loc mo" src="img/icons/m/location.svg" alt=""><span class="ad" style="width:216rem;--mw:189">750 N. Michigan Ave, Suite 4200, Chicago, IL 60611</span>
+      <span class="go"><img class="dk" src="img/icons/card-button.svg" alt=""><img class="mo" src="img/icons/m/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img src="img/c2.jpg" alt="Air Glass View" loading="lazy" style="left:-493rem;top:-99rem;width:1228rem;height:614rem"></span>
+      <span class="ov"></span><span class="sh" style="top:294rem;height:133rem"></span>
+      <span class="tag" style="left:29rem;width:161rem">12/24 flats available</span><span class="tag" style="left:336rem;width:102rem">Apartment</span>
+      <span class="tt" style="left:28rem">AIR GLASS VIEW</span><img class="loc dk" src="img/icons/location.svg" alt=""><img class="loc mo" src="img/icons/m/location.svg" alt=""><span class="ad" style="width:240rem;--mw:189">1200 Avenue of the Stars, Los Angeles, CA 90067</span>
+      <span class="go"><img class="dk" src="img/icons/card-button.svg" alt=""><img class="mo" src="img/icons/m/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img class="cv" src="img/c3.jpg" alt="Lumina Heights" loading="lazy"></span>
+      <span class="sh"></span><span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:168rem"><span class="dk">35</span><span class="mo">14</span>/120 flats available</span><span class="tag" style="left:336rem;width:102rem">Apartment</span>
+      <span class="badge" style="width:74rem">TOP #4</span>
+      <span class="tt">lumina heights</span><img class="loc dk" src="img/icons/location.svg" alt=""><img class="loc mo" src="img/icons/m/location.svg" alt=""><span class="ad" style="width:177rem;--mw:164">450 Waterfront Way, Seattle, WA 98101</span>
+      <span class="go"><img class="dk" src="img/icons/card-button.svg" alt=""><img class="mo" src="img/icons/m/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img src="img/c4.jpg" alt="Home Story" loading="lazy" style="left:-367rem;top:-43rem;width:866rem;height:576rem"></span>
+      <span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:90rem">Available</span><span class="tag" style="left:257rem;width:182rem">Single-family detached</span>
+      <span class="tt">Home Story</span><img class="loc dk" src="img/icons/location.svg" alt=""><img class="loc mo" src="img/icons/m/location.svg" alt=""><span class="ad" style="width:170rem;--mw:158">24 Maple Street, Savannah, GA 31401</span>
+      <span class="go"><img class="dk" src="img/icons/card-button.svg" alt=""><img class="mo" src="img/icons/m/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img src="img/c5.jpg" alt="Future Heaven" loading="lazy" style="left:-252rem;top:-377rem;width:903rem;height:903rem"></span>
+      <span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:168rem">14/120 flats available</span><span class="tag" style="left:336rem;width:102rem">Apartment</span>
+      <span class="badge" style="width:74rem">TOP #1</span>
+      <span class="tt">FUTURE HEAVEN</span><img class="loc" src="img/icons/location.svg" alt=""><span class="ad" style="width:144rem">8800 Oak Lane, Austin, TX 78735</span>
+      <span class="go"><img src="img/icons/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img class="cv" src="img/c6.jpg" alt="River House" loading="lazy"></span>
+      <span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:168rem">4/32 flats available</span><span class="tag" style="left:362rem;width:76rem">Condo</span>
+      <span class="tt">River house</span><img class="loc" src="img/icons/location.svg" alt=""><span class="ad" style="width:153rem">300 Riverside Dr, Miami, FL 33131</span>
+      <span class="go"><img src="img/icons/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img src="img/c7.jpg" alt="Verda Garden" loading="lazy" style="left:-187rem;top:-131rem;width:837rem;height:628rem"></span>
+      <span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:168rem">56/96 flats available</span><span class="tag" style="left:336rem;width:102rem">Apartment</span>
+      <span class="badge" style="width:57rem">NEW</span>
+      <span class="tt">Verda Garden</span><img class="loc" src="img/icons/location.svg" alt=""><span class="ad" style="width:145rem">8800 Oak Lane, Austin, TX 78735</span>
+      <span class="go"><img src="img/icons/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img class="cv" src="img/c8.jpg" alt="Art Quarter" loading="lazy"></span>
+      <span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:168rem">34/112 flats available</span><span class="tag" style="left:336rem;width:102rem">Apartment</span>
+      <span class="tt">Art Quarter</span><img class="loc" src="img/icons/location.svg" alt=""><span class="ad" style="width:177rem">580 Broadway, New York, NY 10012</span>
+      <span class="go"><img src="img/icons/card-button.svg" alt=""></span>
+    </a>
+    <a class="card rv" href="#question">
+      <span class="ph"><img src="img/c9.jpg" alt="Nordic Square" loading="lazy" style="left:-440rem;top:-335rem;width:1540rem;height:866rem"></span>
+      <span class="ov"></span><span class="sh"></span>
+      <span class="tag" style="left:29rem;width:168rem">85/210 flats available</span><span class="tag" style="left:336rem;width:102rem">Apartment</span>
+      <span class="tt">Nordic Square</span><img class="loc" src="img/icons/location.svg" alt=""><span class="ad" style="width:208rem">920 Hidden Valley Rd, Scottsdale, AZ 85251</span>
+      <span class="go"><img src="img/icons/card-button.svg" alt=""></span>
+    </a>
+  </div>
+
+  <div class="btns">
+    <a class="a btn btn-dark" href="#catalog" style="--x:637;--y:1877;width:284rem;border-radius:6rem">View all results</a>
+    <a class="a btn btn-line" href="#catalog" style="--x:941;--y:1877;width:337rem">View results on maps</a>
+  </div>
+</section>
+
+<!-- ================= 5. QUOTE ================= -->
+<section class="s quote">
+  <p class="a qt rv" style="--x:0;--y:0;width:1920rem;height:368rem"><span style="left:357rem;top:0rem">Elevate your</span> <span style="left:1256rem;top:0rem">lifestyle</span> <span style="left:232rem;top:92rem">with</span> <span style="left:646rem;top:92rem">UrbanLife turning</span> <span style="left:232rem;top:184rem">your boldest visions</span> <span style="left:1414rem;top:184rem">into</span> <span style="left:232rem;top:276rem">your&nbsp; reality.</span></p>
+  <p class="a qtm mo rv" style="--mx:13;--my:75"><span style="padding-left:16rem">Elevate your lifestyle</span> <span>with UrbanLife</span> <span>turning your</span> <span style="padding-left:113rem">boldest visions</span> <span style="padding-left:113rem">into</span> <span>your reality.</span></p>
+  <span class="qi rv" style="left:1013rem;top:3rem;width:187rem;height:74rem"><img src="img/q1.jpg" alt=""></span>
+  <span class="qi rv" style="left:479rem;top:95rem;width:140rem;height:74rem"><img src="img/q2.jpg" alt=""></span>
+  <span class="qi rv" style="left:1513rem;top:95rem;width:167rem;height:74rem"><img src="img/q3.jpg" alt=""></span>
+  <span class="qi rv" style="left:1236rem;top:187rem;width:146rem;height:74rem"><img src="img/q4.jpg" alt=""></span>
+  <span class="qi big rv" style="left:1382rem;top:353rem;width:298rem;height:159rem;border-radius:4rem"><img src="img/q5.jpg" alt=""></span>
+  <span class="qm mo rv" style="left:232rem;top:106rem;width:112rem;height:41rem"><img src="img/q3.jpg" alt="" style="left:-55rem;top:-36rem;width:219rem;height:129rem"></span>
+  <span class="qm mo rv" style="left:16rem;top:158rem;width:97rem;height:42rem"><img src="img/q2.jpg" alt="" style="left:-17rem;top:-25rem;width:138rem;height:92rem"></span>
+  <span class="qm mo rv" style="left:211rem;top:188rem;width:133rem;height:93rem"><img src="img/q5.jpg" alt="" style="left:-41rem;top:-27rem;width:246rem;height:151rem"></span>
+  <a class="a more" href="#achievements" style="--x:239;--y:495;--mx:15;--my:265"><span>More about us</span><img class="dk" src="img/icons/arrow-down-left-dark.svg" alt=""><img class="mo" src="img/icons/m/arrow-down-left-dark.svg" alt=""></a>
+</section>
+
+<!-- ================= 6. ACHIEVEMENTS ================= -->
+<section class="s ach" id="achievements">
+  <h2 class="a h2 rv" style="--x:237;--y:0;width:1110rem;--mx:16;--my:47;--mw:330">       our achievements and deeds</h2>
+  <p class="a note rv" style="--x:1678;--y:104;width:322rem;transform:translateX(-100%)">*Data collected over the last six months</p>
+  <div class="stats">
+    <div class="a rv" style="--x:0;--y:0"><p class="a num c" style="--x:228;--y:304;width:192rem;line-height:normal;text-align:center;--mx:31;--my:393;--mw:112">4500</p><p class="a muted16" style="--x:239;--y:392;width:181rem;--mx:33;--my:439;--mw:116">Thousands of happy stories and communities.</p></div>
+    <div class="a rv" style="--x:0;--y:0"><p class="a num" style="--x:539;--y:305;width:182rem;line-height:normal;--mx:221;--my:393;--mw:112">2000</p><p class="a muted16" style="--x:543;--y:394;width:207rem;--mx:223;--my:439;--mw:110">Smooth real estate purchase and documentation.</p></div>
+    <div class="a rv" style="--x:0;--y:0"><p class="a num l36" style="--x:235;--y:481;width:148rem;line-height:88rem;text-align:center;--mx:222;--my:519;--mw:92">84%</p><p class="a muted16" style="--x:239;--y:572;width:180rem;--mx:223;--my:563;--mw:127">Efficient building without compromising on quality.</p></div>
+    <div class="a rv" style="--x:0;--y:0"><p class="a num l36" style="--x:541;--y:481;width:120rem;line-height:88rem;text-align:center;--mx:33;--my:519;--mw:74">#12</p><p class="a muted16" style="--x:543;--y:571;width:205rem;--mx:33;--my:563;--mw:103">Top of 20 real estate companies developers USA.</p></div>
+  </div>
+  <button class="a video rv" style="--x:829;--y:256;--mx:17;--my:123" aria-label="Play video"><img src="img/video.jpg" alt=""><span class="play"><img class="dk" src="img/icons/play.svg" alt=""><img class="mo" src="img/icons/m/play.svg" alt=""></span></button>
+  <a class="a btn btn-dark" href="#footer" style="--x:240;--y:721;width:304rem;--mx:31;--my:645;--mw:300"><span>more about us</span><img class="dk" src="img/icons/arrow-down-left-white.svg" alt=""><img class="mo" src="img/icons/m/arrow-down-left-white.svg" alt=""></a>
+</section>
+
+<!-- ================= 7. FAQ ================= -->
+<section class="s faq" id="faq">
+  <h2 class="h2 rv" style="left:238rem;top:0;width:1120rem;--mw:328">       TOP Frequently asked questions</h2>
+  <div class="qa">
+    <div class="it"><button aria-expanded="false"><span style="width:689rem;--mw:277">What construction permits and legal documents are available?</span><img class="dk" src="img/icons/plus.svg" alt=""><img class="mo" src="img/icons/m/plus.svg" alt=""></button><div class="ans"><div><p>Our company ensures full legal transparency for every project by providing open access to all necessary permit documentation: the state register extract, the active construction permit, positive project expertise reports and the general contractor’s license.</p></div></div></div>
+    <div class="it open"><button aria-expanded="true"><span style="width:689rem;--mw:262">What condition will my property be in when I receive the keys?</span><img class="dk" src="img/icons/plus.svg" alt=""><img class="mo" src="img/icons/m/plus.svg" alt=""></button><div class="ans"><div><p>Our company ensures full legal transparency for every project by providing open access to all necessary permit documentation. You can personally verify the extract from the state register regarding land ownership or lease rights with the appropriate designated use, as well as the active construction permit issued by the state inspection.<span class="dk"> Furthermore, we provide positive project expertise reports and the general contractor’s license, which guarantees that the building meets all architectural and safety standards.</span></p></div></div></div>
+    <div class="it"><button aria-expanded="false"><span style="width:646rem;--mw:241">Is an installment plan available and what are the terms?</span><img class="dk" src="img/icons/plus.svg" alt=""><img class="mo" src="img/icons/m/plus.svg" alt=""></button><div class="ans"><div><p>Our manager will share the details during a consultation.</p></div></div></div>
+    <div class="it"><button aria-expanded="false"><span style="width:646rem;--mw:252">Do you participate in the "COMforthome" state mortgage program?</span><img class="dk" src="img/icons/plus.svg" alt=""><img class="mo" src="img/icons/m/plus.svg" alt=""></button><div class="ans"><div><p>Our manager will share the details during a consultation.</p></div></div></div>
+    <div class="it"><button aria-expanded="false"><span style="width:646rem;--mw:259">What is included in the property price (condition at handover)?</span><img class="dk" src="img/icons/plus.svg" alt=""><img class="mo" src="img/icons/m/plus.svg" alt=""></button><div class="ans"><div><p>Our manager will share the details during a consultation.</p></div></div></div>
+    <div class="it"><button aria-expanded="false"><span style="width:646rem;--mw:268">How are utilities connected (electricity, water, gas, sewage)?</span><img class="dk" src="img/icons/plus.svg" alt=""><img class="mo" src="img/icons/m/plus.svg" alt=""></button><div class="ans"><div><p>Our manager will share the details during a consultation.</p></div></div></div>
+  </div>
+  <div class="faqside">
+    <p class="muted16 g rv">Here are collected the most important issues related to communication and documentation</p>
+    <div class="faqimg rv"><img src="img/faq.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- ================= 8. PERSONAL QUESTION ================= -->
+<section class="s pq" id="question">
+  <h2 class="a h2 rv" style="--x:235;--y:0;width:896rem;line-height:86rem;--mx:15;--my:44;--mw:329">       Have a personal question?</h2>
+  <p class="a stars2" style="--x:1688;--y:77;transform:translateX(-100%);--mx:297;--my:56;--mw:49">(***)</p>
+  <p class="a muted16 g" style="--x:239;--y:251;width:360rem;--mx:16;--my:110;--mw:328">Our team will be happy to answer all your questions in real time via a free phone call.</p>
+  <form class="a form" style="--x:829;--y:191;--mx:16;--my:171;--mw:328" onsubmit="return false" id="qform">
+    <input type="text" name="name" placeholder="full name" aria-label="Full name" autocomplete="name">
+    <input type="tel" name="phone" placeholder="+1 (_ _ _) _ _ _ - _ _ _" aria-label="Phone number" autocomplete="tel">
+  </form>
+  <button class="a btn btn-dark" form="qform" type="submit" style="--x:1388;--y:480;width:292rem;--mx:30;--my:309;--mw:300"><span>we’ll answer</span><img class="dk" src="img/icons/arrow-down-left-white.svg" alt=""><img class="mo" src="img/icons/m/arrow-down-left-white.svg" alt=""></button>
+  <div class="a smw" style="--x:0;--y:0">
+    <p class="a sm-label" style="--x:239;--y:487">Our social medias:</p>
+    <a class="soc" href="#" aria-label="YouTube" style="left:239rem;top:525rem;width:40rem;height:40rem"><img src="img/icons/youtube-dark.svg" alt=""></a>
+    <a class="soc" href="#" aria-label="Pinterest" style="left:291rem;top:522rem;width:46rem;height:46rem"><img src="img/icons/pinterest-dark.svg" alt=""></a>
+    <a class="soc" href="#" aria-label="LinkedIn" style="left:349rem;top:525rem;width:40rem;height:40rem"><img src="img/icons/linkedin-dark.svg" alt=""></a>
+  </div>
+</section>
+</main>
+
+<!-- ================= 9. FOOTER ================= -->
+<footer class="s foot" id="footer">
+  <a class="a fl" href="#" style="--x:240;--y:70;--mx:16;--my:44" aria-label="Urban Life"><img class="dk" src="img/icons/logo-footer.svg" alt="" style="width:126rem;height:80rem"><img class="mo" src="img/icons/m/logo-footer.svg" alt=""></a>
+
+  <div class="col">
+    <p class="a hd" style="--x:875;--y:64;--my:283">Rent&amp;Buy</p>
+    <a class="a lk" href="#catalog" style="--x:877;--y:108;--my:321">Detached Houses</a>
+    <a class="a lk" href="#catalog" style="--x:878;--y:146;--my:357">Apartments</a>
+    <a class="a lk" href="#catalog" style="--x:877;--y:184;--my:393">Terraced Houses</a>
+    <a class="a lk" href="#catalog" style="--x:877;--y:222;--my:429">Duplexes</a>
+  </div>
+  <div class="col">
+    <p class="a hd" style="--x:1165;--y:64;letter-spacing:0;--my:485">Other</p>
+    <a class="a lk ot" href="#" style="--x:1164;--y:108;--my:521">Search</a>
+    <a class="a lk ot" href="#" style="--x:1164;--y:142;--my:557">Certificates</a>
+    <a class="a lk ot" href="#achievements" style="--x:1165;--y:176;--my:593">Achievements</a>
+    <a class="a lk ot" href="#catalog" style="--x:1164;--y:210;--my:629">Commercial</a>
+  </div>
+  <div class="col">
+    <p class="a hd" style="--x:1412;--y:64;--my:681">Contact numbers</p>
+    <a class="a lk" href="tel:+15352931854" style="--x:1415;--y:112;--my:715">+1 (535) 293-1854</a>
+    <a class="a lk" href="tel:+10349988359" style="--x:1415;--y:150;--my:751">+1 (034) 998-8359</a>
+  </div>
+  <div class="col">
+    <p class="a hd" style="--x:1414;--y:246;--my:917">Main service center</p>
+    <p class="a lk addr" style="--x:1415;--y:286;--my:955">Urbanlife Inc. One Main Park Way<br>Cupertino, CA 95014, USA</p>
+  </div>
+
+  <div class="fsub">
+    <p class="a hd" style="--x:220;--y:423;width:304rem;font-size:20rem;letter-spacing:-.04em;text-align:center;--my:151">Subscribe to our new updates<span class="mo">:</span></p>
+    <form class="a sub" style="--x:239;--y:463;--my:187" onsubmit="return false">
+      <input type="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email">
+      <button type="submit" aria-label="Subscribe"><img class="dk" src="img/icons/subscribe-button.svg" alt=""><img class="mo" src="img/icons/m/subscribe.svg" alt=""></button>
+    </form>
+  </div>
+  <div class="fmail">
+    <p class="a hd" style="--x:875;--y:423;--my:819">Contact Email</p>
+    <a class="a mail" href="mailto:urbanlife@gmail.com" style="--x:875;--y:462;--my:855">urbanlife@gmail.com</a>
+  </div>
+  <div class="fsoc">
+    <p class="a hd" style="--x:1415;--y:424;--my:1031">Our social medias</p>
+    <div class="icons">
+      <a class="soc" href="#" aria-label="YouTube" style="left:1417rem;top:460rem;width:40rem;height:40rem"><img class="dk" src="img/icons/youtube.svg" alt=""><img class="mo" src="img/icons/m/youtube.svg" alt=""></a>
+      <a class="soc" href="#" aria-label="Pinterest" style="left:1469rem;top:457rem;width:46rem;height:46rem"><img class="dk" src="img/icons/pinterest.svg" alt=""><img class="mo" src="img/icons/m/pinterest.svg" alt=""></a>
+      <a class="soc" href="#" aria-label="LinkedIn" style="left:1527rem;top:460rem;width:40rem;height:40rem"><img class="dk" src="img/icons/linkedin.svg" alt=""><img class="mo" src="img/icons/m/linkedin.svg" alt=""></a>
+      <a class="soc" href="#" aria-label="TikTok" style="left:1579rem;top:457rem;width:46rem;height:46rem"><img class="dk" src="img/icons/tiktok.svg" alt=""><img class="mo" src="img/icons/m/tiktok.svg" alt=""></a>
+      <a class="soc" href="#" aria-label="Facebook" style="left:1637rem;top:457rem;width:46rem;height:46rem"><img class="dk" src="img/icons/facebook.svg" alt=""><img class="mo" src="img/icons/m/facebook.svg" alt=""></a>
+    </div>
+  </div>
+  <div class="fbot bottom">
+    <p class="a copy" style="--x:238;--y:679;font-size:14rem;--my:1271">ⓒ 2016 -2026 URBANLIFE Development. All rights reserved</p>
+    <a class="a" href="#" style="--x:874;--y:679;letter-spacing:-.04em;--my:1181">Privacy Policy</a>
+    <a class="a" href="#faq" style="--x:1414;--y:678;letter-spacing:0;--my:1145">FAQ</a>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+// поява блоків при прокрутці
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// фільтри
+document.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.pill.on')?.classList.remove('on');b.classList.add('on')}));
+const af=document.querySelector('.addf');af.addEventListener('click',()=>af.setAttribute('aria-expanded',af.getAttribute('aria-expanded')!=='true'));
+// мобільна кнопка «more» — показує решту типів нерухомості
+const pm=document.querySelector('.pmore'),pl=document.querySelector('.pills');
+pm.addEventListener('click',()=>pm.setAttribute('aria-expanded',pl.classList.toggle('all')));
+// FAQ: відкрите лише одне питання
+document.querySelectorAll('.it>button').forEach(b=>b.addEventListener('click',()=>{
+  const it=b.parentElement,open=!it.classList.contains('open');
+  document.querySelectorAll('.it.open').forEach(o=>{o.classList.remove('open');o.firstElementChild.setAttribute('aria-expanded','false')});
+  if(open){it.classList.add('open');b.setAttribute('aria-expanded','true')}
+}));
+// маска телефону +1 (___) ___-____
+const tel=document.querySelector('input[type=tel]');
+tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'');if(d.startsWith('1'))d=d.slice(1);d=d.slice(0,10);
+  tel.value=d?'+1 ('+d.slice(0,3)+(d.length>3?') '+d.slice(3,6):'')+(d.length>6?'-'+d.slice(6):''):''});
+</script>
+</body>
+</html>

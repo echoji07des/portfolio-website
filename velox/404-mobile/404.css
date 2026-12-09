@@ -1,0 +1,46 @@
+/* Velox — мобільна сторінка 404 (макет Figma «404 mob», ширина 360).
+   Базові стилі — з ../mobile/css/style.css. */
+
+.s-404 { height: 405px; }
+.s-404 .hero-above { position: absolute; left: 0; top: 90px; width: 360px; text-align: center; font-size: 14px; line-height: 18px; letter-spacing: -0.01em; }
+
+.e404-code {
+    position: absolute;
+    left: 0;
+    top: 148px;
+    width: 360px;
+    text-align: center;
+    font-size: 130px;
+    line-height: 120px;
+    font-weight: var(--thin);
+    letter-spacing: -0.04em;
+    color: var(--w);
+    user-select: none;
+}
+
+.e404-lead {
+    position: absolute;
+    left: 16px;
+    top: 277px;
+    width: 328px;
+    text-align: center;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.e404-back {
+    position: absolute;
+    left: 50%;
+    top: 347px;
+    transform: translateX(-50%);
+}
+.e404-back:active { transform: translateX(-50%) translateY(1px) scale(.985); }
+
+/* Футер одразу під блоком 404 */
+.col--404 { margin-top: 80px; }
+
+.s-404 > * { animation: e404-in .9s var(--ease) both; }
+.s-404 > :nth-child(2) { animation-delay: .08s; }
+.s-404 > :nth-child(3) { animation-delay: .16s; }
+.s-404 > :nth-child(4) { animation-delay: .24s; }
+@keyframes e404-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }

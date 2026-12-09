@@ -49,7 +49,7 @@
             "settings.theme": "Light / Dark theme",
 
             "about.open": "Open to work",
-            "about.available": "Available: Mon-fri (10:00 - 18:00)",
+            "about.available": "Available: Mon-fri (10AM - 6PM)",
             "about.p1": "Hi! I’m Angelina, a UI/UX & Product Designer who turns ideas into user-friendly, profitable digital products. I design intuitive websites and iOS/Android apps, combining modern aesthetics with seamless usability gained under Senior Designer mentorship.",
             "about.p2": "Beyond digital interfaces, I create impactful graphic design, including branding, print, media, and custom illustrations. My Graphic Design degree and 9 years of art school bring a sharp sense of color, composition, and detail to every project. With B1–B2 English, I collaborate smoothly with international clients and global teams.",
 
@@ -421,6 +421,9 @@
             "case.olena.title": "Olena Petrochenko",
             "case.olena.p1": "is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.",
             "case.olena.p2": "I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.",
+            "velox.play": "Play animation",
+            "velox.pause": "Pause animation",
+            "velox.hint": "Press Space or click the video to play or pause it",
             "portfolio.project.velox.description": "Velox is a website operating on a B2B/B2C basis to provide credit services and sell ready-made credit products.",
             "portfolio.project.cashmere.description": "A full-scale redesign of a premium clothing website. It required improved usability and the creation of a luxury brand feel.",
             "portfolio.project.olena.description": "Personal website for a Senior UI/UX Designer, offering design services, mentoring and consulting.",
@@ -871,6 +874,9 @@
             "case.olena.title": "Олена Петроченко",
             "case.olena.p1": "— це справжній персональний сайт Senior UI/UX дизайнерки, де можна переглянути актуальні проєкти та замовити послуги.",
             "case.olena.p2": "Я спроєктувала адаптивні десктопну та мобільну версії сайту, зберігши чітку ієрархію контенту та зручну навігацію на всіх розмірах екранів.",
+            "velox.play": "Запустити анімацію",
+            "velox.pause": "Зупинити анімацію",
+            "velox.hint": "Натисніть пробіл або один раз на відео, щоб запустити чи зупинити його",
             "portfolio.project.velox.description": "Сайт Velox працює за моделлю B2B/B2C, надаючи кредитні послуги та продаючи готові кредитні продукти.",
             "portfolio.project.cashmere.description": "Повний редизайн сайту преміального одягу. Потрібно було покращити зручність користування та передати відчуття розкішного бренду.",
             "portfolio.project.olena.description": "Персональний сайт старшої UI/UX дизайнерки з послугами дизайну, менторства та консультування.",
@@ -1015,4 +1021,85 @@
 
     updateClock();
     setInterval(updateClock, 5000);
+})();
+
+/* ==========================================================
+   Плавне гортання коліщатком миші.
+   Сторінка не стрибає на крок коліщатка, а м'яко «доїжджає» до потрібного місця.
+   Не чіпає: тачпад (він і так плавний), телефони, Ctrl+коліщатко (масштаб),
+   внутрішні блоки з власним гортанням (меню, списки) і режим «зменшити анімацію».
+   Плавність задає EASE: менше число — плавніше й довше.
+   ========================================================== */
+(function () {
+    "use strict";
+
+    const EASE = 0.1;
+    if (!document.body || !document.body.classList.contains("design-page")) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const root = document.scrollingElement || document.documentElement;
+    let target = window.scrollY;
+    let current = window.scrollY;
+    let frame = 0;
+    let last = 0;
+
+    const maxScroll = () => root.scrollHeight - window.innerHeight;
+    const jump = y => window.scrollTo({ top: y, behavior: "instant" });
+
+    // Чи може внутрішній блок під курсором сам гортатися в цьому напрямку
+    function innerScrollable(el, dy) {
+        for (; el && el !== document.body && el !== root; el = el.parentElement) {
+            if (el.scrollHeight <= el.clientHeight) continue;
+            const oy = getComputedStyle(el).overflowY;
+            if (oy !== "auto" && oy !== "scroll") continue;
+            if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+        }
+        return false;
+    }
+
+    function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        target = current = window.scrollY;
+    }
+
+    function tick(now) {
+        const dt = last ? Math.min(now - last, 50) : 16.7;
+        last = now;
+        const k = 1 - Math.pow(1 - EASE, dt / 16.7);   // однаково на 60 і 144 Гц
+        current += (target - current) * k;
+        if (Math.abs(target - current) < 0.5) {
+            current = target;
+            jump(current);
+            frame = 0;
+            return;
+        }
+        jump(current);
+        frame = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("wheel", e => {
+        if (reduced.matches || e.ctrlKey || e.defaultPrevented) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 40;                        // рядки
+        else if (e.deltaMode === 2) dy *= window.innerHeight;   // сторінки
+        // Тачпад дає дрібні часті кроки — його лишаємо системним
+        else if (Math.abs(dy) < 40) { if (frame) stop(); return; }
+
+        if (innerScrollable(e.target, dy)) return;
+
+        e.preventDefault();
+        if (!frame) { current = window.scrollY; target = current; last = 0; }
+        target = Math.max(0, Math.min(maxScroll(), target + dy));
+        if (!frame) frame = requestAnimationFrame(tick);
+    }, { passive: false });
+
+    // Клавіатура, клік чи дотик зупиняють анімацію, щоб не сперечатися з ними
+    ["keydown", "mousedown", "touchstart"].forEach(type => {
+        window.addEventListener(type, () => { if (frame) stop(); }, { passive: true });
+    });
+    window.addEventListener("resize", () => { target = Math.min(target, maxScroll()); });
 })();

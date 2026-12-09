@@ -1,0 +1,26 @@
+/* ==========================================================
+   Velox — мобільна сторінка входу (макет Figma «Sign In mob», 360 × 740).
+   Основа — ../signup/signup.css, ../signin/signin.css і ../signup-mobile/signup-mobile.css.
+   ========================================================== */
+
+body { min-height: 740px; }
+.page.page--mob.page--in { height: auto; min-height: 740px; padding-bottom: 30px; }
+.page--mob.page--in .auth { position: relative; left: 20px; width: 320px; height: auto; min-height: 710px; }
+.page--mob.page--in .switch { top: 87px; z-index: 2; }
+.page--mob .in-col { position: relative; top: 0; padding-top: 184px; }
+.page--mob .in-title { margin: 0 -20px; }
+.page--mob .form-in { margin-top: 37px; }
+.page--mob .in-fields { gap: 27px; }
+.page--mob .in-error { margin-top: 14px; }
+
+/* На мобільному Remember me стоїть окремим рядком під Forgot password? */
+.page--mob .in-row { flex-direction: column; align-items: flex-start; gap: 25px; margin-top: 28px; }
+.page--mob .remember { margin-left: 2px; }
+.page--mob .form-in .btn { margin-top: 33px; }
+
+/* Лінія «or» — на всю ширину екрана */
+.page--mob.page--in .or { margin: 31px -20px 0; width: auto; gap: 18px; }
+.page--mob.page--in .socials { margin-top: 45px; gap: 24px; }
+
+.page--mob.page--in .done { top: 250px; width: 320px; }
+.page--mob.page--in ~ .toast { left: 50%; }

@@ -62,12 +62,33 @@
     height: auto;
 }
 
+/* Білий проміжок 180px між блоками макету (у масштабі ширини 1920) */
+.design-page .case-gap {
+    aspect-ratio: 1920 / 180;
+    background: #fff;
+}
+
 .design-page .case-shipped {
     position: absolute;
     left: 22px;
     bottom: 22px;
     background: transparent;
     font-weight: 500;
+}
+
+/* Над темним кадром макету кнопка бежева, як фон сайту (клас ставить case.js) */
+.design-page .case-shipped {
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.design-page .case-shipped.is-on-dark {
+    border-color: #FFFCF9;
+    color: #FFFCF9;
+}
+
+.design-page .case-shipped.is-on-dark:hover {
+    background: #FFFCF9;
+    color: #2E0908;
 }
 
 .design-page .case-note {
@@ -214,57 +235,290 @@
     }
 }
 
-/* ---------- Кейс Velox ---------- */
+/* ---------- Кейс Velox ----------
+   Макет 1920: прев'ю 1184 x 1136 і колонка 616; слайдери 1480 (або 1468) + колонка 320.
+   Між блоками 180, крапки на 24 нижче кадру. */
 
+.design-page .velox-hero { margin-bottom: 180px; }
+/* Go Back окремим рядком: інакше рядковий бокс додає 4px перед прев'ю */
+.design-page.velox-page .case-back { display: flex; width: fit-content; }
+.design-page .velox-hero .status { height: 20px; margin-bottom: 0; line-height: 20px; }
+.design-page .velox-hero .urban-bottom .availability { line-height: 20px; }
 .design-page .velox-hero .case-preview { aspect-ratio: 1184 / 1136; }
-.design-page .velox-phone { aspect-ratio: 320 / 685; overflow-y: auto; scrollbar-width: none; margin-left: auto; }
-.design-page .velox-phone img { height: auto; }
+.design-page .velox-hero .case-info { padding-bottom: 0; }
+.design-page .velox-hero .urban-order { margin-bottom: 44px; }
+.design-page .velox-hero .case-title {
+    font-size: clamp(32px, 9.74cqw, 60px);
+    line-height: 1.2;
+    letter-spacing: -0.1em;
+}
+.design-page .velox-hero .case-look { margin-top: 32px; }
+.design-page .velox-hero .case-socials { margin-top: 12px; }
+.design-page .velox-hero .case-tags { margin-top: 32px; line-height: normal; }
 
+/* Живий прототип у рамці: iframe має ширину макета (--proto-w) і зменшується до ширини рамки.
+   Масштаб --s ставить velox.js; висота iframe = висота рамки / масштаб. */
+.design-page .velox-proto {
+    --s: calc(1184 / 1920);
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+.design-page .velox-proto--mobile { --s: calc(320 / 360); }
+.design-page .velox-phone.velox-proto { overflow: hidden; }
+.design-page .velox-proto > iframe,
+.design-page .urban-phone.velox-proto > iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: calc(var(--proto-w) * 1px);
+    height: calc(100% / var(--s));
+    border: 0;
+    transform: scale(var(--s));
+    transform-origin: 0 0;
+}
+
+.design-page .velox-phone {
+    aspect-ratio: 320 / 685;
+    overflow-y: auto;
+    scrollbar-width: none;
+    margin-left: auto;
+    margin-bottom: 4px;
+}
+.design-page .velox-phone::-webkit-scrollbar { display: none; }
+
+/* ---------- Місце під медіа ---------- */
+
+.design-page .velox-media {
+    position: relative;
+    aspect-ratio: var(--w) / var(--h);
+}
+.design-page .velox-media > img,
+.design-page .velox-media > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.design-page .velox-media > video { cursor: pointer; }
+.design-page .velox-media[hidden] { display: none; }
+
+/* Заглушка, поки файлу немає */
+.design-page .velox-media.is-empty {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.design-page .case-scroll .velox-media.is-empty + .velox-media.is-empty {
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.design-page .velox-ph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: normal;
+    text-align: center;
+}
+.design-page .velox-ph b {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+/* Кнопка Play / Pause: скляне коло 100px по центру кадру */
+.design-page .velox-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: clamp(56px, 6.76%, 100px);
+    min-width: 56px;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 252, 249, 0.05);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #FFFCF9;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+.design-page .velox-phone .velox-play { width: 72px; top: 342px; }
+.design-page .velox-play:hover { background: rgba(255, 252, 249, 0.12); }
+.design-page .velox-play:focus-visible { outline-color: #FFFCF9; }
+.design-page .velox-play-icon { grid-area: 1 / 1; width: 100%; height: 100%; }
+.design-page .velox-play-icon--pause { display: none; }
+
+/* До першого запуску видно Play. Після нього кнопка (і Play, і Pause) ховається
+   й на 1,5 с з'являється після кліку чи руху миші (клас is-awake ставить velox.js) */
+.design-page .velox-media.was-started .velox-play { opacity: 0; }
+.design-page .velox-media.was-started.is-awake .velox-play,
+.design-page .velox-media.was-started .velox-play:focus-visible { opacity: 1; }
+.design-page .velox-media.is-playing .velox-play-icon--play { display: none; }
+.design-page .velox-media.is-playing .velox-play-icon--pause { display: block; }
+
+/* Слайдери: відео показується цілком, без обрізання.
+   По боках — теплий градієнт у кольорах відео, а краї самого відео м'яко розчиняються в ньому,
+   тож кадр виглядає як розширений формат без чорних смуг. */
+.design-page .velox-frame .velox-media.is-video {
+    background:
+        radial-gradient(70% 45% at 50% 0%, rgba(74, 28, 8, 0.55), transparent 70%),
+        radial-gradient(45% 60% at 100% 100%, rgba(66, 20, 4, 0.6), transparent 72%),
+        radial-gradient(45% 60% at 0% 100%, rgba(48, 14, 3, 0.5), transparent 72%),
+        radial-gradient(35% 50% at 100% 20%, rgba(40, 14, 5, 0.35), transparent 70%),
+        #000;
+}
+.design-page .velox-frame .velox-media > video {
+    /* Ширина за пропорціями самого відео, по центру: тоді маска розчиняє саме краї кадру */
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+
+/* ---------- Слайдери ---------- */
+
+/* Макет 1920: кадр 1185 (800 або 969 заввишки) + колонка 616, як у головному блоці.
+   У колонці по центру: текст угорі, телефон 292 × 600, стрілки на рівні низу кадру. Крапки на 16 нижче. */
 .design-page .velox-row {
     display: grid;
-    grid-template-columns: minmax(0, 1480fr) minmax(0, 320fr);
+    grid-template-columns: minmax(0, 1184fr) minmax(0, 616fr);
     column-gap: 32px;
-    row-gap: 12px;
+    row-gap: 16px;
     margin-bottom: 180px;
 }
-.design-page .velox-frame { overflow: hidden; border-radius: 12px; }
-.design-page .velox-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.design-page .velox-frame img[hidden] { display: none; }
-.design-page .velox-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.design-page .velox-text { color: rgba(46, 9, 8, 0.6); font-size: 16px; line-height: 22px; letter-spacing: -0.02em; }
-.design-page .velox-arrows { display: flex; justify-content: flex-end; gap: 32px; }
+.design-page .velox-frame {
+    width: 100%;
+    aspect-ratio: var(--w) / var(--h);
+    overflow: hidden;
+    border-radius: 12px;
+}
+.design-page .velox-frame > .velox-media { width: 100%; height: 100%; aspect-ratio: auto; }
+.design-page .velox-side { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; }
+.design-page .velox-text { width: 100%; max-width: 386px; color: rgba(46, 9, 8, 0.6); font-size: 16px; line-height: 22px; letter-spacing: -0.02em; }
+.design-page .velox-arrows { display: flex; justify-content: center; gap: 32px; }
+
+/* Телефон: картинка макета вже з заокругленими кутами, довга — гортається всередині */
+.design-page .velox-mob {
+    flex: none;
+    width: min(292px, 100%);
+    aspect-ratio: 292 / 600;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    border-radius: 30px;
+    background: #000;
+}
+.design-page .velox-mob--404 { aspect-ratio: 292 / 596; }
+.design-page .velox-mob::-webkit-scrollbar { display: none; }
+.design-page .velox-mob > img,
+.design-page .velox-mob > video { display: block; width: 100%; height: auto; }
+.design-page .velox-mob.is-empty {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
 .design-page .velox-arrow {
     display: grid;
     place-items: center;
     width: 54px;
     height: 54px;
+    padding: 0;
     border: 1px solid var(--ink);
     border-radius: 30px;
     background: transparent;
     color: var(--ink);
     cursor: pointer;
+    transition: opacity 0.2s ease;
 }
+.design-page .velox-arrow:not(:disabled):hover { opacity: 0.6; }
 .design-page .velox-arrow:disabled { opacity: 0.32; cursor: default; }
 .design-page .velox-arrow--prev .icon { transform: rotate(180deg); }
-.design-page .velox-dots { display: flex; justify-content: center; gap: 8px; min-height: 12px; }
-.design-page .velox-dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); opacity: 0.24; cursor: pointer; }
-.design-page .velox-dot[aria-current="true"] { opacity: 1; }
-.design-page .velox-row.is-single .velox-arrows,
-.design-page .velox-row.is-single .velox-dots { visibility: hidden; }
+.design-page .velox-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 12px;
+}
+.design-page .velox-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
+    cursor: pointer;
+}
+.design-page .velox-dot[aria-current="true"] { background: var(--ink); box-shadow: none; }
+/* Дашборд і вхід: кадр не вищий за екран (мінус ~38px зверху, крапки 16+12 і ~38px знизу), ширина зменшується пропорційно */
+.design-page .velox-row[data-slides="dashboard"] .velox-frame,
+.design-page .velox-row[data-slides="dashboard"] .velox-dots,
+.design-page .velox-row[data-slides="login"] .velox-frame,
+.design-page .velox-row[data-slides="login"] .velox-dots {
+    max-width: calc((100vh - 104px) * var(--w) / var(--h));
+}
+/* Стрілки й крапки видно завжди; з одним слайдом стрілки просто неактивні */
+
+/* Фото, вище за рамку (наприклад, уся сторінка 404), гортається всередині рамки */
+.design-page .velox-frame > .velox-media.is-tall {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    background: #000;
+}
+.design-page .velox-frame > .velox-media.is-tall::-webkit-scrollbar { display: none; }
+.design-page .velox-frame > .velox-media.is-tall > img { height: auto; object-fit: initial; }
 
 @media (max-width: 900px) {
+    .design-page .velox-hero { margin-bottom: 56px; }
     .design-page .velox-row { grid-template-columns: minmax(0, 1fr); margin-bottom: 56px; }
+    .design-page .velox-frame,
+    .design-page .velox-dots { width: 100%; }
     .design-page .velox-side { grid-row: 3; }
     .design-page .velox-phone { margin-left: 0; }
 }
 
 /* ---------- Кейс Urbanlife ---------- */
 
-.design-page .urban-hero { margin-bottom: 96px; }
+.design-page .urban-hero { margin-bottom: 180px; }
 .design-page .urban-hero .case-preview { aspect-ratio: 1184 / 1176; }
 .design-page .urban-hero .case-info { padding-bottom: 0; }
 .design-page .urban-order { align-self: flex-start; width: max-content; }
 .design-page .urban-hero .urban-order { margin-bottom: 40px; }
+
+/* Верхній рядок колонки: кнопка Order Service ліворуч, дата праворуч на рівні верху кнопки */
+.design-page .urban-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.design-page .case-date {
+    padding-top: 2px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
 
 .design-page .urban-bottom {
     display: flex;
@@ -284,6 +538,13 @@
     overflow: hidden;
     border: 1px solid var(--ink);
     border-radius: 32px;
+}
+
+.design-page .urban-phone iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 .design-page .urban-phone img,
@@ -312,7 +573,8 @@
 }
 
 .design-page .urban-column { display: flex; flex-direction: column; gap: 12px; }
-.design-page .urban-shot { overflow: hidden; border: 1px solid var(--ink); border-radius: 12px; }
+/* Обводка й заокруглення вже є в самих картинках */
+.design-page .urban-shot { overflow: hidden; border-radius: 12px; }
 .design-page .urban-shot--tall { aspect-ratio: 594 / 1114; align-self: start; border: 0; }
 
 .design-page .urban-story { display: flex; flex-direction: column; align-items: flex-start; }
@@ -325,6 +587,7 @@
     .design-page .urban-shots { grid-template-columns: minmax(0, 1fr); }
 }
 
+<<<<<<< HEAD
 /* ---------- Кейс GD Cashmere (макет 1920, контент 1834) ---------- */
 
 .design-page .gd-case > section { margin-bottom: 140px; }
@@ -475,4 +738,24 @@
     .design-page .gd-signin .velox-side { padding-left: 0; grid-row: auto; }
     .design-page .gd-strip-bottom { flex-direction: column; }
     .design-page .gd-strip-bottom .velox-arrows { margin-right: 0; }
+=======
+/* Меню поверх сторінки (Urbanlife): не зсуває фрейм із прототипом */
+.design-page.menu-overlay.menu-open .page {
+    margin-left: 0;
+}
+
+.design-page.menu-overlay.menu-open .topbar {
+    padding-left: var(--toggle-space);
+}
+
+.design-page.menu-overlay .menu {
+    box-shadow: 8px 0 24px rgba(46, 9, 8, 0.12);
+}
+
+/* Urbanlife: від низу кнопки Home Page до Go Back — 80px (кнопка закінчується за 24px до низу шапки) */
+@media (min-width: 561px) {
+    .design-page.urban-page .case-back {
+        margin-top: 56px;
+    }
+>>>>>>> 6274931c22260aac950fa2d15bdf860c78695e54
 }
