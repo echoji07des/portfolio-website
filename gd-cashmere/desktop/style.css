@@ -1,0 +1,149 @@
+/* ==========================================================
+   GD Cashmere — десктопний прототип головної (макет Figma «Page - Home», 1920 × 8432).
+   Сторінка зверстана на ширині 1920, у кейсі портфоліо velox.js
+   зменшує її під ширину рамки. Між блоками — 180 px, як у макеті.
+   ========================================================== */
+
+body { width: 1920px; overflow-x: hidden; }
+.page { position: relative; width: 1920px; padding-bottom: 0; }
+
+/* ---------- Шапка поверх першого екрана ---------- */
+.header { position: absolute; top: 0; left: 0; z-index: 5; width: 1920px; height: 79px; color: #fff; }
+.header-nav { position: absolute; left: 240px; top: 30px; display: flex; gap: 32px; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; }
+.header-logo { position: absolute; left: 856px; top: 32px; }
+.header-icons { position: absolute; left: 1492px; top: 28px; display: flex; align-items: center; gap: 20px; }
+.header-icons img { width: 24px; height: 24px; }
+.header-lang { position: absolute; left: 1657px; top: 30px; width: 24px; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; text-align: center; }
+
+/* ---------- Перший екран ---------- */
+.hero { position: relative; height: 1080px; overflow: hidden; background: #f9f9f9; }
+.hero-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.hero-title {
+    position: absolute;
+    top: 457px;
+    left: 0;
+    width: 1918px;
+    color: #fff;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 120px;
+    line-height: 90px;
+    letter-spacing: -0.03em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.hero-btn { position: absolute; left: 867px; top: 591px; width: 186px; height: 68px; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; }
+.hero .bars { position: absolute; left: 687px; top: 1045px; }
+.hero .bars > span { width: 133px; height: 4px; }
+.hero .bars > span:last-child { width: 129px; }
+
+/* ---------- «Ранковий настрій» ---------- */
+.look { position: relative; width: 1404px; height: 765px; margin: 180px auto 0; }
+.look-stage { position: absolute; left: 0; top: 0; width: 702px; height: 765px; overflow: hidden; background: linear-gradient(180deg, #ece5dd 0%, #e0d7cc 88.355%); }
+.look-floor { position: absolute; left: 0; top: 690px; width: 740px; height: 87px; background: linear-gradient(180deg, #d7cbbd 45.977%, #ece5dc 50.575%); }
+.look-inner { position: absolute; left: 0; top: 2px; width: 702px; height: 763px; overflow: hidden; }
+.look-shadow { position: absolute; left: 285px; top: 683px; width: 196px; height: 74px; }
+.look-model { position: absolute; left: 157px; top: 9px; width: 425px; height: 743px; }
+.look-bars { position: absolute; left: 16px; top: 743px; display: flex; gap: 6px; }
+.look-bars > span { width: 31.5px; height: 2px; }
+.look-prev { position: absolute; left: 1px; top: 358px; width: 36px; height: 48px; }
+.look-next { position: absolute; left: 1383px; top: 359px; width: 36px; height: 48px; }
+.look-prev img, .look-next img { width: 12px; height: 24px; }
+.look-title {
+    position: absolute;
+    left: 823px;
+    top: 82px;
+    width: 452px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 18px;
+    letter-spacing: -0.03em;
+    text-align: center;
+}
+.look-item { position: absolute; width: 220px; text-align: center; }
+.look-item img { width: 220px; height: 235px; }
+.look-item p { margin-top: 11px; font-size: 14px; line-height: 18px; letter-spacing: -0.03em; }
+
+/* ---------- Колекції ---------- */
+.collections { width: 1098px; margin: 180px auto 0; text-align: center; }
+.h4 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 26px; line-height: 30px; letter-spacing: -0.03em; }
+.collections .h4 { height: 32px; line-height: 32px; }
+.collections-grid { display: grid; grid-template-columns: 543px 543px; gap: 12px; margin-top: 24px; }
+.collection { display: block; text-align: center; }
+.collection img { width: 543px; height: 760px; }
+.collection span { display: inline-block; margin-top: 12px; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; text-decoration: underline; text-underline-position: from-font; }
+
+/* ---------- Стрічки товарів ---------- */
+.shelf { position: relative; margin-top: 180px; }
+.shelf--summer { height: 959px; }
+.shelf--spring { height: 951px; }
+.shelf .h4 { position: absolute; left: 258px; top: 0; height: 32px; }
+.shelf-arrows { position: absolute; left: 1605px; top: -10px; display: flex; }
+.shelf-arrows .arrow-btn { width: 36px; height: 48px; }
+.shelf-arrows img { width: 12px; height: 24px; }
+.shelf .track { position: absolute; left: 258px; right: 0; top: 56px; gap: 12px; scroll-behavior: smooth; }
+.shelf--spring .track { top: 46px; }
+.shelf-btn { position: absolute; left: calc(50% + 1px); top: 891px; width: 254px; height: 68px; transform: translateX(-50%); font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; }
+.shelf--spring .shelf-btn { left: 50%; top: 883px; }
+
+/* Картка товару 525 × 791 */
+.card { position: relative; flex: none; width: 525px; height: 793px; background: #fff; }
+.card-photo { position: relative; width: 525px; height: 698px; overflow: hidden; cursor: pointer; }
+.card-photo > img { width: 525px; height: 698px; }
+.card .bars { position: absolute; left: 16px; top: 678px; }
+.card .bars > span { width: 120px; height: 2px; }
+.card .bars > span:last-child { width: 116px; }
+.card .heart { left: 477px; top: 24px; }
+.card-badge { position: absolute; left: 24px; top: 24px; display: grid; place-items: center; width: 54px; height: 26px; background: var(--btn); color: #fff; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; white-space: nowrap; }
+.card-body { width: 515px; margin-top: 12px; }
+.card-name { min-height: 22px; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; cursor: pointer; }
+.card-price { display: flex; align-items: center; gap: 14px; margin-top: 6px; font-weight: 600; font-size: 18px; line-height: 20px; letter-spacing: -0.03em; }
+.card-price s { color: var(--ink-32); font-size: 14px; text-decoration-skip-ink: none; }
+.card .swatches { margin-top: 18px; }
+
+/* Вибір розміру — з'являється при наведенні на фото */
+.sizes { position: absolute; left: 16px; top: 573px; width: 494px; height: 80px; background: rgba(255, 255, 255, 0.94); cursor: default; }
+.card-photo:not(:hover):not(:focus-within) .sizes { display: none; }
+.sizes-row { position: absolute; left: 118px; top: 15px; display: flex; gap: 12px; }
+.size { position: relative; width: 33px; height: 20px; font-size: 14px; line-height: 20px; letter-spacing: -0.03em; text-align: center; }
+.size:disabled { color: var(--ink-32); cursor: default; }
+.size:disabled:active { transform: none; }
+.size.is-on::after { content: ""; position: absolute; left: 4px; right: 5px; top: 20px; height: 1px; background: var(--ink); }
+.sizes-hint { position: absolute; left: 0; right: 0; top: 47px; font-size: 14px; line-height: 20px; letter-spacing: -0.03em; text-align: center; }
+
+/* ---------- Про нас ---------- */
+.about { position: relative; height: 847px; margin-top: 180px; }
+.about-brand { position: absolute; left: 257px; top: 0; height: 22px; line-height: 20px; }
+.about-text { position: absolute; left: 258px; top: 66px; width: 227px; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; }
+.about-photo { position: absolute; left: 630px; top: 1px; width: 700px; height: 800px; }
+.about-link { position: absolute; left: 948px; top: 825px; width: 67px; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; text-align: center; text-decoration: underline; text-underline-position: from-font; white-space: nowrap; }
+.about-contacts { position: absolute; left: 1499px; top: 753px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 22px; letter-spacing: -0.03em; }
+
+/* ---------- Відео ---------- */
+.video { position: relative; height: 975px; margin-top: 180px; overflow: hidden; background: #f4eeea; }
+.video-bg { position: absolute; left: -1px; top: -91px; width: 1933px; height: 1288px; }
+.play { position: absolute; left: 923px; top: 452px; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(244, 238, 234, 0.24); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.play img { width: 24px; height: 24px; }
+
+/* ---------- Футер ---------- */
+.footer { position: relative; height: 747px; margin-top: 180px; overflow: hidden; background: #fff; }
+.footer-head { position: absolute; left: 258px; top: 80px; width: 341px; }
+.footer-head h3 { font-weight: 600; font-size: 20px; line-height: 20px; letter-spacing: -0.03em; }
+.footer-head p { margin-top: 23px; font-size: 14px; line-height: 18px; letter-spacing: -0.03em; }
+.footer .subscribe { position: absolute; left: 258px; top: 190px; width: 325px; }
+.footer-cols { position: absolute; left: 927px; top: 80px; display: flex; gap: 180px; }
+.footer-col { width: 93px; }
+.footer-col--wide { width: 191px; }
+.footer-col h4 { margin: 0; height: 17px; font-weight: 400; font-size: 14px; line-height: 18px; letter-spacing: -0.03em; text-transform: uppercase; }
+.footer-col ul { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.footer-col a { display: inline-block; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; white-space: nowrap; }
+.footer-badge { position: absolute; left: 258px; top: 299px; width: 142px; height: 162px; }
+.footer-mail { position: absolute; left: 925px; top: 444px; width: 202px; font-size: 20px; line-height: 20px; letter-spacing: -0.03em; text-align: center; }
+.footer-phone { position: absolute; left: 1200px; top: 444px; width: 174px; font-size: 20px; line-height: 20px; letter-spacing: -0.03em; white-space: nowrap; }
+.footer-social { position: absolute; left: 1472px; top: 440px; display: flex; gap: 16px; }
+.footer-social img { width: 24px; height: 24px; }
+.footer-copy { position: absolute; left: 257px; top: 477px; font-family: var(--inter); font-weight: 300; font-size: 12px; line-height: 14px; letter-spacing: -0.03em; white-space: pre; }
+.footer-word { position: absolute; left: 258px; top: 592px; width: 1404px; height: 111px; }

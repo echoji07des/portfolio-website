@@ -1,8 +1,4 @@
 /* ==========================================================
-<<<<<<< HEAD
-   Кейс Velox: слайдери. Слайди називаються <name>-1.png, <name>-2.png ...
-   у images/velox/ (або в папці з data-dir). Показуються лише ті файли, що реально є.
-=======
    Кейс Velox: медіа, слайдери й відео.
 
    Головне прев'ю — живий прототип velox/desktop/index.html (див. «Живі прототипи»).
@@ -25,7 +21,6 @@
 
    Поки файлів немає, на їхніх місцях видно підписані заглушки.
    Якщо в слайдері є хоч один файл — показуються лише наявні.
->>>>>>> 6274931c22260aac950fa2d15bdf860c78695e54
    ========================================================== */
 
 (function () {
@@ -288,25 +283,13 @@
         const next = row.querySelector("[data-step='1']");
         let index = 0;
 
-<<<<<<< HEAD
-        function load(n) {
-            return new Promise(resolve => {
-                const img = new Image();
-                img.onload = () => resolve(img);
-                img.onerror = () => resolve(null);
-                img.src = dir + name + "-" + n + ".png";
-                img.alt = alt;
-            });
-        }
-=======
         // Якщо в рядка є data-proto, перший слайд — живий прототип, а файли беруться з другого номера
         // (або з номера в data-first, якщо файли вже пронумеровано з одиниці)
         // Кілька прототипів — через кому в data-proto (назви — через | у data-proto-title)
         const protos = (row.dataset.proto || "").split(",").map(s => s.trim()).filter(Boolean);
         const protoTitles = (row.dataset.protoTitle || "").split("|").map(s => s.trim());
         const first = Number(row.dataset.first) || (protos.length ? 2 : 1);
-        const bases = Array.from({ length: max - first + 1 }, (_, i) => "images/velox/" + name + "-" + (i + first));
->>>>>>> 6274931c22260aac950fa2d15bdf860c78695e54
+        const bases = Array.from({ length: max - first + 1 }, (_, i) => dir + name + "-" + (i + first));
 
         Promise.all(bases.map(find)).then(found => {
             const any = found.some(Boolean);

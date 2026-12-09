@@ -137,18 +137,13 @@
             </a>
 
             <!-- ===== 1. Hero ===== -->
-            <div class="case-layout urban-hero gd-hero">
+            <!-- Як у Velox і Urbanlife: ліворуч живий прототип десктопу, праворуч внизу — телефон з мобільним прототипом.
+                 Прототипи лежать у gd-cashmere/desktop (ширина 1920) і gd-cashmere/mobile (360), velox.js масштабує їх під рамку. -->
+            <div class="case-layout velox-hero gd-hero">
                 <figure class="case-media">
-                    <div class="case-preview">
-                        <div class="case-scroll" tabindex="0">
-                            <img src="images/gd-cashmere/preview-1.png" alt="GD Cashmere home page" onerror="this.onerror=null; this.src='images/gd-cashmere.png';">
-                        </div>
-                        <span class="pill case-shipped" aria-disabled="true">
-                            <span>Shipped Website</span>
-                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
-                        </span>
+                    <div class="case-preview velox-proto velox-proto--desktop" style="--proto-w: 1920;">
+                        <iframe src="gd-cashmere/desktop/index.html" title="GD Cashmere website prototype, desktop" loading="eager"></iframe>
                     </div>
-                    <figcaption class="case-note">*The website isn't currently available, it means it's still in progress.</figcaption>
                 </figure>
 
                 <div class="case-info">
@@ -186,7 +181,10 @@
                                 <span id="kyiv-time">--:--</span>
                             </p>
                         </div>
-                        <div class="urban-phone velox-phone" tabindex="0"><img src="images/gd-cashmere/mobile.png" alt="GD Cashmere mobile version" onerror="this.parentElement.hidden=true;"></div>
+                        <!-- Робочий прототип мобільної версії (ширина 360) гортається й клікається в телефоні -->
+                        <div class="urban-phone velox-phone velox-proto velox-proto--mobile" style="--proto-w: 360;">
+                            <iframe src="gd-cashmere/mobile/index.html" title="GD Cashmere website prototype, mobile" loading="lazy"></iframe>
+                        </div>
                     </div>
                 </div>
             </div>

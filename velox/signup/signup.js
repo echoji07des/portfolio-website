@@ -46,24 +46,52 @@
         requestAnimationFrame(() => { thumb.style.transition = ""; });
     });
 
+    /* Пароль у прототипі: звичайне текстове поле, символи ховаються крапками через CSS (.is-masked).
+       Тоді Google Password Manager та інші менеджери не пропонують і не зберігають пароль.
+       Якщо браузер не вміє -webkit-text-security, лишається звичайне поле пароля. */
+    const cssMask = window.CSS && CSS.supports("-webkit-text-security", "disc");
+    $$('input[type="password"]').forEach(input => {
+        input.setAttribute("autocomplete", "off");
+        input.setAttribute("data-lpignore", "true");
+        input.setAttribute("data-1p-ignore", "");
+        input.setAttribute("data-bwignore", "");
+        if (cssMask) {
+            input.type = "text";
+            input.classList.add("is-masked");
+            input.setAttribute("spellcheck", "false");
+            input.setAttribute("autocapitalize", "off");
+        }
+    });
+
     /* Показ пароля */
     $$(".eye").forEach(btn => btn.addEventListener("click", () => {
         const input = btn.parentNode.querySelector("input");
-        const show = input.type === "password";
-        input.type = show ? "text" : "password";
-        btn.setAttribute("aria-pressed", String(show));
-        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        const hidden = cssMask ? input.classList.contains("is-masked") : input.type === "password";
+        if (cssMask) input.classList.toggle("is-masked", !hidden);
+        else input.type = hidden ? "text" : "password";
+        btn.setAttribute("aria-pressed", String(hidden));
+        btn.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
         input.focus();
     }));
 
-    /* Маска телефону: (123) 456 - 7890 */
+    /* Маска телефону. Код країни ставить ../phone-countries.js у input.dataset.dial.
+       +1 (США, Канада): (123) 456 - 7890; інші країни: до 12 цифр групами 3 3 2 2 2 */
+    const isNanp = input => (input.dataset.dial || "1") === "1";
     $$("input[type=tel]").forEach(input => input.addEventListener("input", () => {
-        const d = input.value.replace(/\D/g, "").slice(0, 10);
+        const nanp = isNanp(input);
+        const d = input.value.replace(/\D/g, "").slice(0, nanp ? 10 : 12);
         let v = "";
-        if (d.length) v = "(" + d.slice(0, 3);
-        if (d.length >= 3) v += ") ";
-        if (d.length > 3) v += d.slice(3, 6);
-        if (d.length > 6) v += " - " + d.slice(6);
+        if (nanp) {
+            if (d.length) v = "(" + d.slice(0, 3);
+            if (d.length >= 3) v += ") ";
+            if (d.length > 3) v += d.slice(3, 6);
+            if (d.length > 6) v += " - " + d.slice(6);
+        } else {
+            let i = 0;
+            const parts = [];
+            [3, 3, 2, 2, 2].forEach(n => { if (i < d.length) { parts.push(d.slice(i, i + n)); i += n; } });
+            v = parts.join(" ");
+        }
         input.value = v;
     }));
 
@@ -88,17 +116,21 @@
     const tests = {
         name: v => v.trim().length >= 2,
         email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-        phone: v => v.replace(/\D/g, "").length === 10,
+        phone: (v, input) => {
+            const len = v.replace(/\D/g, "").length;
+            return isNanp(input) ? len === 10 : len >= 6 && len <= 12;
+        },
         password: v => v.length > 0
     };
     function check(input) {
         const test = tests[input.name];
         if (!test) return true;
-        const ok = test(input.value);
+        const ok = test(input.value, input);
         input.closest(".field").classList.toggle("is-invalid", !ok);
         return ok;
     }
-    $$(".field input").forEach(input => input.addEventListener("input", () => input.closest(".field").classList.remove("is-invalid")));
+    // Тільки власне поле (не пошук у списку країн)
+    $$(".field > input").forEach(input => input.addEventListener("input", () => input.closest(".field").classList.remove("is-invalid")));
 
     const agree = forms.up && $(".agree", forms.up);
     if (agree) $("input", agree).addEventListener("change", () => agree.classList.remove("is-invalid"));
@@ -119,7 +151,7 @@
         return e => {
             e.preventDefault();
             let first = null;
-            $$(".field input", form).forEach(input => { if (!check(input) && !first) first = input; });
+            $$(".field > input", form).forEach(input => { if (!check(input) && !first) first = input; });
             const more = !first && extra ? extra() : null;
             if (first || more) {
                 (first || more).focus();

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta name="robots" content="noindex">
+    <title>GD Cashmere — desktop prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,400;1,500&family=Inter:wght@300&family=Raleway:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page" id="top">
+
+    <!-- ===== Шапка ===== -->
+    <header class="header">
+        <nav class="header-nav" aria-label="Головне меню">
+            <a href="#summer" class="press" data-go="#summer">Магазин</a>
+            <a href="#footer" class="press" data-go="#footer">Контакти</a>
+        </nav>
+        <a href="#top" class="header-logo press" data-go="#top" aria-label="GD Cashmere"><img src="../img/desktop/logo.svg" width="208" height="16" alt="GD Cashmere"></a>
+        <div class="header-icons">
+            <button type="button" class="press" aria-label="Пошук" data-toast="Пошук є в повному прототипі"><img src="../img/desktop/search.svg" alt=""></button>
+            <button type="button" class="press" aria-label="Особистий кабінет" data-toast="Вхід в акаунт є в повному прототипі"><img src="../img/desktop/user.svg" alt=""></button>
+            <button type="button" class="press bag" aria-label="Кошик" data-toast="Кошик є в повному прототипі"><img src="../img/desktop/bag.svg" alt=""><span class="bag-count"></span></button>
+        </div>
+        <button type="button" class="header-lang press" data-toast="Перемикання мови — у повній версії">UA</button>
+    </header>
+
+    <!-- ===== Перший екран ===== -->
+    <section class="hero">
+        <img class="hero-bg" src="../img/desktop/hero.png" width="1920" height="1080" alt="">
+        <h1 class="hero-title">Cashmere special</h1>
+        <a href="#look" class="hero-btn glass press" data-go="#look">Переглянути</a>
+        <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- ===== «Ранковий настрій»: образ і речі з нього ===== -->
+    <section class="look" id="look" data-look>
+        <div class="look-stage">
+            <div class="look-floor"></div>
+            <div class="look-inner">
+                <img class="look-shadow" src="../img/desktop/look-shadow.svg" width="196" height="74" alt="">
+                <img class="look-model" src="../img/desktop/look.png" width="425" height="743" alt="Образ «Ранковий настрій»">
+                <div class="look-bars bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="look-prev arrow-btn press" data-look-step="-1" aria-label="Попередній образ"><img src="../img/desktop/arrow-left-look.svg" alt=""></button>
+        <button type="button" class="look-next arrow-btn press" data-look-step="1" aria-label="Наступний образ"><img src="../img/desktop/arrow.svg" alt=""></button>
+
+        <h2 class="look-title">Ранковий настрій</h2>
+        <button type="button" class="look-item press" style="left:823px; top:130px" data-product="Топ тенсел та шовк бежевий"><img src="../img/desktop/item-1.png" alt=""><p>Топ тенсел та шовк бежевий</p></button>
+        <button type="button" class="look-item press" style="left:1055px; top:130px" data-product="Лонгслів тенсел білий"><img src="../img/desktop/item-2.png" alt=""><p>Лонгслів тенсел білий</p></button>
+        <button type="button" class="look-item press" style="left:823px; top:422px" data-product="В’єтнамки чорні"><img src="../img/desktop/item-3.png" alt=""><p>В’єтнамки чорні</p></button>
+        <button type="button" class="look-item press" style="left:1055px; top:422px" data-product="Штани лляні бежевий"><img src="../img/desktop/item-4.png" style="height:237px" alt=""><p style="margin-top:9px">Штани лляні бежевий</p></button>
+    </section>
+
+    <!-- ===== Колекції ===== -->
+    <section class="collections" id="collections">
+        <h2 class="h4">Колекції</h2>
+        <div class="collections-grid">
+            <a href="#summer" class="collection" data-go="#summer">
+                <img src="../img/desktop/women.png" width="543" height="760" alt="Жіноча колекція">
+                <span class="press">Жіноча колекція</span>
+            </a>
+            <a href="#spring" class="collection" data-go="#spring">
+                <img src="../img/desktop/men.png" width="543" height="760" alt="Чоловіча колекція">
+                <span class="press">Чоловіча колекція</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== Літня колекція 2026 ===== -->
+    <section class="shelf shelf--summer" id="summer" data-carousel>
+        <h2 class="h4">Літня колекція 2026</h2>
+        <div class="shelf-arrows">
+            <button type="button" class="arrow-btn press" data-step="-1" aria-label="Назад"><img src="../img/desktop/arrow-left.svg" alt=""></button>
+            <button type="button" class="arrow-btn press" data-step="1" aria-label="Далі"><img src="../img/desktop/arrow.svg" alt=""></button>
+        </div>
+        <div class="track">
+            <article class="card">
+                <div class="card-photo" data-product="Майка з тенселу колір ніжний жовтий">
+                    <img src="../img/desktop/summer-1.png" alt="Майка з тенселу колір ніжний жовтий">
+                    <span class="card-badge">-299 ₴</span>
+                    <button type="button" class="heart press" aria-pressed="false" aria-label="Додати в обране"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Майка з тенселу колір ніжний жовтий">Майка з тенселу колір ніжний жовтий</p>
+                    <p class="card-price"><s>1 499₴</s><span>1 200₴</span></p>
+                    <div class="swatches"><img src="../img/desktop/sw-summer-1.svg" width="18" height="15" alt=""></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-photo" data-product="Кардиган бавовняний подовжений Rise 26 ніжний рожевий">
+                    <img src="../img/desktop/summer-2.png" alt="Кардиган бавовняний подовжений Rise 26 ніжний рожевий">
+                    <button type="button" class="heart press" aria-pressed="true" aria-label="Прибрати з обраного"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Кардиган бавовняний подовжений Rise 26 ніжний рожевий">Кардиган бавовняний подовжений Rise 26 ніжний рожевий</p>
+                    <p class="card-price">5 250₴</p>
+                    <div class="swatches"><img src="../img/desktop/sw-summer-2.svg" width="18" height="11" alt=""><span style="background:#ffdbd4"></span></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-photo" data-product="Футболка люрекс з кишенею 26 сірий">
+                    <img src="../img/desktop/summer-3.png" alt="Футболка люрекс з кишенею 26 сірий">
+                    <button type="button" class="heart press" aria-pressed="false" aria-label="Додати в обране"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Футболка люрекс з кишенею 26 сірий">Футболка люрекс з кишенею 26 сірий</p>
+                    <p class="card-price">2 300₴</p>
+                    <div class="swatches"><img src="../img/desktop/sw-summer-3.svg" width="18" height="15" alt=""><span style="background:#eecc9d"></span><span style="background:#724e3e"></span></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-photo" data-product="Джампер">
+                    <img src="../img/desktop/summer-4.png" alt="Джампер">
+                    <button type="button" class="heart press" aria-pressed="false" aria-label="Додати в обране"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Джампер">Джампер</p>
+                    <p class="card-price">3 950 ₴</p>
+                    <div class="swatches"><img src="../img/desktop/sw-summer-4.svg" width="18" height="15" alt=""><span style="background:#8d8d68"></span><span style="background:#eecc9d"></span></div>
+                </div>
+            </article>
+        </div>
+        <a href="#summer" class="shelf-btn btn-dark press is-centered" data-toast="Каталог колекції є в повному прототипі">Переглянути колекцію</a>
+    </section>
+
+    <!-- ===== Про нас ===== -->
+    <section class="about" id="about">
+        <p class="about-brand h4">GD CASHMERE</p>
+        <p class="about-text">Ми — це український бренд преміального трикотажного одягу, заснований у 2015 році дизайнеркою Інною Голіциною.</p>
+        <img class="about-photo" src="../img/desktop/about.png" width="700" height="800" alt="Про бренд GD Cashmere">
+        <a href="#about" class="about-link press" data-toast="Сторінка «Про нас» є в повному прототипі">Про нас</a>
+        <div class="about-contacts">
+            <a href="#footer" class="press" data-go="#footer">+38 (097) 582-62-86</a>
+            <a href="#footer" class="press" data-go="#footer">info@gdcashmere.com</a>
+        </div>
+    </section>
+
+    <!-- ===== Відео ===== -->
+    <section class="video">
+        <img class="video-bg" src="../img/desktop/video.png" width="1933" height="1288" alt="">
+        <button type="button" class="play press" aria-label="Відтворити відео" data-toast="Тут буде лайфстайл-відео бренду"><img src="../img/desktop/play.svg" alt=""></button>
+    </section>
+
+    <!-- ===== Пропозиції «Весна-літо» ===== -->
+    <section class="shelf shelf--spring" id="spring" data-carousel>
+        <h2 class="h4">Пропозиції “Весна-літо”</h2>
+        <div class="shelf-arrows">
+            <button type="button" class="arrow-btn press" data-step="-1" aria-label="Назад"><img src="../img/desktop/arrow-left.svg" alt=""></button>
+            <button type="button" class="arrow-btn press" data-step="1" aria-label="Далі"><img src="../img/desktop/arrow.svg" alt=""></button>
+        </div>
+        <div class="track">
+            <article class="card">
+                <div class="card-photo" data-product="Комплект блакитний юбка та кардиган довгий шовковий">
+                    <img src="../img/desktop/spring-1.png" alt="Комплект блакитний юбка та кардиган довгий шовковий">
+                    <button type="button" class="heart press" aria-pressed="false" aria-label="Додати в обране"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Комплект блакитний юбка та кардиган довгий шовковий">Комплект блакитний юбка та кардиган довгий шовковий</p>
+                    <p class="card-price">6 100 ₴</p>
+                    <div class="swatches"><img src="../img/desktop/sw-spring-1.svg" width="18" height="15" alt=""></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-photo" data-product="Кардиган ажурний плотний темний оливковий короткий ґудзик">
+                    <img src="../img/desktop/spring-2.png" alt="Кардиган ажурний плотний темний оливковий короткий ґудзик">
+                    <button type="button" class="heart press" aria-pressed="false" aria-label="Додати в обране"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Кардиган ажурний плотний темний оливковий короткий ґудзик">Кардиган ажурний плотний темний оливковий короткий ґудзик</p>
+                    <p class="card-price">1 499₴</p>
+                    <div class="swatches"><img src="../img/desktop/sw-spring-2.svg" width="18" height="15" alt=""></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-photo" data-product="Майка з натурального тенселу та шовку молочний білий">
+                    <img src="../img/desktop/spring-3.png" alt="Майка з натурального тенселу та шовку молочний білий">
+                    <span class="card-badge">-299 ₴</span>
+                    <button type="button" class="heart press" aria-pressed="false" aria-label="Додати в обране"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Майка з натурального тенселу та шовку молочний білий">Майка з натурального тенселу та шовку молочний білий</p>
+                    <p class="card-price"><s>4 350 ₴</s><span>1 200₴</span></p>
+                    <div class="swatches"><img src="../img/desktop/sw-spring-3.svg" width="18" height="15" alt=""><span style="background:#292420"></span><span style="background:#ffdbd4"></span><span style="background:#fff1de"></span></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-photo" data-product="Червоний">
+                    <img src="../img/desktop/spring-4.png" alt="Червоний">
+                    <button type="button" class="heart press" aria-pressed="false" aria-label="Додати в обране"><img class="heart-off" src="../img/desktop/heart.svg" alt=""><img class="heart-on" src="../img/desktop/heart-filled.svg" alt=""></button>
+                    <div class="bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+                    <div class="sizes" data-sizes><div class="sizes-row"><button type="button" class="size press">XS</button><button type="button" class="size press">S</button><button type="button" class="size press" disabled>M</button><button type="button" class="size press">L</button><button type="button" class="size press">XL</button><button type="button" class="size press" disabled>XXL</button></div><p class="sizes-hint">Оберіть розмір</p></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-name" data-product="Червоний">Червоний</p>
+                    <p class="card-price">1 499₴</p>
+                    <div class="swatches"><img src="../img/desktop/sw-spring-4.svg" width="18" height="15" alt=""></div>
+                </div>
+            </article>
+        </div>
+        <a href="#spring" class="shelf-btn btn-dark press is-centered" data-toast="Каталог пропозицій є в повному прототипі">Переглянути колекцію</a>
+    </section>
+
+    <!-- ===== Футер ===== -->
+    <footer class="footer" id="footer">
+        <div class="footer-head">
+            <h3>Стиль, що надихає щодня</h3>
+            <p>Підпишіться, щоб отримувати інформацію про колекції, покази мод та інші ексклюзивні оновлення.</p>
+        </div>
+        <form class="subscribe" data-subscribe novalidate>
+            <input type="email" placeholder="Ваш Email" aria-label="Ваш Email" autocomplete="email">
+        </form>
+
+        <div class="footer-cols">
+            <div class="footer-col">
+                <h4>Магазин</h4>
+                <ul>
+                    <li><a href="#collections" class="press" data-go="#collections">Жінкам</a></li>
+                    <li><a href="#collections" class="press" data-go="#collections">Чоловікам</a></li>
+                    <li><a href="#" class="press" data-toast="Розділ «Улюбленцям» є в повному прототипі">Улюбленцям</a></li>
+                    <li><a href="#look" class="press" data-go="#look">Lookbook</a></li>
+                    <li><a href="#" class="press" data-toast="Подарунковий сертифікат є в повному прототипі">Сертифікат</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Інформація</h4>
+                <ul>
+                    <li><a href="#about" class="press" data-go="#about">Про нас</a></li>
+                    <li><a href="#" class="press" data-toast="Блог є в повному прототипі">Блог</a></li>
+                    <li><a href="#footer" class="press" data-go="#footer">Контакти</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-col--wide">
+                <h4>Покупцеві</h4>
+                <ul>
+                    <li><a href="#" class="press" data-toast="Сторінка співпраці є в повному прототипі">Співпраця</a></li>
+                    <li><a href="#" class="press" data-toast="Оплата та доставка — у повному прототипі">Оплата та доставка</a></li>
+                    <li><a href="#" class="press" data-toast="Обмін та повернення — у повному прототипі">Обмін та повернення</a></li>
+                    <li><a href="#" class="press" data-toast="Публічна оферта — у повному прототипі">Публічна оферта</a></li>
+                    <li><a href="#" class="press" data-toast="Політика конфіденційності — у повному прототипі">Політика конфіденційності</a></li>
+                    <li><a href="#" class="press" data-toast="Поради з догляду — у повному прототипі">Догляд</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <img class="footer-badge" src="../img/desktop/badge.png" width="142" height="162" alt="">
+        <a href="mailto:info@gdcashmere.com" class="footer-mail" data-toast="info@gdcashmere.com">info@gdcashmere.com</a>
+        <a href="tel:+380975826286" class="footer-phone" data-toast="+38 (097) 582-62-86">+38 (097) 582-62-86</a>
+        <div class="footer-social">
+            <a href="#" class="press" aria-label="Instagram" data-toast="Instagram GD Cashmere"><img src="../img/desktop/instagram.svg" alt=""></a>
+            <a href="#" class="press" aria-label="TikTok" data-toast="TikTok GD Cashmere"><img src="../img/desktop/tiktok.svg" alt=""></a>
+            <a href="#" class="press" aria-label="Threads" data-toast="Threads GD Cashmere"><img src="../img/desktop/threads.svg" alt=""></a>
+            <a href="#" class="press" aria-label="Facebook" data-toast="Facebook GD Cashmere"><img src="../img/desktop/facebook.svg" alt=""></a>
+        </div>
+        <p class="footer-copy">©  2026. Усі права захищено.</p>
+        <img class="footer-word" src="../img/desktop/wordmark.svg" width="1404" height="111" alt="GD Cashmere">
+    </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../proto.js"></script>
+<!-- Плавне гортання коліщатком (спільне для всіх прототипів) -->
+<script src="../../proto-scroll.js"></script>
+</body>
+</html>

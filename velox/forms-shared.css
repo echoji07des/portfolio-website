@@ -1,0 +1,65 @@
+/* ==========================================================
+   Velox — спільні правки полів для сторінок реєстрації та входу
+   (signup, signup-mobile, signin, signin-mobile). Підключається ПІСЛЯ css сторінки.
+   - лінії полів білі 32 %, введений текст білий 100 %;
+   - без сірої/блакитної плашки автозаповнення браузера;
+   - вибір країни в полі телефону (velox/phone-countries.js).
+   ========================================================== */
+
+.field,
+.field:focus-within { border-bottom-color: rgba(255, 255, 255, .32); }
+.field.is-invalid,
+.field.is-invalid:focus-within,
+.field.is-wrong,
+.field.is-wrong:focus-within { border-bottom-color: #ff5a47; }
+.field > input { color: #fff; }
+
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:autofill {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset;
+    box-shadow: 0 0 0 1000px transparent inset;
+    background-color: transparent !important;
+    background-clip: text;
+    transition: background-color 99999s ease-in-out 0s;
+}
+
+/* Пароль ховається крапками через CSS (signup.js), щоб менеджер паролів браузера
+   не пропонував «надійний пароль» і не зберігав дані з прототипу */
+.field > input.is-masked { -webkit-text-security: disc; }
+
+/* ---------- Вибір країни ---------- */
+button.phone-code { height: 26px; flex: none; color: #fff; border-radius: 4px; }
+.phone-code .flag { width: 22px; height: 16px; margin: 5px 1px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
+.phone-dial { margin-left: 6px; font-family: "Inter", "HelveticaNeueCyr", Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: 300; color: #fff; font-variant-numeric: tabular-nums; }
+.phone-code .caret { transition: transform .25s cubic-bezier(.22, .61, .36, 1); }
+.field.is-open .phone-code .caret { transform: rotate(180deg); }
+.field.is-open { z-index: 30; }
+
+.phone-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 30;
+    padding: 6px;
+    border-radius: 14px;
+    background: rgba(12, 8, 6, .95);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .25), inset -1px -1px 0 rgba(255, 255, 255, .19), 0 10px 30px rgba(0, 0, 0, .5);
+}
+.phone-menu[hidden] { display: none; }
+.phone-search { width: 100%; height: 40px; padding: 0 12px; border: 0; outline: 0; border-radius: 9px; background: rgba(255, 255, 255, .06); color: #fff; font-family: "Inter", Arial, sans-serif; font-size: 15px; font-weight: 300; }
+.phone-search::placeholder { color: rgba(255, 255, 255, .44); }
+.phone-list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 240px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) transparent; }
+.phone-option { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; font-family: "Inter", Arial, sans-serif; font-size: 14px; line-height: 18px; color: rgba(255, 255, 255, .6); cursor: pointer; }
+.phone-option .flag { flex: none; width: 22px; height: 16px; border-radius: 2px; object-fit: cover; }
+.phone-option-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone-option-dial { color: rgba(255, 255, 255, .44); font-variant-numeric: tabular-nums; }
+.phone-option:hover, .phone-option.is-active { background: rgba(255, 255, 255, .06); color: #fff; }
+.phone-option[aria-selected="true"] { color: #fff; }
+.phone-empty { padding: 10px; font-family: "Inter", Arial, sans-serif; font-size: 14px; color: rgba(255, 255, 255, .44); }

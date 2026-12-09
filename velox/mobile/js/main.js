@@ -196,13 +196,23 @@
 
     /* ---------- Форми ---------- */
 
-    // Маска телефону: (555) 123 - 4567
+    // Маска телефону. Код країни ставить phone-countries.js у input.dataset.dial.
+    // +1 (США, Канада): (555) 123 - 4567; інші країни: до 12 цифр групами 3 3 2 2 2
+    const isNanp = input => (input.dataset.dial || "1") === "1";
     $$('input[type="tel"]').forEach(input => input.addEventListener("input", () => {
-        const d = input.value.replace(/\D/g, "").slice(0, 10);
+        const nanp = isNanp(input);
+        const d = input.value.replace(/\D/g, "").slice(0, nanp ? 10 : 12);
         let out = "";
-        if (d.length) out = "(" + d.slice(0, 3);
-        if (d.length >= 3) out += ") " + d.slice(3, 6);
-        if (d.length >= 6) out += " - " + d.slice(6);
+        if (nanp) {
+            if (d.length) out = "(" + d.slice(0, 3);
+            if (d.length >= 3) out += ") " + d.slice(3, 6);
+            if (d.length >= 6) out += " - " + d.slice(6);
+        } else {
+            let i = 0;
+            const parts = [];
+            [3, 3, 2, 2, 2].forEach(n => { if (i < d.length) { parts.push(d.slice(i, i + n)); i += n; } });
+            out = parts.join(" ");
+        }
         input.value = out;
     }));
 
@@ -210,13 +220,16 @@
         const v = input.value.trim();
         let ok = v.length > 0;
         if (input.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-        if (input.type === "tel") ok = v.replace(/\D/g, "").length === 10;
+        if (input.type === "tel") {
+            const len = v.replace(/\D/g, "").length;
+            ok = isNanp(input) ? len === 10 : len >= 6 && len <= 12;
+        }
         input.closest(".field").classList.toggle("is-invalid", !ok);
         return ok;
     }
     function wireForm(form, message) {
         if (!form) return;
-        const inputs = $$("input", form);
+        const inputs = $$(".field > input", form); // поле пошуку країни не перевіряється
         inputs.forEach(i => i.addEventListener("input", () => i.closest(".field").classList.remove("is-invalid")));
         form.addEventListener("submit", e => {
             e.preventDefault();

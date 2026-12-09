@@ -245,19 +245,66 @@ svg { display: block; flex: none; }
 .call-fields { width: 100%; display: flex; flex-direction: column; gap: 32px; margin-top: 8px; }
 .call-form .btn { width: 129px; }
 
-.field { position: relative; display: flex; align-items: center; width: 100%; height: 36px; border-bottom: 1px solid rgba(255,255,255,.6); opacity: .8; transition: border-color .25s var(--ease), opacity .25s var(--ease); }
-.field:focus-within { opacity: 1; border-color: rgba(255, 140, 60, .9); }
-.field.is-invalid { border-color: #ff4d3d; opacity: 1; }
+/* Лінія поля — біла 32 %, введений текст — білий 100 % (і в активному, і в заповненому стані) */
+.field { position: relative; display: flex; align-items: center; width: 100%; height: 36px; border-bottom: 1px solid var(--w32); transition: border-color .25s var(--ease); }
+.field:focus-within { border-color: var(--w32); }
+.field.is-invalid { border-color: #ff4d3d; }
 .field input { width: 100%; height: 100%; padding: 0 0 15px; border: 0; outline: 0; border-radius: 0; background: transparent; font-family: "Inter", var(--font); font-weight: 300; font-size: 16px; line-height: 1.2; color: var(--w); }
 .field--sm { height: 34px; }
 .field--sm input { padding-bottom: 16px; }
 .field input::placeholder { color: var(--w44); opacity: 1; }
+/* Автозаповнення браузера: без сірої чи блакитної плашки, текст білий */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:autofill {
+    -webkit-text-fill-color: var(--w);
+    caret-color: var(--w);
+    -webkit-box-shadow: 0 0 0 1000px transparent inset;
+    box-shadow: 0 0 0 1000px transparent inset;
+    background-color: transparent !important;
+    background-clip: text;
+    transition: background-color 99999s ease-in-out 0s;
+}
 .field--sm input::placeholder { font-size: 14px; }
 .field--phone { height: 42px; }
 .field--phone input { padding-bottom: 18px; }
 .phone-code { display: flex; gap: 1px; align-items: center; margin: 0 12px 18px 0; }
 .phone-code svg { width: 24px; height: 24px; }
 .phone-code .caret { color: var(--w80); }
+
+/* Вибір країни (velox/phone-countries.js): прапор + код, список з пошуком */
+button.phone-code { height: 24px; flex: none; color: var(--w); border-radius: 4px; }
+.phone-code .flag { width: 22px; height: 16px; margin: 4px 1px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.phone-dial { margin-left: 6px; font-family: "Inter", var(--font); font-size: 16px; line-height: 24px; font-weight: 300; color: var(--w); font-variant-numeric: tabular-nums; }
+.phone-code .caret { transition: transform .25s var(--ease); }
+.field.is-open .phone-code .caret { transform: rotate(180deg); }
+.col > section:has(.field.is-open) { z-index: 5; }
+.phone-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 20;
+    padding: 6px;
+    border-radius: 14px;
+    background: rgba(12, 8, 6, .94);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+    box-shadow: var(--rim), 0 10px 30px rgba(0,0,0,.5);
+}
+.phone-menu[hidden] { display: none; }
+.phone-search { width: 100%; height: 38px; padding: 0 12px; border: 0; outline: 0; border-radius: 9px; background: rgba(255,255,255,.06); color: var(--w); font-family: "Inter", var(--font); font-size: 14px; font-weight: 300; }
+.phone-search::placeholder { color: var(--w44); }
+.phone-list { max-height: 228px; margin-top: 6px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.phone-list::-webkit-scrollbar { display: none; }
+.phone-option { display: flex; align-items: center; gap: 10px; padding: 9px 8px; border-radius: 9px; font-size: 14px; line-height: 18px; color: var(--w60); cursor: pointer; }
+.phone-option .flag { flex: none; width: 22px; height: 16px; border-radius: 2px; object-fit: cover; }
+.phone-option-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone-option-dial { color: var(--w44); font-variant-numeric: tabular-nums; }
+.phone-option.is-active, .phone-option:active { background: rgba(255,255,255,.08); color: var(--w); }
+.phone-option[aria-selected="true"] { color: var(--w); }
+.phone-empty { padding: 10px; font-size: 14px; color: var(--w44); }
 .form-done { font-size: 13px; line-height: 17px; color: #ffb27a; text-align: center; }
 
 .logos { position: relative; height: 64px; margin: 56px -16px 0; overflow: hidden; }

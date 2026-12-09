@@ -219,17 +219,18 @@
                 <div class="velox-dots"></div>
             </section>
 
-            <!-- Слайди: живі прототипи реєстрації velox/signup/ і входу velox/signin/ (полотно 1600 × 1080),
-                 далі файли images/velox/login-1 … login-6 (data-first="1": нумерація файлів з одиниці).
-                 Телефон показує мобільну версію поточного прототипу (data-mob).
-                 data-proto-stills — статичні картинки прототипів (десктоп і мобілка) для переглядача фото. -->
-            <section class="velox-row" data-slides="login" data-max="6" data-first="1" data-proto="velox/signup/index.html, velox/signin/index.html" data-proto-stills="images/velox/signup-desktop.jpg images/velox/signup-mobile.png, images/velox/signin-desktop.jpg images/velox/signin-mobile.png" data-proto-w="1600" data-proto-title="Velox sign up prototype | Velox sign in prototype" data-alt="Velox sign in screen with an input error" style="--w: 1185; --h: 800;">
+            <!-- Слайди: живий прототип реєстрації velox/signup/ (полотно 1600 × 1080). У ньому перемикач Sign Up / Sign In
+                 веде й на сторінку входу velox/signin/, тому окремого слайда для входу немає.
+                 Далі файли images/velox/login-1 … login-6 (data-first="1": нумерація файлів з одиниці).
+                 Телефон показує мобільну реєстрацію (data-mob).
+                 data-proto-stills — статичні картинки прототипу (десктоп і мобілка) для переглядача фото. -->
+            <section class="velox-row" data-slides="login" data-max="6" data-first="1" data-proto="velox/signup/index.html" data-proto-stills="images/velox/signup-desktop.jpg images/velox/signup-mobile.png" data-proto-w="1600" data-proto-title="Velox sign up prototype" data-alt="Velox sign in screen with an input error" style="--w: 1185; --h: 800;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
-                    <!-- Телефон — живий мобільний прототип (ширина 360), гортається й клікається;
-                         сторінка змінюється разом зі слайдом: реєстрація → вхід -->
-                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;" data-mob="velox/signup-mobile/index.html, velox/signin-mobile/index.html">
+                    <!-- Телефон — живий мобільний прототип реєстрації (ширина 360), гортається й клікається;
+                         Sign In всередині веде на мобільний вхід -->
+                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;" data-mob="velox/signup-mobile/index.html">
                         <iframe src="velox/signup-mobile/index.html" title="Velox sign up prototype, mobile" loading="lazy"></iframe>
                     </div>
                     <div class="velox-arrows">

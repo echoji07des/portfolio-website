@@ -288,6 +288,24 @@
 }
 .design-page .velox-phone::-webkit-scrollbar { display: none; }
 
+/* Дві колонки (ноутбук і ширше): телефон займає лише місце, що лишилось у колонці під текстом,
+   і зменшується пропорційно (до 320 × 685 на 1920). Низ телефона — на рівні низу прев'ю.
+   contain: size — щоб телефон не розтягував колонку вище за прев'ю. */
+@container about (min-width: 901px) {
+    .design-page .velox-hero .urban-bottom {
+        flex: 1 1 0;
+        flex-wrap: nowrap;
+        min-height: 300px;
+        contain: size;
+    }
+    .design-page .velox-hero .urban-bottom > div:first-child { flex: 1 1 auto; min-width: 0; }
+    .design-page .velox-hero .velox-phone {
+        flex: none;
+        width: auto;
+        height: min(calc(100% - 4px), 685px);
+    }
+}
+
 /* ---------- Місце під медіа ---------- */
 
 .design-page .velox-media {
@@ -475,6 +493,29 @@
 }
 /* Стрілки й крапки видно завжди; з одним слайдом стрілки просто неактивні */
 
+/* Дві колонки (ноутбук і ширше):
+   - ліва колонка рівно за шириною кадру (він не вищий за екран), права забирає решту — без порожньої дірки;
+   - права колонка такої ж висоти, як кадр (contain: size): текст угорі, стрілки на рівні низу кадру,
+     телефон між ними зменшується пропорційно (на 1920 — 292 × 600, як у макеті). */
+@container about (min-width: 901px) {
+    .design-page .velox-row {
+        --fmax: calc((100% - 32px) * 1184 / 1800);
+        grid-template-columns: minmax(0, var(--fmax)) minmax(0, 1fr);
+    }
+    .design-page .velox-row[data-slides="dashboard"],
+    .design-page .velox-row[data-slides="login"] {
+        --fmax: min(calc((100% - 32px) * 1184 / 1800), calc((100vh - 104px) * var(--w) / var(--h)));
+    }
+    .design-page .velox-side { contain: size; min-height: 0; }
+    .design-page .velox-mob {
+        flex: 1 1 0;
+        width: auto;
+        max-width: 100%;
+        min-height: 160px;
+        max-height: 600px;
+    }
+}
+
 /* Фото, вище за рамку (наприклад, уся сторінка 404), гортається всередині рамки */
 .design-page .velox-frame > .velox-media.is-tall {
     overflow-x: hidden;
@@ -587,10 +628,14 @@
     .design-page .urban-shots { grid-template-columns: minmax(0, 1fr); }
 }
 
-<<<<<<< HEAD
 /* ---------- Кейс GD Cashmere (макет 1920, контент 1834) ---------- */
 
 .design-page .gd-case > section { margin-bottom: 140px; }
+
+/* Перший екран — як у Velox: живі прототипи gd-cashmere/desktop і gd-cashmere/mobile.
+   Go Back окремим рядком (без зайвих 4px), фон рамок білий, як у самого сайту бренду. */
+.design-page .gd-case > .case-back { display: flex; width: fit-content; }
+.design-page .gd-hero .velox-proto { background: #fff; }
 
 .design-page .gd-hero .case-shipped {
     top: 49.9%;
@@ -738,7 +783,8 @@
     .design-page .gd-signin .velox-side { padding-left: 0; grid-row: auto; }
     .design-page .gd-strip-bottom { flex-direction: column; }
     .design-page .gd-strip-bottom .velox-arrows { margin-right: 0; }
-=======
+}
+
 /* Меню поверх сторінки (Urbanlife): не зсуває фрейм із прототипом */
 .design-page.menu-overlay.menu-open .page {
     margin-left: 0;
@@ -757,5 +803,4 @@
     .design-page.urban-page .case-back {
         margin-top: 56px;
     }
->>>>>>> 6274931c22260aac950fa2d15bdf860c78695e54
 }

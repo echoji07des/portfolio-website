@@ -1,0 +1,151 @@
+/* ==========================================================
+   GD Cashmere — спільне для десктопного (1920) і мобільного (360) прототипів.
+   Шрифти з макета: Raleway, Cormorant Garamond, Inter (Google Fonts).
+   Анімацій немає, лише плавне гортання (proto-scroll.js) і легке
+   «прожимання» кнопок під час натискання.
+   ========================================================== */
+
+:root {
+    --ink: #292420;          /* Brown (Text) 900 */
+    --ink-32: rgba(41, 36, 32, 0.32);
+    --btn: #3f3832;          /* Brown (Button) 900 */
+    --beige: #f9f9f9;        /* Beige 100 */
+    --raleway: "Raleway", Arial, sans-serif;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --inter: "Inter", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #fff; -webkit-text-size-adjust: 100%; }
+html.is-embedded { scrollbar-width: none; }
+html.is-embedded::-webkit-scrollbar { display: none; }
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--raleway);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: none; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* Легке прожимання під час натискання (і на десктопі, і на телефоні) */
+.press { transition: transform 0.08s ease-out; }
+:where(a.press, span.press) { display: inline-block; }
+.press:active { transform: scale(0.96); }
+.press.is-centered:active { transform: translateX(-50%) scale(0.96); }
+
+/* Кнопка-стрілка: зона кліку більша за саму іконку */
+.arrow-btn { display: grid; place-items: center; }
+.arrow-btn:disabled { opacity: 0.3; cursor: default; }
+.arrow-btn:disabled:active { transform: none; }
+
+/* Скляна кнопка поверх фото */
+.glass {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    color: #fff;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Темна кнопка «Переглянути колекцію» */
+.btn-dark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--btn);
+    color: var(--beige);
+    white-space: nowrap;
+}
+
+/* Смужки-індикатори слайдів */
+.bars { display: flex; gap: 6px; }
+.bars > * { flex: none; background: rgba(255, 255, 255, 0.6); }
+.bars > .is-on { background: #fff; }
+
+/* Сердечко «в обране» */
+.heart { position: absolute; width: 24px; height: 24px; }
+.heart img { width: 24px; height: 24px; }
+.heart .heart-on { display: none; }
+.heart[aria-pressed="true"] .heart-on { display: block; }
+.heart[aria-pressed="true"] .heart-off { display: none; }
+
+/* Кольори товару: обраний — з рамкою (svg з макета), решта — плашки */
+.swatches { display: flex; align-items: flex-start; gap: 4px; }
+.swatches > span { width: 18px; height: 11px; }
+
+/* Горизонтальна стрічка карток */
+.track { display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.track.is-dragging { cursor: grabbing; }
+.track.is-dragging * { pointer-events: none; }
+
+/* Повідомлення внизу екрана (без анімації) */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 50;
+    max-width: calc(100% - 32px);
+    padding: 14px 24px;
+    background: var(--btn);
+    color: var(--beige);
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.03em;
+    text-align: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.toast:not(.is-on) { display: none; }
+
+/* Поле e-mail у футері */
+.subscribe { opacity: 0.8; }
+.subscribe input {
+    display: block;
+    width: 100%;
+    padding: 0 0 12px;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    font-family: var(--inter);
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    outline: none;
+}
+.subscribe input::placeholder { color: var(--ink); opacity: 1; }
+.subscribe.is-invalid input { border-bottom-color: #b3261e; }
+
+/* Бейдж кількості в кошику */
+.bag { position: relative; }
+.bag-count {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    min-width: 14px;
+    height: 14px;
+    padding: 0 3px;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 14px;
+    text-align: center;
+}
+.bag-count:empty { display: none; }
