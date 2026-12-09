@@ -76,9 +76,10 @@
         }));
     });
 
-    // Клік по фото чи назві товару
+    // Клік по фото чи назві товару — картка товару (екран із gd-cashmere/screens)
+    const isMobile = /\/mobile\//.test(location.pathname);
     $$("[data-product]").forEach(el => el.addEventListener("click", () => {
-        toast("«" + el.dataset.product + "» — сторінка товару є в повному прототипі");
+        location.href = isMobile ? "../screens/product/mob.html" : "../screens/product/desktop.html";
     }));
 
     /* ---------- Стрічки карток ---------- */

@@ -712,6 +712,15 @@
 .design-page .gd-proto .gd-play { width: 100px; height: 100px; object-fit: contain; }
 .design-page .gd-proto iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .design-page .gd-proto-row .gd-text { max-width: 361px; }
+/* Живий екран у рамці прототипу: iframe шириною макета, зменшений velox.js (не розтягуємо на 100%) */
+.design-page .gd-proto.velox-proto { display: block; }
+.design-page .gd-proto.velox-proto > iframe {
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: calc(var(--proto-w) * 1px);
+    height: calc(100% / var(--s));
+}
 
 /* 404: мобільна версія заходить на десктопну */
 .design-page .gd-404 { position: relative; aspect-ratio: 1834 / 1548; }
