@@ -124,7 +124,8 @@ body { width: 1920px; overflow-x: hidden; }
 
 /* ---------- Відео ---------- */
 .video { position: relative; height: 975px; margin-top: 180px; overflow: hidden; background: #f4eeea; }
-.video-bg { position: absolute; left: -1px; top: -91px; width: 1933px; height: 1288px; }
+/* фото експортоване з Figma рівно видимою областю секції */
+.video-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 975px; }
 .play { position: absolute; left: 923px; top: 452px; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(244, 238, 234, 0.24); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .play img { width: 24px; height: 24px; }
 

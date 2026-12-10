@@ -19,7 +19,8 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- Перший екран ---------- */
 .hero { left: 0; top: 0; width: 360px; height: 640px; overflow: hidden; background: #d4d4d4; }
-.hero-bg { position: absolute; left: -365px; top: 0; width: 1138px; height: 640px; }
+/* фото експортоване з Figma рівно видимою областю першого екрана */
+.hero-bg { position: absolute; left: 0; top: 0; width: 360px; height: 640px; }
 .hero .bars { position: absolute; left: 23px; top: 620px; }
 .hero .bars > span { width: 74px; height: 2px; }
 .hero-text { left: 18px; top: 231px; display: flex; flex-direction: column; align-items: center; gap: 24px; width: 324px; }

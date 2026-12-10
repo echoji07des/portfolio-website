@@ -519,6 +519,46 @@
 </svg>
 
 <script src="../screen.js"></script>
+<!-- Права колонка (назва, ціна, розмір, опис) «прилипає» до верху вікна,
+     а фото ліворуч гортаються; відпускаємо її, коли закінчилася галерея -->
+<script>
+(function () {
+    "use strict";
+    const svg = document.querySelector("svg.screen");
+    const main = svg && svg.querySelector(":scope > g");
+    if (!main) return;
+
+    // Координати з макета (одиниці SVG, ширина 1920)
+    const INFO_TOP = 168;        // верх правої колонки
+    const INFO_BOTTOM = 941;     // низ правої колонки (кінець акордеонів)
+    const GALLERY_BOTTOM = 5164; // низ останнього фото галереї
+    const GAP = 48;              // відступ колонки від верху вікна, коли вона прилипла
+
+    // Дві групи правої колонки; screen.js міг загорнути їх у <a>, тож беремо предка верхнього рівня
+    const parts = ["Group 2131329342", "Frame 2131332088"].map(id => {
+        let el = document.getElementById(id);
+        while (el && el.parentNode !== main) el = el.parentNode;
+        return el;
+    }).filter(Boolean);
+    if (!parts.length) return;
+
+    const maxShift = GALLERY_BOTTOM - INFO_BOTTOM;
+    let frame = 0;
+
+    function update() {
+        frame = 0;
+        const k = svg.getBoundingClientRect().width / 1920 || 1; // пікселів на одиницю макета
+        const y = (document.scrollingElement || document.documentElement).scrollTop / k;
+        const shift = Math.max(0, Math.min(maxShift, y + GAP - INFO_TOP));
+        parts.forEach(el => el.setAttribute("transform", "translate(0 " + shift.toFixed(2) + ")"));
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+})();
+</script>
 <!-- Плавне гортання коліщатком (спільне для всіх прототипів) -->
 <script src="../../../proto-scroll.js"></script>
 </body>
