@@ -212,7 +212,42 @@
     function watchProto(box) {
         if (ro) ro.observe(box);
         fitProto(box);
+        guardProto(box);
     }
+
+    // Затримка перед керуванням прототипом. Над рамкою лежить прозора «шторка»:
+    // поки курсор щойно навели або сторінку гортають — коліщатко гортає сайт.
+    // Прототип «оживає», коли курсор постоїть над ним HOLD мс без гортання, або одразу після кліку.
+    // Курсор пішов з рамки — шторка повертається.
+    const HOLD = 1200;
+    const liveProtos = new Set();
+    function guardProto(box) {
+        if (box.querySelector(":scope > .proto-shield")) return;
+        const shield = document.createElement("div");
+        shield.className = "proto-shield";
+        shield.setAttribute("aria-hidden", "true");
+        box.append(shield);
+        let timer = 0;
+        const wake = () => {
+            clearTimeout(timer);
+            box.classList.add("is-live");
+            liveProtos.add(box);
+        };
+        const arm = () => { clearTimeout(timer); timer = setTimeout(wake, HOLD); };
+        box._sleep = () => {
+            clearTimeout(timer);
+            box.classList.remove("is-live");
+            liveProtos.delete(box);
+        };
+        shield.addEventListener("pointerenter", arm);
+        shield.addEventListener("wheel", arm, { passive: true }); // гортають сайт — відкладаємо
+        shield.addEventListener("pointerleave", () => clearTimeout(timer));
+        shield.addEventListener("click", wake);                     // клік = фокус на прототипі
+    }
+    // Над живим прототипом події йдуть в iframe; щойно курсор знову над сторінкою — «присипляємо» його
+    document.addEventListener("pointerover", e => {
+        liveProtos.forEach(box => { if (!box.contains(e.target)) box._sleep(); });
+    }, { passive: true });
     if (!ro) window.addEventListener("resize", () => document.querySelectorAll(".velox-proto").forEach(fitProto));
     protos.forEach(watchProto);
 

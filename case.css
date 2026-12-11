@@ -265,6 +265,9 @@
     background: #000;
 }
 .design-page .velox-proto--mobile { --s: calc(320 / 360); }
+/* Шторка над прототипом (velox.js): поки її не прибрали, коліщатко гортає сайт, а не прототип */
+.design-page .velox-proto > .proto-shield { position: absolute; inset: 0; z-index: 3; }
+.design-page .velox-proto.is-live > .proto-shield { display: none; }
 .design-page .velox-phone.velox-proto { overflow: hidden; }
 .design-page .velox-proto > iframe,
 .design-page .urban-phone.velox-proto > iframe {
@@ -712,6 +715,12 @@
 .design-page .gd-proto .gd-play { width: 100px; height: 100px; object-fit: contain; }
 .design-page .gd-proto iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .design-page .gd-proto-row .gd-text { max-width: 361px; }
+/* Відео старого сайту: рамка за пропорціями запису, кнопка Play — як у Velox, але темніша (обкладинка світла) */
+.design-page .gd-video { aspect-ratio: 1600 / 776; background: #f4f4f4; }
+.design-page .gd-video > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.design-page .gd-video .gd-video-play { background: rgba(41, 36, 32, 0.32); }
+.design-page .gd-video .gd-video-play:hover { background: rgba(41, 36, 32, 0.48); }
+.design-page .gd-video.was-started .gd-video-play { display: none; }
 /* Живий екран у рамці прототипу: iframe шириною макета, зменшений velox.js (не розтягуємо на 100%) */
 .design-page .gd-proto.velox-proto { display: block; }
 .design-page .gd-proto.velox-proto > iframe {

@@ -519,44 +519,83 @@
 </svg>
 
 <script src="../screen.js"></script>
-<!-- Права колонка (назва, ціна, розмір, опис) «прилипає» до верху вікна,
-     а фото ліворуч гортаються; відпускаємо її, коли закінчилася галерея -->
+<!-- Права колонка (назва, ціна, розмір, опис) «прилипає» до верху вікна, а фото ліворуч гортаються.
+     Колонку переносимо в окремий SVG-шар. Поки вона прилипла — шар position: fixed: він не належить
+     до прокручуваного вмісту, тож у зменшеному iframe кейсу не дрижить на пів пікселя (як sticky).
+     До початку і після кінця галереї шар стоїть у потоці сторінки (absolute). -->
 <script>
 (function () {
     "use strict";
+    const NS = "http://www.w3.org/2000/svg";
     const svg = document.querySelector("svg.screen");
     const main = svg && svg.querySelector(":scope > g");
     if (!main) return;
 
     // Координати з макета (одиниці SVG, ширина 1920)
-    const INFO_TOP = 168;        // верх правої колонки
-    const INFO_BOTTOM = 941;     // низ правої колонки (кінець акордеонів)
-    const GALLERY_BOTTOM = 5164; // низ останнього фото галереї
-    const GAP = 48;              // відступ колонки від верху вікна, коли вона прилипла
+    const X = 1030, W = 1920 - X;  // смуга правої колонки
+    const INFO_TOP = 168;          // верх колонки
+    const INFO_BOTTOM = 941;       // низ колонки (кінець акордеонів)
+    const GALLERY_BOTTOM = 5164;   // низ останнього фото — тут колонку відпускаємо
+    const GAP = 48;                // відступ від верху вікна, коли колонка прилипла
 
-    // Дві групи правої колонки; screen.js міг загорнути їх у <a>, тож беремо предка верхнього рівня
+    // Дві групи колонки; screen.js міг загорнути їх у <a>, тож беремо предка верхнього рівня
     const parts = ["Group 2131329342", "Frame 2131332088"].map(id => {
         let el = document.getElementById(id);
         while (el && el.parentNode !== main) el = el.parentNode;
         return el;
     }).filter(Boolean);
-    if (!parts.length) return;
+    if (parts.length !== 2) return;
 
-    const maxShift = GALLERY_BOTTOM - INFO_BOTTOM;
-    let frame = 0;
+    const box = document.createElement("div");
+    box.id = "product-info";
+    const layer = document.createElementNS(NS, "svg");
+    layer.setAttribute("class", "screen");
+    layer.setAttribute("viewBox", X + " " + INFO_TOP + " " + W + " " + (INFO_BOTTOM - INFO_TOP));
+    layer.setAttribute("fill", "none");
+    layer.style.cssText = "display:block;width:100%;height:auto;overflow:visible;";
+    // Посилання на візерунки/градієнти (url(#…)) працюють між SVG одного документа
+    parts.forEach(el => layer.appendChild(el));
+    box.appendChild(layer);
+    document.body.style.position = "relative";
+    document.body.appendChild(box);
+
+    // screen.js при виборі розміру знімає підсвітку лише в основному SVG — прибираємо її й тут
+    layer.addEventListener("click", e => {
+        if (e.target.closest && e.target.closest("a.size")) layer.querySelectorAll("a.size-on").forEach(a => a.classList.remove("size-on"));
+    }, true);
+
+    const scroller = document.scrollingElement || document.documentElement;
+    let k = 1, docTop = 0, mode = "";
+
+    function measure() {
+        const r = svg.getBoundingClientRect();
+        k = r.width / 1920 || 1;
+        docTop = r.top + scroller.scrollTop; // у SVG немає offsetTop
+        box.style.left = (r.left + X * k) + "px";
+        box.style.width = (W * k) + "px";
+        mode = "";
+        update();
+    }
 
     function update() {
-        frame = 0;
-        const k = svg.getBoundingClientRect().width / 1920 || 1; // пікселів на одиницю макета
-        const y = (document.scrollingElement || document.documentElement).scrollTop / k;
-        const shift = Math.max(0, Math.min(maxShift, y + GAP - INFO_TOP));
-        parts.forEach(el => el.setAttribute("transform", "translate(0 " + shift.toFixed(2) + ")"));
+        const y = scroller.scrollTop;
+        const stickAt = docTop + (INFO_TOP - GAP) * k;            // з цієї прокрутки колонка прилипає
+        const releaseAt = stickAt + (GALLERY_BOTTOM - INFO_BOTTOM) * k; // а тут — відпускається
+        const next = y < stickAt ? "top" : y < releaseAt ? "fixed" : "bottom";
+        if (next === mode) return;   // стан не змінився — нічого не чіпаємо, браузер тримає шар сам
+        mode = next;
+        if (mode === "fixed") {
+            box.style.position = "fixed";
+            box.style.top = (GAP * k) + "px";
+        } else {
+            box.style.position = "absolute";
+            box.style.top = (docTop + (mode === "top" ? INFO_TOP : GALLERY_BOTTOM - (INFO_BOTTOM - INFO_TOP)) * k) + "px";
+        }
     }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
 
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", measure);
+    measure();
 })();
 </script>
 <!-- Плавне гортання коліщатком (спільне для всіх прототипів) -->

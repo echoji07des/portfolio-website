@@ -25,6 +25,9 @@
         <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
             <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
         </symbol>
+        <symbol id="i-play" viewBox="0 0 100 100">
+            <path d="M65 48.268C66.3333 49.0378 66.3333 50.9622 65 51.732L44 63.8564C42.6667 64.6262 41 63.664 41 62.1244V37.8756C41 36.336 42.6667 35.3738 44 36.1436L65 48.268Z" fill="currentColor"/>
+        </symbol>
         <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none">
             <path d="m15 4-8 8 8 8" stroke="currentColor" stroke-width="1.5"/>
         </symbol>
@@ -195,10 +198,16 @@
                 екран гортається всередині, а кнопки ведуть на інші екрани прототипу.
             -->
 
-            <!-- ===== 2. Клікабельний прототип: товар → кошик → оформлення ===== -->
+            <!-- ===== 2. Відео: прохід по старому сайту (як було до редизайну) =====
+                 Запис екрана обрізано (без вкладок браузера й панелі задач), прискорено ×2, без звуку.
+                 Спершу видно обкладинку й кнопку Play; після кліку вмикаються звичайні кнопки керування.
+                 Прототип картки товару — у слайдері «Таблиця розмірів» нижче. -->
             <section class="gd-row gd-proto-row">
-                <div class="gd-frame gd-proto velox-proto" style="--proto-w: 1920;">
-                    <iframe src="gd-cashmere/screens/product/desktop.html" title="GD Cashmere product page prototype" loading="lazy"></iframe>
+                <div class="gd-frame gd-video" data-lb-ignore>
+                    <video src="gd-cashmere/video/old-site.mp4" poster="gd-cashmere/video/old-site-poster.webp" width="1600" height="776" muted playsinline preload="none" aria-label="Walkthrough of the previous GD Cashmere website"></video>
+                    <button type="button" class="velox-play gd-video-play" aria-label="Play video">
+                        <svg class="velox-play-icon" aria-hidden="true"><use href="#i-play"/></svg>
+                    </button>
                 </div>
                 <p class="gd-text">The website needed a critical redesign, as it looked outdated and lacked strong, well-crafted pages to tie everything into a cohesive picture that creates</p>
             </section>

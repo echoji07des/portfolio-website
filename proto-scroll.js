@@ -48,7 +48,12 @@
             stop();
             return;
         }
-        window.scrollTo({ top: y + diff * EASE, behavior: "instant" });
+        // Лише цілі пікселі: дробова прокрутка змушує «липкі» блоки дрижати на пів пікселя
+        const step = diff * EASE;
+        const next = Math.abs(step) < 1 ? y + Math.sign(diff) : Math.round(y + step);
+        window.scrollTo({ top: next, behavior: "instant" });
+        // Далі прокрутити неможливо (край сторінки) — зупиняємось
+        if (Math.abs(root.scrollTop - y) < 0.5) { stop(); return; }
         frame = requestAnimationFrame(tick);
     }
 
@@ -67,7 +72,7 @@
         if ((dy > 0 && from >= maxScroll() - 1) || (dy < 0 && from <= 0)) return;
 
         e.preventDefault();
-        target = Math.max(0, Math.min(maxScroll(), from + dy));
+        target = Math.round(Math.max(0, Math.min(maxScroll(), from + dy)));
         busy = true;
         if (!frame) frame = requestAnimationFrame(tick);
     }, { passive: false });

@@ -1,7 +1,8 @@
 /* ==========================================================
    Кейс GD Cashmere.
    1) Стрічка (повернення / політика / блог) гортається стрілками.
-   2) Прототип: коли в #gd-prototype з'явиться data-prototype-src,
+   2) Відео старого сайту: кнопка Play → звичайний плеєр.
+   3) Прототип: коли в #gd-prototype з'явиться data-prototype-src,
       клік по рамці вбудовує прототип замість кнопки Play.
    ========================================================== */
 
@@ -35,6 +36,19 @@
         window.addEventListener("resize", update);
         window.addEventListener("load", update);
         update();
+    });
+
+    // Відео старого сайту: перший клік по кнопці Play запускає його і вмикає звичайні кнопки керування
+    document.querySelectorAll(".gd-video").forEach(box => {
+        const video = box.querySelector("video");
+        const play = box.querySelector(".gd-video-play");
+        if (!video || !play) return;
+        play.addEventListener("click", () => {
+            box.classList.add("was-started");
+            video.controls = true;
+            video.play().catch(() => {});
+            video.focus({ preventScroll: true });
+        });
     });
 
     const proto = document.getElementById("gd-prototype");
