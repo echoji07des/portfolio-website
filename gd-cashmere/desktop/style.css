@@ -15,6 +15,28 @@ body { width: 1920px; overflow-x: hidden; }
 .header-icons img { width: 24px; height: 24px; }
 .header-lang { position: absolute; left: 1657px; top: 30px; width: 24px; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; text-align: center; }
 
+/* ---------- Меню «Магазин» (при наведенні) ----------
+   Біла панель плавно розгортається згори вниз, сторінка під нею затемнюється. */
+.shop-menu { position: absolute; left: 0; top: 0; z-index: 6; width: 1920px; height: 1080px; pointer-events: none; }
+.shop-menu.is-open { pointer-events: auto; }
+.shop-menu-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.44); opacity: 0; transition: opacity 0.4s ease; }
+.shop-menu-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 698px;
+    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.shop-menu-panel iframe { display: block; width: 1920px; height: 1080px; border: 0; }
+.shop-menu.is-open .shop-menu-dim { opacity: 1; }
+.shop-menu.is-open .shop-menu-panel { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) {
+    .shop-menu-dim, .shop-menu-panel { transition: none; }
+}
+
 /* ---------- Перший екран ---------- */
 .hero { position: relative; height: 1080px; overflow: hidden; background: #f9f9f9; }
 .hero-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }

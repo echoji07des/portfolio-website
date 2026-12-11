@@ -9,7 +9,8 @@
      [data-look]          — «Ранковий настрій»: стрілки перемикають смужки
      [data-subscribe]     — підписка на розсилку
      [data-menu]          — мобільне меню
-   Анімацій немає: лише плавне гортання і прожимання кнопок (CSS).
+     [data-shop-menu]     — десктопне меню «Магазин» при наведенні на [data-shop-open]
+   Анімацій майже немає: плавне гортання, прожимання кнопок і поява меню (CSS).
    ========================================================== */
 
 (function () {
@@ -171,6 +172,32 @@
         $$("a, button", menu).forEach(el => {
             if (el.hasAttribute("data-go") || el.hasAttribute("data-toast")) el.addEventListener("click", () => setMenu(false));
         });
+    }
+
+    /* ---------- Десктопне меню «Магазин» ----------
+       Навів або клікнув на «Магазин» — панель розгортається. Курсор пішов з панелі
+       (на затемнення чи за межі прототипу) — згортається. */
+
+    const shop = $("[data-shop-menu]");
+    const shopOpen = $("[data-shop-open]");
+    if (shop && shopOpen) {
+        let closeTimer = 0;
+        const setShop = open => {
+            clearTimeout(closeTimer);
+            shop.classList.toggle("is-open", open);
+            shop.setAttribute("aria-hidden", String(!open));
+            shopOpen.setAttribute("aria-expanded", String(open));
+        };
+        shopOpen.addEventListener("mouseenter", () => setShop(true));
+        shopOpen.addEventListener("click", e => { e.preventDefault(); setShop(true); });
+        document.addEventListener("pointerover", e => {
+            if (!shop.classList.contains("is-open")) return;
+            if (e.target.closest("[data-shop-open], .shop-menu-panel")) return;
+            clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => setShop(false), 120);
+        });
+        document.documentElement.addEventListener("mouseleave", () => setShop(false));
+        document.addEventListener("keydown", e => { if (e.key === "Escape") setShop(false); });
     }
 
     /* ---------- Сторінка кейсу може попросити прокрутити прототип угору ---------- */

@@ -219,7 +219,7 @@
     // поки курсор щойно навели або сторінку гортають — коліщатко гортає сайт.
     // Прототип «оживає», коли курсор постоїть над ним HOLD мс без гортання, або одразу після кліку.
     // Курсор пішов з рамки — шторка повертається.
-    const HOLD = 1200;
+    const HOLD = 700;
     const liveProtos = new Set();
     function guardProto(box) {
         if (box.querySelector(":scope > .proto-shield")) return;
@@ -353,8 +353,9 @@
             dots.replaceChildren(...buttons);
 
             // Телефон біля слайдера може йти слідом за слайдом: data-mob — список сторінок через кому
-            // (для слайдів далі за кінцем списку лишається остання)
-            const mob = row.querySelector(".velox-mob[data-mob]");
+            // (для слайдів далі за кінцем списку лишається остання).
+            // Працює і для .velox-mob, і для будь-якої рамки з iframe (як телефон у GD Cashmere)
+            const mob = row.querySelector("[data-mob]");
             const mobPages = mob ? mob.dataset.mob.split(",").map(s => s.trim()).filter(Boolean) : [];
             function syncPhone() {
                 if (!mobPages.length) return;

@@ -744,8 +744,21 @@
     gap: 60px 16px;
 }
 .design-page .gd-search-text { align-self: end; max-width: 236px; margin-left: 32px; }
-.design-page .gd-mobs { display: grid; grid-template-columns: repeat(3, minmax(0, 249fr)); gap: 59px; }
-.design-page .gd-mobs .gd-phone { aspect-ratio: 249 / 512; }
+/* Усі три телефони й обидва десктопи однакової висоти. Висоту задають десктопні рамки (919 / 533 —
+   середнє між колишнім десктопом 919 / 517 і колишніми телефонами), телефони беруть висоту рядка.
+   contain: size — щоб телефони не розтягували рядок.
+   Права колонка верхнього рядка: текст внизу ліворуч, телефон у правому верхньому куті. */
+.design-page .gd-search-side {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    min-height: 0;
+    contain: size;
+}
+.design-page .gd-mobs { display: flex; gap: 59px; min-height: 0; contain: size; }
+.design-page .gd-search-mob,
+.design-page .gd-mobs .gd-phone { flex: none; height: 100%; width: auto; aspect-ratio: 249 / 512; }
 
 /* Каталог */
 .design-page .gd-shop .gd-text { margin-bottom: 16px; }
@@ -789,7 +802,10 @@
     .design-page .gd-cart-pair { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
     .design-page .gd-shop .gd-phone { aspect-ratio: 380 / 1057; }
     .design-page .gd-search-text { margin-left: 0; }
-    .design-page .gd-mobs { gap: 12px; }
+    .design-page .gd-search-side { flex-direction: column; align-items: flex-start; contain: none; }
+    .design-page .gd-search-mob { width: min(320px, 70%); height: auto; }
+    .design-page .gd-mobs { gap: 12px; contain: none; }
+    .design-page .gd-mobs .gd-phone { width: calc(50% - 6px); height: auto; }
     .design-page .gd-404 { aspect-ratio: auto; display: flex; flex-direction: column; gap: 16px; }
     .design-page .gd-404-desk,
     .design-page .gd-404-mob,

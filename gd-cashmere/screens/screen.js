@@ -7,7 +7,7 @@
      - легке прожимання під час натискання (клас .press),
      - справжні поля вводу поверх полів макета,
      - сердечка «в обране», лічильники кількості, вибір розміру.
-   Анімацій немає, лише плавне гортання (proto-scroll.js).
+   Анімацій майже немає: плавне гортання (proto-scroll.js) і виїзд таблиці розмірів.
    ========================================================== */
 
 (function () {
@@ -48,8 +48,12 @@
     };
     const url = name => (ROUTES[name] || {})[DEVICE];
 
+    // У кейсі (екран вбудовано в iframe) або з ?stay у адресі кожен екран показує свою частину сайту:
+    // його можна гортати, кнопки й посилання прожимаються, але нікуди не ведуть
+    const STAY = window.self !== window.top || new URLSearchParams(location.search).has("stay");
+
     function go(action) {
-        if (!action) return;
+        if (!action || STAY) return;
         if (action === "back") { history.length > 1 ? history.back() : (location.href = url("home")); return; }
         if (action.startsWith("toast:")) { toast(action.slice(6)); return; }
         if (action.startsWith("then:")) {          // «then:повідомлення|маршрут» — показати й перейти
@@ -214,6 +218,28 @@
     };
 
     /* ---------- Застосування правил ---------- */
+
+    // Сторінка 404: кнопка «Головна сторінка» активна й прожимається, але нікуди не веде
+    if (PAGE.startsWith("404/")) {
+        svg.querySelectorAll('g[id^="button"]').forEach(g => link(g, () => {}, { label: "Головна сторінка" }));
+    }
+
+    // Таблиця розмірів (десктоп): хрестик або клік по затемненню — панель плавно виїжджає праворуч,
+    // затемнення згасає. «Таблиця розмірів» на сторінці товару — панель заїжджає назад (стилі — screen.css)
+    if (PAGE === "product/sizechart") {
+        const sheet = svg.querySelector('g[id="Таблиця розмірів_3"]');
+        const dim = svg.querySelector('rect[id="Rectangle 52"]');
+        if (sheet && dim) {
+            sheet.classList.add("sheet-panel");
+            dim.classList.add("sheet-dim");
+            const setOpen = on => body.classList.toggle("sheet-closed", !on);
+            const cross = sheet.querySelector('g[id^="system-uicons:cross"]');
+            if (cross) link(cross, () => setOpen(false), { label: "Закрити" });
+            dim.addEventListener("click", () => setOpen(false));
+            const opener = svg.querySelector('text[id="Таблиця розмірів_2"]');
+            if (opener) link(opener, () => setOpen(true), { label: "Таблиця розмірів" });
+        }
+    }
 
     // Тексти (беремо найближчу групу-кнопку, якщо текст у ній)
     const texts = Array.from(svg.querySelectorAll("text"));

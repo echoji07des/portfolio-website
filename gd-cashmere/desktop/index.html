@@ -17,7 +17,7 @@
     <!-- ===== Шапка ===== -->
     <header class="header">
         <nav class="header-nav" aria-label="Головне меню">
-            <a href="../screens/menu/desktop.html" class="press">Магазин</a>
+            <a href="../screens/menu/desktop.html" class="press" data-shop-open aria-haspopup="true">Магазин</a>
             <a href="../screens/info/contact.html" class="press">Контакти</a>
         </nav>
         <a href="#top" class="header-logo press" data-go="#top" aria-label="GD Cashmere"><img src="../img/desktop/logo.svg" width="208" height="16" alt="GD Cashmere"></a>
@@ -28,6 +28,13 @@
         </div>
         <button type="button" class="header-lang press" data-toast="Перемикання мови — у повній версії">UA</button>
     </header>
+
+    <!-- ===== Меню «Магазин»: з'являється при наведенні (proto.js) =====
+         Панель — верхні 698 px екрана меню з макета (screens/menu/desktop.html), під нею затемнення. -->
+    <div class="shop-menu" data-shop-menu aria-hidden="true">
+        <div class="shop-menu-dim"></div>
+        <div class="shop-menu-panel"><iframe src="../screens/menu/desktop.html" title="Меню магазину" tabindex="-1"></iframe></div>
+    </div>
 
     <!-- ===== Перший екран ===== -->
     <section class="hero">

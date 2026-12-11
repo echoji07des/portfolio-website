@@ -19,6 +19,15 @@ svg.screen a .hit { pointer-events: all; }
 .press:active { transform: scale(0.96); }
 svg.screen a:focus-visible .hit { stroke: #292420; stroke-width: 1; stroke-dasharray: 3 3; }
 
+/* Таблиця розмірів: панель (ширина 825) плавно виїжджає праворуч, затемнення згасає (клас ставить screen.js) */
+.sheet-panel { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.sheet-dim { cursor: pointer; transition: opacity 0.5s ease; }
+body.sheet-closed .sheet-panel { transform: translateX(830px); pointer-events: none; }
+body.sheet-closed .sheet-dim { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+    .sheet-panel, .sheet-dim { transition: none; }
+}
+
 /* Сердечко в обраному — заливка */
 svg.screen a.liked path { fill: #292420; }
 
