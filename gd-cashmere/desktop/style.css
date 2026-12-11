@@ -67,6 +67,13 @@ body { width: 1920px; overflow-x: hidden; }
 .look-inner { position: absolute; left: 0; top: 2px; width: 702px; height: 763px; overflow: hidden; }
 .look-shadow { position: absolute; left: 285px; top: 683px; width: 196px; height: 74px; }
 .look-model { position: absolute; left: 157px; top: 9px; width: 425px; height: 743px; }
+/* У фото моделі фон трохи світліший за підкладку — краї фото (боки й низ) м'яко розчиняються, щоб не було швів */
+.look-model {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to bottom, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to bottom, #000 90%, transparent 100%);
+    mask-composite: intersect;
+}
 .look-bars { position: absolute; left: 16px; top: 743px; display: flex; gap: 6px; }
 .look-bars > span { width: 31.5px; height: 2px; }
 .look-prev { position: absolute; left: 1px; top: 358px; width: 36px; height: 48px; }

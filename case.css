@@ -633,7 +633,8 @@
 
 /* ---------- Кейс GD Cashmere (макет 1920, контент 1834) ---------- */
 
-.design-page .gd-case > section { margin-bottom: 140px; }
+/* Між блоками кейсу — 180px (як після першого екрана) */
+.design-page .gd-case > section { margin-bottom: 180px; }
 
 /* Перший екран — як у Velox: живі прототипи gd-cashmere/desktop і gd-cashmere/mobile.
    Go Back окремим рядком (без зайвих 4px), фон рамок білий, як у самого сайту бренду. */
