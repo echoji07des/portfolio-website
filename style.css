@@ -1893,6 +1893,21 @@ html.font-accessible *::placeholder {
     border-top: 1px solid var(--ink);
 }
 
+/* Design type: пункти іншого напряму сховані (portfolio.js), лінія лише між видимими пунктами */
+.design-page .portfolio-type-option[hidden],
+.design-page .portfolio-case-filters[hidden],
+.design-page .portfolio-industry-filters[hidden] {
+    display: none;
+}
+
+.design-page .portfolio-design-menu .portfolio-type-option + .portfolio-type-option {
+    border-top: 0;
+}
+
+.design-page .portfolio-design-menu .portfolio-type-option:not([hidden]) ~ .portfolio-type-option:not([hidden]) {
+    border-top: 1px solid var(--ink);
+}
+
 .design-page .portfolio-type-option:hover,
 .design-page .portfolio-type-option:focus-visible {
     background: var(--ink);
