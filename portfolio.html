@@ -198,10 +198,15 @@
                                     <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </button>
+                            <!-- Пункти залежать від вибраного напряму (data-for). Без data-for — для UI/UX і Ілюстрації,
+                                 data-for="graphic-design" — окремі розділи графічного дизайну -->
                             <div class="portfolio-type-menu portfolio-design-menu" id="portfolio-design-menu" role="menu" aria-label="Design types" data-i18n-aria="portfolio.designType.options" hidden>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="landing-page"><span data-i18n="portfolio.designType.landingPage">Landing Page</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="ui-ux"><span data-i18n="portfolio.designType.uiux">UI/UX</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="product-design"><span data-i18n="portfolio.designType.product">Product Design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="print" data-for="graphic-design" hidden><span data-i18n="portfolio.designType.print">Print Design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="branding" data-for="graphic-design" hidden><span data-i18n="portfolio.designType.branding">Branding</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="digital" data-for="graphic-design" hidden><span data-i18n="portfolio.designType.digital">Digital Design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                             </div>
                         </div>
                         <div class="portfolio-sort-control" id="portfolio-sort-control">

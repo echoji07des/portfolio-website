@@ -15,6 +15,28 @@ body { width: 1920px; overflow-x: hidden; }
 .header-icons img { width: 24px; height: 24px; }
 .header-lang { position: absolute; left: 1657px; top: 30px; width: 24px; font-size: 16px; line-height: 20px; letter-spacing: -0.03em; text-align: center; }
 
+/* ---------- Меню «Магазин» (при наведенні) ----------
+   Біла панель плавно розгортається згори вниз, сторінка під нею затемнюється. */
+.shop-menu { position: absolute; left: 0; top: 0; z-index: 6; width: 1920px; height: 1080px; pointer-events: none; }
+.shop-menu.is-open { pointer-events: auto; }
+.shop-menu-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.44); opacity: 0; transition: opacity 0.4s ease; }
+.shop-menu-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 698px;
+    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.shop-menu-panel iframe { display: block; width: 1920px; height: 1080px; border: 0; }
+.shop-menu.is-open .shop-menu-dim { opacity: 1; }
+.shop-menu.is-open .shop-menu-panel { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) {
+    .shop-menu-dim, .shop-menu-panel { transition: none; }
+}
+
 /* ---------- Перший екран ---------- */
 .hero { position: relative; height: 1080px; overflow: hidden; background: #f9f9f9; }
 .hero-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
@@ -45,6 +67,13 @@ body { width: 1920px; overflow-x: hidden; }
 .look-inner { position: absolute; left: 0; top: 2px; width: 702px; height: 763px; overflow: hidden; }
 .look-shadow { position: absolute; left: 285px; top: 683px; width: 196px; height: 74px; }
 .look-model { position: absolute; left: 157px; top: 9px; width: 425px; height: 743px; }
+/* У фото моделі фон трохи світліший за підкладку — краї фото (боки й низ) м'яко розчиняються, щоб не було швів */
+.look-model {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to bottom, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent 100%), linear-gradient(to bottom, #000 90%, transparent 100%);
+    mask-composite: intersect;
+}
 .look-bars { position: absolute; left: 16px; top: 743px; display: flex; gap: 6px; }
 .look-bars > span { width: 31.5px; height: 2px; }
 .look-prev { position: absolute; left: 1px; top: 358px; width: 36px; height: 48px; }
@@ -124,7 +153,8 @@ body { width: 1920px; overflow-x: hidden; }
 
 /* ---------- Відео ---------- */
 .video { position: relative; height: 975px; margin-top: 180px; overflow: hidden; background: #f4eeea; }
-.video-bg { position: absolute; left: -1px; top: -91px; width: 1933px; height: 1288px; }
+/* фото експортоване з Figma рівно видимою областю секції */
+.video-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 975px; }
 .play { position: absolute; left: 923px; top: 452px; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(244, 238, 234, 0.24); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .play img { width: 24px; height: 24px; }
 

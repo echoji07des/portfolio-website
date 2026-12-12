@@ -187,6 +187,30 @@
         }
     }
 
+    /* Design type залежить від напряму: для Graphic Design — Поліграфічна продукція / Брендинг / Діджитал продукція,
+       для інших — пункти без data-for. У Graphic Design теги (сфери й Shipped, Redesign …) поки сховані. */
+    function syncTypeDependentControls() {
+        const isGraphic = activeType === "graphic-design";
+        designOptions.forEach(option => {
+            option.hidden = (option.dataset.for || "") !== (isGraphic ? "graphic-design" : "");
+        });
+        const current = designOptions.find(option => option.dataset.designType === activeDesignType);
+        if (activeDesignType && (!current || current.hidden)) {
+            activeDesignType = "";
+            designLabel.dataset.i18n = "portfolio.designType.label";
+            designLabel.textContent = window.SiteI18n ? window.SiteI18n.t("portfolio.designType.label") : "Design type";
+        }
+        const tagGroups = [
+            document.querySelector(".portfolio-case-filters"),
+            document.querySelector(".portfolio-industry-filters")
+        ];
+        tagGroups.forEach(group => { if (group) group.hidden = isGraphic; });
+        if (isGraphic) {
+            activeTags.clear();
+            activeIndustries.clear();
+        }
+    }
+
     function setFilterOpen(open) {
         typeMenu.hidden = !open;
         typeToggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -263,6 +287,7 @@
         if (!label) return;
         typeLabel.dataset.i18n = label.dataset.i18n;
         typeLabel.textContent = label.textContent;
+        syncTypeDependentControls();
         sortProjects();
         updateProjects(true);
         setFilterOpen(false);
@@ -370,6 +395,7 @@
         if (match) select(match, { updateUrl: false });
     }
 
+    syncTypeDependentControls();
     updateProjects();
     sortProjects();
     window.addEventListener("hashchange", fromHash);

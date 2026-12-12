@@ -137,7 +137,9 @@
                 <span data-i18n="case.back">Go Back</span>
             </a>
 
-            <div class="case-layout">
+            <!-- Композиція як у Velox і Urbanlife: великий десктоп ліворуч, праворуч текст,
+                 а внизу колонки — телефон із мобільною версією -->
+            <div class="case-layout velox-hero op-hero">
 
                 <!-- Прев'ю сайту: кадри з Figma один під одним, гортаються всередині рамки
                      (це просто картинки, а не клікабельний прототип).
@@ -169,7 +171,7 @@
 
                 <div class="case-info">
                     <div>
-                        <a class="pill pill--lg pill--primary" href="order.html" style="margin-bottom: 44px;">
+                        <a class="pill pill--lg pill--primary urban-order" href="order.html">
                             <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                             <span data-i18n="cta.order">Order Service</span>
                         </a>
@@ -189,7 +191,7 @@
                         <p class="case-tags"><span>#comm</span><span>#b2b_b2c</span><span>#ui_ux</span><span>#shipped</span></p>
                     </div>
 
-                    <div class="case-footer">
+                    <div class="urban-bottom">
                         <div>
                             <p class="status">
                                 <span class="status-dot" aria-hidden="true"></span>
@@ -200,6 +202,22 @@
                                 <span data-i18n="time.label">Local time (Kyiv):</span>
                                 <span id="kyiv-time">--:--</span>
                             </p>
+                        </div>
+                        <!-- Мобільна версія: кадри Mob1–Mob10 з Figma (360 → 720 px) один під одним, гортаються в телефоні.
+                             Якщо жодної картинки немає, у телефоні видно заглушку. -->
+                        <div class="urban-phone velox-phone op-phone" tabindex="0">
+                            <img src="images/portfolio-op-mob1.jpg" width="720" height="1614" alt="Olena Petrochenko personal website, mobile version"
+                                 onerror="this.closest('.op-phone').classList.add('is-empty'); this.remove();">
+                            <img src="images/portfolio-op-mob2.jpg" width="720" height="1430" alt="" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob3.jpg" width="720" height="1898" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob4.jpg" width="720" height="2138" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob5.jpg" width="720" height="3242" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob6.jpg" width="720" height="1274" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob7.jpg" width="720" height="2638" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob8.jpg" width="720" height="1588" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob9.jpg" width="720" height="2584" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob10.jpg" width="720" height="2430" alt="" loading="lazy" onerror="this.remove();">
+                            <span class="velox-ph" aria-hidden="true"><b>Mobile version</b>portfolio-op-mob1.jpg</span>
                         </div>
                     </div>
                 </div>

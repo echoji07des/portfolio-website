@@ -25,6 +25,9 @@
         <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
             <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
         </symbol>
+        <symbol id="i-play" viewBox="0 0 100 100">
+            <path d="M65 48.268C66.3333 49.0378 66.3333 50.9622 65 51.732L44 63.8564C42.6667 64.6262 41 63.664 41 62.1244V37.8756C41 36.336 42.6667 35.3738 44 36.1436L65 48.268Z" fill="currentColor"/>
+        </symbol>
         <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none">
             <path d="m15 4-8 8 8 8" stroke="currentColor" stroke-width="1.5"/>
         </symbol>
@@ -192,13 +195,20 @@
             <!--
                 Далі всі блоки — живі екрани з gd-cashmere/screens/ (SVG із Figma + screen.js).
                 Рамка velox-proto зменшує сторінку шириною --proto-w (1920 або 360) під свою ширину (velox.js),
-                екран гортається всередині, а кнопки ведуть на інші екрани прототипу.
+                екран гортається всередині, кнопки прожимаються, але нікуди не ведуть —
+                 кожен блок показує свою частину сайту (screen.js).
             -->
 
-            <!-- ===== 2. Клікабельний прототип: товар → кошик → оформлення ===== -->
+            <!-- ===== 2. Відео: прохід по старому сайту (як було до редизайну) =====
+                 Запис екрана обрізано (без вкладок браузера й панелі задач), прискорено ×2, без звуку.
+                 Спершу видно обкладинку й кнопку Play; після кліку вмикаються звичайні кнопки керування.
+                 Прототип картки товару — у слайдері «Таблиця розмірів» нижче. -->
             <section class="gd-row gd-proto-row">
-                <div class="gd-frame gd-proto velox-proto" style="--proto-w: 1920;">
-                    <iframe src="gd-cashmere/screens/product/desktop.html" title="GD Cashmere product page prototype" loading="lazy"></iframe>
+                <div class="gd-frame gd-video" data-lb-ignore>
+                    <video src="gd-cashmere/video/old-site.mp4" poster="gd-cashmere/video/old-site-poster.webp" width="1600" height="776" muted playsinline preload="none" aria-label="Walkthrough of the previous GD Cashmere website"></video>
+                    <button type="button" class="velox-play gd-video-play" aria-label="Play video">
+                        <svg class="velox-play-icon" aria-hidden="true"><use href="#i-play"/></svg>
+                    </button>
                 </div>
                 <p class="gd-text">The website needed a critical redesign, as it looked outdated and lacked strong, well-crafted pages to tie everything into a cohesive picture that creates</p>
             </section>
@@ -210,25 +220,28 @@
                 <p class="gd-text gd-404-text">The website needed a critical redesign, as it looked outdated and lacked strong, well-crafted pages to tie everything into a cohesive picture that creates</p>
             </section>
 
-            <!-- ===== 4. Пошук і меню ===== -->
-            <section class="gd-search">
-                <div class="gd-frame gd-pair velox-proto" style="aspect-ratio: 919 / 517; --proto-w: 1920;"><iframe src="gd-cashmere/screens/search/desktop.html" title="GD Cashmere search prototype" loading="lazy"></iframe></div>
-                <p class="gd-text gd-search-text">I designed responsive desktop and mobile versions of the website, preserving clear content</p>
-                <div class="gd-mobs">
-                    <div class="gd-frame gd-phone velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/search/mob.html" title="GD Cashmere search prototype, mobile" loading="lazy"></iframe></div>
-                    <div class="gd-frame gd-phone velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/menu/mob.html" title="GD Cashmere menu prototype, mobile" loading="lazy"></iframe></div>
-                    <div class="gd-frame gd-phone velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/search/mob-results.html" title="GD Cashmere search results prototype, mobile" loading="lazy"></iframe></div>
-                </div>
-                <div class="gd-frame velox-proto" style="aspect-ratio: 919 / 517; --proto-w: 1920;"><iframe src="gd-cashmere/screens/menu/desktop.html" title="GD Cashmere menu prototype" loading="lazy"></iframe></div>
-            </section>
-
-            <!-- ===== 5. Каталог ===== -->
+            <!-- ===== 4. Каталог ===== -->
             <section class="gd-shop">
                 <p class="gd-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigatio</p>
                 <div class="gd-row" style="--a: 1431fr; --b: 380fr; column-gap: 24px">
                     <div class="gd-frame gd-pair velox-proto" style="aspect-ratio: 1431 / 1057; --proto-w: 1920;"><iframe src="gd-cashmere/screens/shop/desktop.html" title="GD Cashmere catalogue prototype" loading="lazy"></iframe></div>
                     <div class="gd-frame gd-phone velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/shop/mob.html" title="GD Cashmere catalogue prototype, mobile" loading="lazy"></iframe></div>
                 </div>
+            </section>
+
+            <!-- ===== 5. Пошук і меню ===== -->
+            <section class="gd-search">
+                <div class="gd-frame gd-pair velox-proto" style="aspect-ratio: 919 / 533; --proto-w: 1920;"><iframe src="gd-cashmere/screens/search/desktop.html" title="GD Cashmere search prototype" loading="lazy"></iframe></div>
+                <!-- Праворуч від десктопу: текст внизу ліворуч, телефон з результатами пошуку — у правому верхньому куті -->
+                <div class="gd-search-side">
+                    <p class="gd-text gd-search-text">I designed responsive desktop and mobile versions of the website, preserving clear content</p>
+                    <div class="gd-frame gd-phone gd-search-mob velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/search/mob-results.html" title="GD Cashmere search results prototype, mobile" loading="lazy"></iframe></div>
+                </div>
+                <div class="gd-mobs">
+                    <div class="gd-frame gd-phone velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/search/mob.html" title="GD Cashmere search prototype, mobile" loading="lazy"></iframe></div>
+                    <div class="gd-frame gd-phone velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/menu/mob.html" title="GD Cashmere menu prototype, mobile" loading="lazy"></iframe></div>
+                </div>
+                <div class="gd-frame velox-proto" style="aspect-ratio: 919 / 533; --proto-w: 1920;"><iframe src="gd-cashmere/screens/menu/desktop.html" title="GD Cashmere menu prototype" loading="lazy"></iframe></div>
             </section>
 
             <!-- ===== 6. Порожній результат пошуку — живий екран (data-max = кількість прототипів, картинок не шукаємо) ===== -->
@@ -273,6 +286,7 @@
                     <div class="gd-frame velox-proto" style="aspect-ratio: 900 / 576; --proto-w: 1920;"><iframe src="gd-cashmere/screens/info/return.html" title="GD Cashmere returns page prototype" loading="lazy"></iframe></div>
                     <div class="gd-frame gd-phone gd-phone--flat velox-proto velox-proto--mobile" style="aspect-ratio: 270 / 577; --proto-w: 360;"><iframe src="gd-cashmere/screens/info/mob-policy.html" title="GD Cashmere privacy policy prototype, mobile" loading="lazy"></iframe></div>
                     <div class="gd-frame velox-proto" style="aspect-ratio: 788 / 575; --proto-w: 1920;"><iframe src="gd-cashmere/screens/info/blog.html" title="GD Cashmere blog prototype" loading="lazy"></iframe></div>
+                    <div class="gd-frame gd-phone gd-phone--flat velox-proto velox-proto--mobile" style="aspect-ratio: 270 / 577; --proto-w: 360;"><iframe src="gd-cashmere/screens/info/mob-blog.html" title="GD Cashmere blog prototype, mobile" loading="lazy"></iframe></div>
                 </div>
                 <div class="gd-strip-bottom">
                     <p class="gd-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
@@ -286,7 +300,7 @@
             <!-- ===== 10. Вхід і реєстрація: слайди — живі екрани, телефон — вхід у мобільній версії ===== -->
             <section class="velox-row gd-slider gd-signin" data-slides="signin" data-max="2" data-first="3" data-proto="gd-cashmere/screens/auth/signin.html, gd-cashmere/screens/auth/signup.html" data-proto-w="1920" data-proto-title="GD Cashmere sign in prototype|GD Cashmere sign up prototype">
                 <div class="velox-frame gd-frame" style="aspect-ratio: 1186 / 615"></div>
-                <div class="gd-frame gd-phone gd-phone--flat velox-proto velox-proto--mobile" style="aspect-ratio: 266 / 615; --proto-w: 360;"><iframe src="gd-cashmere/screens/auth/mob-signin.html" title="GD Cashmere sign in prototype, mobile" loading="lazy"></iframe></div>
+                <div class="gd-frame gd-phone gd-phone--flat velox-proto velox-proto--mobile" style="aspect-ratio: 266 / 615; --proto-w: 360;" data-mob="gd-cashmere/screens/auth/mob-signin.html, gd-cashmere/screens/auth/mob-signup.html"><iframe src="gd-cashmere/screens/auth/mob-signin.html" title="GD Cashmere sign in prototype, mobile" loading="lazy"></iframe></div>
                 <div class="velox-side">
                     <p class="velox-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
                     <div class="velox-arrows">
