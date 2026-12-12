@@ -539,6 +539,35 @@
     .design-page .velox-phone { margin-left: 0; }
 }
 
+/* ---------- Кейс Olena Petrochenko ----------
+   Композиція як у Velox (клас velox-hero): прев'ю 1184 x 1136, телефон внизу правої колонки.
+   Під прев'ю є примітка (16 + 22 = 38px), тому низ телефона стоїть на рівні низу рамки, а не примітки. */
+
+.design-page .op-hero .case-info { padding-bottom: 38px; }
+
+/* Телефон: довгі кадри мобільної версії гортаються всередині.
+   Подвійний клас — щоб перебити правила .urban-phone, які стоять нижче у файлі */
+.design-page .urban-phone.op-phone {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+}
+.design-page .urban-phone.op-phone img { height: auto; object-fit: initial; }
+.design-page .op-phone .velox-ph { display: none; }
+
+/* Заглушка, поки картинок мобільної версії немає */
+.design-page .urban-phone.op-phone.is-empty {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.design-page .op-phone.is-empty .velox-ph { display: flex; }
+
+@media (max-width: 900px) {
+    .design-page .op-hero .case-info { padding-bottom: 0; }
+}
+
 /* ---------- Кейс Urbanlife ---------- */
 
 .design-page .urban-hero { margin-bottom: 180px; }

@@ -137,7 +137,9 @@
                 <span data-i18n="case.back">Go Back</span>
             </a>
 
-            <div class="case-layout">
+            <!-- Композиція як у Velox і Urbanlife: великий десктоп ліворуч, праворуч текст,
+                 а внизу колонки — телефон із мобільною версією -->
+            <div class="case-layout velox-hero op-hero">
 
                 <!-- Прев'ю сайту: кадри з Figma один під одним, гортаються всередині рамки
                      (це просто картинки, а не клікабельний прототип).
@@ -169,7 +171,7 @@
 
                 <div class="case-info">
                     <div>
-                        <a class="pill pill--lg pill--primary" href="order.html" style="margin-bottom: 44px;">
+                        <a class="pill pill--lg pill--primary urban-order" href="order.html">
                             <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                             <span data-i18n="cta.order">Order Service</span>
                         </a>
@@ -189,7 +191,7 @@
                         <p class="case-tags"><span>#comm</span><span>#b2b_b2c</span><span>#ui_ux</span><span>#shipped</span></p>
                     </div>
 
-                    <div class="case-footer">
+                    <div class="urban-bottom">
                         <div>
                             <p class="status">
                                 <span class="status-dot" aria-hidden="true"></span>
@@ -200,6 +202,16 @@
                                 <span data-i18n="time.label">Local time (Kyiv):</span>
                                 <span id="kyiv-time">--:--</span>
                             </p>
+                        </div>
+                        <!-- Мобільна версія: кадри з Figma (ширина 360) один під одним, гортаються в телефоні.
+                             Покладіть images/portfolio-op-mobile.jpg (або -mobile2.jpg, -mobile3.jpg …) — і вони з'являться.
+                             Поки файлів немає, у телефоні видно заглушку. -->
+                        <div class="urban-phone velox-phone op-phone" tabindex="0">
+                            <img src="images/portfolio-op-mobile.jpg" alt="Olena Petrochenko personal website, mobile version" loading="lazy"
+                                 onerror="this.closest('.op-phone').classList.add('is-empty'); this.remove();">
+                            <img src="images/portfolio-op-mobile2.jpg" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mobile3.jpg" alt="" loading="lazy" onerror="this.remove();">
+                            <span class="velox-ph" aria-hidden="true"><b>Mobile version</b>portfolio-op-mobile.jpg</span>
                         </div>
                     </div>
                 </div>
