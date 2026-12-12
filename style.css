@@ -2285,14 +2285,15 @@ html.font-accessible *::placeholder {
 
 /* Теги складені рядками (по два), у кожному рядку проміжок рівно 12px.
    Раніше це була сітка з двох колонок: ширину першої задавав найширший тег,
-   тому у рядках з коротшим першим тегом проміжок виходив завеликим. */
+   тому у рядках з коротшим першим тегом проміжок виходив завеликим.
+   Теги стоять ліворуч, кнопка-стрілка — праворуч (margin-right: auto притискає теги до лівого краю). */
 .design-page .portfolio-card-tags {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
     width: max-content;
-    margin-left: auto;
+    margin-right: auto;
     color: var(--ink-soft);
     font-size: 14px;
     font-weight: 300;
