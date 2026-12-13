@@ -849,6 +849,578 @@
     .design-page .gd-strip-bottom .velox-arrows { margin-right: 0; }
 }
 
+/* ---------- Кейси графічного дизайну (portfolio-graphic-*.html) ----------
+   Макет 1920: фрейм 1184 × 1176 + колонка 616, проміжок 32 (як у кейсах сайтів).
+   Розділи .gfx-chapter: ліворуч 1–2 фрейми, праворуч текст, що прилипає під час прокрутки
+   й міняється разом з розділом. Між фреймами 32, між розділами 32, після останнього — 180. */
+
+.design-page .gfx-case > .case-back { display: flex; width: fit-content; }
+.design-page .gfx-hero { margin-bottom: 180px; }
+.design-page .gfx-hero .case-info { padding-bottom: 0; }
+.design-page .gfx-hero .urban-order { margin-bottom: 44px; }
+.design-page .gfx-hero .case-title {
+    font-size: clamp(32px, 9.74cqw, 60px);
+    line-height: 1.2;
+    letter-spacing: -0.1em;
+}
+.design-page .gfx-hero .case-look { margin-top: 32px; }
+.design-page .gfx-hero .case-socials { margin-top: 12px; }
+.design-page .gfx-hero .case-tags { margin-top: 32px; line-height: normal; }
+
+/* Фрейм проєкту: завжди 1184 × 1176, зменшується пропорційно ширині колонки */
+.design-page .gfx-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1184 / 1176;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: #fff;
+}
+.design-page .gfx-frame > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+.design-page .gfx-frame > iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Фрейм-посилання на Behance: значок у правому нижньому куті, при наведенні — заливка */
+.design-page .gfx-badge {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    background: var(--paper);
+    pointer-events: none;
+}
+.design-page .gfx-link:hover .gfx-badge,
+.design-page .gfx-link:focus-visible .gfx-badge {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Шторка над Figma: поки її не клікнули, коліщатко гортає сторінку (gfx.js) */
+.design-page .gfx-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0 24px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+}
+.design-page .gfx-figma.is-live .gfx-shield { display: none; }
+/* Підказка з'являється при наведенні, на світлій підкладці знизу — щоб читалася на будь-якому фоні */
+.design-page .gfx-figma .gfx-shield { opacity: 0; transition: opacity 0.2s ease; }
+.design-page .gfx-figma:hover .gfx-shield,
+.design-page .gfx-figma .gfx-shield:focus-visible { opacity: 1; }
+.design-page .gfx-figma:hover .gfx-shield {
+    background: linear-gradient(to top, rgba(255, 252, 249, 0.9), transparent 120px);
+}
+
+/* Заглушка, поки картинки чи посилання на Figma немає */
+.design-page .gfx-frame.is-empty {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.design-page .gfx-frame.is-empty > img,
+.design-page .gfx-frame.is-empty > .gfx-shield { display: none; }
+.design-page .gfx-frame.is-empty::before {
+    content: attr(data-file);
+    padding: 16px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    text-align: center;
+}
+
+.design-page .gfx-chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1184fr) minmax(0, 616fr);
+    gap: 32px;
+    margin-bottom: 32px;
+}
+.design-page .gfx-chapter:last-child { margin-bottom: 180px; }
+.design-page .gfx-frames { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+
+/* Текст розділу прилипає до верху екрана, поки поруч гортаються його фрейми */
+.design-page .gfx-side {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 386px;
+}
+.design-page .gfx-step {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+.design-page .gfx-title {
+    margin-top: 12px;
+    color: var(--ink);
+    font-size: 32px;
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+}
+.design-page .gfx-text {
+    margin-top: 16px;
+    color: rgba(46, 9, 8, 0.6);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+.design-page .gfx-order { margin-top: 32px; }
+
+/* Вузька область: текст розділу над його фреймами, без прилипання */
+@container about (max-width: 900px) {
+    .design-page .gfx-chapter { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 56px; }
+    .design-page .gfx-side { position: static; grid-row: 1; max-width: none; }
+    .design-page .gfx-frames { gap: 16px; }
+}
+
+@media (max-width: 900px) {
+    .design-page .gfx-hero { margin-bottom: 56px; }
+    .design-page .gfx-chapter:last-child { margin-bottom: 56px; }
+}
+
+@media (max-width: 560px) {
+    .design-page .gfx-badge { right: 12px; bottom: 12px; padding: 8px 16px; font-size: 14px; }
+}
+
+/* ---------- Кейс Film Posters (portfolio-film-posters.html) ----------
+   Один фрейм 1184 × 1176 (.fp-viewer), усередині слайди йдуть один за одним без проміжків
+   і гортаються (.fp-scroll). Текст у правій колонці (.fp-chapter) міняється разом зі слайдами.
+   Кожен слайд — 1184 × 1176. Все всередині міряється в --u:
+   1u = 1px при ширині слайда 1184, тож слайд зменшується цілком, як картинка.
+   Картинки — вирізи з однієї довгої презентації (.fp-crop, координати в data-crop, рахує film-posters.js).
+   Анімації: елементи з data-reveal випливають, коли слайд з'являється на екрані (клас is-in). */
+
+.design-page .fp-slide {
+    --u: calc(100cqw / 1184);
+    --blue: #245BAA;
+    --sky: #67A8DC;
+    --navy: #0F456C;
+    --sun: #FFCF31;
+    --snow: #F2F7FC;
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1184 / 1176;
+    overflow: hidden;
+    border: 0;
+    color: var(--navy);
+    isolation: isolate;
+}
+.design-page .fp-slide > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.design-page .gfx-figma.fp-slide { background: #e5e5e5; }
+
+/* Фрейм із слайдами: гортається всередині, слайди м'яко доводяться до верху */
+/* Проміжки між слайдами (.fp-gap вставляє film-posters.js): висота 120 у масштабі фрейму 1184
+   (відсоток padding рахується від ширини). Верхня половина — колір слайда зверху (--a), нижня — знизу (--b). */
+.design-page .fp-viewer { background: #fff; }
+.design-page .fp-gap {
+    height: 0;
+    padding-top: 10.135%;
+    background: linear-gradient(var(--a, #fff) 50%, var(--b, #fff) 50%);
+}
+.design-page .fp-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-snap-type: y proximity;
+    scrollbar-width: none;
+}
+.design-page .fp-scroll::-webkit-scrollbar { display: none; }
+.design-page .fp-scroll > .fp-slide { scroll-snap-align: start; }
+/* Смужка прогресу внизу фрейму (ширину ставить film-posters.js) */
+.design-page .fp-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 5;
+    width: calc(var(--p, 0) * 100%);
+    height: 4px;
+    background: #FFCF31;
+    pointer-events: none;
+    transition: width 0.15s linear;
+}
+
+/* Текст поточного розділу: усі розділи в одній клітинці, видно лише активний */
+.design-page .fp-chapters { display: grid; }
+.design-page .fp-chapter {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.45s;
+}
+.design-page .fp-chapter.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0.1s, 0.1s, 0s;
+}
+.design-page .fp-chapter.gfx-text { max-width: 386px; margin-top: 0; }
+/* Номери розділів: клік гортає фрейм до потрібного слайда */
+.design-page .fp-nav { display: flex; gap: 8px; margin-top: 24px; }
+.design-page .fp-nav button {
+    min-width: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.design-page .fp-nav button:hover,
+.design-page .fp-nav button[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.design-page .fp-display { font-family: "Archivo Black", "Arial Black", sans-serif; font-weight: 400; line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; }
+.design-page .fp-script { font-family: "Beau Rivage", "Edwardian Script ITC", cursive; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; }
+.design-page .fp-small { font-size: max(10px, calc(16 * var(--u))); line-height: 1.35; letter-spacing: -0.02em; }
+
+/* Виріз з презентації: розмір і фон ставить film-posters.js */
+.design-page .fp-crop {
+    display: block;
+    background-color: color-mix(in srgb, var(--navy) 12%, transparent);
+    background-repeat: no-repeat;
+    border-radius: calc(16 * var(--u));
+}
+.design-page .fp-poster {
+    border-radius: calc(6 * var(--u));
+    box-shadow: 0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(15, 30, 60, 0.35);
+}
+
+/* Поява при прокрутці: кожен наступний елемент (--i) трохи пізніше */
+.design-page .fp-slide [data-reveal] {
+    opacity: 0;
+    transform: translateY(calc(60 * var(--u))) scale(0.97);
+    transition: opacity 0.8s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 0.09s);
+}
+.design-page .fp-slide.is-in [data-reveal] { opacity: 1; transform: none; }
+
+/* ===== Обкладинка ===== */
+/* Постер на всю ширину фрейму: слайд у пропорціях постера (2453 × 3960), вищий за фрейм — гортається.
+   Шари: тло без сонця → SVG-сонце, що крутиться → гора з прозорим тлом поверх. */
+.design-page .fp-slide.fp-cover { aspect-ratio: 2453 / 3960; background: #3a7fc1; color: #fff; }
+.design-page .fp-cover-bg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.design-page .fp-cover-sun {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+/* Гора: фрагмент 2026 × 2064 з точки (0, 1107) постера */
+.design-page .fp-cover-mountain {
+    position: absolute;
+    left: 0;
+    top: 27.9545%;
+    display: block;
+    width: 82.5927%;
+    height: auto;
+    pointer-events: none;
+}
+/* Сонце крутиться навколо свого центру (990 / 2163 у пікселях постера) */
+.design-page .fp-cover-rays {
+    transform-box: view-box;
+    transform-origin: 990px 2163px;
+    animation: fp-spin 40s linear infinite;
+}
+@keyframes fp-spin { to { transform: rotate(360deg); } }
+.design-page .fp-cover-hint {
+    position: absolute;
+    right: calc(40 * var(--u));
+    bottom: calc(36 * var(--u));
+    z-index: 2;
+}
+
+/* ===== Усі постери ===== */
+.design-page .fp-grid-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: calc(28 * var(--u));
+    background: #fff;
+    color: var(--navy);
+}
+.design-page .fp-heading {
+    display: flex;
+    align-items: center;
+    gap: calc(28 * var(--u));
+    width: 100%;
+    padding: 0 calc(48 * var(--u));
+    font-size: calc(96 * var(--u));
+}
+.design-page .fp-heading::before,
+.design-page .fp-heading::after {
+    content: "";
+    flex: 1;
+    height: calc(10 * var(--u));
+    background: currentColor;
+}
+.design-page .fp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, calc(296 * var(--u)));
+    gap: calc(28 * var(--u));
+}
+/* Картинки-оригінали: на всю ширину комірки, пропорції — з aspect-ratio або за самою картинкою */
+.design-page img.fp-crop { width: 100%; height: auto; object-fit: cover; }
+/* Стрічка постерів на чорному тлі (слайд історії): на всю ширину фрейму, дуже повільно пливе ліворуч.
+   Відступ праворуч у кожного постера (а не gap), щоб дві половини стрічки були однакові й повтор був без шва. */
+.design-page .fp-reel {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 1184 / 640;
+    overflow: hidden;
+    background: #000;
+}
+.design-page .fp-reel-track {
+    display: flex;
+    flex: none;
+    width: max-content;
+    height: 86%;
+    animation: fp-reel 120s linear infinite;
+}
+.design-page .fp-reel-track img { flex: none; display: block; height: 100%; width: auto; margin-right: calc(48 * var(--u)); }
+@keyframes fp-reel { to { transform: translateX(-50%); } }
+/* Постери без рамки, лише легка тінь */
+.design-page .fp-grid-item { position: relative; }
+.design-page .fp-grid-item .fp-crop { border-radius: calc(8 * var(--u)); box-shadow: 0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(15, 30, 60, 0.18); }
+/* Усі постери в сітці однакових пропорцій (у 04 і 06 оригінали трохи коротші) */
+.design-page .fp-grid-item img.fp-crop { aspect-ratio: 900 / 1414; object-fit: cover; object-position: center; }
+.design-page .fp-grid-item .fp-crop { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.design-page .fp-grid-slide:hover .fp-grid-item .fp-crop { transform: translateY(calc(-8 * var(--u))); }
+/* Фінальний постер (02) піднятий вище за сусідні */
+.design-page .fp-grid-item--final { margin-top: calc(-24 * var(--u)); margin-bottom: calc(24 * var(--u)); }
+.design-page .fp-grid-num {
+    position: absolute;
+    top: calc(10 * var(--u));
+    left: calc(10 * var(--u));
+    padding: calc(2 * var(--u)) calc(10 * var(--u));
+    border-radius: 99px;
+    background: rgba(15, 69, 108, 0.75);
+    color: #fff;
+}
+.design-page .fp-grid-item--final .fp-grid-num { background: var(--sun); color: var(--navy); }
+
+/* ===== Історія ===== */
+/* Слайд без полів: стрічка постерів угорі на всю ширину, під нею текст і цифри з полями 48 */
+.design-page .fp-story {
+    display: flex;
+    flex-direction: column;
+    background: var(--snow);
+}
+.design-page .fp-story-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: calc(48 * var(--u));
+    padding: calc(40 * var(--u)) calc(48 * var(--u)) calc(48 * var(--u));
+}
+.design-page .fp-story-title { font-size: calc(64 * var(--u)); }
+.design-page .fp-story-text { margin-top: calc(20 * var(--u)); font-size: max(11px, calc(20 * var(--u))); line-height: 1.45; letter-spacing: -0.02em; }
+.design-page .fp-facts { display: grid; align-content: space-between; }
+.design-page .fp-fact { display: flex; align-items: baseline; gap: calc(20 * var(--u)); padding-bottom: calc(14 * var(--u)); border-bottom: 1px solid rgba(15, 69, 108, 0.25); }
+.design-page .fp-fact b { font-size: calc(120 * var(--u)); color: var(--blue); }
+
+/* ===== Мокапи ===== */
+.design-page .fp-mock {
+    display: grid;
+    align-content: space-between;
+    padding: calc(48 * var(--u));
+}
+.design-page .fp-mock-title { font-size: calc(240 * var(--u)); }
+.design-page .fp-mock-row { display: grid; gap: calc(32 * var(--u)); align-items: end; }
+.design-page .fp-mock:hover .fp-mock-row .fp-crop:nth-child(odd) { transform: rotate(-1.5deg) scale(1.02); }
+.design-page .fp-mock:hover .fp-mock-row .fp-crop:nth-child(even) { transform: rotate(1.5deg) scale(1.02); }
+.design-page .fp-mock-foot { display: flex; justify-content: space-between; }
+.design-page .fp-city { background: var(--sun); }
+.design-page .fp-city .fp-mock-row { grid-template-columns: 640fr 416fr; }
+.design-page .fp-walls { background: var(--navy); color: #fff; }
+.design-page .fp-walls .fp-mock-title { color: var(--sun); text-align: right; }
+.design-page .fp-walls .fp-mock-row { grid-template-columns: 430fr 626fr; align-items: start; }
+.design-page .fp-merch { background: var(--snow); }
+.design-page .fp-merch .fp-mock-row { grid-template-columns: 520fr 568fr; }
+/* Велике слово за фото — лише контур */
+.design-page .fp-merch .fp-mock-title {
+    color: transparent;
+    -webkit-text-stroke: calc(2 * var(--u)) var(--blue);
+    font-size: calc(300 * var(--u));
+}
+
+/* ===== Палітра й шрифти ===== */
+.design-page .fp-palette {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 420fr 380fr 128fr;
+    gap: calc(24 * var(--u));
+    padding: calc(48 * var(--u));
+    background: #fff;
+}
+.design-page .fp-swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(32 * var(--u));
+    border-radius: calc(40 * var(--u));
+    box-shadow: 0 calc(2 * var(--u)) calc(15 * var(--u)) rgba(0, 0, 0, 0.18);
+    font-size: max(11px, calc(32 * var(--u)));
+    font-weight: 500;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.design-page .fp-slide.is-in .fp-swatch:hover { transform: translateY(calc(-10 * var(--u))); }
+.design-page .fp-swatch--gradient {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-end;
+    background: linear-gradient(229deg, var(--sky) 18%, var(--blue) 90%);
+    color: #fff;
+}
+.design-page .fp-swatch--gradient .fp-display { font-size: calc(140 * var(--u)); }
+.design-page .fp-swatch--snow { background: var(--snow); }
+.design-page .fp-swatch--sun { background: var(--sun); }
+.design-page .fp-swatch--navy { background: var(--navy); color: #fff; }
+/* Шрифти постера в один ряд під картками кольорів. Якщо оригінального шрифту немає на комп'ютері,
+   береться схожий з Google Fonts (Pinyon Script, Libre Franklin, Source Sans 3). */
+.design-page .fp-font {
+    align-self: center;
+    color: #000;
+    text-align: center;
+    white-space: nowrap;
+}
+.design-page .fp-font--script { font-family: "Edwardian Script ITC", "Pinyon Script", cursive; font-size: calc(64 * var(--u)); line-height: 1; }
+.design-page .fp-font--franklin { font-family: "Franklin Gothic Heavy", "Libre Franklin", "Arial Black", sans-serif; font-weight: 900; font-size: calc(26 * var(--u)); letter-spacing: -0.01em; }
+.design-page .fp-font--myriad { font-family: "Myriad Pro", "Source Sans 3", sans-serif; font-weight: 400; font-size: calc(40 * var(--u)); }
+
+/* ===== Бігучий рядок під фреймом ===== */
+.design-page .fp-marquee {
+    overflow: hidden;
+    margin: 0 calc(-1 * var(--gutter, 0px)) 180px;
+    padding: 24px 0;
+    border-block: 1px solid var(--ink);
+    color: var(--ink);
+}
+.design-page .fp-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: fp-marquee 40s linear infinite;
+}
+.design-page .fp-marquee span {
+    padding-right: 0.5em;
+    font-size: clamp(48px, 7vw, 128px);
+    white-space: nowrap;
+}
+.design-page .fp-marquee i { font-style: normal; color: #FFCF31; -webkit-text-stroke: 1px var(--ink); }
+@keyframes fp-marquee { to { transform: translateX(-50%); } }
+
+@media (max-width: 900px) {
+    .design-page .fp-marquee { margin-bottom: 56px; }
+}
+
+/* Хто вимкнув анімації в системі — все одразу на місці й нерухоме */
+@media (prefers-reduced-motion: reduce) {
+    .design-page .fp-slide [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .design-page .fp-cover-rays,
+    .design-page .fp-reel-track,
+    .design-page .fp-marquee-track { animation: none; }
+}
+
+/* ---------- Кейс My Art (portfolio-my-art.html) ----------
+   Полотно 1400 × 26600 у фреймі, що гортається; елементи стоять на тих самих місцях, що в макеті Figma
+   (left/top/width — у відсотках полотна). Анімації лише показують елементи, не змінюючи дизайну:
+   data-anim="text" — випливає; "photo" — розкривається згори вниз; "pop" — випливає зі збільшенням;
+   "slide-l" / "slide-r" — заїжджає збоку; "star" — обертається й мерехтить; "nudge" — стрілка погойдується;
+   "spark" — декоративна іскра, видно одразу, повільно «дихає». Клас is-in ставить my-art.js. */
+
+.design-page .ma-viewer { background: #000; }
+.design-page .ma-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1400 / 26600;
+    overflow: hidden;
+    background: #000;
+}
+.design-page .ma-el {
+    position: absolute;
+    display: block;
+    height: auto;
+    max-width: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.design-page .ma-el[data-anim] {
+    transition-delay: var(--d, 0s);
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.design-page .ma-el[data-anim="text"] { opacity: 0; transform: translateY(28px); transition-property: opacity, transform; transition-duration: 0.9s, 1s; }
+.design-page .ma-el[data-anim="photo"] { clip-path: inset(0 0 100% 0); transform: scale(1.04); transition-property: clip-path, transform; transition-duration: 1.3s, 1.6s; }
+.design-page .ma-el[data-anim="pop"] { opacity: 0; transform: translateY(40px) scale(0.96); transition-property: opacity, transform; transition-duration: 0.9s, 1.1s; }
+.design-page .ma-el[data-anim="slide-l"] { opacity: 0; transform: translateX(-70px); transition-property: opacity, transform; transition-duration: 0.9s, 1.1s; }
+.design-page .ma-el[data-anim="slide-r"] { opacity: 0; transform: translateX(70px); transition-property: opacity, transform; transition-duration: 0.9s, 1.1s; }
+.design-page .ma-el[data-anim="star"] { opacity: 0; transform: rotate(-180deg) scale(0.2); transition-property: opacity, transform; transition-duration: 0.7s, 1s; }
+.design-page .ma-el[data-anim="nudge"] { opacity: 0; transition: opacity 0.8s ease; }
+
+.design-page .ma-el[data-anim].is-in { opacity: 1; transform: none; clip-path: inset(0); }
+/* Після появи: зірочки мерехтять, стрілки погойдуються */
+.design-page .ma-el[data-anim="star"].is-in { animation: ma-twinkle 3.2s ease-in-out calc(var(--d, 0s) + 1s) infinite; }
+.design-page .ma-el[data-anim="nudge"].is-in { animation: ma-nudge 2.4s ease-in-out 1s infinite; }
+/* Іскри повільно «дихають» навколо свого центру */
+.design-page .ma-el[data-anim="spark"] { transform-origin: 50% 50%; animation: ma-spark 14s ease-in-out infinite alternate; }
+
+@keyframes ma-twinkle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(45deg) scale(0.8); }
+}
+@keyframes ma-nudge {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(6%, 6%); }
+}
+@keyframes ma-spark {
+    from { transform: rotate(-1.2deg) scale(0.995); opacity: 0.85; }
+    to { transform: rotate(1.2deg) scale(1.01); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .design-page .ma-el[data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; transition: none !important; }
+}
+
 /* Меню поверх сторінки (Urbanlife): не зсуває фрейм із прототипом */
 .design-page.menu-overlay.menu-open .page {
     margin-left: 0;

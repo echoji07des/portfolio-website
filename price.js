@@ -231,7 +231,7 @@
                 },
                 {
                     type: "brand",   // ті самі три колонки, що у Branding
-                    title: { en: "Polygraphy Design Services", uk: "Послуги поліграфічного дизайну" },
+                    title: { en: "Print Design Services", uk: "Послуги поліграфічного дизайну" },
                     rows: [
                         {
                             name: { en: "Business Cards", uk: "Візитки" },

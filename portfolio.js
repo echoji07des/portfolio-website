@@ -113,7 +113,7 @@
             t.tabIndex = on ? 0 : -1;
         });
         activeCategory = keyOf(tab);
-        activePage = 1;
+        if (!opts.keepPage) activePage = 1;
         projectGrid.setAttribute("aria-labelledby", tab.id);
         updateProjects(true);
         if (opts.focus) tab.focus();
@@ -121,6 +121,58 @@
             // replaceState: адреса оновлюється без стрибка сторінки й без зайвих записів в історії
             history.replaceState(null, "", "#" + keyOf(tab));
         }
+    }
+
+    /* Вибрані фільтри запам'ятовуються на час візиту (sessionStorage): після оновлення сторінки
+       чи повернення зі сторінки проєкту відвідувач бачить те саме, де зупинився (наприклад, Graphic Design).
+       У новій вкладці чи після закриття браузера — знову UI/UX за замовчуванням. Розділ (All / Commercial …) — у #адресі. */
+    const STATE_KEY = "echoji07-portfolio-filters";
+
+    function saveState() {
+        try {
+            sessionStorage.setItem(STATE_KEY, JSON.stringify({
+                type: activeType,
+                designType: activeDesignType,
+                sort: activeSort,
+                industries: Array.from(activeIndustries),
+                tags: Array.from(activeTags),
+                page: activePage
+            }));
+        } catch (e) { /* приватний режим */ }
+    }
+
+    function restoreState() {
+        let state = null;
+        try { state = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null"); } catch (e) { state = null; }
+        if (!state) return;
+
+        const typeOption = typeOptions.find(option => option.dataset.type === state.type);
+        if (typeOption) {
+            activeType = state.type;
+            typeLabel.dataset.type = activeType;
+            const label = typeOption.querySelector("[data-i18n]");
+            if (label) {
+                typeLabel.dataset.i18n = label.dataset.i18n;
+                typeLabel.textContent = label.textContent;
+            }
+        }
+        // Пункти Design type залежать від напряму — спершу показуємо потрібні
+        syncTypeDependentControls();
+        const designOption = designOptions.find(option => option.dataset.designType === state.designType && !option.hidden);
+        if (designOption) {
+            activeDesignType = state.designType;
+            const label = designOption.querySelector("[data-i18n]");
+            if (label) {
+                designLabel.dataset.i18n = label.dataset.i18n;
+                designLabel.textContent = label.textContent;
+            }
+        }
+        if (sortOptions.some(option => option.dataset.sort === state.sort)) activeSort = state.sort;
+        if (activeType !== "graphic-design") {
+            (state.industries || []).forEach(industry => activeIndustries.add(industry));
+            (state.tags || []).forEach(tag => activeTags.add(tag));
+        }
+        if (Number(state.page) > 0) activePage = Number(state.page);
     }
 
     function updateProjects(animate) {
@@ -164,6 +216,7 @@
         caseFilters.forEach(filter => {
             filter.setAttribute("aria-pressed", activeTags.has(filter.dataset.tag) ? "true" : "false");
         });
+        saveState();
     }
 
     function updatePagination(pageCount) {
@@ -366,6 +419,7 @@
         if (!option) return;
         activeSort = option.dataset.sort;
         sortProjects();
+        saveState();
         setSortOpen(false);
         sortButton.focus();
     });
@@ -389,15 +443,43 @@
         }
     });
 
-    function fromHash() {
+    function fromHash(event) {
         const key = location.hash.replace("#", "");
         const match = tabs.find(t => keyOf(t) === key);
-        if (match) select(match, { updateUrl: false });
+        // Під час завантаження (без події) лишаємо збережену сторінку списку
+        if (match) select(match, { updateUrl: false, keepPage: !event });
     }
 
+    restoreState();
     syncTypeDependentControls();
+    /* Кнопка «Take a Look» у картці: якщо розгорнута кнопка (154px у style.css) не вміщується
+       поруч із тегами, футер отримує клас is-compact — тоді при наведенні кнопка лише заливається кольором */
+    const CTA_EXPANDED_WIDTH = 154;
+    const footers = Array.from(projectGrid.querySelectorAll(".portfolio-card-footer"));
+
+    function updateCtaFit() {
+        footers.forEach(footer => {
+            const tags = footer.querySelector(".portfolio-card-tags");
+            if (!tags || !footer.clientWidth) return;
+            const gap = parseFloat(getComputedStyle(footer).columnGap) || 0;
+            const needed = tags.offsetWidth + gap + CTA_EXPANDED_WIDTH;
+            footer.classList.toggle("is-compact", footer.clientWidth < needed);
+        });
+    }
+
+    if (window.ResizeObserver) {
+        const fitObserver = new ResizeObserver(updateCtaFit);
+        footers.forEach(footer => fitObserver.observe(footer));
+    } else {
+        window.addEventListener("resize", updateCtaFit);
+    }
+    if (document.fonts) document.fonts.ready.then(updateCtaFit);
+    // Теги перекладаються разом із сайтом — ширина могла змінитися
+    document.addEventListener("sitelanguagechange", updateCtaFit);
+
     updateProjects();
     sortProjects();
+    updateCtaFit();
     window.addEventListener("hashchange", fromHash);
     fromHash();
 })();

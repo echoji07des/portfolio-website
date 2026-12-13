@@ -39,8 +39,17 @@
             sessionStorage.removeItem(scrollKey);
         }
 
-        // При відкритті сторінки меню відкрите; на сторінках проєктів (case-page) — закрите
-        setOpen(!body.classList.contains("case-page"));
+        // Стан меню запам'ятовується: якщо відвідувач згорнув його, після оновлення чи переходу
+        // воно лишається згорнутим, поки його не відкриють. Без збереженого стану — як раніше:
+        // відкрите, а на сторінках проєктів (case-page) закрите. На сторінках проєктів меню завжди закрите.
+        const MENU_KEY = "echoji07-menu"; // "open" | "closed"
+        let savedMenu = null;
+        try { savedMenu = localStorage.getItem(MENU_KEY); } catch (e) { /* приватний режим */ }
+        const isCase = body.classList.contains("case-page");
+        // Стартовий стан ставимо без анімації, щоб меню не «виїжджало» при кожному завантаженні
+        body.classList.add("menu-no-anim");
+        setOpen(!isCase && savedMenu !== "closed");
+        requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove("menu-no-anim")));
 
         // Коли перший блок сторінки прокручено, кнопка переходить ліворуч униз (стилі — .is-floating)
         const firstBlock = document.querySelector("main > :first-child");
@@ -70,7 +79,12 @@
         updateFloating();
 
         toggle.addEventListener("click", () => {
-            setOpen(!body.classList.contains("menu-open"));
+            const open = !body.classList.contains("menu-open");
+            setOpen(open);
+            // Запам'ятовуємо вибір (на мобільному меню — шторка, її стан не зберігаємо)
+            if (!mobile.matches) {
+                try { localStorage.setItem(MENU_KEY, open ? "open" : "closed"); } catch (e) { /* приватний режим */ }
+            }
         });
 
         // На мобільному меню закриваємо лише при повторному кліку на поточний розділ.

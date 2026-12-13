@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Art — echoji07</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="case.css">
+    <script src="prefs.js"></script>
+</head>
+<body class="design-page case-page gfx-page">
+
+    <!-- ===== SVG-спрайт іконок. Іконки соцмереж підтягує case.js зі спрайта index.html ===== -->
+    <svg class="sprite" id="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-burger" viewBox="0 0 24 24" fill="none">
+            <path d="M2.71997 5.19H21.28M2.71997 11.94H21.28M2.71997 18.81H21.28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-close" viewBox="-4 -4 32 32" fill="none">
+            <path d="M20 20 4 4m16 0L4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
+            <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
+            <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none">
+            <path d="m15 4-8 8 8 8" stroke="currentColor" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="i-cookie" viewBox="-3 -3 30 30" fill="none">
+            <path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 3.8 3.8 0 0 1-4.75-4.75A3.8 3.8 0 0 1 12 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-contrast" viewBox="-3 -3 30 30" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none">
+            <path d="M21 20L16.7501 15.7425M19.1053 10.0526C19.1053 12.1883 18.2569 14.2365 16.7467 15.7467C15.2365 17.2569 13.1883 18.1053 11.0526 18.1053C8.91694 18.1053 6.86872 17.2569 5.35856 15.7467C3.8484 14.2365 3 12.1883 3 10.0526C3 7.91694 3.8484 5.86872 5.35856 4.35856C6.86872 2.8484 8.91694 2 11.0526 2C13.1883 2 15.2365 2.8484 16.7467 4.35856C18.2569 5.86872 19.1053 7.91694 19.1053 10.0526Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-menu" aria-expanded="true" aria-label="Close menu">
+        <svg class="icon icon-burger" aria-hidden="true"><use href="#i-burger"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <aside class="menu" id="site-menu" aria-label="Site menu">
+
+        <form class="search" role="search" onsubmit="return false;">
+            <div class="search-field">
+                <input class="search-input" type="text" placeholder="Search by keywords..." data-i18n-placeholder="search.placeholder" aria-label="Search by keywords" data-i18n-aria="search.placeholder" autocomplete="off">
+                <button class="search-clear" type="button" aria-label="Clear" hidden>
+                    <svg class="search-clear-icon" aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
+                <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            </div>
+            <div class="search-results"></div>
+        </form>
+
+        <nav class="menu-nav" aria-label="Design sections">
+            <a href="design.html" class="menu-link">
+                <span data-i18n="menu.about">About me</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="order.html" class="menu-link">
+                <span data-i18n="menu.order">Order service</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="portfolio.html" class="menu-link is-active" aria-current="true">
+                <span data-i18n="menu.portfolio">Portfolio</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="products.html" class="menu-link">
+                <span data-i18n="menu.products">Products</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="legal.html" class="menu-link">
+                <span data-i18n="menu.legal">Legal</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+        </nav>
+
+        <p class="menu-handle">echoji07des</p>
+
+        <button type="button" class="pill menu-art">
+            <span data-i18n="nav.art">Art Side</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+        </button>
+    </aside>
+
+    <div class="page">
+
+        <header class="topbar">
+            <a href="index.html" class="pill">
+                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span data-i18n="nav.home">Home Page</span>
+            </a>
+
+            <div class="settings" id="settings">
+                <button type="button" class="settings-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-menu" data-i18n="settings.title">Settings</button>
+                <div class="settings-menu" id="settings-menu">
+                    <div class="settings-panel">
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-cookie"/></svg>
+                            <span class="settings-label" data-i18n="settings.cookies">Cookies</span>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Accessible Font</span>
+                            <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-contrast"/></svg>
+                            <span class="settings-label" id="label-theme" data-i18n="settings.theme">Light / Dark theme</span>
+                            <button type="button" class="switch" id="switch-theme" role="switch" aria-checked="false" aria-labelledby="label-theme"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lang" role="group" aria-label="Language">
+                <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UA</button>
+            </div>
+        </header>
+
+        <!--
+            Сторінка-презентація, як кейси сайтів: ліворуч фрейм 1184 × 1176, усередині гортається вся презентація з Figma
+            (полотно 1400 × 26600). Кожен елемент — окремий файл з images/my-art/ (тексти — SVG з Figma, фото — WebP 2x)
+            на тому самому місці, що й у макеті; анімації лише показують їх (стилі .ma-* у case.css, скрипт my-art.js).
+            Праворуч — опис проєкту і абзац розділу, що змінюється разом із прокруткою (межі розділів — CHAPTERS у my-art.js).
+            Тексти абзаців (.fp-chapter) — чернетка, заміниш на свої.
+        -->
+        <main class="gfx-case">
+            <a class="case-back" href="portfolio.html">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+                <span data-i18n="case.back">Go Back</span>
+            </a>
+
+            <div class="case-layout gfx-hero">
+                <figure class="case-media">
+                    <div class="gfx-frame fp-viewer ma-viewer">
+                        <div class="fp-scroll" tabindex="0" aria-label="My Art poster design presentation">
+                            <div class="ma-canvas">
+                                <img class="ma-el" data-anim="spark" data-src="images/my-art/175-34.svg" width="1750" height="1679" style="left:-35.0493%;top:93.2741%;width:125.0000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-116.svg" width="330" height="76" style="left:6.8571%;top:70.6015%;width:23.5714%" alt="HOW THEY LOOK ON MOCKUPS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-117.svg" width="210" height="27" style="left:7.0000%;top:75.9925%;width:15.0000%" alt="character: Kashi (oc )" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-118.svg" width="45" height="21" style="left:6.8571%;top:76.6015%;width:3.2143%" alt="Arial" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-119.svg" width="253" height="22" style="left:7.0000%;top:76.9549%;width:18.0714%" alt="Swis721 Blik BT" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-120.svg" width="82" height="21" style="left:7.0000%;top:76.3609%;width:5.8571%" alt="FONTS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-121.svg" width="133" height="21" style="left:45.7143%;top:75.9925%;width:9.5000%" alt="in order: third" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-122.svg" width="171" height="27" style="left:81.5714%;top:75.9699%;width:12.2143%" alt="type: Sketchy art" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-123.svg" width="21" height="22" style="left:4.0000%;top:76.6165%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-124.svg" width="21" height="22" style="left:4.0000%;top:76.7895%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-125.svg" width="21" height="22" style="left:4.0000%;top:76.9624%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-126.svg" width="49" height="51" style="left:90.5714%;top:76.8496%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-127.svg" width="288" height="41" style="left:6.8571%;top:76.7519%;width:20.5714%" alt="Brush Script TM" decoding="async">
+                                <img class="ma-el" data-anim="spark" src="images/my-art/149-16.svg" width="1684" height="1729" style="left:-36.7043%;top:-0.7697%;width:120.2857%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="spark" src="images/my-art/149-41.svg" width="1854" height="1936" style="left:18.8268%;top:4.7139%;width:132.4286%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/147-10.svg" width="1049" height="209" style="left:15.2857%;top:0.9173%;width:74.9286%" alt="POSTERS DESIGN Project" decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/147-11.svg" width="1154" height="215" style="left:10.0000%;top:1.3459%;width:82.4286%" alt="My Art GRAPHIC DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="nudge" src="images/my-art/149-19.svg" width="25" height="14" style="left:50.0000%;top:1.7594%;width:1.7857%" alt="and" decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/148-58.svg" width="354" height="14" style="left:15.8571%;top:3.2331%;width:25.2857%" alt="THIS PROJECT MADE ONLY FOR PERSONAL USE" decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/149-17.svg" width="374" height="30" style="left:66.2857%;top:4.6466%;width:26.7143%" alt="POSTERS THAT I MADE:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-20.svg" width="330" height="76" style="left:6.8571%;top:11.3083%;width:23.5714%" alt="HOW THEY LOOK ON MOCKUPS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-24.svg" width="219" height="27" style="left:6.8571%;top:14.3158%;width:15.6429%" alt="character: Tenshi (oc )" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-32.svg" width="245" height="45" style="left:7.4286%;top:14.8571%;width:17.5000%" alt="Edwarian Script" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-34.svg" width="45" height="21" style="left:7.5714%;top:15.0752%;width:3.2143%" alt="Arial" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-30.svg" width="82" height="21" style="left:7.7143%;top:14.6391%;width:5.8571%" alt="FONTS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-26.svg" width="127" height="21" style="left:45.4286%;top:14.3158%;width:9.0714%" alt="in order: first" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-28.svg" width="171" height="27" style="left:80.8571%;top:14.3158%;width:12.2143%" alt="type: Sketchy art" decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/147-37.svg" width="145" height="29" style="left:46.1429%;top:0.2105%;width:10.3571%" alt="@echoji07des" decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/147-41.svg" width="264" height="66" style="left:74.0000%;top:2.2481%;width:18.8571%" alt="This work is made with the use of my author's works, which I drew by myself by hand. The characters are original. I decided to combine my creativity with my fahom - graphic design." decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/148-43.svg" width="265" height="49" style="left:74.0000%;top:2.7293%;width:18.9286%" alt="I decided to decorate my drawings in the form of posters with different stylistics, as the new generation of designers likes to do now." decoding="async">
+                                <img class="ma-el" data-anim="text" src="images/my-art/148-44.svg" width="340" height="48" style="left:15.8571%;top:2.9248%;width:24.2857%" alt="I liked the work done and am happy with the result. I plan to develop and make posters with my drawings in the future. I love graphic design and drawing." decoding="async">
+                                <img class="ma-el" data-anim="nudge" src="images/my-art/148-56.svg" width="25" height="25" style="left:56.4643%;top:0.1580%;width:1.7857%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" src="images/my-art/148-54.svg" width="11" height="13" style="left:56.9864%;top:0.1801%;width:0.7857%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/148-65.webp" width="665" height="693" style="left:49.7143%;top:6.1504%;width:47.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" src="images/my-art/148-61.webp" width="552" height="372" style="left:53.7143%;top:4.8346%;width:39.4643%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/149-68.webp" width="1221" height="823" style="left:6.4286%;top:34.1805%;width:87.2143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/148-63.webp" width="717" height="378" style="left:3.2857%;top:6.0752%;width:51.2143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" src="images/my-art/148-59.webp" width="748" height="472" style="left:2.1429%;top:4.7218%;width:53.3929%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/149-22.webp" width="1209" height="666" style="left:6.8571%;top:11.6992%;width:86.3571%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/148-67.webp" width="726" height="557" style="left:47.5414%;top:8.4047%;width:51.8214%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/148-70.webp" width="720" height="878" style="left:3.1429%;top:7.0677%;width:51.4286%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-36.svg" width="21" height="22" style="left:3.8571%;top:14.8947%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-37.svg" width="21" height="22" style="left:3.8571%;top:15.0677%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-39.svg" width="49" height="51" style="left:90.5714%;top:14.9850%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-42.svg" width="330" height="76" style="left:6.5714%;top:22.0752%;width:23.5714%" alt="HOW THEY LOOK ON MOCKUPS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-43.svg" width="204" height="27" style="left:6.4286%;top:25.8496%;width:14.5714%" alt="character: Fuyo (oc )" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-44.svg" width="306" height="44" style="left:6.7143%;top:26.4286%;width:21.8571%" alt="Gossip High Pixel" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-45.svg" width="285" height="30" style="left:6.7143%;top:26.6466%;width:20.3571%" alt="Vivaldi Italic (customized )" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-46.svg" width="82" height="21" style="left:6.5714%;top:26.2180%;width:5.8571%" alt="FONTS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-47.svg" width="135" height="21" style="left:44.8571%;top:25.8496%;width:9.6429%" alt="in order: sixth" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-48.svg" width="126" height="26" style="left:84.5714%;top:25.8496%;width:9.0000%" alt="type: Full art" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-50.svg" width="21" height="22" style="left:3.4286%;top:26.4737%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-51.svg" width="21" height="22" style="left:3.4286%;top:26.6466%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-52.svg" width="49" height="51" style="left:90.1429%;top:26.5639%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/149-54.webp" width="1220" height="848" style="left:6.4286%;top:22.5489%;width:87.1071%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-56.svg" width="330" height="76" style="left:6.2857%;top:33.7068%;width:23.5714%" alt="HOW THEY LOOK ON MOCKUPS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-57.svg" width="210" height="27" style="left:6.4286%;top:37.4060%;width:15.0000%" alt="character: Kashi (oc )" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-74.svg" width="45" height="21" style="left:6.4286%;top:38.0226%;width:3.2143%" alt="Arial" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-78.svg" width="282" height="27" style="left:6.2857%;top:38.3684%;width:20.1429%" alt="Baskerville (customized )" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-80.svg" width="166" height="23" style="left:6.2857%;top:38.5489%;width:11.8571%" alt="Degular Demo" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-60.svg" width="82" height="21" style="left:6.4286%;top:37.7820%;width:5.8571%" alt="FONTS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-61.svg" width="130" height="21" style="left:45.1429%;top:37.4060%;width:9.2857%" alt="in order: fivth" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-62.svg" width="126" height="26" style="left:84.4286%;top:37.3910%;width:9.0000%" alt="type: Full art" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-63.svg" width="21" height="22" style="left:3.4286%;top:38.0376%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-64.svg" width="21" height="22" style="left:3.4286%;top:38.2105%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-70.svg" width="21" height="22" style="left:3.4286%;top:38.3759%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-72.svg" width="21" height="22" style="left:3.4286%;top:38.5489%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-65.svg" width="49" height="51" style="left:90.2857%;top:38.4436%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-76.svg" width="245" height="45" style="left:5.8571%;top:38.1579%;width:17.5000%" alt="Edwarian Script" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-83.svg" width="330" height="76" style="left:6.8571%;top:46.2406%;width:23.5714%" alt="HOW THEY LOOK ON MOCKUPS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-84.svg" width="204" height="27" style="left:6.1429%;top:52.6767%;width:14.5714%" alt="character: Fuyo (oc )" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-85.svg" width="45" height="21" style="left:6.1429%;top:53.2932%;width:3.2143%" alt="Arial" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-87.svg" width="166" height="23" style="left:6.1429%;top:53.6617%;width:11.8571%" alt="Degular Demo" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-88.svg" width="82" height="21" style="left:6.2857%;top:53.0526%;width:5.8571%" alt="FONTS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-89.svg" width="147" height="21" style="left:44.8571%;top:52.6767%;width:10.5000%" alt="in order: fourth" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-90.svg" width="171" height="27" style="left:81.0000%;top:52.6541%;width:12.2143%" alt="type: Sketchy art" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/155-19.svg" width="248" height="117" style="left:75.5714%;top:59.3158%;width:17.7143%" alt="This was my project for college, the theme of which was the city. It was necessary to do the work in contrast and nuance. This work is contrasting in color. The work depicts my character - Fuyo, who walks around his city." decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-91.svg" width="21" height="22" style="left:3.1429%;top:53.3083%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-92.svg" width="21" height="22" style="left:3.1429%;top:53.4812%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-94.svg" width="21" height="22" style="left:3.1429%;top:53.6466%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-95.svg" width="49" height="51" style="left:90.1429%;top:53.5489%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-96.svg" width="245" height="45" style="left:5.5714%;top:53.4286%;width:17.5000%" alt="Edwarian Script" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/149-98.webp" width="1324" height="1636" style="left:2.4286%;top:46.5940%;width:94.5714%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-100.svg" width="330" height="76" style="left:7.7143%;top:61.2932%;width:23.5714%" alt="HOW THEY LOOK ON MOCKUPS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/155-17.svg" width="270" height="74" style="left:6.2857%;top:57.0376%;width:19.2857%" alt="ABOUT POSTERS DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/162-18.svg" width="227" height="133" style="left:78.1429%;top:83.2632%;width:16.2143%" alt="In this poster I decided to use my college project (nuance work ) and combine it with information about my fictional town - Heiwa. This town is the place where the main events related to my characters generally take place." decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/174-14.svg" width="403" height="59" style="left:34.1429%;top:96.7218%;width:28.7857%" alt="My social medias:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/174-16.svg" width="221" height="41" style="left:41.2857%;top:97.9323%;width:15.7857%" alt="@echoji07des" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/174-30.svg" width="177" height="32" style="left:42.7143%;top:99.0902%;width:12.6429%" alt="Disclaimer" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/175-32.svg" width="1171" height="52" style="left:8.1429%;top:99.3759%;width:83.6429%" alt="THIS A PERSONAL, NON-COMMERCIAL AND EDUCATIONAL PROJECT CREATED FOR STUDY AND PORTFOLIO PURPROSES ONLY." decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/162-19.svg" width="270" height="74" style="left:7.5714%;top:80.2180%;width:19.2857%" alt="ABOUT POSTERS DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/175-199.svg" width="183" height="29" style="left:44.4286%;top:84.7744%;width:13.0714%" alt="INSTAGRAM" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/175-203.svg" width="118" height="29" style="left:45.8571%;top:91.0301%;width:8.4286%" alt="DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/162-21.svg" width="256" height="134" style="left:76.4286%;top:68.8571%;width:18.2857%" alt="This is one of my works where I tried to convey the painting style through digital. I think I succeeded quite well. The action takes place in a Buddhist temple, as my character - Lai Shen - is a monk. I used my favorite combo of red, blue and yellow, diluted it with green." decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/162-22.svg" width="270" height="74" style="left:7.0000%;top:67.5414%;width:19.2857%" alt="ABOUT POSTERS DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-101.svg" width="256" height="27" style="left:7.5714%;top:63.8947%;width:18.2857%" alt="character: Lai Sheng (oc )" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-102.svg" width="45" height="21" style="left:7.0000%;top:64.5113%;width:3.2143%" alt="Arial" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-103.svg" width="230" height="20" style="left:7.0000%;top:64.8722%;width:16.4286%" alt="Baskerville Old Face" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-104.svg" width="82" height="21" style="left:7.1429%;top:64.2632%;width:5.8571%" alt="FONTS:" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-105.svg" width="162" height="21" style="left:45.5714%;top:63.8947%;width:11.5714%" alt="in order: second" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-106.svg" width="126" height="26" style="left:85.7143%;top:63.8722%;width:9.0000%" alt="type: Full art" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-107.svg" width="21" height="22" style="left:4.5714%;top:64.5263%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-108.svg" width="21" height="22" style="left:4.5714%;top:64.6917%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="star" data-src="images/my-art/149-109.svg" width="21" height="22" style="left:4.5714%;top:64.8647%;width:1.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/149-110.svg" width="49" height="51" style="left:91.7143%;top:64.7669%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/149-111.svg" width="146" height="52" style="left:6.4286%;top:64.6316%;width:10.4286%" alt="Parchment" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/149-114.webp" width="1224" height="550" style="left:7.5714%;top:61.7068%;width:87.4643%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/150-130.webp" width="1332" height="1394" style="left:2.7143%;top:70.8722%;width:95.1786%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/153-13.webp" width="678" height="728" style="left:6.4286%;top:53.9850%;width:48.4286%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/155-15.webp" width="486" height="728" style="left:59.1429%;top:53.9850%;width:34.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/155-16.webp" width="646" height="728" style="left:27.4286%;top:57.0000%;width:46.1429%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/156-21.webp" width="643" height="472" style="left:6.4286%;top:27.0000%;width:45.9286%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/156-22.webp" width="636" height="958" style="left:29.8571%;top:29.0526%;width:45.4643%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/156-23.svg" width="217" height="134" style="left:78.5714%;top:32.1504%;width:15.5000%" alt="This is my drawing of the original character Fuyo. She is walking with a lantern in her city. In this drawing I used 3D for the steps because I couldn't make them and gave up. This is my personal project, it is not intended for anywhere." decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/156-24.svg" width="270" height="74" style="left:7.1429%;top:29.0827%;width:19.2857%" alt="ABOUT POSTERS DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/156-27.svg" width="229" height="133" style="left:77.4286%;top:20.3383%;width:16.3571%" alt="This poster is one of my favorites, because of the design and the approach. I liked the fonts I used for this work, including the symbols. I love how the bright blue and white work together. I also like that my favorite character is depicted here." decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/156-28.svg" width="270" height="74" style="left:7.5714%;top:17.5414%;width:19.2857%" alt="ABOUT POSTERS DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/156-26.webp" width="552" height="470" style="left:54.1429%;top:27.0000%;width:39.3929%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/156-30.webp" width="755" height="568" style="left:6.5714%;top:38.8797%;width:53.9286%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/160-11.webp" width="593" height="694" style="left:6.8571%;top:77.3083%;width:42.3571%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/160-13.webp" width="598" height="916" style="left:28.5714%;top:41.2707%;width:42.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/160-14.webp" width="426" height="568" style="left:64.4286%;top:38.8797%;width:30.3929%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/160-15.svg" width="300" height="82" style="left:73.4286%;top:44.4060%;width:21.4286%" alt="This work is still my favorite. The drawing itself (without the font ), I often use to present my drawing skills. Here is my character, Kashi, one of my favorites. Here he is on a lake with Koi carp, which he adores." decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/160-16.svg" width="270" height="74" style="left:6.5714%;top:41.3759%;width:19.2857%" alt="ABOUT POSTERS DESIGN" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/163-10.webp" width="668" height="950" style="left:28.7143%;top:80.1880%;width:47.6786%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/163-11.webp" width="684" height="490" style="left:6.8571%;top:15.4286%;width:48.8571%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/164-11.webp" width="574" height="536" style="left:7.0000%;top:65.2030%;width:41.0357%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/167-10.webp" width="650" height="488" style="left:28.2857%;top:67.5113%;width:46.4643%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/167-11.webp" width="600" height="536" style="left:52.1429%;top:65.2105%;width:42.8571%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/171-10.webp" width="596" height="694" style="left:52.2857%;top:77.3008%;width:42.5357%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/171-11.webp" width="500" height="490" style="left:58.2857%;top:15.4286%;width:35.7500%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="photo" data-src="images/my-art/171-12.webp" width="648" height="886" style="left:29.0000%;top:17.5113%;width:46.2857%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="text" data-src="images/my-art/174-10.svg" width="1251" height="210" style="left:5.8571%;top:95.4361%;width:89.3571%" alt="Thanks for watching !" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/174-19.webp" width="129" height="129" style="left:52.5714%;top:97.1353%;width:9.2143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/174-22.webp" width="136" height="136" style="left:19.5714%;top:97.1654%;width:9.7500%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/174-28.webp" width="139" height="139" style="left:68.4286%;top:97.1353%;width:9.9286%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="slide-l" data-src="images/my-art/175-37.webp" width="472" height="669" style="left:6.8571%;top:84.7444%;width:33.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/175-71.webp" width="43" height="43" style="left:17.0000%;top:86.9023%;width:3.0714%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="slide-r" data-src="images/my-art/175-81.webp" width="472" height="669" style="left:61.0000%;top:84.7444%;width:33.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/175-209.svg" width="49" height="51" style="left:49.1429%;top:87.0677%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/175-103.webp" width="43" height="43" style="left:71.1429%;top:86.9023%;width:3.0714%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="slide-l" data-src="images/my-art/175-105.webp" width="472" height="669" style="left:13.7143%;top:87.8271%;width:33.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/175-127.webp" width="43" height="43" style="left:23.7143%;top:89.9774%;width:3.0714%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="slide-r" data-src="images/my-art/175-128.webp" width="472" height="669" style="left:52.5714%;top:87.8271%;width:33.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/175-150.webp" width="43" height="43" style="left:62.7143%;top:89.9699%;width:3.0714%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="slide-l" data-src="images/my-art/175-152.webp" width="472" height="669" style="left:6.8571%;top:91.0000%;width:33.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/175-174.webp" width="43" height="43" style="left:16.8571%;top:93.1429%;width:3.0714%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="slide-r" data-src="images/my-art/175-175.webp" width="472" height="669" style="left:61.0000%;top:91.0000%;width:33.7143%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/175-197.webp" width="43" height="43" style="left:71.0000%;top:93.1429%;width:3.0714%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="nudge" data-src="images/my-art/175-211.svg" width="49" height="51" style="left:49.4286%;top:93.3233%;width:3.5000%" alt="" aria-hidden="true" decoding="async">
+                                <img class="ma-el" data-anim="pop" data-src="images/my-art/174-25.webp" width="148" height="148" style="left:35.4286%;top:97.1203%;width:10.5357%" alt="" aria-hidden="true" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                </figure>
+
+                <div class="case-info">
+                    <div>
+                        <a class="pill pill--lg pill--primary urban-order" href="order.html">
+                            <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                            <span data-i18n="cta.order">Order Service</span>
+                        </a>
+                        <h1 class="case-title">My Art</h1>
+                        <div class="case-text">
+                            <p>Poster design with my own hand-drawn art: original characters turned into posters in different styles, shown on mockups and Instagram layouts.</p>
+                        </div>
+
+                        <p class="case-look" data-i18n="case.look">You can take a look on project there</p>
+                        <ul class="case-socials">
+                            <li><a href="https://www.behance.net/gallery/230393799/MY-ART-POSTER-DESIGN" target="_blank" rel="noopener noreferrer" aria-label="Behance" data-icon="i-behance">Behance</a></li>
+                            <li><a href="https://dribbble.com/angelina-bilan" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" data-icon="i-dribbble">Dribbble</a></li>
+                            <li><a href="https://www.instagram.com/echoji07des/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-icon="i-instagram">Instagram</a></li>
+                            <li><a href="https://www.pinterest.com/echoji007/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" data-icon="i-pinterest">Pinterest</a></li>
+                            <li><a href="https://www.linkedin.com/in/angelina-bilan-2b3ba3410/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-icon="i-linkedin">LinkedIn</a></li>
+                        </ul>
+
+                        <p class="case-tags"><span>#personal</span><span>#poster</span><span>#art</span></p>
+                    </div>
+
+                    <!-- Текст розділу — посередині між тегами і Open to work. Видно абзац розділу, що зараз у фреймі
+                         (порядок абзаців = межі CHAPTERS у my-art.js: вступ, постери, Tenshi, Fuyo, Kashi, Fuyo 2, Lai Sheng, Heiva, Instagram, кінець) -->
+                    <div class="fp-chapters" aria-live="polite">
+                        <p class="fp-chapter gfx-text is-active">Scroll inside the frame to go through the presentation.</p>
+                        <p class="fp-chapter gfx-text">Text about the posters will be here.</p>
+                        <p class="fp-chapter gfx-text">Text about the Tenshi poster will be here.</p>
+                        <p class="fp-chapter gfx-text">Text about the Fuyo poster will be here.</p>
+                        <p class="fp-chapter gfx-text">Text about the Kashi poster will be here.</p>
+                        <p class="fp-chapter gfx-text">Text about the second Fuyo poster will be here.</p>
+                        <p class="fp-chapter gfx-text">Text about the Lai Sheng poster will be here.</p>
+                        <p class="fp-chapter gfx-text">Text about the Heiva poster will be here.</p>
+                        <p class="fp-chapter gfx-text">Text about the Instagram layouts will be here.</p>
+                        <p class="fp-chapter gfx-text">Thanks for watching!</p>
+                    </div>
+
+                    <div class="urban-bottom">
+                        <div>
+                            <p class="status">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span data-i18n="about.open">Open to work</span>
+                            </p>
+                            <p class="availability" data-i18n="about.available">Available: Mon-fri (10:00 - 18:00)</p>
+                            <p class="local-time">
+                                <span data-i18n="time.label">Local time (Kyiv):</span>
+                                <span id="kyiv-time">--:--</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="site.js"></script>
+    <script src="search.js"></script>
+    <script src="settings.js"></script>
+    <script src="design.js"></script>
+    <script src="case.js"></script>
+    <script src="my-art.js"></script>
+</body>
+</html>

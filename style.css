@@ -1056,6 +1056,15 @@ body,
     transition: margin-left var(--ease);
 }
 
+/* Під час завантаження сторінки меню стає у збережений стан одразу, без анімації (клас ставить design.js) */
+.design-page.menu-no-anim .menu,
+.design-page.menu-no-anim .page,
+.design-page.menu-no-anim .topbar,
+.design-page.menu-no-anim .menu-toggle,
+.design-page.menu-no-anim .menu-toggle .icon {
+    transition: none !important;
+}
+
 .design-page.menu-open .page {
     margin-left: var(--menu-w);
 }
@@ -2296,6 +2305,19 @@ html.font-accessible *::placeholder {
 .design-page .portfolio-card-cta:hover .portfolio-card-cta-label {
     max-width: 100px;
     opacity: 1;
+}
+
+/* Вузька картка: розгорнута кнопка не вміщується поруч із тегами.
+   Тоді при наведенні кнопка лише заливається кольором, без слова «Take a Look».
+   Клас is-compact ставить portfolio.js, коли місця замало. */
+.design-page .portfolio-card-footer.is-compact .portfolio-card-cta:hover {
+    width: 48px;
+    gap: 0;
+}
+
+.design-page .portfolio-card-footer.is-compact .portfolio-card-cta:hover .portfolio-card-cta-label {
+    max-width: 0;
+    opacity: 0;
 }
 
 /* Теги складені рядками (по два), у кожному рядку проміжок рівно 12px.
