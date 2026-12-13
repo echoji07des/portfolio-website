@@ -893,6 +893,23 @@
     border: 0;
 }
 
+/* Фрейм-виріз із довгої презентації Behance (.gfx-cut): стрічку будує gfx.js,
+   поза шматком — колір фону з --bg (суцільний або градієнт на два кольори) */
+.design-page .gfx-cut { background: var(--bg, #fff); }
+.design-page .gfx-strip {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+.design-page .gfx-strip > img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.design-page .gfx-cut .gfx-badge { z-index: 1; }
+.design-page .gfx-frame.is-empty > .gfx-strip { display: none; }
+
 /* Фрейм-посилання на Behance: значок у правому нижньому куті, при наведенні — заливка */
 .design-page .gfx-badge {
     position: absolute;
@@ -1101,6 +1118,245 @@
 }
 .design-page .fp-nav button:hover,
 .design-page .fp-nav button[aria-current="true"] { background: var(--ink); color: var(--paper); }
+
+/* ---------- Кейс Snowy Mountains (portfolio-snowy-mountains.html) ----------
+   Як Film Posters: один фрейм 1184 × 1176, усередині слайди .fp-slide суцільною стрічкою (без проміжків).
+   Розміри в --u (1u = 1px при ширині слайда 1184). Кольори — з презентації: темний шоколад, бежевий, вогняний акцент.
+   Вирізи .sm-crop (фото й ілюстрації) ставить snowy-mountains.js. Поява data-reveal — стилі .fp-slide нижче.
+   УВАГА: на самому слайді --u рахується від батьківського контейнера, тому відступи слайда — у відсотках
+   від ширини (64 з 1184 = 5.405%), колонки — у fr. --u лише для дітей слайда. */
+.design-page .sm-viewer { background: #1B0C08; }
+.design-page .sm-scroll { scroll-snap-type: none; }
+.design-page .sm-viewer .fp-progress { background: #F2A541; }
+
+.design-page .sm-slide {
+    --sm-dark: #1B0C08;
+    --sm-cream: #FFE5C3;
+    --sm-fire: #F2A541;
+    background: var(--sm-dark);
+    color: var(--sm-cream);
+}
+.design-page .sm-light { background: var(--sm-cream); color: #2B120B; }
+.design-page .sm-dark { background: var(--sm-dark); color: var(--sm-cream); }
+.design-page .sm-script {
+    font-family: "Edwardian Script ITC", "Pinyon Script", cursive;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+.design-page .sm-heading { font-size: calc(112 * var(--u)); }
+.design-page .sm-lead { font-size: max(13px, calc(30 * var(--u))); line-height: 1.25; letter-spacing: -0.02em; }
+.design-page .sm-text { margin-top: calc(18 * var(--u)); font-size: max(10px, calc(18 * var(--u))); line-height: 1.5; letter-spacing: -0.01em; opacity: 0.82; }
+
+/* Виріз з презентації: фон, розмір і пропорції ставить snowy-mountains.js */
+.design-page .sm-crop {
+    display: block;
+    width: 100%;
+    background-color: rgba(242, 165, 65, 0.12);
+    background-repeat: no-repeat;
+}
+/* Наведення: фото трохи нахиляється / збільшується. Окремі властивості scale/rotate,
+   щоб не заважати анімації появи (вона на transform); затримка появи на наведення не діє. */
+.design-page .sm-slide .sm-photo[data-reveal],
+.design-page .sm-slide .sm-art[data-reveal],
+.design-page .sm-slide .sm-phone[data-reveal] {
+    transition: opacity 0.8s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+    transition-delay: calc(var(--i, 0) * 0.09s), calc(var(--i, 0) * 0.09s), 0s, 0s, 0s;
+}
+
+/* ===== Обкладинка: фото на всю ширину, під ним назва ===== */
+.design-page .sm-cover { display: flex; flex-direction: column; }
+/* Фото повільно «від’їжджає» до свого розміру, коли слайд з'являється */
+.design-page .sm-cover-photo {
+    flex: none;
+    transform: scale(1.08);
+    transform-origin: 50% 70%;
+    transition: transform 2.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.design-page .sm-cover.is-in .sm-cover-photo { transform: none; }
+.design-page .sm-cover-body {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(20 * var(--u));
+    background: linear-gradient(rgba(27, 12, 8, 0) 0, var(--sm-dark) calc(40 * var(--u)));
+    margin-top: calc(-40 * var(--u));
+}
+.design-page .sm-cover-title { font-size: calc(150 * var(--u)); }
+.design-page .sm-cover-meta {
+    display: flex;
+    gap: calc(28 * var(--u));
+    font-size: max(10px, calc(15 * var(--u)));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+.design-page .sm-cover-meta span + span::before { content: "•"; margin-right: calc(28 * var(--u)); color: var(--sm-fire); }
+
+/* ===== Історія ===== */
+.design-page .sm-story {
+    display: flex;
+    flex-direction: column;
+    padding: 5.405%;
+}
+.design-page .sm-story .sm-heading { font-size: calc(160 * var(--u)); }
+.design-page .sm-story .sm-lead { font-size: max(13px, calc(38 * var(--u))); }
+.design-page .sm-story .sm-text { margin-top: calc(24 * var(--u)); font-size: max(10px, calc(21 * var(--u))); }
+.design-page .sm-story-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: calc(64 * var(--u));
+    /* Текст і цифри — посередині між заголовком і рядком регіонів */
+    margin: auto 0;
+    padding: calc(40 * var(--u)) 0;
+}
+.design-page .sm-facts { display: grid; align-content: start; gap: calc(32 * var(--u)); }
+.design-page .sm-fact {
+    display: flex;
+    align-items: baseline;
+    gap: calc(20 * var(--u));
+    padding-bottom: calc(18 * var(--u));
+    border-bottom: 1px solid rgba(255, 229, 195, 0.25);
+    font-size: max(10px, calc(19 * var(--u)));
+    opacity: 0.9;
+}
+.design-page .sm-fact b {
+    min-width: calc(140 * var(--u));
+    font-size: calc(140 * var(--u));
+    font-weight: 200;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: var(--sm-fire);
+}
+.design-page .sm-regions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    padding-top: calc(32 * var(--u));
+    border-top: 1px solid rgba(255, 229, 195, 0.25);
+}
+.design-page .sm-regions-label {
+    margin-right: calc(14 * var(--u));
+    font-size: max(10px, calc(14 * var(--u)));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+.design-page .sm-chip {
+    padding: calc(8 * var(--u)) calc(20 * var(--u));
+    border: 1px solid rgba(255, 229, 195, 0.5);
+    border-radius: 99px;
+    font-size: max(10px, calc(16 * var(--u)));
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.design-page .sm-chip:hover { background: var(--sm-cream); color: var(--sm-dark); }
+
+/* ===== Мокапи: заголовок, ряд із трьох фото, підпис внизу ===== */
+.design-page .sm-mock {
+    display: grid;
+    align-content: space-between;
+    padding: 4.73%;
+}
+.design-page .sm-mock-title { font-size: calc(200 * var(--u)); }
+.design-page .sm-mock-title--end { text-align: right; color: var(--sm-fire); }
+.design-page .sm-row { display: grid; gap: calc(24 * var(--u)); align-items: end; }
+.design-page .sm-photo {
+    border-radius: calc(14 * var(--u));
+    box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(27, 12, 8, 0.28);
+}
+.design-page .sm-mock.is-in .sm-photo:hover { scale: 1.03; }
+.design-page .sm-mock.is-in .sm-photo:nth-child(odd):hover { rotate: -1.5deg; }
+.design-page .sm-mock.is-in .sm-photo:nth-child(even):hover { rotate: 1.5deg; }
+.design-page .sm-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: max(10px, calc(15 * var(--u)));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+/* ===== Ілюстрації: сітка як у презентації (обкладинка + 3 + 2) ===== */
+.design-page .sm-gallery {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3.378%;
+}
+.design-page .sm-gallery-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: max(10px, calc(15 * var(--u)));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.design-page .sm-gallery-head .sm-heading { font-size: calc(140 * var(--u)); letter-spacing: 0; text-transform: none; }
+.design-page .sm-grid {
+    display: grid;
+    grid-template-columns: 544fr 456fr 278fr;
+    gap: calc(25 * var(--u));
+    align-items: start;
+    margin-top: calc(28 * var(--u));
+}
+.design-page .sm-grid-col { display: flex; flex-direction: column; gap: calc(11 * var(--u)); }
+.design-page .sm-art { border-radius: calc(8 * var(--u)); box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(27, 12, 8, 0.25); }
+.design-page .sm-gallery.is-in .sm-art:hover { scale: 1.04; box-shadow: 0 calc(24 * var(--u)) calc(50 * var(--u)) rgba(27, 12, 8, 0.4); }
+.design-page .sm-art:hover { position: relative; z-index: 1; }
+
+/* ===== Завдання: текст і список ліворуч, телефон праворуч, примітка внизу ===== */
+.design-page .sm-task {
+    display: grid;
+    grid-template-columns: minmax(0, 560fr) minmax(0, 440fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 4.73%;
+    align-items: center;
+    padding: 5.405% 5.405% 3.378%;
+}
+.design-page .sm-task .sm-heading { font-size: calc(124 * var(--u)); }
+.design-page .sm-task .sm-text { font-size: max(10px, calc(21 * var(--u))); }
+.design-page .sm-list {
+    margin-top: calc(28 * var(--u));
+    padding-left: 1.3em;
+    font-size: max(10px, calc(20 * var(--u)));
+    line-height: 1.5;
+}
+.design-page .sm-list li + li { margin-top: calc(6 * var(--u)); }
+.design-page .sm-list li::marker { color: var(--sm-fire); }
+.design-page .sm-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    margin-top: calc(36 * var(--u));
+    font-size: max(10px, calc(18 * var(--u)));
+    opacity: 0.85;
+}
+.design-page .sm-tools span {
+    padding: calc(6 * var(--u)) calc(16 * var(--u));
+    border-radius: 99px;
+    background: var(--sm-fire);
+    color: var(--sm-dark);
+}
+.design-page .sm-tools span:not(:first-child) { margin-left: calc(10 * var(--u)); }
+.design-page .sm-phone {
+    border-radius: calc(18 * var(--u));
+    box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+.design-page .sm-task.is-in .sm-phone:hover { scale: 1.03; rotate: 1deg; }
+.design-page .sm-note {
+    grid-column: 1 / -1;
+    margin-top: calc(32 * var(--u));
+    padding-top: calc(20 * var(--u));
+    border-top: 1px solid rgba(255, 229, 195, 0.2);
+    font-size: max(10px, calc(13 * var(--u)));
+    text-align: center;
+    opacity: 0.55;
+}
 .design-page .fp-display { font-family: "Archivo Black", "Arial Black", sans-serif; font-weight: 400; line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase; }
 .design-page .fp-script { font-family: "Beau Rivage", "Edwardian Script ITC", cursive; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; }
 .design-page .fp-small { font-size: max(10px, calc(16 * var(--u))); line-height: 1.35; letter-spacing: -0.02em; }
@@ -1439,4 +1695,151 @@
     .design-page.urban-page .case-back {
         margin-top: 56px;
     }
+}
+
+/* ---------- Кейс Ad Creatives (portfolio-ad-creatives.html) ----------
+   Як My Art: фрейм 1184 × 1176, усередині гортається полотно 1400 × 22688 — презентація з Behance/Figma.
+   Кожен банер, заголовок, стрілка — окремий виріз (.ac-el) з однієї картинки на тому самому місці, що й у макеті
+   (координати в data-box, ставить ad-creatives.js). Анімації лише показують елементи (клас is-in):
+   wipe — жовтий блок розкривається зліва направо; title — заголовок випливає з розмиття; text — підпис випливає;
+   card-l / card-r — банер заїжджає знизу з легким поворотом; rise — блок мокапів піднімається;
+   photo — фото розкривається згори вниз; pop — іконки збільшуються; nudge — стрілка погойдується.
+   Після появи банери реагують на курсор: нахил у 3D і жовта підсвітка (is-settled). */
+
+.design-page .ac-viewer { background: #000; }
+.design-page .ac-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1400 / 22688;
+    overflow: hidden;
+    background: #000;
+}
+.design-page .ac-el {
+    position: absolute;
+    background-image: var(--sheet, none);
+    background-repeat: no-repeat;
+    transition-delay: var(--d, 0s);
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Поки картинка вантажиться — тонка жовта смужка, що біжить по фрейму */
+.design-page .ac-viewer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    width: 30%;
+    height: 3px;
+    background: #FFCB1F;
+    animation: ac-load 1.1s ease-in-out infinite;
+    pointer-events: none;
+}
+.design-page .ac-viewer.is-ready::before { display: none; }
+@keyframes ac-load {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(340%); }
+}
+
+/* Стан до появи */
+.design-page .ac-el[data-anim="wipe"] { clip-path: inset(0 100% 0 0); transition-property: clip-path; transition-duration: 1.2s; }
+.design-page .ac-el[data-anim="title"] { opacity: 0; transform: translateY(40%); filter: blur(10px); transition-property: opacity, transform, filter; transition-duration: 0.8s, 1s, 0.9s; }
+.design-page .ac-el[data-anim="text"] { opacity: 0; transform: translateY(30%); transition-property: opacity, transform; transition-duration: 0.8s, 1s; }
+.design-page .ac-el[data-anim="card-l"],
+.design-page .ac-el[data-anim="card-r"] {
+    opacity: 0;
+    transition-property: opacity, transform, box-shadow;
+    transition-duration: 0.8s, 1.1s, 0.35s;
+}
+.design-page .ac-el[data-anim="card-l"] { transform: perspective(1200px) translateY(14%) rotate(-3deg) scale(0.94); }
+.design-page .ac-el[data-anim="card-r"] { transform: perspective(1200px) translateY(18%) rotate(3deg) scale(0.94); }
+.design-page .ac-el[data-anim="rise"] { opacity: 0; transform: translateY(8%) scale(0.97); transition-property: opacity, transform; transition-duration: 0.9s, 1.2s; }
+.design-page .ac-el[data-anim="photo"] { clip-path: inset(0 0 100% 0); transition-property: clip-path, background-size; transition-duration: 1.3s; }
+.design-page .ac-el[data-anim="pop"] { opacity: 0; transform: scale(0.6); transition-property: opacity, transform; transition-duration: 0.6s, 0.9s; transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+.design-page .ac-el[data-anim="nudge"] { opacity: 0; transition: opacity 0.8s ease; }
+
+/* Після появи */
+.design-page .ac-el.is-in { opacity: 1; transform: none; filter: none; clip-path: inset(0); }
+.design-page .ac-el[data-anim^="card"].is-in {
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0%)) scale(var(--zoom, 1));
+}
+.design-page .ac-el[data-anim="nudge"].is-in { animation: ac-nudge 1.8s ease-in-out 1s infinite; }
+@keyframes ac-nudge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(45%); }
+}
+
+/* Банер після появи: швидко йде за курсором, при наведенні піднімається й світиться жовтим */
+.design-page .ac-el[data-anim^="card"].is-settled {
+    transition-delay: 0s;
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: zoom-in;
+}
+.design-page .ac-el[data-anim^="card"].is-settled:hover {
+    --lift: -1.5%;
+    --zoom: 1.02;
+    z-index: 2;
+    box-shadow: 0 0 0 2px #FFCB1F, 0 30px 80px rgba(255, 203, 31, 0.28);
+}
+
+/* Назва розділу в куті фрейму: міняється разом із текстом праворуч */
+.design-page .ac-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.design-page .ac-label.is-on { opacity: 1; transform: none; }
+.design-page .ac-label b { color: #FFCB1F; font-weight: 500; }
+.design-page .ac-label span { display: inline-block; }
+.design-page .ac-label span.is-swap { animation: ac-swap 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes ac-swap {
+    from { opacity: 0; transform: translateY(60%); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Смужка прогресу — жовта, як у презентації */
+.design-page .ac-viewer .fp-progress { background: #FFCB1F; }
+
+/* Текст розділу праворуч: номер, назва, опис */
+.design-page .ac-chapters .fp-chapter { max-width: 386px; }
+.design-page .ac-chapters .gfx-step { display: flex; align-items: center; gap: 12px; }
+.design-page .ac-chapters .gfx-step::after {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+.design-page .ac-chapters .fp-chapter.is-active .gfx-step::after { transform: scaleX(1); }
+.design-page .ac-chapters .gfx-title { margin-top: 8px; }
+.design-page .ac-chapters .gfx-text { margin-top: 12px; }
+.design-page .ac-nav { flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+    .design-page .ac-label { top: 12px; left: 12px; padding: 6px 12px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .design-page .ac-el { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; animation: none !important; transition: none !important; }
+    .design-page .ac-viewer::before { animation: none; }
 }
