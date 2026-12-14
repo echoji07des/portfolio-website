@@ -19,6 +19,7 @@ const SUGGESTIONS = [
     { title: "Urbanlife", titleUk: "Urbanlife", side: "design", url: "portfolio-urbanlife.html", keywords: "urbanlife real estate landing study ui ux" },
     { title: "Character & Stickers", titleUk: "Персонаж і стікери", side: "design", url: "portfolio-character-stickers.html", keywords: "character concept stickers sticker pack fear mascot college study graphic design illustration" },
     { title: "Snowy Mountains", titleUk: "Snowy Mountains", side: "design", url: "portfolio-snowy-mountains.html", keywords: "snowy mountains book illustration cover print college study graphic design story kashi echo procreate" },
+    { title: "Tea Packaging", titleUk: "Пакування чаю", side: "design", url: "portfolio-tea-packing.html", keywords: "tea packaging packing pu-erh puer chinese zodiac stamp commercial illustration college study graphic design print mockup" },
     { title: "Ad Creatives", titleUk: "Рекламні креативи", side: "design", url: "portfolio-ad-creatives.html", keywords: "ad creatives advertising banners social media instagram pinterest facebook target real estate cosmetology education crypto medicine graphic design digital" },
     { title: "Order Service", titleUk: "Замовити послугу", side: "design", url: "order.html", keywords: "order service hire price pricing payment revision faq calendar contact" },
     { title: "Services", titleUk: "Послуги", side: "design", url: "order.html#order-services", keywords: "services ui ux product design landing website audit" },

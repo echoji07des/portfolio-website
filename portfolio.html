@@ -199,7 +199,7 @@
                                 </svg>
                             </button>
                             <!-- Пункти залежать від вибраного напряму (data-for). Без data-for — для UI/UX і Ілюстрації,
-                                 data-for="graphic-design" — окремі розділи графічного дизайну -->
+                                 data-for="graphic-design" — окремі розділи графічного дизайну (Print / Branding / Digital / Illustration) -->
                             <div class="portfolio-type-menu portfolio-design-menu" id="portfolio-design-menu" role="menu" aria-label="Design types" data-i18n-aria="portfolio.designType.options" hidden>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="landing-page"><span data-i18n="portfolio.designType.landingPage">Landing Page</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="ui-ux"><span data-i18n="portfolio.designType.uiux">UI/UX</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
@@ -207,6 +207,7 @@
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="print" data-for="graphic-design" hidden><span data-i18n="portfolio.designType.print">Print Design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="branding" data-for="graphic-design" hidden><span data-i18n="portfolio.designType.branding">Branding</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="digital" data-for="graphic-design" hidden><span data-i18n="portfolio.designType.digital">Digital Design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="illustration" data-for="graphic-design" hidden><span data-i18n="portfolio.designType.illustration">Illustration</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                             </div>
                         </div>
                         <div class="portfolio-sort-control" id="portfolio-sort-control">
@@ -389,6 +390,27 @@
                                 <span class="portfolio-card-tag-row"><span>#illustration</span></span>
                             </div>
                             <a class="portfolio-card-cta" href="portfolio-snowy-mountains.html" aria-label="Take a Look: Snowy Mountains">
+                                <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- Комерційна ілюстрація для пакування чаю: обкладинка поки з Behance -->
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="" data-tags="study,packaging,illustration" data-order="10" data-date="2025-12-26">
+                    <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/47c022241117683.Y3JvcCwzMzY3LDI2MzMsMCww.png" alt="Zodiac stamps on pu-erh tea packaging" loading="lazy">
+                    <div class="portfolio-card-content">
+                        <div class="portfolio-card-heading">
+                            <h2>Tea Packaging</h2>
+                            <time datetime="2025-12-26">26.12.2025</time>
+                        </div>
+                        <p class="portfolio-card-description">A college project: a commercial illustration for Chinese pu-erh tea — the 12 zodiac signs as red stamps on the packaging.</p>
+                        <div class="portfolio-card-footer">
+                            <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
+                                <span class="portfolio-card-tag-row"><span>#study</span><span>#packaging</span></span>
+                                <span class="portfolio-card-tag-row"><span>#illustration</span></span>
+                            </div>
+                            <a class="portfolio-card-cta" href="portfolio-tea-packing.html" aria-label="Take a Look: Tea Packaging">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
                                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
                             </a>
