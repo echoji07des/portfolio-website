@@ -4,10 +4,11 @@
    Усі розміри задані через --u (1 піксель макета).
    ========================================================== */
 
+/* Inter — змінний шрифт, у файлі є всі насиченості 100–900 (потрібні 500 і 700) */
 @font-face {
     font-family: "Inter";
     font-style: normal;
-    font-weight: 100 500;
+    font-weight: 100 900;
     font-display: block;
     src: url("./fonts/inter-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -16,10 +17,29 @@
 @font-face {
     font-family: "Inter";
     font-style: normal;
-    font-weight: 100 500;
+    font-weight: 100 900;
     font-display: block;
     src: url("./fonts/inter-cyrillic.woff2") format("woff2");
     unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Inter Tight 500 — дрібні підписи й кнопки (ліцензія OFL, як у Inter). У файлах лише латиниця, кирилиця й знаки */
+@font-face {
+    font-family: "Inter Tight";
+    font-style: normal;
+    font-weight: 500;
+    font-display: block;
+    src: url("./fonts/inter-tight-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193;
+}
+
+@font-face {
+    font-family: "Inter Tight";
+    font-style: normal;
+    font-weight: 500;
+    font-display: block;
+    src: url("./fonts/inter-tight-cyrillic.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116;
 }
 
 :root {
@@ -4015,4 +4035,201 @@ body.design-page .order-phone-mirror {
     letter-spacing: -0.02em;
     padding-top: 33px;
     padding-bottom: 17px;
+}
+
+/* ==========================================================
+   Сторінка Art Side (art.html)
+   Та сама будова, що й Design Side (клас design-page), але синій колір.
+   Макет меню: Figma 149:325.
+   ========================================================== */
+
+body.art-page {
+    --ink: #131032;
+    --ink-soft: rgba(8, 7, 47, 0.32);   /* підпис echoji07 і плейсхолдер пошуку */
+    --ink-line: rgba(19, 16, 50, 0.12); /* тонкі лінії між розділами About Universe */
+}
+
+body.art-page .settings {
+    --s-ink: #131032;
+    --s-btn: #131032;
+}
+
+.art-page .search-input::placeholder {
+    color: var(--ink-soft);
+}
+
+.art-page .menu .search-result {
+    border-top-color: var(--ink-line);
+}
+
+.art-page .lang-btn {
+    color: rgba(19, 16, 50, 0.24);
+}
+
+.art-page .lang-btn:hover {
+    color: rgba(19, 16, 50, 0.6);
+}
+
+.art-page .lang-btn.is-active {
+    color: var(--ink);
+}
+
+/* ---------- About Universe: список, що розкривається (art.js) ---------- */
+
+.art-page .menu-group-head {
+    position: relative;
+}
+
+/* Стрілка-кнопка стоїть на місці звичайної стрілки пункту (right 24px), зона натискання 48×48 */
+.art-page .menu-expand {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.25s ease;
+}
+
+.art-page .menu-expand .icon {
+    transition: transform var(--ease);
+}
+
+.art-page .menu-group.is-open .menu-expand .icon {
+    transform: rotate(90deg);
+}
+
+/* Hover на стрілці підсвічує весь рядок, як у звичайних пунктів */
+.art-page .menu-group-head:hover .menu-link--group {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.art-page .menu-group-head:hover .menu-link--group::after,
+.art-page .menu-group-head:hover .menu-link--group:hover::after {
+    background: var(--paper);
+}
+
+.art-page .menu-group-head:hover .menu-expand {
+    color: var(--paper);
+}
+
+/* Згорнуто: під About Universe повна лінія. Розкрито: 12%, далі тонкі лінії між розділами,
+   а під Side stories знову повна — вона закриває групу. */
+.art-page .menu-link--group {
+    transition: background 0.25s ease, color 0.25s ease, border-color var(--ease);
+}
+
+.art-page .menu-group.is-open .menu-link--group,
+.art-page .menu-link--sub {
+    border-bottom-color: var(--ink-line);
+}
+
+/* Плавне розкриття: висота 0 -> авто через grid. У згорнутому стані пункти не фокусуються */
+.art-page .menu-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows var(--ease), visibility 0s linear 0.35s;
+}
+
+.art-page .menu-group.is-open .menu-sub {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--ease), visibility 0s;
+}
+
+.art-page .menu-sub-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Нік і кнопка Design Side не зливаються, навіть коли меню високе */
+.art-page .menu-handle {
+    margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+    .art-page .menu {
+        box-shadow: 8px 0 24px rgba(19, 16, 50, 0.12);
+    }
+}
+
+/* ==========================================================
+   ТИПОГРАФІКА САЙТУ (зразок — kateriis.github.io)
+   Inter 500 — текст і заголовки, Inter 700 — виділення,
+   Inter Tight 500 — дрібні підписи та кнопки.
+   Розміри й кольори не змінюються: тут лише насиченість, трекінг, інтерліньяж і регістр.
+   Бічне меню (.menu) не чіпаємо — там усе як було.
+   Блок стоїть у кінці файлу й має !important, бо перебиває старі значення по всьому сайту
+   (і в case.css). Щоб повернути стару типографіку — достатньо видалити цей блок.
+   ========================================================== */
+
+/* 1. Увесь текст: Inter Medium, трекінг −5% */
+body :not(.menu, .menu *, svg, svg *) {
+    font-weight: 500 !important;
+    letter-spacing: -0.05em !important;
+}
+
+/* 2. Виділення в тексті — Bold */
+body :is(strong, b, .acc-name):not(.menu *) {
+    font-weight: 700 !important;
+}
+
+/* 3. Описовий текст (абзаци, списки, текст у списках, що розкриваються) — легший, Regular 400.
+      Інтерліньяж тексту лишається старий (16 / 22), тому блоки мають таку саму висоту, як раніше.
+      Дрібні підписи, кнопки й виділення Bold сюди не належать. */
+body :is(p, li, dd, td, .acc-body):not(.menu *, .local-time, .availability, .caption, .portfolio-card-tag-row, .status),
+body :is(p, li, dd, td, .acc-body):not(.menu *, .local-time, .availability, .caption, .portfolio-card-tag-row, .status) :not(strong, b, .acc-name, .pill, .pill *, .chip, .chip *, .btn, .btn *) {
+    font-weight: 400 !important;
+}
+
+/* Заголовки всіх рівнів (ABOUT ME, підзаголовки, назви списків) — Regular 400 */
+body :is(h1, h2, h3, h4, .hero-title, .section-title, .case-title, .legal-policy-title):not(.menu *),
+body :is(h1, h2, h3, h4):not(.menu *) :not(strong, b) {
+    font-weight: 400 !important;
+}
+
+/* 4. Великі заголовки: щільні, інтерліньяж 0.9 */
+body :is(.hero-title, .section-title, .case-title, .legal-policy-title) {
+    line-height: 0.9 !important;
+}
+
+/* Найбільший заголовок головної — ще трохи щільніший */
+body .hero-title {
+    letter-spacing: -0.06em !important;
+}
+
+/* 5. Підзаголовки (18–32px): інтерліньяж 1.1 */
+body :is(h2, h3, h4):not(.section-title, .case-title, .legal-policy-title, .acc-heading, .visually-hidden, .menu *) {
+    line-height: 1.1 !important;
+}
+
+/* 6. Дрібні підписи (час, доступність, caption, Settings, EN/UA, дати, теги):
+      Inter Tight, трекінг −3%, інтерліньяж 1.1 */
+body :is(.local-time, .availability, .caption, .settings-btn, .lang-btn, .kyiv-time-copy, .cal-wd, .cal-badge, .portfolio-card-tag-row, .portfolio-card-heading time):not(.menu *),
+body :is(.local-time, .availability, .caption, .portfolio-card-tag-row):not(.menu *) * {
+    letter-spacing: -0.03em !important;
+    line-height: 1.1 !important;
+}
+
+/* 7. Кнопки (Home Page, Download CV, чіпи і EXPLORE на головній): Inter Tight, великі літери, трекінг +2%.
+      Кнопка в меню (Art Side / Design Side) лишається як була */
+body :is(.pill, .chip, .btn):not(.menu *),
+body :is(.pill, .chip, .btn):not(.menu *) * {
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+}
+
+/* Шрифт Inter Tight для пунктів 6 і 7 (крім режиму Accessible Font — там свій шрифт на весь сайт) */
+html:not(.font-accessible) body :is(.local-time, .availability, .caption, .settings-btn, .lang-btn, .kyiv-time-copy, .cal-wd, .cal-badge, .portfolio-card-tag-row, .portfolio-card-heading time, .pill, .chip, .btn):not(.menu *),
+html:not(.font-accessible) body :is(.local-time, .availability, .caption, .portfolio-card-tag-row, .pill, .chip, .btn):not(.menu *) * {
+    font-family: "Inter Tight", "Inter", Arial, sans-serif !important;
 }
