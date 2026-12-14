@@ -20,12 +20,15 @@
  *
  * Керування: → та ↓ — далі, ← та ↑ — назад, Esc або клік по фону — закрити.
  * Подвійний клік по фото — приблизити в точці кліку, тягнути долонею; ще подвійний — віддалити.
+ * Панель знизу «− 100% +» (або клавіші + / − / 0) наближає і віддаляє фото кроками;
+ * клік по відсотках повертає 100%. Для відео панель схована.
  */
 (function () {
   'use strict';
   var VIDEO_RE = /\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i;
   var opts = { loop: false, selector: '[data-lb]', auto: '.case-page main img, .case-page main video, .case-page main [data-lb-src]' };
-  var root, stage, frame, prevBtn, nextBtn;
+  var root, stage, frame, prevBtn, nextBtn, zoomOut, zoomIn, zoomVal;
+  var ZOOM_STEP = 1.5;                     // на скільки разів змінює масштаб одне натискання + / −
   var items = [], index = 0, media = null, opener = null, isOpen = false;
   var z = { s: 1, tx: 0, ty: 0 };          // стан зуму
   var drag = null, lastTap = { t: 0, x: 0, y: 0 }, swipe = null, suppressClick = false;
@@ -46,12 +49,24 @@
     root.innerHTML =
       '<div class="lb__stage"><div class="lb__frame"></div></div>' +
       '<button class="lb__arrow lb__arrow--prev" type="button" aria-label="Попереднє">' + chevron('prev') + '</button>' +
-      '<button class="lb__arrow lb__arrow--next" type="button" aria-label="Наступне">' + chevron('next') + '</button>';
+      '<button class="lb__arrow lb__arrow--next" type="button" aria-label="Наступне">' + chevron('next') + '</button>' +
+      // Панель масштабу: − / відсотки / +
+      '<div class="lb__zoom" role="group" aria-label="Масштаб">' +
+        '<button class="lb__zoom-btn lb__zoom-out" type="button" aria-label="Зменшити"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg></button>' +
+        '<button class="lb__zoom-val" type="button" aria-label="Повернути 100%">100%</button>' +
+        '<button class="lb__zoom-btn lb__zoom-in" type="button" aria-label="Збільшити"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg></button>' +
+      '</div>';
     document.body.appendChild(root);
     stage = root.querySelector('.lb__stage');
     frame = root.querySelector('.lb__frame');
     prevBtn = root.querySelector('.lb__arrow--prev');
     nextBtn = root.querySelector('.lb__arrow--next');
+    zoomOut = root.querySelector('.lb__zoom-out');
+    zoomIn  = root.querySelector('.lb__zoom-in');
+    zoomVal = root.querySelector('.lb__zoom-val');
+    zoomOut.addEventListener('click', function (e) { e.stopPropagation(); zoomBy(-1); });
+    zoomIn.addEventListener('click', function (e) { e.stopPropagation(); zoomBy(1); });
+    zoomVal.addEventListener('click', function (e) { e.stopPropagation(); resetZoom(true); });
 
     prevBtn.addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
     nextBtn.addEventListener('click', function (e) { e.stopPropagation(); go(1); });
@@ -73,7 +88,8 @@
       var box = el.closest('.velox-media, .velox-mob, figure') || el.parentNode;
       return { el: el, src: el.dataset.lbSrc, type: 'image', alt: el.dataset.lbAlt || '', poster: '', thumb: box, loop: false };
     }
-    if (el.closest('[data-lb-ignore], .case-socials, .lb') || el.querySelector('iframe') || el.dataset.type === 'prototype') return null;
+    // Прев'ю карток проєктів («Наступний проєкт») у галерею не потрапляють
+    if (el.closest('[data-lb-ignore], .case-socials, .portfolio-card, .lb') || el.querySelector('iframe') || el.dataset.type === 'prototype') return null;
     if (!el.hasAttribute('data-lb') && el.closest('a[href]')) return null;              // картинка-посилання веде своєю дорогою
     if (el.tagName === 'IMG' && el.complete && el.naturalWidth && el.naturalWidth < 80) return null; // іконки
     var inner = el.matches('img,video') ? el : el.querySelector('img,video');
@@ -109,12 +125,13 @@
   }
 
   /* ---------- відкриття / закриття ---------- */
-  function open(el) {
+  function open(el, thumb) {
     var group = groupOf(el);
     if (group === null) return;
     items = collect(group);
     index = items.findIndex(function (i) { return i.el === el; });
     if (index < 0) return;
+    if (thumb) items[index].thumb = thumb;   // анімація появи — з того місця, по якому клікнули
     opener = el;
     isOpen = true;
     pausedOnPage = [];
@@ -177,6 +194,8 @@
     m.className = 'lb__media';
     frame.appendChild(m);
     media = m;
+    root.classList.toggle('is-video', it.type === 'video');   // для відео панель масштабу ховаємо
+    updateZoomBar();
     updateArrows();
     preload();
 
@@ -273,6 +292,31 @@
     if (doClamp) clamp();
     media.style.transform = z.s === 1 ? '' : 'translate(' + z.tx + 'px,' + z.ty + 'px) scale(' + z.s + ')';
     root.classList.toggle('is-zoomed', z.s > 1);
+    updateZoomBar();
+  }
+
+  // Найбільше наближення: щонайменше ×4, або до справжнього розміру великої картинки
+  function maxScale() {
+    if (!canZoom() || !media.offsetWidth) return 4;
+    return Math.max(4, media.naturalWidth / media.offsetWidth);
+  }
+
+  function updateZoomBar() {
+    if (!zoomVal) return;
+    zoomVal.textContent = Math.round(z.s * 100) + '%';
+    zoomOut.disabled = !canZoom() || z.s <= 1;
+    zoomIn.disabled = !canZoom() || z.s >= maxScale() - 0.01;
+    zoomVal.disabled = !canZoom() || z.s === 1;
+  }
+
+  // Крок масштабу відносно центру екрана: видима ділянка лишається на місці
+  function zoomBy(dir) {
+    if (!canZoom()) return;
+    var ns = dir > 0 ? Math.min(maxScale(), z.s * ZOOM_STEP) : z.s / ZOOM_STEP;
+    if (ns < 1.05) { resetZoom(true); return; }
+    z.tx *= ns / z.s; z.ty *= ns / z.s; z.s = ns;
+    frame.classList.remove('is-anim');
+    applyZoom(true);
   }
   function resetZoom(animate) {
     z.s = 1; z.tx = 0; z.ty = 0;
@@ -371,13 +415,16 @@
       case 'ArrowRight': case 'ArrowDown': e.preventDefault(); e.stopPropagation(); go(1); break;
       case 'ArrowLeft': case 'ArrowUp': e.preventDefault(); e.stopPropagation(); go(-1); break;
       case 'Escape': e.preventDefault(); e.stopPropagation(); close(); break;
+      case '+': case '=': e.preventDefault(); zoomBy(1); break;
+      case '-': case '_': e.preventDefault(); zoomBy(-1); break;
+      case '0': e.preventDefault(); resetZoom(true); break;
       case ' ': case 'Spacebar': // пробіл керує відео в переглядачі, а не на сторінці
         if (document.activeElement === media) return;
         e.preventDefault(); e.stopPropagation();
         if (media && media.tagName === 'VIDEO') { if (media.paused) media.play().catch(function () {}); else media.pause(); }
         break;
       case 'Tab': // фокус лишається в переглядачі
-        var f = [prevBtn, nextBtn].filter(function (b) { return !b.disabled; });
+        var f = [prevBtn, nextBtn, zoomOut, zoomVal, zoomIn].filter(function (b) { return !b.disabled && b.offsetParent; });
         if (media && media.tagName === 'VIDEO') f.push(media);
         if (!f.length) { e.preventDefault(); return; }
         var i = f.indexOf(document.activeElement);
@@ -390,6 +437,14 @@
   /* ---------- запуск ---------- */
   function onDocClick(e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    // data-lb-open="шлях" — клік відкриває галерею одразу на картинці з таким data-lb-src
+    // (напр. телефон із довгим макетом → цілий макет у переглядачі; далі гортаються решта фото)
+    var link = e.target.closest('[data-lb-open]');
+    if (link && !(root && root.contains(link)) && link.getAttribute('data-lb-open')) {
+      var src = link.getAttribute('data-lb-open');
+      var target = Array.prototype.find.call(document.querySelectorAll('[data-lb-src]'), function (s) { return s.dataset.lbSrc === src; });
+      if (target && describe(target)) { e.preventDefault(); open(target, link); return; }
+    }
     var el = e.target.closest(allSelector());
     if (!el || (root && root.contains(el)) || !describe(el)) return;
     e.preventDefault();

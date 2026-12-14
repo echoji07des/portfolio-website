@@ -162,10 +162,14 @@
 
                 <div class="case-info">
                     <div>
-                        <a class="pill pill--lg pill--primary urban-order" href="order.html">
-                            <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                            <span data-i18n="cta.order">Order Service</span>
-                        </a>
+                        <!-- Кнопка Order Service ліворуч, дата проєкту праворуч на рівні верху кнопки -->
+                        <div class="urban-top">
+                            <a class="pill pill--lg pill--primary urban-order" href="order.html">
+                                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                                <span data-i18n="cta.order">Order Service</span>
+                            </a>
+                            <time class="case-date" datetime="2026-10-18">18.10.2026</time>
+                        </div>
                         <h1 class="case-title">Velox</h1>
                         <div class="case-text">
                             <p data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
@@ -207,9 +211,14 @@
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
-                    <!-- Телефон — живий прототип velox/dashboard-mobile/ (ширина 360): гортається, бургер відкриває меню -->
-                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;">
+                    <!-- Телефон — живий прототип velox/dashboard-mobile/ (ширина 360): гортається, бургер відкриває меню.
+                         data-mob-media — що в телефоні на кожному кроці слайдера: 1 прототип, 2 мобільна анімація (кнопка Play),
+                         3 статичний мокап дешборда, 4 його меню. Четвертий крок — лише для телефона (десктоп лишається на 3-му кадрі).
+                         Приховані span — статичні картинки мобільного дешборда й меню для галереї (lightbox.js) -->
+                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;" data-mob-media="proto, images/velox/dashboard-mob-2.mp4, images/velox/dashboard-mob-3.jpg, images/velox/dashboard-mob-menu.jpg" data-mob-lb="-, -, images/velox/dashboard-mob.jpg, images/velox/dashboard-mob-menu.jpg" data-alt="Velox dashboard, mobile version">
                         <iframe src="velox/dashboard-mobile/index.html" title="Velox dashboard prototype, mobile" loading="lazy"></iframe>
+                        <span hidden data-lb-src="images/velox/dashboard-mob.jpg" data-lb-alt="Velox dashboard, mobile version"></span>
+                        <span hidden data-lb-src="images/velox/dashboard-mob-menu.jpg" data-lb-alt="Velox dashboard menu, mobile version"></span>
                     </div>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
@@ -248,7 +257,9 @@
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
                     <!-- Телефон — статичне фото мобільної 404 (images/velox/error404-mob), гортається всередині -->
-                    <div class="velox-mob velox-mob--404" data-src="images/velox/error404-mob" data-alt="Velox 404 page, mobile"></div>
+                    <div class="velox-mob velox-mob--404" data-src="images/velox/error404-mob" data-alt="Velox 404 page, mobile" data-lb-ignore data-lb-open="images/velox/error404-mob-full.jpg"></div>
+                    <!-- Для галереї: вся мобільна 404 однією картинкою (два макети, склеєні в один) -->
+                    <span hidden data-lb-src="images/velox/error404-mob-full.jpg" data-lb-alt="Velox 404 page, mobile version"></span>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                         <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>

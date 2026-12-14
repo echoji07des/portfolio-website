@@ -28,6 +28,11 @@
         <symbol id="i-play" viewBox="0 0 100 100">
             <path d="M65 48.268C66.3333 49.0378 66.3333 50.9622 65 51.732L44 63.8564C42.6667 64.6262 41 63.664 41 62.1244V37.8756C41 36.336 42.6667 35.3738 44 36.1436L65 48.268Z" fill="currentColor"/>
         </symbol>
+        <!-- Завантаження (як на Download CV у design.html) -->
+        <symbol id="i-download" viewBox="-4 -4 24 24" fill="none">
+            <path fill="currentColor" d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+            <path fill="currentColor" d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+        </symbol>
         <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none">
             <path d="m15 4-8 8 8 8" stroke="currentColor" stroke-width="1.5"/>
         </symbol>
@@ -146,15 +151,23 @@
                 <figure class="case-media">
                     <div class="case-preview velox-proto velox-proto--desktop" style="--proto-w: 1920;">
                         <iframe src="gd-cashmere/desktop/index.html" title="GD Cashmere website prototype, desktop" loading="eager"></iframe>
+                        <a class="pill case-shipped" href="https://gdcashmere.com/" target="_blank" rel="noopener noreferrer">
+                            <span data-i18n="case.shipped">Shipped Website</span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+                        </a>
                     </div>
                 </figure>
 
                 <div class="case-info">
                     <div>
-                        <a class="pill pill--lg pill--primary urban-order" href="order.html">
-                            <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                            <span data-i18n="cta.order">Order Service</span>
-                        </a>
+                        <!-- Кнопка Order Service ліворуч, дата проєкту праворуч на рівні верху кнопки -->
+                        <div class="urban-top">
+                            <a class="pill pill--lg pill--primary urban-order" href="order.html">
+                                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                                <span data-i18n="cta.order">Order Service</span>
+                            </a>
+                            <time class="case-date" datetime="2026-08-26">26.08.2026</time>
+                        </div>
                         <h1 class="case-title">GD Cashmere</h1>
                         <div class="case-text">
                             <p>This project is a website redesign for a premium clothing brand. The previous version looked outdated and felt uncomfortable to use, calling for a complete refresh. Certain pages left users with questions they couldn't solve on their own. So I solved them.</p>
@@ -210,19 +223,34 @@
                         <svg class="velox-play-icon" aria-hidden="true"><use href="#i-play"/></svg>
                     </button>
                 </div>
-                <p class="gd-text">The website needed a critical redesign, as it looked outdated and lacked strong, well-crafted pages to tie everything into a cohesive picture that creates</p>
+                <!-- Праворуч від відео: текст зверху, внизу — підпис і лінійна кнопка завантаження (як Download CV в About me) -->
+                <div class="gd-proto-side">
+                    <p class="gd-text">The old store looked like a template, with small photos, a black utility bar, a table-like cart and grey forms. For a premium cashmere brand, it didn’t feel premium.</p>
+                    <div class="cta">
+                        <p class="gd-text">Want a closer look? Download the full walkthrough of the old website.</p>
+                        <a class="pill pill--lg" href="gd-cashmere/video/old-site.mp4" download="GD-Cashmere-old-website.mp4">
+                            <span>Download video</span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                        </a>
+                    </div>
+                </div>
             </section>
 
             <!-- ===== 3. Сторінка 404: десктоп + мобільна поверх ===== -->
             <section class="gd-404">
                 <div class="gd-frame gd-404-desk velox-proto" style="--proto-w: 1920;"><iframe src="gd-cashmere/screens/404/desktop.html" title="GD Cashmere 404 page prototype" loading="lazy"></iframe></div>
                 <div class="gd-frame gd-phone gd-404-mob velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/404/mob.html" title="GD Cashmere 404 page prototype, mobile" loading="lazy"></iframe></div>
-                <p class="gd-text gd-404-text">The website needed a critical redesign, as it looked outdated and lacked strong, well-crafted pages to tie everything into a cohesive picture that creates</p>
+                <p class="gd-text gd-404-text">A broken link no longer ends the visit. The 404 page keeps the brand’s look and leads back to the shop in one tap.</p>
+                <!-- Цитата про бренд: вирівняна по правому краю, за 32px від телефона, притиснута до низу блоку -->
+                <blockquote class="gd-quote">
+                    <!-- div, а не p: для абзаців спільна типографіка примусово ставить 400, а цитата напівжирна -->
+                    <div><a href="https://gdcashmere.com/zhinkam" target="_blank" rel="noopener noreferrer">GD Cashmere</a> is a Ukrainian premium brand of knitwear and everyday clothing with its own production in&nbsp;Ukraine.</div>
+                </blockquote>
             </section>
 
             <!-- ===== 4. Каталог ===== -->
             <section class="gd-shop">
-                <p class="gd-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigatio</p>
+                <p class="gd-text">Before, the catalog opened with a sidebar of checkboxes. Now categories are one tap away, and big photos with colour swatches make comparing easy.</p>
                 <div class="gd-row" style="--a: 1431fr; --b: 380fr; column-gap: 24px">
                     <div class="gd-frame gd-pair velox-proto" style="aspect-ratio: 1431 / 1057; --proto-w: 1920;"><iframe src="gd-cashmere/screens/shop/desktop.html" title="GD Cashmere catalogue prototype" loading="lazy"></iframe></div>
                     <div class="gd-frame gd-phone velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/shop/mob.html" title="GD Cashmere catalogue prototype, mobile" loading="lazy"></iframe></div>
@@ -234,7 +262,7 @@
                 <div class="gd-frame gd-pair velox-proto" style="aspect-ratio: 919 / 533; --proto-w: 1920;"><iframe src="gd-cashmere/screens/search/desktop.html" title="GD Cashmere search prototype" loading="lazy"></iframe></div>
                 <!-- Праворуч від десктопу: текст внизу ліворуч, телефон з результатами пошуку — у правому верхньому куті -->
                 <div class="gd-search-side">
-                    <p class="gd-text gd-search-text">I designed responsive desktop and mobile versions of the website, preserving clear content</p>
+                    <p class="gd-text gd-search-text">Search used to be a separate page with a technical form. Now it opens right in the header and suggests popular queries.</p>
                     <div class="gd-frame gd-phone gd-search-mob velox-proto velox-proto--mobile" style="--proto-w: 360;"><iframe src="gd-cashmere/screens/search/mob-results.html" title="GD Cashmere search results prototype, mobile" loading="lazy"></iframe></div>
                 </div>
                 <div class="gd-mobs">
@@ -244,33 +272,20 @@
                 <div class="gd-frame velox-proto" style="aspect-ratio: 919 / 533; --proto-w: 1920;"><iframe src="gd-cashmere/screens/menu/desktop.html" title="GD Cashmere menu prototype" loading="lazy"></iframe></div>
             </section>
 
-            <!-- ===== 6. Порожній результат пошуку — живий екран (data-max = кількість прототипів, картинок не шукаємо) ===== -->
-            <section class="velox-row gd-slider" data-slides="noitem" data-max="1" data-proto="gd-cashmere/screens/search/empty.html" data-proto-w="1920" data-proto-title="GD Cashmere empty search result prototype" style="--a: 1523fr; --b: 280fr">
-                <div class="velox-frame gd-frame gd-pair" style="aspect-ratio: 1523 / 786"></div>
-                <div class="velox-side">
-                    <p class="velox-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
-                    <div class="velox-arrows">
-                        <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                        <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-                    </div>
-                </div>
-                <div class="velox-dots"></div>
-            </section>
-
             <!-- ===== 7. Кошик і замовлення ===== -->
             <section class="gd-cart">
                 <div class="gd-cart-pair">
                     <div class="gd-frame gd-pair velox-proto" style="aspect-ratio: 910 / 534; --proto-w: 1920;"><iframe src="gd-cashmere/screens/cart/desktop.html" title="GD Cashmere cart prototype" loading="lazy"></iframe></div>
                     <div class="gd-frame velox-proto" style="aspect-ratio: 910 / 534; --proto-w: 1920;"><iframe src="gd-cashmere/screens/order/desktop.html" title="GD Cashmere checkout prototype" loading="lazy"></iframe></div>
                 </div>
-                <p class="gd-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
+                <p class="gd-text">The cart was a spreadsheet and checkout a long grey form. Now items show size and colour, the discount is visible, and checkout fits one page.</p>
             </section>
 
             <!-- ===== 8. Таблиця розмірів: слайди — таблиця і картка товару (живі екрани) ===== -->
             <section class="velox-row gd-slider gd-slider--mob" data-slides="sizechart" data-max="2" data-first="3" data-proto="gd-cashmere/screens/product/sizechart.html, gd-cashmere/screens/product/desktop.html" data-proto-w="1920" data-proto-title="GD Cashmere size chart prototype|GD Cashmere product page prototype" style="--a: 1444fr; --b: 360fr">
                 <div class="velox-frame gd-frame gd-pair" style="aspect-ratio: 1444 / 812"></div>
                 <div class="velox-side">
-                    <p class="velox-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
+                    <p class="velox-text">Sizes “1” and “2” had no explanation. Now a side panel shows measurements in cm and that 1&nbsp;=&nbsp;S/M, 2&nbsp;=&nbsp;L/XL.</p>
                     <div class="gd-frame gd-side-mob velox-proto velox-proto--mobile" style="aspect-ratio: 281 / 529; --proto-w: 368;"><iframe src="gd-cashmere/screens/product/mob-sizechart.html" title="GD Cashmere size chart prototype, mobile" loading="lazy"></iframe></div>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
@@ -289,7 +304,7 @@
                     <div class="gd-frame gd-phone gd-phone--flat velox-proto velox-proto--mobile" style="aspect-ratio: 270 / 577; --proto-w: 360;"><iframe src="gd-cashmere/screens/info/mob-blog.html" title="GD Cashmere blog prototype, mobile" loading="lazy"></iframe></div>
                 </div>
                 <div class="gd-strip-bottom">
-                    <p class="gd-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
+                    <p class="gd-text">Return rules are now a readable checklist, and the blog reads like a magazine. For a premium purchase, clear rules build trust.</p>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-strip="-1" aria-label="Scroll back"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                         <button type="button" class="velox-arrow" data-strip="1" aria-label="Scroll forward"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
@@ -302,7 +317,7 @@
                 <div class="velox-frame gd-frame" style="aspect-ratio: 1186 / 615"></div>
                 <div class="gd-frame gd-phone gd-phone--flat velox-proto velox-proto--mobile" style="aspect-ratio: 266 / 615; --proto-w: 360;" data-mob="gd-cashmere/screens/auth/mob-signin.html, gd-cashmere/screens/auth/mob-signup.html"><iframe src="gd-cashmere/screens/auth/mob-signin.html" title="GD Cashmere sign in prototype, mobile" loading="lazy"></iframe></div>
                 <div class="velox-side">
-                    <p class="velox-text">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
+                    <p class="velox-text">Sign-in and sign-up are now calm, separate screens with one clear action each and an easy switch between them.</p>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
                         <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
@@ -319,15 +334,36 @@
                 </div>
                 <div class="urban-story">
                     <div class="case-text">
-                        <p>I started the project with a UX analysis of the real estate market to identify solutions that best drive user action. Combining these insights with modern design trends, I built a clear visual hierarchy that keeps key information front and center.</p>
-                        <p>For the visual concept, I chose brutalism—its monumentality and clean geometry naturally resonate with architecture. This emphasized the properties' scale and gave the interface a bold, modern character.</p>
+                        <p>All four stores now live on one page with address, nearest metro, hours and phone, instead of a single number in the footer.</p>
+                        <p>As a result, the store feels as premium as its cashmere and answers shoppers’ questions right where they appear.</p>
                     </div>
                     <a class="pill pill--lg urban-order" href="order.html">
                         <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
                         <span data-i18n="cta.order">Order Service</span>
                     </a>
-                    <div class="case-text urban-result">
-                        <p>The project achieved high reach on LinkedIn and Pinterest, proving that combining clear UX with brutalism sparks strong audience interest.</p>
+                    <!-- Наступний проєкт після GD Cashmere — Velox (та сама картка, що в Portfolio; як у Urbanlife) -->
+                    <div class="urban-next">
+                        <p class="caption" data-i18n="case.next">Next project</p>
+                        <article class="portfolio-card">
+                            <img class="portfolio-card-image" src="images/velox.png" alt="Velox website displayed on a laptop" loading="lazy">
+                            <div class="portfolio-card-content">
+                                <div class="portfolio-card-heading">
+                                    <h2>VELOX</h2>
+                                    <time datetime="2026-10-18">18.10.2026</time>
+                                </div>
+                                <p class="portfolio-card-description" data-i18n="portfolio.project.velox.description">Velox is a website operating on a B2B/B2C basis to provide credit services and sell ready-made credit products.</p>
+                                <div class="portfolio-card-footer is-compact">
+                                    <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
+                                        <span class="portfolio-card-tag-row"><span>#study</span><span>#fintech</span></span>
+                                        <span class="portfolio-card-tag-row"><span>#landing</span><span>#motion</span></span>
+                                    </div>
+                                    <a class="portfolio-card-cta" href="portfolio-velox.html" aria-label="Take a Look: Velox">
+                                        <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
+                                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </section>

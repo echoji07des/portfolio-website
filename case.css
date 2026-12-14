@@ -214,6 +214,18 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* Вузька область: текст над карткою наступного проєкту */
+    .design-page main .case-next-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .design-page main .case-next-row .case-next-text {
+        align-self: stretch;
+        max-width: none;
+        padding-top: 0;
+    }
+
     .design-page .case-info {
         padding-bottom: 0;
     }
@@ -267,6 +279,21 @@
 .design-page .velox-proto--mobile { --s: calc(320 / 360); }
 /* Шторка над прототипом (velox.js): поки її не прибрали, коліщатко гортає сайт, а не прототип */
 .design-page .velox-proto > .proto-shield { position: absolute; inset: 0; z-index: 3; }
+/* Телефон біля слайдера з data-mob-media (velox.js): на слайді з анімацією замість прототипу — відео на весь екран */
+.design-page .velox-proto > iframe[hidden] { display: none; }
+.design-page .velox-mob > .velox-mob-media {
+    position: absolute; inset: 0; z-index: 4;
+    width: 100%; height: 100%; aspect-ratio: auto;
+    background: #000;
+}
+.design-page .velox-mob-media > video,
+.design-page .velox-mob-media > img { object-position: top center; }
+.design-page .velox-mob > .velox-mob-media[hidden] { display: none; }
+.design-page .velox-mob.is-media > .proto-shield { display: none; }
+
+/* Слайдери: браузер не чіпляє за них «якір» прокрутки — інакше після зміни слайда сторінка може стрибнути */
+.design-page .velox-row .velox-frame,
+.design-page .velox-row .velox-media { overflow-anchor: none; }
 .design-page .velox-proto.is-live > .proto-shield { display: none; }
 .design-page .velox-phone.velox-proto { overflow: hidden; }
 .design-page .velox-proto > iframe,
@@ -655,6 +682,46 @@
 .design-page .urban-story .urban-order { margin-top: 24px; }
 .design-page .urban-story .urban-result { max-width: 321px; margin-top: auto; padding-top: 32px; }
 
+/* Картка «Наступний проєкт» внизу колонки (на місці колишнього тексту-підсумку), стилі картки — з Portfolio */
+.design-page .urban-story .urban-next {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: flex-end;   /* притиснута до правого краю */
+    width: 100%;
+    max-width: 360px;
+    margin-top: auto;
+    padding-top: 32px;
+}
+
+/* Окремий рядок «Наступний проєкт» під першим екраном (Olena Petrochenko):
+   картка по лівому краю під десктопним прев'ю, праворуч — примітка *The website… на рівні верху картинки картки */
+.design-page .case-next-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 32px;   /* від картки до примітки */
+    margin: 0 0 100px;
+}
+/* Відступ від першого блоку до картки — 44px. Примітка з під прев'ю переїхала сюди,
+   тому додатковий нижній відступ правої колонки (під неї) більше не потрібен */
+.design-page .case-layout:has(+ .case-next-row) { margin-bottom: 44px; }
+.design-page .op-hero:has(+ .case-next-row) .case-info { padding-bottom: 0; }
+
+.design-page .case-next-row .case-next-text {
+    max-width: 420px;
+    margin-top: 0;
+    padding-top: 34px;   /* підпис Next project (22px) + проміжок 12px */
+}
+.design-page .case-next-row .urban-next {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 360px;
+    max-width: 100%;
+}
+
 @media (max-width: 560px) {
     .design-page .urban-hero { margin-bottom: 56px; }
     .design-page .urban-shots { grid-template-columns: minmax(0, 1fr); }
@@ -670,11 +737,10 @@
 .design-page .gd-case > .case-back { display: flex; width: fit-content; }
 .design-page .gd-hero .velox-proto { background: #fff; }
 
+/* Shipped Website — як у Olena Petrochenko: ліворуч внизу рамки, над «шторкою» прототипу (z-index 3), щоб клікалась */
 .design-page .gd-hero .case-shipped {
-    top: 49.9%;
-    bottom: auto;
-    color: #fff2e3;
-    border-color: #fff2e3;
+    z-index: 4;
+    background: #fff;
 }
 
 .design-page .gd-frame {
@@ -745,6 +811,15 @@
 .design-page .gd-proto .gd-play { width: 100px; height: 100px; object-fit: contain; }
 .design-page .gd-proto iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .design-page .gd-proto-row .gd-text { max-width: 361px; }
+/* Колонка біля відео: текст зверху, підпис і кнопка Download video — по нижньому краю відео */
+.design-page .gd-proto-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+.design-page .gd-proto-side .cta { width: auto; max-width: 361px; }
 /* Відео старого сайту: рамка за пропорціями запису, кнопка Play — як у Velox, але темніша (обкладинка світла) */
 .design-page .gd-video { aspect-ratio: 1600 / 776; background: #f4f4f4; }
 .design-page .gd-video > video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -766,6 +841,25 @@
 .design-page .gd-404-desk { position: absolute; inset: 0 0 auto 0; height: 66.67%; }
 .design-page .gd-404-mob { position: absolute; left: 72.35%; top: 44.06%; width: 24.49%; height: 55.94%; }
 .design-page .gd-404-text { position: absolute; left: 0; top: calc(66.67% + 16px); }
+
+/* Цитата про бренд у вільній зоні під десктопом: правий край — за 32px від телефона (left 72.35%), низ — на рівні низу телефона */
+.design-page .gd-quote {
+    position: absolute;
+    right: calc(27.65% + 32px);
+    bottom: 0;
+    /* Ширина в em — щоб текст завжди лягав у три рядки з тими самими розривами (заміряно);
+       зверху текст ліворуч закінчується вище, тому вони не накладаються */
+    width: min(17.45em, calc(72.35% - 32px));
+    margin: 0;
+    color: var(--ink);
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-align: right;
+}
+.design-page .gd-quote a { color: inherit; text-decoration: none; }
+.design-page .gd-quote a:hover { opacity: 0.6; }
 
 /* Пошук і меню */
 .design-page .gd-search {
@@ -840,6 +934,7 @@
     .design-page .gd-404-desk,
     .design-page .gd-404-mob,
     .design-page .gd-404-text { position: static; }
+    .design-page .gd-quote { position: static; width: auto; font-size: 24px; text-align: left; }
     .design-page .gd-404-desk { aspect-ratio: 1834 / 1032; }
     .design-page .gd-404-mob { width: min(320px, 70%); aspect-ratio: 449 / 866; }
     .design-page .gd-shop .gd-phone,

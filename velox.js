@@ -26,6 +26,7 @@
 (function () {
     "use strict";
 
+    const VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
     const DIR_EXT = [
         ["video", "mp4"], ["video", "webm"],
         ["image", "png"], ["image", "jpg"], ["image", "webp"]
@@ -342,7 +343,13 @@
             frame.replaceChildren(...slides);
             slides.filter(sl => sl.classList.contains("velox-proto")).forEach(watchProto);
 
-            const buttons = slides.map((_, i) => {
+            // Кроків слайдера може бути більше, ніж кадрів десктопа: якщо в data-mob-media більше пунктів,
+            // зайві кроки гортають лише телефон, а десктоп лишається на останньому кадрі
+            const phoneEl = row.querySelector("[data-mob-media]");
+            const phoneSteps = phoneEl ? phoneEl.dataset.mobMedia.split(",").filter(s => s.trim()).length : 0;
+            const steps = Math.max(slides.length, phoneSteps);
+
+            const buttons = Array.from({ length: steps }, (_, i) => {
                 const dot = document.createElement("button");
                 dot.type = "button";
                 dot.className = "velox-dot";
@@ -357,7 +364,52 @@
             // Працює і для .velox-mob, і для будь-якої рамки з iframe (як телефон у GD Cashmere)
             const mob = row.querySelector("[data-mob]");
             const mobPages = mob ? mob.dataset.mob.split(",").map(s => s.trim()).filter(Boolean) : [];
+            // Телефон може йти слідом за слайдом і файлами: data-mob-media — список через кому на кожен слайд:
+            // «proto» — живий прототип (iframe телефона), або шлях до відео (.mp4/.webm — без звуку, по колу;
+            // запускається кнопкою Play / пробілом, як інші відео кейсу)
+            // чи картинки (гортається всередині). Для слайдів далі за кінцем списку лишається останній пункт.
+            const media = row.querySelector("[data-mob-media]");
+            const mediaList = media ? media.dataset.mobMedia.split(",").map(s => s.trim()).filter(Boolean) : [];
+            const mediaEls = {};
+            function syncMedia() {
+                if (!mediaList.length) return;
+                const want = mediaList[Math.min(index, mediaList.length - 1)];
+                const frameEl = media.querySelector(":scope > iframe");
+                if (frameEl) frameEl.hidden = want !== "proto";
+                media.classList.toggle("is-media", want !== "proto");
+                Object.keys(mediaEls).forEach(src => {
+                    const el = mediaEls[src];
+                    el.hidden = src !== want;
+                    const v = el.querySelector("video");
+                    if (v && src !== want) v.pause();
+                });
+                if (want === "proto" || mediaEls[want]) return;
+                // Обгортка на весь екран телефона; у галереї телефон показує статична картинка (data-lb-src)
+                const slot = document.createElement("div");
+                slot.className = "velox-media velox-mob-media";
+                slot.setAttribute("data-lb-ignore", "");
+                media.append(slot);
+                mediaEls[want] = slot;
+                const alt = media.dataset.alt || "";
+                if (VIDEO_RE.test(want)) {
+                    // Як інші відео кейсу: стоїть на першому кадрі з кнопкою Play, саме не вмикається
+                    probe("video", want).then(v => { if (v) fill(slot, v, alt); });
+                } else {
+                    const img = document.createElement("img");
+                    img.src = want;
+                    img.decoding = "async";
+                    img.alt = alt;
+                    slot.append(img);
+                    // data-mob-lb (список на кожен крок, «-» — нічого): клік по картинці в телефоні
+                    // відкриває галерею одразу на відповідному фото (lightbox.js, data-lb-open)
+                    const lbList = (media.dataset.mobLb || "").split(",").map(s => s.trim());
+                    const lb = lbList[mediaList.indexOf(want)];
+                    if (lb && lb !== "-") slot.dataset.lbOpen = lb;
+                }
+            }
+
             function syncPhone() {
+                syncMedia();
                 if (!mobPages.length) return;
                 const frameEl = mob.querySelector("iframe");
                 const src = mobPages[Math.min(index, mobPages.length - 1)];
@@ -365,23 +417,51 @@
             }
 
             function show(i) {
-                index = Math.max(0, Math.min(i, slides.length - 1));
+                index = Math.max(0, Math.min(i, steps - 1));
                 syncPhone();
+                const shown = Math.min(index, slides.length - 1);   // кадр десктопа для цього кроку
                 slides.forEach((s, k) => {
-                    s.hidden = k !== index;
-                    if (k === index && s.classList.contains("velox-proto")) fitProto(s);
+                    s.hidden = k !== shown;
+                    if (k === shown && s.classList.contains("velox-proto")) fitProto(s);
                     const video = s.querySelector("video");
-                    if (video && k !== index) video.pause();
+                    if (video && k !== shown) video.pause();
                 });
                 buttons.forEach((b, k) => b.setAttribute("aria-current", k === index ? "true" : "false"));
                 prev.disabled = index === 0;
-                next.disabled = index === slides.length - 1;
+                next.disabled = index === steps - 1;
             }
 
             // З одним слайдом стрілки лишаються, але неактивні (клас — для стилів, якщо знадобиться)
-            row.classList.toggle("is-single", slides.length < 2);
-            prev.addEventListener("click", () => show(index - 1));
-            next.addEventListener("click", () => show(index + 1));
+            row.classList.toggle("is-single", steps < 2);
+
+            // Перемикання стрілками не суває сторінку: слайдер лишається там, де був на екрані.
+            // (Новий слайд із живим прототипом довантажується, і браузер інколи «вирівнює» прокрутку —
+            //  тоді повертаємо слайдер на місце, поки відвідувач сам не почав гортати.)
+            let pinTop = null, pinUntil = 0;
+            function keepInPlace() {
+                if (pinTop === null || performance.now() > pinUntil) { pinTop = null; return; }
+                const shift = row.getBoundingClientRect().top - pinTop;
+                if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
+                requestAnimationFrame(keepInPlace);
+            }
+            const unpin = () => { pinTop = null; };
+            ["wheel", "touchstart", "keydown"].forEach(t => window.addEventListener(t, unpin, { passive: true }));
+
+            function step(dir, btn) {
+                pinTop = row.getBoundingClientRect().top;
+                pinUntil = performance.now() + 700;   // коротко, щоб не заважати гортанню над прототипом
+                show(index + dir);
+                requestAnimationFrame(keepInPlace);
+                // Кнопка стала неактивною (крайній слайд) — фокус на сусідню, а не на всю сторінку
+                if (btn.disabled && document.activeElement === btn) {
+                    const other = btn === next ? prev : next;
+                    if (!other.disabled) other.focus({ preventScroll: true });
+                }
+            }
+            // Мишею стрілки не забирають фокус (з клавіатури — як звичайно)
+            [prev, next].forEach(b => b.addEventListener("mousedown", e => e.preventDefault()));
+            prev.addEventListener("click", () => step(-1, prev));
+            next.addEventListener("click", () => step(1, next));
             show(0);
         });
     });

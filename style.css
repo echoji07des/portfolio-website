@@ -2541,6 +2541,11 @@ body.design-page .products-empty .section-text--muted {
     max-width: 535px;
 }
 
+/* Опис під великим заголовком сторінок Products / Portfolio / Order Service — вужчий, як текст у Legal */
+body.design-page .portfolio-intro .section-text {
+    max-width: 560px;
+}
+
 .design-page .products-empty .row-side {
     display: flex;
     justify-content: flex-end;
@@ -2699,6 +2704,12 @@ body.design-page .products-empty .section-text--muted {
 
 .design-page .legal-copy p {
     margin: 0;
+}
+
+/* Текстові блоки документів вужчі (у вступі DMCA перший рядок закінчується на «…з нею можна»),
+   заголовки лишаються на повну ширину */
+.design-page .legal-copy :is(p, ul, ol) {
+    max-width: 560px;
 }
 
 .design-page .legal-copy a {

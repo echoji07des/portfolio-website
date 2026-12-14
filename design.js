@@ -101,6 +101,19 @@
             });
         });
 
+        // Клік по вільному місцю сайту закриває меню (не обов'язково цілитися в хрестик).
+        // Посилання, кнопки, поля, прототипи, Settings і лайтбокс працюють як завжди.
+        document.addEventListener("click", e => {
+            if (!body.classList.contains("menu-open")) return;
+            if (menu.contains(e.target) || toggle.contains(e.target)) return;
+            if (e.target.closest("a, button, input, select, textarea, label, iframe, video, [role='button'], .settings, .lb, [class*='lightbox']")) return;
+            if (String(window.getSelection())) return;   // виділення тексту не закриває меню
+            setOpen(false);
+            if (!mobile.matches) {
+                try { localStorage.setItem(MENU_KEY, "closed"); } catch (err) { /* приватний режим */ }
+            }
+        });
+
         document.addEventListener("keydown", e => {
             if (e.key === "Escape" && mobile.matches && body.classList.contains("menu-open")) {
                 setOpen(false);

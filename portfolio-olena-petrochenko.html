@@ -166,19 +166,22 @@
                             <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
                         </a>
                     </div>
-                    <figcaption class="case-note" data-i18n="case.note">*The website isn't currently available, it means it's still in progress.</figcaption>
                 </figure>
 
                 <div class="case-info">
                     <div>
-                        <a class="pill pill--lg pill--primary urban-order" href="order.html">
-                            <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                            <span data-i18n="cta.order">Order Service</span>
-                        </a>
+                        <!-- Кнопка Order Service ліворуч, дата проєкту праворуч на рівні верху кнопки -->
+                        <div class="urban-top">
+                            <a class="pill pill--lg pill--primary urban-order" href="order.html">
+                                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                                <span data-i18n="cta.order">Order Service</span>
+                            </a>
+                            <time class="case-date" datetime="2026-05-26">26.05.2026</time>
+                        </div>
                         <h1 class="case-title" data-i18n="case.olena.title">Olena Petrochenko</h1>
                         <div class="case-text">
-                            <p data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
-                            <p data-i18n="case.olena.p2">I designed responsive desktop and mobile versions of the website, preserving clear content hierarchy and seamless navigation across all screen sizes.</p>
+                            <p data-i18n="case.olena.p1">is a real website for a Senior UI/UX designer. Her clients are businesses choosing who to trust with their product, so the site had to prove her expertise in seconds and make the first contact easy.</p>
+                            <p data-i18n="case.olena.p2">I built the page around the client’s questions, with services in clear formats, projects and results in numbers, and an FAQ about timing, price and contracts. On desktop and mobile, the path to “Contact me” is just as simple.</p>
                         </div>
 
                         <p class="case-look" data-i18n="case.look">You can take a look on project there</p>
@@ -222,6 +225,35 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Наступний проєкт після Olena Petrochenko — GD Cashmere (та сама картка, що в Portfolio):
+                 картка під десктопним прев'ю по лівому краю, праворуч від неї — примітка про стан сайту на рівні верху картинки -->
+            <section class="case-next-row" aria-label="Next project">
+                <div class="urban-next">
+                    <p class="caption" data-i18n="case.next">Next project</p>
+                    <article class="portfolio-card">
+                        <img class="portfolio-card-image" src="images/gd-cashmere.png?v=3" alt="GD Cashmere website shown on a laptop and phone" loading="lazy">
+                        <div class="portfolio-card-content">
+                            <div class="portfolio-card-heading">
+                                <h2>GD Cashmere</h2>
+                                <time datetime="2026-08-26">26.08.2026</time>
+                            </div>
+                            <p class="portfolio-card-description" data-i18n="portfolio.project.cashmere.description">A full-scale redesign of a premium clothing website. It required improved usability and the creation of a luxury brand feel.</p>
+                            <div class="portfolio-card-footer is-compact">
+                                <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
+                                    <span class="portfolio-card-tag-row"><span>#comm</span><span>#e_commerce</span></span>
+                                    <span class="portfolio-card-tag-row"><span>#ui_ux</span><span>#redesign</span></span>
+                                </div>
+                                <a class="portfolio-card-cta" href="portfolio-gd-cashmere.html" aria-label="Take a Look: GD Cashmere">
+                                    <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <p class="case-note case-next-text" data-i18n="case.note">*The website isn't currently available, it means it's still in progress.</p>
+            </section>
         </main>
     </div>
 

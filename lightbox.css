@@ -56,6 +56,35 @@ video.lb__media{background:#000; outline:none}
 .lb__arrow[disabled]{opacity:.18; cursor:default; transform:none}
 .lb.is-single .lb__arrow{display:none}
 
+/* Панель масштабу «− 100% +» знизу по центру (для відео схована) */
+.lb__zoom{
+  position:absolute; left:50%; bottom:16px; z-index:3; transform:translateX(-50%);
+  display:flex; align-items:center; gap:2px; padding:4px;
+  border:1px solid rgba(255,255,255,.22); border-radius:40px;
+  background:rgba(20,20,20,.6);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  color:#fff;
+}
+.lb.is-video .lb__zoom{display:none}
+.lb__zoom-btn,
+.lb__zoom-val{
+  display:grid; place-items:center; height:40px; padding:0; border:0; border-radius:40px;
+  background:none; color:inherit; cursor:pointer; transition:background .2s, opacity .2s;
+}
+.lb__zoom-btn{width:40px}
+.lb__zoom-val{
+  min-width:60px; padding:0 8px;
+  font:inherit; font-size:16px; line-height:22px; letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+}
+.lb__zoom-btn svg{width:16px; height:16px}
+.lb__zoom-btn path{fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round}
+.lb__zoom-btn:hover,
+.lb__zoom-val:hover{background:rgba(255,255,255,.12)}
+.lb__zoom-btn:focus-visible,
+.lb__zoom-val:focus-visible{outline:2px solid rgba(255,255,255,.7); outline-offset:-2px}
+.lb__zoom-btn[disabled]{opacity:.3; cursor:default; background:none}
+.lb__zoom-val[disabled]{cursor:default; background:none}
+
 /* Поява / перехід між слайдами */
 .lb__frame.is-enter{opacity:0; transform:translateX(var(--lb-dx,0)) scale(.97)}
 .lb__frame.is-anim{transition:transform .38s var(--lb-ease), opacity .3s var(--lb-ease)}
@@ -64,6 +93,7 @@ video.lb__media{background:#000; outline:none}
 @media (max-width:760px){
   .lb{--lb-side:12px; --lb-pad-y:64px; --lb-arrow-w:16px; --lb-arrow-h:32px; --lb-arrow-x:0px}
   .lb__arrow{top:auto; bottom:8px; margin-top:0}
+  .lb__zoom{bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .lb,.lb__media,.lb__frame.is-anim,.lb__arrow{transition:none!important}
@@ -73,4 +103,8 @@ video.lb__media{background:#000; outline:none}
 .case-page main img,
 .case-page main video{cursor:zoom-in}
 .case-page main [data-lb-ignore] img,
-.case-page main img[data-lb-ignore]{cursor:auto}
+.case-page main img[data-lb-ignore],
+.case-page main .portfolio-card img{cursor:auto}   /* прев'ю карток проєктів — не в галерею */
+/* Елемент, що відкриває галерею на певній картинці (data-lb-open) */
+.case-page main [data-lb-open],
+.case-page main [data-lb-open] img{cursor:zoom-in}

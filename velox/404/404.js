@@ -67,6 +67,10 @@
     });
     $("input", form).addEventListener("input", e => e.target.closest(".field").classList.remove("is-invalid"));
 
+    /* Go back: лише прожимається, нікуди не веде */
+    const back = $(".e404-back");
+    if (back) back.addEventListener("click", e => e.preventDefault());
+
     /* To the Top */
     $(".to-top").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 })();
