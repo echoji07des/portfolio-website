@@ -1588,6 +1588,12 @@ body,
 
 /* ---------- Skills & tools: 4 колонки (проміжок 44) ---------- */
 
+/* Заголовок «Skills & tools» — завжди в один рядок, розмір шрифту той самий */
+.design-page #skills {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
 .design-page .skills {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
@@ -2121,6 +2127,11 @@ html.font-accessible *::placeholder {
     min-height: 0;
 }
 
+/* Усі проєкти вміщуються на одній сторінці — нумерацію ховаємо (portfolio.js) */
+.design-page .portfolio-pagination[hidden] {
+    display: none;
+}
+
 .design-page .portfolio-pagination {
     display: flex;
     justify-content: center;
@@ -2520,6 +2531,16 @@ html.font-accessible *::placeholder {
     margin-top: 12px;
 }
 
+/* «Nothing has been created here yet»: більший міжрядковий інтервал (загальне правило заголовків ставить 0.9 !important),
+   опис вужчий — перший рядок закінчується на «…your team and», «help you…» переходить нижче */
+body.design-page .products-empty .section-title--sm {
+    line-height: 1.1 !important;
+}
+
+body.design-page .products-empty .section-text--muted {
+    max-width: 535px;
+}
+
 .design-page .products-empty .row-side {
     display: flex;
     justify-content: flex-end;
@@ -2659,8 +2680,11 @@ html.font-accessible *::placeholder {
     line-height: 1;
 }
 
+/* Довгий заголовок (особливо українською) не лізе на блок «Розділи»: переноситься на два рівні рядки */
 .design-page #copyright-dmca-policy-title {
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance;
+    max-width: 100%;
 }
 
 .design-page .legal-copy {
@@ -3476,7 +3500,7 @@ body.design-page:not(.menu-open) .order-layout {
 /* Текстові блоки під таблицею: 44px перед кожним блоком, 12px між заголовком і описом */
 .design-page .price-dev-note {
     max-width: 650px;
-    margin: 44px 0 0;
+    margin: 24px 0 0;   /* 24px від лінії таблиці Additional */
     font-size: 16px;
     font-weight: 300;
     line-height: 22px;

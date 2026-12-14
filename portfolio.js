@@ -30,7 +30,9 @@
     if (!tabs.length || !projectGrid || !typeToggle || !typeMenu || !typeLabel || !designToggle || !designMenu || !designLabel || !sortControl || !sortButton || !sortMenu || !pagination || !pageNumbers) return;
 
     const keyOf = tab => tab.id.replace(/^tab-/, "");
-    const pageSize = 5;
+    // Усі проєкти на одній сторінці (раніше було по 5 — частина губилась на другій сторінці).
+    // Якщо знову знадобляться сторінки — поставте тут число карток на сторінку.
+    const pageSize = 1000;   /* звичайне велике число: з Infinity розрахунок сторінок давав NaN і картки зникали */
     const initialTab = tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0];
     let activeCategory = keyOf(initialTab);
     let activeType = typeLabel.dataset.type;
@@ -38,7 +40,7 @@
     let activePage = 1;
     const activeIndustries = new Set();
     const activeTags = new Set();
-    let activeSort = "relevant";
+    let activeSort = "new-to-old";   /* «Relevant» прибрано — за замовчуванням від нових до старих */
     const sourceOrder = new WeakMap();
     const cardAnimations = new WeakMap();
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -220,6 +222,9 @@
     }
 
     function updatePagination(pageCount) {
+        // Одна сторінка — нумерація не потрібна
+        pagination.hidden = pageCount <= 1;
+        if (pagination.hidden) return;
         const displayedPageCount = Math.max(pageCount, 2);
         const previousButton = pagination.querySelector('[data-page-direction="-1"]');
         const nextButton = pagination.querySelector('[data-page-direction="1"]');
@@ -418,8 +423,10 @@
         const option = event.target.closest(".portfolio-sort-option");
         if (!option) return;
         activeSort = option.dataset.sort;
+        activePage = 1;
         sortProjects();
-        saveState();
+        // Після сортування заново рахуємо, які картки потрапляють на сторінку (інакше частина проєктів «губилась»)
+        updateProjects(true);
         setSortOpen(false);
         sortButton.focus();
     });
@@ -477,8 +484,9 @@
     // Теги перекладаються разом із сайтом — ширина могла змінитися
     document.addEventListener("sitelanguagechange", updateCtaFit);
 
-    updateProjects();
+    // Спершу сортуємо, потім ділимо на сторінки — інакше на сторінці опиняються не ті 5 карток
     sortProjects();
+    updateProjects();
     updateCtaFit();
     window.addEventListener("hashchange", fromHash);
     fromHash();

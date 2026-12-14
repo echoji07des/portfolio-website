@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=all1">
     <script src="prefs.js"></script>
 </head>
 <!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
@@ -217,8 +217,8 @@
                                 </svg>
                             </button>
                             <div class="portfolio-sort-menu" id="portfolio-sort-menu" role="menu" aria-label="Sort projects" data-i18n-aria="portfolio.sort.label" hidden>
-                                <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="true" data-sort="relevant"><span data-i18n="portfolio.sort.relevant">Relevant</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
-                                <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="false" data-sort="new-to-old"><span data-i18n="portfolio.sort.newOld">New to Old</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <!-- «Relevant» прибрано: за замовчуванням проєкти від нових до старих -->
+                                <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="true" data-sort="new-to-old"><span data-i18n="portfolio.sort.newOld">New to Old</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="false" data-sort="old-to-new"><span data-i18n="portfolio.sort.oldNew">Old to New</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                             </div>
                         </div>
@@ -315,7 +315,7 @@
                 </article>
                 <!-- Порядок Graphic Design (data-order, сортування «Relevant»):
                      1 VELOX Branding, 2 echoji07des, 3 — «чієса» (ще немає), 4 Ad Creatives,
-                     5 — комерційна ілюстрація «чай» (ще немає), 6 Snowy Mountains (книжкова ілюстрація),
+                     5 Tea Packaging (комерційна ілюстрація «чай»), 6 Snowy Mountains (книжкова ілюстрація),
                      7 Character & Stickers, 8 My Art, 9 Film Posters -->
                 <!-- Брендинг необанку VELOX: обкладинка проєкту з Behance (ковер, max_808) -->
                 <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="branding" data-industries="fintech" data-tags="study,branding,fintech" data-order="1" data-date="2026-08-24">
@@ -443,7 +443,7 @@
                     </div>
                 </article>
                 <!-- Комерційна ілюстрація для пакування чаю: обкладинка поки з Behance -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="" data-tags="study,packaging,illustration" data-order="10" data-date="2025-12-26">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="" data-tags="study,packaging,illustration" data-order="5" data-date="2025-12-26">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/47c022241117683.Y3JvcCwzMzY3LDI2MzMsMCww.png" alt="Zodiac stamps on pu-erh tea packaging" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -501,6 +501,6 @@
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
-    <script src="portfolio.js"></script>
+    <script src="portfolio.js?v=sort2"></script>
 </body>
 </html>
