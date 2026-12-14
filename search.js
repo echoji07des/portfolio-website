@@ -14,6 +14,7 @@ const SUGGESTIONS = [
     { title: "Contacts", titleUk: "Контакти", side: "design", url: "design.html#contacts", keywords: "contact email social telegram instagram linkedin" },
     { title: "Portfolio", titleUk: "Портфоліо", side: "design", url: "portfolio.html", keywords: "projects cases commercial studies work ui ux product graphic illustration" },
     { title: "VELOX", titleUk: "VELOX", side: "design", url: "portfolio.html", keywords: "velox fintech credit services study landing motion ui ux" },
+    { title: "VELOX Branding", titleUk: "VELOX — брендинг", side: "design", url: "portfolio-velox-branding.html", keywords: "velox neobank bank branding identity logo fintech credit card social media poster graphic design" },
     { title: "GD Cashmere", titleUk: "GD Cashmere", side: "design", url: "portfolio-gd-cashmere.html", keywords: "gd cashmere e commerce clothing fashion redesign product premium" },
     { title: "Olena Petrochenko", titleUk: "Олена Петроченко", side: "design", url: "portfolio-olena-petrochenko.html", keywords: "olena petrochenko senior ui ux personal website services mentoring consulting product" },
     { title: "Urbanlife", titleUk: "Urbanlife", side: "design", url: "portfolio-urbanlife.html", keywords: "urbanlife real estate landing study ui ux" },

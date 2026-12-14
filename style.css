@@ -4016,3 +4016,128 @@ body.design-page .order-phone-mirror {
     padding-top: 33px;
     padding-bottom: 17px;
 }
+
+/* ==========================================================
+   Сторінка Art Side (art.html)
+   Та сама будова, що й Design Side (клас design-page), але синій колір.
+   Макет меню: Figma 149:325.
+   ========================================================== */
+
+body.art-page {
+    --ink: #131032;
+    --ink-soft: rgba(8, 7, 47, 0.32);   /* підпис echoji07 і плейсхолдер пошуку */
+    --ink-line: rgba(19, 16, 50, 0.12); /* тонкі лінії між розділами About Universe */
+}
+
+body.art-page .settings {
+    --s-ink: #131032;
+    --s-btn: #131032;
+}
+
+.art-page .search-input::placeholder {
+    color: var(--ink-soft);
+}
+
+.art-page .menu .search-result {
+    border-top-color: var(--ink-line);
+}
+
+.art-page .lang-btn {
+    color: rgba(19, 16, 50, 0.24);
+}
+
+.art-page .lang-btn:hover {
+    color: rgba(19, 16, 50, 0.6);
+}
+
+.art-page .lang-btn.is-active {
+    color: var(--ink);
+}
+
+/* ---------- About Universe: список, що розкривається (art.js) ---------- */
+
+.art-page .menu-group-head {
+    position: relative;
+}
+
+/* Стрілка-кнопка стоїть на місці звичайної стрілки пункту (right 24px), зона натискання 48×48 */
+.art-page .menu-expand {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.25s ease;
+}
+
+.art-page .menu-expand .icon {
+    transition: transform var(--ease);
+}
+
+.art-page .menu-group.is-open .menu-expand .icon {
+    transform: rotate(90deg);
+}
+
+/* Hover на стрілці підсвічує весь рядок, як у звичайних пунктів */
+.art-page .menu-group-head:hover .menu-link--group {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.art-page .menu-group-head:hover .menu-link--group::after,
+.art-page .menu-group-head:hover .menu-link--group:hover::after {
+    background: var(--paper);
+}
+
+.art-page .menu-group-head:hover .menu-expand {
+    color: var(--paper);
+}
+
+/* Згорнуто: під About Universe повна лінія. Розкрито: 12%, далі тонкі лінії між розділами,
+   а під Side stories знову повна — вона закриває групу. */
+.art-page .menu-link--group {
+    transition: background 0.25s ease, color 0.25s ease, border-color var(--ease);
+}
+
+.art-page .menu-group.is-open .menu-link--group,
+.art-page .menu-link--sub {
+    border-bottom-color: var(--ink-line);
+}
+
+/* Плавне розкриття: висота 0 -> авто через grid. У згорнутому стані пункти не фокусуються */
+.art-page .menu-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows var(--ease), visibility 0s linear 0.35s;
+}
+
+.art-page .menu-group.is-open .menu-sub {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--ease), visibility 0s;
+}
+
+.art-page .menu-sub-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Нік і кнопка Design Side не зливаються, навіть коли меню високе */
+.art-page .menu-handle {
+    margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+    .art-page .menu {
+        box-shadow: 8px 0 24px rgba(19, 16, 50, 0.12);
+    }
+}
