@@ -4268,3 +4268,19 @@ html:not(.font-accessible) body :is(.local-time, .availability, .caption, .setti
 html:not(.font-accessible) body :is(.local-time, .availability, .caption, .portfolio-card-tag-row, .pill, .chip, .btn):not(.menu *) * {
     font-family: "Inter Tight", "Inter", Arial, sans-serif !important;
 }
+
+/* Portfolio: теги-фільтри (FinTech… і Shipped…) — дрібніше: текст 14px, відступи пропорційно менші (було 16px, 12 / 24) */
+body.design-page .portfolio-case-filter,
+body.design-page .portfolio-industry-filter {
+    padding: 10px 20px;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+}
+
+/* Portfolio: від категорій (All…) до тегів — 24px, ліві й праві теги на одній лінії, від тегів до карток — 32px.
+   Рядок фільтрів праворуч має ту ж висоту, що й вкладки (35px), тож однаковий проміжок ставить теги порівно */
+.design-page.portfolio-page .portfolio-category-controls,
+.design-page.portfolio-page .portfolio-tools { gap: 24px; }
+.design-page.portfolio-page .portfolio-filter-row { min-height: 35px; }
+.design-page.portfolio-page .portfolio-grid { margin-top: 32px; }

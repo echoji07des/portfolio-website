@@ -56,6 +56,19 @@ video.lb__media{background:#000; outline:none}
 .lb__arrow[disabled]{opacity:.18; cursor:default; transform:none}
 .lb.is-single .lb__arrow{display:none}
 
+/* Довгий макет (ціла мобільна сторінка): нормальна ширина, гортається всередині переглядача */
+.lb.is-tall{touch-action:pan-y}
+.lb.is-tall .lb__stage{
+  overflow-y:auto; overscroll-behavior:contain; place-items:start center;
+  padding:var(--lb-pad-y) 0; touch-action:pan-y; scrollbar-width:none;
+}
+.lb.is-tall .lb__stage::-webkit-scrollbar{display:none}
+.lb.is-tall .lb__frame{max-width:none; max-height:none}
+.lb.is-tall .lb__media{
+  width:min(520px, calc(100vw - 2 * var(--lb-side))); max-width:none; max-height:none; height:auto;
+  border-radius:28px;
+}
+
 /* Панель масштабу «− 100% +» знизу по центру (для відео схована) */
 .lb__zoom{
   position:absolute; left:50%; bottom:16px; z-index:3; transform:translateX(-50%);

@@ -130,7 +130,15 @@
     if (group === null) return;
     items = collect(group);
     index = items.findIndex(function (i) { return i.el === el; });
-    if (index < 0) return;
+    if (index < 0) {
+      // Та сама картинка вже є в галереї раніше (напр. статичний знімок прототипу й той же слайд-фото) —
+      // відкриваємо на ній, а анімацію ведемо від фото, по якому клікнули
+      var d = describe(el);
+      var abs = d && new URL(d.src, location.href).href.split('#')[0];
+      index = abs ? items.findIndex(function (i) { return new URL(i.src, location.href).href.split('#')[0] === abs; }) : -1;
+      if (index < 0) return;
+      if (!thumb) thumb = d.thumb;
+    }
     if (thumb) items[index].thumb = thumb;   // анімація появи — з того місця, по якому клікнули
     opener = el;
     isOpen = true;
@@ -162,6 +170,7 @@
       frame.innerHTML = ''; media = null;
       frame.style.transform = ''; frame.style.opacity = '';
       frame.className = 'lb__frame';
+      root.classList.remove('is-tall');
       resetZoom(false);
       document.documentElement.style.overflow = savedOverflow;
       if (opener && opener.focus) opener.focus({ preventScroll: true });
@@ -206,8 +215,13 @@
 
     frame.className = 'lb__frame';
     frame.style.opacity = '0';
+    root.classList.remove('is-tall');
+    stage.scrollTop = 0;
     Promise.race([ready, timeout]).then(function () {
       if (media !== m) return;
+      // Довгий макет (мобільна сторінка цілком): не стискаємо до висоти екрана в тонку смужку,
+      // а показуємо в нормальну ширину — його гортають коліщатком, пальцем або клавішами ↑ ↓
+      if (m.tagName === 'IMG' && m.naturalWidth && m.naturalHeight / m.naturalWidth > 2.2) root.classList.add('is-tall');
       if (fromThumb && inView(it.thumb)) {
         flipFrom(it.thumb.getBoundingClientRect());
       } else {
@@ -391,6 +405,7 @@
     }
   }
   function onWheel(e) {
+    if (z.s === 1 && root.classList.contains('is-tall')) return;   // довгий макет гортається сам
     if (z.s > 1) {
       e.preventDefault();
       root.classList.add('is-dragging');
@@ -412,8 +427,14 @@
   function onKey(e) {
     if (!isOpen) return;
     switch (e.key) {
-      case 'ArrowRight': case 'ArrowDown': e.preventDefault(); e.stopPropagation(); go(1); break;
-      case 'ArrowLeft': case 'ArrowUp': e.preventDefault(); e.stopPropagation(); go(-1); break;
+      case 'ArrowDown': case 'ArrowUp':
+        e.preventDefault(); e.stopPropagation();
+        // У довгому макеті ↑ ↓ гортають його, в інших — перемикають фото
+        if (z.s === 1 && root.classList.contains('is-tall')) stage.scrollBy({ top: e.key === 'ArrowDown' ? 160 : -160, behavior: 'smooth' });
+        else go(e.key === 'ArrowDown' ? 1 : -1);
+        break;
+      case 'ArrowRight': e.preventDefault(); e.stopPropagation(); go(1); break;
+      case 'ArrowLeft': e.preventDefault(); e.stopPropagation(); go(-1); break;
       case 'Escape': e.preventDefault(); e.stopPropagation(); close(); break;
       case '+': case '=': e.preventDefault(); zoomBy(1); break;
       case '-': case '_': e.preventDefault(); zoomBy(-1); break;
