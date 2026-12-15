@@ -4,9 +4,18 @@
    1) найближчий НОВІШИЙ проєкт того самого типу (наприклад, uiux) — підпис «Next project»;
    2) якщо новішого немає — найближчий ПОПЕРЕДНІЙ — підпис «Previous project».
    Тож коли в Portfolio з'явиться новий проєкт, картка сама зміниться на нього.
-   Картка в HTML — запасний варіант, якщо portfolio.html не завантажився. */
+   Картка в HTML — запасний варіант, якщо portfolio.html не завантажився.
+   Кейси Graphic Design (main.gfx-case): блоку в HTML немає, скрипт сам додає його в кінець сторінки —
+   досить підключити next-project.js. */
 (function () {
-    const row = document.querySelector(".case-next-row[data-auto-next]");
+    let row = document.querySelector(".case-next-row[data-auto-next]");
+    const gfxMain = row ? null : document.querySelector("main.gfx-case");
+    if (gfxMain) {
+        // На сторінку блок потрапить лише разом із готовою карткою (нижче)
+        row = document.createElement("section");
+        row.className = "case-next-row";
+        row.innerHTML = '<div class="urban-next"><p class="caption"></p></div>';
+    }
     if (!row) return;
 
     const slot = row.querySelector(".urban-next");
@@ -45,7 +54,10 @@
             [...card.attributes].forEach(a => { if (a.name.startsWith("data-")) card.removeAttribute(a.name); });
             card.querySelector(".portfolio-card-footer")?.classList.add("is-compact");
 
-            slot.querySelector(".portfolio-card")?.replaceWith(card);
+            const oldCard = slot.querySelector(".portfolio-card");
+            if (oldCard) oldCard.replaceWith(card);
+            else slot.append(card);
+            if (gfxMain) gfxMain.append(row);
 
             const key = newer ? "case.next" : "case.prev";
             label.setAttribute("data-i18n", key);

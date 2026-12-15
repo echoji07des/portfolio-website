@@ -101,7 +101,10 @@
     if (type !== 'image' && type !== 'video') return null;   // лише фото та відео
     var alt = el.dataset.alt || (inner && inner.getAttribute('alt')) || el.getAttribute('aria-label') || '';
     var poster = el.dataset.poster || (inner && inner.tagName === 'VIDEO' ? inner.getAttribute('poster') : inner && inner.getAttribute('src')) || '';
-    return { el: el, src: src, type: type, alt: alt, poster: poster, thumb: inner || el, loop: !!(inner && inner.loop) };
+    // data-lb-crop="x y ширина висота" + data-lb-sheet="ширина висота" — показати лише шматок довгої картинки (у її пікселях)
+    var crop = own && el.dataset.lbCrop && el.dataset.lbSheet
+      ? el.dataset.lbCrop.trim().split(/\s+/).concat(el.dataset.lbSheet.trim().split(/\s+/)).map(Number) : null;
+    return { el: el, src: src, type: type, alt: alt, poster: poster, thumb: inner || el, loop: !!(inner && inner.loop), crop: crop };
   }
 
   function groupOf(el) {
@@ -116,11 +119,15 @@
       if (groupOf(el) !== group) return;
       var d = describe(el);
       if (!d) return;
-      var abs = new URL(d.src, location.href).href.split('#')[0];
+      var abs = new URL(d.src, location.href).href.split('#')[0] + (d.crop ? '|' + d.crop.join(' ') : '');
       if (seen[abs]) return;                       // та сама картинка вдруге — пропускаємо
       seen[abs] = true;
       out.push(d);
     });
+    // data-lb-order — порядок у галереї, коли він не збігається з порядком у HTML (презентація My Art)
+    if (out.length && out.every(function (d) { return d.el.dataset.lbOrder; })) {
+      out.sort(function (a, b) { return a.el.dataset.lbOrder - b.el.dataset.lbOrder; });
+    }
     return out;
   }
 
@@ -198,11 +205,24 @@
       m.setAttribute('aria-label', it.alt);
     } else {
       m = document.createElement('img');
-      m.src = it.src; m.alt = it.alt; m.draggable = false; m.decoding = 'async';
+      if (it.crop) {
+        // Шматок: порожня SVG задає розмір, а сама картинка лежить тлом — зум і перетягування працюють як завжди
+        var c = it.crop;
+        m.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + c[2] + '" height="' + c[3] + '"/>');
+        m.style.backgroundImage = 'url("' + it.src + '")';
+        m.style.backgroundRepeat = 'no-repeat';
+        m.style.backgroundSize = (c[4] / c[2] * 100) + '% ' + (c[5] / c[3] * 100) + '%';
+        m.style.backgroundPosition = (c[4] > c[2] ? c[0] / (c[4] - c[2]) * 100 : 0) + '% ' + (c[5] > c[3] ? c[1] / (c[5] - c[3]) * 100 : 0) + '%';
+      } else {
+        m.src = it.src;
+      }
+      m.alt = it.alt; m.draggable = false; m.decoding = 'async';
     }
     m.className = 'lb__media';
     frame.appendChild(m);
     media = m;
+    // data-lb-plain — у файлі вже є прозорі поля й своя тінь, тож тінь переглядача не потрібна
+    root.classList.toggle('is-plain', it.el.dataset.lbPlain !== undefined);
     root.classList.toggle('is-video', it.type === 'video');   // для відео панель масштабу ховаємо
     updateZoomBar();
     updateArrows();

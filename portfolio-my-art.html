@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Art — echoji07</title>
+    <title>Poster x My Art — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="lightbox.css?v=plain1">
     <script src="prefs.js"></script>
 </head>
 <body class="design-page case-page gfx-page">
@@ -109,7 +110,7 @@
                         </div>
                         <div class="settings-row">
                             <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
-                            <span class="settings-label" id="label-font" data-i18n="settings.font">Accessible Font</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
                             <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
                             <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
                         </div>
@@ -313,9 +314,9 @@
                             </a>
                             <time class="case-date" datetime="2025-06-30">30.06.2025</time>
                         </div>
-                        <h1 class="case-title">My Art</h1>
+                        <h1 class="case-title">Poster x My Art</h1>
                         <div class="case-text">
-                            <p>Poster design with my own hand-drawn art: original characters turned into posters in different styles, shown on mockups and Instagram layouts.</p>
+                            <p data-i18n="case.myart.desc">Poster design with my own hand-drawn art: original characters turned into posters in different styles, shown on mockups and Instagram layouts.</p>
                         </div>
 
                         <p class="case-look" data-i18n="case.look">You can take a look on project there</p>
@@ -327,22 +328,22 @@
                             <li><a href="https://www.linkedin.com/in/angelina-bilan-2b3ba3410/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-icon="i-linkedin">LinkedIn</a></li>
                         </ul>
 
-                        <p class="case-tags"><span>#personal</span><span>#poster</span><span>#art</span></p>
+                        <p class="case-tags"><span>#study</span><span>#print</span><span>#poster</span></p>
                     </div>
 
                     <!-- Текст розділу — посередині між тегами і Open to work. Видно абзац розділу, що зараз у фреймі
                          (порядок абзаців = межі CHAPTERS у my-art.js: вступ, постери, Tenshi, Fuyo, Kashi, Fuyo 2, Lai Sheng, Heiva, Instagram, кінець) -->
                     <div class="fp-chapters" aria-live="polite">
-                        <p class="fp-chapter gfx-text is-active">Scroll inside the frame to go through the presentation.</p>
-                        <p class="fp-chapter gfx-text">Text about the posters will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about the Tenshi poster will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about the Fuyo poster will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about the Kashi poster will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about the second Fuyo poster will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about the Lai Sheng poster will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about the Heiva poster will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about the Instagram layouts will be here.</p>
-                        <p class="fp-chapter gfx-text">Thanks for watching!</p>
+                        <p class="fp-chapter gfx-text is-active" data-i18n="case.myart.ch0">In this project I combined the two things I love most: drawing and graphic design. I drew every artwork by hand, and all the characters are my own. Scroll inside the frame to see how they became posters.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch1">There are six posters, and each has its own style, colours and typefaces. Four are built around my characters Tenshi, Kashi, Fuyo and Lai Sheng, one around Fuyo’s town, and one tells about the city of Heiva.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch2">Tenshi is my favourite character, and this was the first poster in the series. Bright blue and white work together here, while a script typeface and star symbols support the calm, dreamy mood of the drawing.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch3">Fuyo walks through the city with a lantern in hand. I used 3D as a base for the steps and drew the rest by hand. A pixel typeface next to a decorative italic gives this full artwork its own character.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch4">Kashi is on a lake with the koi carp he adores. I often use this drawing, without the lettering, to show my illustration skills. On the poster I added light type on top, so the painting stays the main focus.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch5">This poster grew out of a college project about the city, where the task was to work with contrast and nuance. This is the contrasting version: Fuyo walks around the town, surrounded by bright colours.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch6">Lai Sheng is a monk, so the scene takes place in a Buddhist temple. I wanted to bring the feel of traditional painting into digital art and used my favourite mix of red, blue and yellow, softened with green.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch7">Heiva is a fictional city with four districts, where the main events of my characters’ stories take place. I took the nuance version of my college project and combined it with facts about the city, like a page from a guidebook.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch8">I also adapted the posters for Instagram and showed how they look as posts in the feed. The series works both in print and on a phone screen.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.myart.ch9">Thanks for watching! I’m happy with the result and plan to make more posters with my drawings.</p>
                     </div>
 
                     <div class="urban-bottom">
@@ -364,11 +365,14 @@
         </main>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=myart1"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
     <script src="case.js"></script>
-    <script src="my-art.js"></script>
+    <script src="my-art.js?v=lb2"></script>
+    <script src="next-project.js?v=gfx1"></script>
+    <!-- Переглядач: постери й мокапи відкриваються кліком (що саме — визначає my-art.js) -->
+    <script src="lightbox.js?v=plain1"></script>
 </body>
 </html>

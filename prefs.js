@@ -1,8 +1,8 @@
 /* ==========================================================
    Налаштування відвідувача (зберігаються в браузері):
-   1) Accessible font — увесь сайт переходить на Atkinson Hyperlegible
+   1) Dyslexia — шрифт Andika зі своїм кернінгом і міжрядковим (стилі — style.css, підгін під блоки — dyslexia.js)
    2) Light / Dark theme — ставить data-theme="light" або "dark" на <html>.
-      Стилів темної теми поки немає — їх додасть власниця сайту:
+      Стилі темної теми — у кінці style.css і case.css:
           html[data-theme="dark"] { ... }
    Підключається в <head>, щоб налаштування застосувалися до першого малювання сторінки.
    ========================================================== */
@@ -12,7 +12,7 @@
 
     var FONT_KEY  = "echoji07-font";    // "accessible" | "default"
     var THEME_KEY = "echoji07-theme";   // "light" | "dark"
-    var FONT_URL  = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";
+    var FONT_URL  = "https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap";
     var root = document.documentElement;
 
     var BLOCKED_COUNTRIES = ["RU", "BY"];
@@ -85,12 +85,19 @@
         link.id = "a11y-font-css";
         link.rel = "stylesheet";
         link.href = FONT_URL;
+        // Скрипт підгону міряє текст вже готовим шрифтом, тому чекаємо на стилі (або помилку — тоді з Verdana)
+        link.onload = link.onerror = function () {
+            var script = document.createElement("script");
+            script.src = "dyslexia.js?v=2";
+            document.head.appendChild(script);
+        };
         document.head.appendChild(link);
     }
 
     function applyFont(on) {
         root.classList.toggle("font-accessible", on);
         if (on) loadFontOnce();
+        if (window.SiteDyslexia) window.SiteDyslexia[on ? "fit" : "clear"]();
     }
 
     function applyTheme(theme) {

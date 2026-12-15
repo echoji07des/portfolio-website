@@ -28,6 +28,8 @@
   -webkit-user-drag:none; user-select:none;
   box-shadow:0 30px 80px rgba(0,0,0,.45);
 }
+/* Картинки з прозорими полями (data-lb-plain): без тіні по краю файлу, інакше навколо видно рамку */
+.lb.is-plain .lb__media{box-shadow:none}
 img.lb__media{cursor:zoom-in}
 video.lb__media{background:#000; outline:none}
 

@@ -752,7 +752,8 @@ body.sub-page p {
 body.design-page {
     --paper: #FFFCF9;
     --ink: #2E0908;
-    --ink-soft: rgba(46, 9, 8, 0.32);
+    --ink-rgb: 46 9 8;   /* той самий --ink для напівпрозорих кольорів */
+    --ink-soft: rgb(var(--ink-rgb) / 0.32);
     --menu-w: clamp(340px, 20.8334vw, 400px);   /* 400 у макеті 1920 */
     --gutter: clamp(16px, 2.3vw, 44px);         /* 44 у макеті */
     --toggle-space: calc(24px + var(--gutter)); /* місце під бургер, коли меню закрите */
@@ -943,7 +944,7 @@ body,
 }
 
 .design-page .menu .search-result {
-    border-top-color: rgba(46, 9, 8, 0.12);
+    border-top-color: rgb(var(--ink-rgb) / 0.12);
 }
 
 /* Лупа і хрестик у пошуку: колір #2E0908 з прозорістю 32%, на hover — 100% */
@@ -1114,11 +1115,11 @@ body,
 }
 
 .design-page .lang-btn {
-    color: rgba(46, 9, 8, 0.24);
+    color: rgb(var(--ink-rgb) / 0.24);
 }
 
 .design-page .lang-btn:hover {
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .lang-btn.is-active {
@@ -1157,7 +1158,7 @@ body,
 }
 
 .design-page .availability {
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .visually-hidden {
@@ -1263,7 +1264,7 @@ body,
     width: 100%;
     max-width: 590px;
     margin-top: 12px;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
     text-wrap: wrap;
 }
 
@@ -1372,7 +1373,7 @@ body,
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
     text-decoration: underline;
     text-underline-position: from-font;
     transition: color 0.2s ease;
@@ -1582,7 +1583,7 @@ body,
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
     text-wrap: pretty;
 }
 
@@ -1703,13 +1704,35 @@ body,
     }
 }
 
-/* ---------- Accessible font: увесь сайт на Atkinson Hyperlegible (тумблер у Settings) ---------- */
+/* ---------- Режим «Dyslexia / Дислексія» (тумблер у Settings) ----------
+   Andika — шрифт для тих, кому важко читати: літери не схожі одна на одну, є латиниця й кирилиця.
+   Кернінг, проміжки між словами й міжрядковий — свої, не залежать від основного шрифту сайту. Точні значення
+   для кожного тексту ставить dyslexia.js (--dys-*), щоб блоки лишалися того самого розміру; тут — запасні.
+   Без курсиву й суцільних великих літер. Слайди презентацій (.fp-scroll) — дизайн роботи, їх не чіпаємо. */
 
-html.font-accessible,
-html.font-accessible *,
-html.font-accessible *::placeholder {
-    font-family: "Atkinson Hyperlegible", Arial, sans-serif !important;
+html.font-accessible.font-accessible body :not(.fp-scroll, .fp-scroll *, svg, svg *),
+html.font-accessible.font-accessible body *::placeholder {
+    font-family: "Andika", Verdana, Arial, sans-serif !important;
+    font-style: normal !important;
+    font-variant-ligatures: none;
+    text-transform: none !important;
+    letter-spacing: var(--dys-ls, 0.02em) !important;
+    word-spacing: var(--dys-ws, 0.08em) !important;
 }
+
+html.font-accessible.font-accessible body [data-dys] {
+    font-size: var(--dys-fs) !important;
+    line-height: var(--dys-lh) !important;
+}
+
+/* Запас для розрядки: з проміжку під абзацом і з бічних полів кнопок — зовнішній розмір не змінюється */
+html.font-accessible.font-accessible body [data-dys-mb] { margin-bottom: var(--dys-mb) !important; }
+html.font-accessible.font-accessible body [data-dys-px] { padding-left: var(--dys-px) !important; padding-right: var(--dys-px) !important; }
+html.font-accessible.font-accessible body [data-dys-mx] { margin-left: var(--dys-mx) !important; margin-right: var(--dys-mx) !important; }
+html.font-accessible.font-accessible body [data-dys-ih] { height: var(--dys-ih) !important; min-height: 0 !important; aspect-ratio: auto !important; object-fit: cover; }
+
+/* Під час вимірювання (dyslexia.js) анімації не мають спотворювати розміри */
+html.dys-measure * { transition: none !important; }
 
 /* ---------- Мобільна версія: половини одна під одною ---------- */
 
@@ -1777,7 +1800,7 @@ html.font-accessible *::placeholder {
 .design-page .portfolio-intro .section-text {
     margin-top: 12px;
     font-size: 16px;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .portfolio-intro .pill {
@@ -2077,7 +2100,7 @@ html.font-accessible *::placeholder {
 .design-page .tab {
     padding: 4px 4px 8px;
     border: 0;
-    border-bottom: 1px solid rgba(46, 9, 8, 0.12);
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     background: transparent;
     color: var(--ink);
     font-size: 16px;
@@ -2089,7 +2112,7 @@ html.font-accessible *::placeholder {
 }
 
 .design-page .tab:hover {
-    border-bottom-color: rgba(46, 9, 8, 0.4);
+    border-bottom-color: rgb(var(--ink-rgb) / 0.4);
 }
 
 .design-page .tab[aria-selected="true"] {
@@ -2268,7 +2291,7 @@ html.font-accessible *::placeholder {
 
 .design-page .portfolio-card-description {
     margin-top: 8px;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
     font-size: 16px;
     font-weight: 300;
     line-height: 22px;
@@ -2493,8 +2516,8 @@ html.font-accessible *::placeholder {
 
 /* Риска під «All» має прозорість 12%. */
 .design-page .products-controls .tab[aria-selected="true"] {
-    color: rgba(46, 9, 8, 0.32);
-    border-bottom-color: rgba(46, 9, 8, 0.12);
+    color: rgb(var(--ink-rgb) / 0.32);
+    border-bottom-color: rgb(var(--ink-rgb) / 0.12);
 }
 
 .design-page .products-controls .portfolio-sort {
@@ -2524,7 +2547,7 @@ html.font-accessible *::placeholder {
 .design-page .section-text--muted {
     max-width: 440px;
     margin-top: 16px;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .products-empty .section-text--muted {
@@ -2579,7 +2602,7 @@ body.design-page .order-intro .section-text {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* Кнопка «копіювати» не займає місця, поки не наведено на пошту:
@@ -2640,7 +2663,7 @@ body.design-page .order-intro .section-text {
 
 .design-page .legal-tab {
     padding: 0 6px 8px;
-    border-bottom: 1px solid rgba(46, 9, 8, 0.12);
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     color: var(--ink-soft);
     font-size: 16px;
     font-weight: 300;
@@ -2705,7 +2728,7 @@ body.design-page .order-intro .section-text {
 
 .design-page .legal-copy {
     max-width: 100%;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
     font-size: 16px;
     font-weight: 300;
     line-height: 22px;
@@ -2914,7 +2937,7 @@ body.design-page:not(.menu-open) .order-layout {
 
 /* Біля відкритого пункту лінія світла, у закритих — темна (як у макеті) */
 .design-page .order-acc .acc-item.is-open {
-    border-bottom-color: rgba(46, 9, 8, 0.12);
+    border-bottom-color: rgb(var(--ink-rgb) / 0.12);
 }
 
 /* Висота рядка = 73px (як у поля форми), щоб лінії пунктів ішли в рівень з лініями полів */
@@ -2932,7 +2955,7 @@ body.design-page:not(.menu-open) .order-layout {
     max-width: none;
     gap: 24px;
     padding: 0 24px 24px;
-    color: rgba(46, 9, 8, 0.6);   /* усі описи послуг — 60% */
+    color: rgb(var(--ink-rgb) / 0.6);   /* усі описи послуг — 60% */
 }
 
 .design-page .order-acc .acc-body > p,
@@ -2948,7 +2971,7 @@ body.design-page:not(.menu-open) .order-layout {
 
 .design-page .order-list-title {
     margin: 0 0 12px;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .order-acc .acc-body ul {
@@ -2970,7 +2993,20 @@ body.design-page:not(.menu-open) .order-layout {
     text-align: center;
 }
 
+<<<<<<< HEAD
 /* Блок під списком послуг: відступ 44px, заголовок капсом, текст 16 / 22 / -2% */
+=======
+.design-page .order-note {
+    margin: 24px 0 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Блок під «Must read»: відступ 44px, заголовок капсом, текст 16 / 22 / -2% */
+>>>>>>> 89db4741429cfa7c2b68f5b7c8db9be50ca20d87
 .design-page .order-services {
     align-self: stretch;      /* колонка послуг такої ж висоти, як форма */
     display: flex;
@@ -2995,7 +3031,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .order-why-text {
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* ---------- Контактна форма ---------- */
@@ -3025,7 +3061,7 @@ body.design-page:not(.menu-open) .order-layout {
     width: 100%;
     padding: 32px 0 16px;   /* верх 32, низ 16 */
     border: 0;
-    border-bottom: 1px solid rgba(46, 9, 8, 0.6);   /* спокійний стан: лінія 60% */
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.6);   /* спокійний стан: лінія 60% */
     border-radius: 0;
     background: transparent;
     color: var(--ink);
@@ -3038,7 +3074,7 @@ body.design-page:not(.menu-open) .order-layout {
 
 /* Спокійний стан: неактивний текст (підпис) 32%, лінія 60% */
 .design-page .order-field::placeholder {
-    color: rgba(46, 9, 8, 0.32);
+    color: rgb(var(--ink-rgb) / 0.32);
     opacity: 1;
     transition: color 0.2s ease;
 }
@@ -3047,7 +3083,7 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .order-field:focus,
 .design-page .order-field:focus-visible {
     outline: 0;
-    border-bottom-color: rgba(46, 9, 8, 0.32);
+    border-bottom-color: rgb(var(--ink-rgb) / 0.32);
 }
 
 .design-page .order-field:focus::placeholder {
@@ -3078,7 +3114,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .order-phone-mirror .is-free {
-    color: rgba(46, 9, 8, 0.32);
+    color: rgb(var(--ink-rgb) / 0.32);
 }
 
 /* Спадний список «Бажаний спосіб зв’язку»: кнопка виглядає як інші поля, панель — та сама,
@@ -3097,7 +3133,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .order-select-label {
-    color: rgba(46, 9, 8, 0.32);
+    color: rgb(var(--ink-rgb) / 0.32);
     transition: color 0.2s ease;
 }
 
@@ -3109,7 +3145,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .order-select-toggle[aria-expanded="true"] {
-    border-bottom-color: rgba(46, 9, 8, 0.32);
+    border-bottom-color: rgb(var(--ink-rgb) / 0.32);
 }
 
 .design-page .order-select-toggle .portfolio-chevron {
@@ -3223,7 +3259,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .order-contact .order-social {
@@ -3334,7 +3370,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .price-note-lead {
@@ -3360,7 +3396,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .price-table {
@@ -3394,7 +3430,7 @@ body.design-page:not(.menu-open) .order-layout {
 
 .design-page .price-table td {
     padding: 32px 16px 16px;   /* верх 32, боки та низ 16 — для всіх категорій */
-    border-bottom: 1px solid rgba(46, 9, 8, 0.12);
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     vertical-align: middle;
     font-size: 16px;
     font-weight: 300;
@@ -3414,11 +3450,13 @@ body.design-page:not(.menu-open) .order-layout {
 
 .design-page .price-line {
     display: block;
-    white-space: nowrap;     /* ціна і підпис у дужках завжди в одному рядку */
 }
 
+/* Підпис у дужках стоїть поруч із ціною, а якщо не вміщується — цілим переходить на новий рядок
+   і не налазить на сусідню колонку */
 .design-page .price-line-note {
-    color: rgba(46, 9, 8, 0.6);
+    display: inline-block;
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* Примітка під заголовком Price list: два рядки, як у макеті */
@@ -3444,7 +3482,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .price-cell--off {
-    color: rgba(46, 9, 8, 0.24);
+    color: rgb(var(--ink-rgb) / 0.24);
 }
 
 .design-page .price-group-note {
@@ -3454,10 +3492,11 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 @container about (min-width: 641px) {
+<<<<<<< HEAD
     .design-page .price-table--digital td:nth-child(1) { width: 19%; }
     .design-page .price-table--digital td:nth-child(2) { width: 26%; }
     .design-page .price-table--digital td:nth-child(3) { width: 27%; }
@@ -3512,6 +3551,15 @@ body.design-page:not(.menu-open) .order-layout {
 
     .design-page .price-table--digital .price-cell--off { display: none; }
     .design-page .price-table--digital tr:has(.price-cell--off) td:nth-child(2) { grid-row: 1 / 3; align-self: center; }
+=======
+    .design-page .price-table--digital td:nth-child(1) { width: 20%; }
+    .design-page .price-table--digital td:nth-child(2) { width: 30%; }
+    .design-page .price-table--digital td:nth-child(3) { width: 22%; }
+
+    .design-page .price-table--brand { width: 78%; }
+    .design-page .price-table--brand td:nth-child(1) { width: 25%; }
+    .design-page .price-table--brand td:nth-child(2) { width: 39%; }
+>>>>>>> 89db4741429cfa7c2b68f5b7c8db9be50ca20d87
 }
 
 /* Коли підпису співпраці немає, таблиця не прилипає до списку категорій */
@@ -3525,7 +3573,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .price-details {
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .price-empty {
@@ -3536,7 +3584,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .price-sub {
@@ -3554,7 +3602,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* Текстові блоки під таблицею: 44px перед кожним блоком, 12px між заголовком і описом */
@@ -3565,7 +3613,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .price-rev {
@@ -3591,7 +3639,7 @@ body.design-page:not(.menu-open) .order-layout {
 
 .design-page .price-rev-text .price-rev-footnote {
     margin-top: 30px;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .price-nda {
@@ -3610,7 +3658,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* ---------- Payment method ---------- */
@@ -3624,7 +3672,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .pay-copy p {
@@ -3713,7 +3761,7 @@ body.design-page:not(.menu-open) .order-layout {
 
     .design-page .price-table tr {
         padding: 32px 16px 16px;
-        border-bottom: 1px solid rgba(46, 9, 8, 0.12);
+        border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     }
 
     .design-page .price-table td {
@@ -3746,7 +3794,7 @@ body.design-page:not(.menu-open) .order-layout {
 
     .design-page .price-table tr {
         padding: 32px 16px 16px;
-        border-bottom: 1px solid rgba(46, 9, 8, 0.12);
+        border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     }
 
     .design-page .price-table td {
@@ -3856,7 +3904,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-size: 11px;
     font-weight: 300;
     line-height: 16px;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .cal-day {
@@ -3870,7 +3918,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .cal-day.is-outside {
-    color: rgba(46, 9, 8, 0.2);
+    color: rgb(var(--ink-rgb) / 0.2);
 }
 
 /* Статус і час під календарем */
@@ -3912,7 +3960,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-size: 12px;
     font-weight: 300;
     text-transform: lowercase;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .cal-actions .social-icons {
@@ -3937,7 +3985,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .design-page .cal-badge {
@@ -3957,8 +4005,8 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .cal-badge--illustration { background: var(--cal-illustration); }
 .design-page .cal-badge--off {
     background: transparent;
-    border-color: rgba(46, 9, 8, 0.32);
-    color: rgba(46, 9, 8, 0.32);
+    border-color: rgb(var(--ink-rgb) / 0.32);
+    color: rgb(var(--ink-rgb) / 0.32);
 }
 
 .design-page .cal-notes {
@@ -3976,7 +4024,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* Вузька область: календар і права частина одне під одним */
@@ -4030,7 +4078,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.32);
+    color: rgb(var(--ink-rgb) / 0.32);
 }
 
 .design-page .collab-name[hidden] {
@@ -4043,7 +4091,7 @@ body.design-page:not(.menu-open) .order-layout {
     font-weight: 300;
     line-height: 22px;
     letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.32);
+    color: rgb(var(--ink-rgb) / 0.32);
 }
 
 @media (max-width: 560px) {
@@ -4332,3 +4380,130 @@ body.design-page .portfolio-industry-filter {
 .design-page.portfolio-page .portfolio-tools { gap: 24px; }
 .design-page.portfolio-page .portfolio-filter-row { min-height: 35px; }
 .design-page.portfolio-page .portfolio-grid { margin-top: 32px; }
+
+/* ==========================================================
+   Темна тема (тумблер у Settings, атрибут data-theme ставить prefs.js)
+   Фон — темно-сірий, текст — світлий беж із Design side (#FFFCF9).
+   Щоб змінити відтінок усієї теми, досить змінних у цьому першому блоці.
+   ========================================================== */
+
+html[data-theme="dark"] {
+    --dark-bg: #1A1A1A;
+    --dark-ink: #FFFCF9;
+    color-scheme: dark;
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] body.design-page {
+    --paper: var(--dark-bg);
+    --ink: var(--dark-ink);
+    --ink-rgb: 255 252 249;
+    --ink-soft: rgb(var(--ink-rgb) / 0.4);
+    --ink-line: rgb(var(--ink-rgb) / 0.16);
+}
+
+/* Меню Settings (Design side, Art side і головна) */
+html[data-theme="dark"] body .settings {
+    --s-ink: var(--dark-ink);
+    --s-bg: var(--dark-bg);
+    --s-btn: var(--dark-ink);
+}
+
+/* Art side: неактивна мова */
+html[data-theme="dark"] .art-page .lang-btn:not(.is-active) {
+    color: rgb(var(--ink-rgb) / 0.32);
+}
+
+html[data-theme="dark"] .art-page .lang-btn:not(.is-active):hover {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Плейсхолдер пошуку в меню */
+html[data-theme="dark"] .design-page .menu .search-input::placeholder,
+html[data-theme="dark"] .design-page .menu .search-result-side {
+    color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .design-page .menu .search-result {
+    border-top-color: var(--ink-line);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .design-page .menu .search-result:hover .search-result-side {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Заглушка фото: світліша за фон, щоб не було чорної плями */
+html[data-theme="dark"] .design-page .photo {
+    background: #282828;
+}
+
+/* Open to work: світліший зелений, щоб читався на сірому */
+html[data-theme="dark"] .design-page .status {
+    color: #A3C98A;
+}
+
+html[data-theme="dark"] .design-page .status-dot {
+    background: #A3C98A;
+}
+
+/* Календар: світлі позначки з темними цифрами */
+html[data-theme="dark"] .design-page .order-calendar {
+    --cal-design: #D9B8B2;
+    --cal-illustration: #B3B2E0;
+}
+
+/* У темній темі градієнт білий (беж сайту) з темними цифрами */
+html[data-theme="dark"] .design-page .cal-badge--design {
+    background: linear-gradient(180deg, #FFFCF9 0%, rgba(255, 252, 249, 0.4) 100%) border-box;
+    color: var(--dark-bg);
+}
+
+/* Логотипи мають білий фон: інвертуємо, а screen ховає фон на сірому */
+html[data-theme="dark"] .design-page .collab-logo {
+    filter: invert(1) hue-rotate(180deg) brightness(1.5);
+    mix-blend-mode: screen;
+}
+
+/* Головна: пошук */
+html[data-theme="dark"] body.hub-page {
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] .hub-page .search {
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] .hub-page .search input,
+html[data-theme="dark"] .hub-page .search-icon,
+html[data-theme="dark"] .hub-page .search-clear svg,
+html[data-theme="dark"] .hub-page .search-result {
+    color: var(--dark-ink);
+}
+
+html[data-theme="dark"] .hub-page .search input::placeholder,
+html[data-theme="dark"] .hub-page .search-result-side {
+    color: rgba(255, 252, 249, 0.4);
+}
+
+html[data-theme="dark"] .hub-page .search-result {
+    border-top-color: rgba(255, 252, 249, 0.12);
+}
+
+html[data-theme="dark"] .hub-page .search-result:hover .search-result-side {
+    color: rgba(255, 252, 249, 0.6);
+}
+
+/* Лупа — чорний svg-файл */
+html[data-theme="dark"] .hub-page img.search-icon {
+    filter: invert(1);
+}
+
+/* Чекбокс намальовано темним у svg-фоні: інвертуємо */
+html[data-theme="dark"] .design-page .order-check input {
+    filter: invert(1) grayscale(1) brightness(1.15);
+}
+
+html[data-theme="dark"] .search-result img {
+    filter: invert(1);
+}
