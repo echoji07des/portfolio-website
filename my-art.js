@@ -31,6 +31,20 @@
     });
     let pending = items.filter(it => !it.shown || !it.loaded);
 
+    // Переглядач (lightbox.js): кліком відкриваються лише постери й фото (великі WebP), гортаються згори вниз.
+    // Написи, зірочки, іскри й дрібні іконки пропускають клік крізь себе до картинки під ними.
+    items.forEach(it => {
+        const src = it.el.dataset.src || it.el.getAttribute("src") || "";
+        if (/\.webp(\?|$)/i.test(src) && Number(it.el.getAttribute("width")) >= 300) {
+            it.el.dataset.lb = "my-art";
+            it.el.dataset.lbPlain = "";
+            it.el.dataset.lbOrder = Math.round(it.top) + 1;
+        } else {
+            it.el.dataset.lbIgnore = "";
+            it.el.style.pointerEvents = "none";
+        }
+    });
+
     function reveal(it, delay) {
         const show = () => {
             it.el.style.setProperty("--d", delay + "s");

@@ -170,14 +170,29 @@
             }
         }
         if (sortOptions.some(option => option.dataset.sort === state.sort)) activeSort = state.sort;
-        if (activeType !== "graphic-design") {
-            (state.industries || []).forEach(industry => activeIndustries.add(industry));
-            (state.tags || []).forEach(tag => activeTags.add(tag));
-        }
+        // Відновлюємо лише ті теги, кнопки яких зараз видно для цього напряму
+        const isShown = filter => !filter.parentElement.hidden;
+        (state.industries || []).forEach(industry => {
+            if (industryFilters.some(filter => isShown(filter) && filter.dataset.industry === industry)) activeIndustries.add(industry);
+        });
+        (state.tags || []).forEach(tag => {
+            if (caseFilters.some(filter => isShown(filter) && filter.dataset.tag === tag)) activeTags.add(tag);
+        });
         if (Number(state.page) > 0) activePage = Number(state.page);
     }
 
+    /* Теги з data-design-for видно лише для свого Design type (Растр / Вектор — для Ілюстрації).
+       Схований тег знімаємо з вибору, щоб він не фільтрував непомітно */
+    function syncDesignTypeTags() {
+        caseFilters.forEach(filter => {
+            if (!filter.dataset.designFor) return;
+            filter.hidden = filter.dataset.designFor !== activeDesignType;
+            if (filter.hidden) activeTags.delete(filter.dataset.tag);
+        });
+    }
+
     function updateProjects(animate) {
+        syncDesignTypeTags();
         const cards = Array.from(projectGrid.querySelectorAll(".portfolio-card"));
         const matchingCards = [];
         cards.forEach(card => {
@@ -245,7 +260,7 @@
     }
 
     /* Design type залежить від напряму: для Graphic Design — Поліграфічна продукція / Брендинг / Діджитал продукція,
-       для інших — пункти без data-for. У Graphic Design теги (сфери й Shipped, Redesign …) поки сховані. */
+       для інших — пункти без data-for. Так само групи тегів: у Graphic Design свої (data-for="graphic-design"). */
     function syncTypeDependentControls() {
         const isGraphic = activeType === "graphic-design";
         designOptions.forEach(option => {
@@ -257,15 +272,9 @@
             designLabel.dataset.i18n = "portfolio.designType.label";
             designLabel.textContent = window.SiteI18n ? window.SiteI18n.t("portfolio.designType.label") : "Design type";
         }
-        const tagGroups = [
-            document.querySelector(".portfolio-case-filters"),
-            document.querySelector(".portfolio-industry-filters")
-        ];
-        tagGroups.forEach(group => { if (group) group.hidden = isGraphic; });
-        if (isGraphic) {
-            activeTags.clear();
-            activeIndustries.clear();
-        }
+        document.querySelectorAll(".portfolio-case-filters, .portfolio-industry-filters").forEach(group => {
+            group.hidden = (group.dataset.for || "") !== (isGraphic ? "graphic-design" : "");
+        });
     }
 
     function setFilterOpen(open) {
@@ -295,8 +304,9 @@
             const orderB = Number.isFinite(valueB) ? valueB : sourceOrder.get(b);
             if (activeSort === "relevant") return orderA - orderB;
 
-            const dateA = Date.parse(a.dataset.date || "");
-            const dateB = Date.parse(b.dataset.date || "");
+            // data-sort-date (якщо є) важливіша за data-date: так картку можна переставити, не міняючи її дату
+            const dateA = Date.parse(a.dataset.sortDate || a.dataset.date || "");
+            const dateB = Date.parse(b.dataset.sortDate || b.dataset.date || "");
             const hasDateA = Number.isFinite(dateA);
             const hasDateB = Number.isFinite(dateB);
             if (hasDateA !== hasDateB) return hasDateA ? -1 : 1;
@@ -337,6 +347,11 @@
     typeMenu.addEventListener("click", event => {
         const option = event.target.closest(".portfolio-type-option");
         if (!option || option.hidden) return;
+        // Інший напрям — інші теги, тому вибрані скидаємо
+        if (option.dataset.type !== activeType) {
+            activeTags.clear();
+            activeIndustries.clear();
+        }
         activeType = option.dataset.type;
         activePage = 1;
         typeLabel.dataset.type = activeType;

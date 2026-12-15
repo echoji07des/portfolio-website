@@ -6,7 +6,8 @@
     <title>Character Concept &amp; Stickers — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="case.css?v=stickers1">
+    <link rel="stylesheet" href="lightbox.css?v=plain1">
     <script src="prefs.js"></script>
 </head>
 <body class="design-page case-page gfx-page">
@@ -109,7 +110,7 @@
                         </div>
                         <div class="settings-row">
                             <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
-                            <span class="settings-label" id="label-font" data-i18n="settings.font">Accessible Font</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
                             <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
                             <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
                         </div>
@@ -131,24 +132,59 @@
 
         <!--
             Проєкт з Behance: https://www.behance.net/gallery/241036803/CHracter-concept-stickers-design-College-project
-            На Behance презентація — дві довгі картинки, що йдуть одна за одною (data-sheet: адреса і висота кожної
-            при ширині 1184). Разом це одна стрічка висотою 6277.
-            Кожен фрейм 1184 × 1176 (.gfx-cut) показує свій шматок стрічки: data-cut="початок кінець" у пікселях стрічки
-            при ширині 1184. Шматок стоїть по центру фрейму, решту місця заливає --bg (колір фону цього шматка).
-            Межі шматків проходять між блоками презентації, щоб не різати персонажа чи стікери. Рахує gfx.js.
+            Зроблено як Chiesa і VELOX Branding: ліворуч один фрейм 1184 × 1176 (.ej-viewer), презентація гортається всередині.
+            На Behance це дві довгі картинки (2800 × 5571 і 2800 × 9274). Кожен кадр .cs-slide — шматок такої картинки:
+            --y — де починається, --h — висота (у пікселях картинки). Разом кадри йдуть без швів.
+            data-chapter = номер розділу (.fp-chapter праворуч, з нуля), тексти — у site.js (case.stickers.*).
+            Що відкривається в переглядачі (data-zones: "x y ширина висота" через крапку з комою) — character-stickers.js.
+            Стилі .ej-* і .cs-* у case.css, гортання — echoji07des.js.
         -->
-        <main class="gfx-case" data-sheet="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0ec0d4241036803.694c4ce7acc9c.png 2355, https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/ee9f32241036803.694c4ce7ad399.png 3922">
+        <main class="gfx-case">
             <a class="case-back" href="portfolio.html">
                 <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
                 <span data-i18n="case.back">Go Back</span>
             </a>
 
-            <!-- ===== 1. Перший екран: обкладинка + завдання від коледжу ===== -->
             <div class="case-layout gfx-hero">
                 <figure class="case-media">
-                    <a class="gfx-frame gfx-link gfx-cut" data-cut="0 917" style="--bg: linear-gradient(#FFF6E9 50%, #4B0000 50%);" href="https://www.behance.net/gallery/241036803/CHracter-concept-stickers-design-College-project" target="_blank" rel="noopener noreferrer" aria-label="Concept design and stickers: cover and college task. View on Behance">
-                        <span class="pill gfx-badge">View on Behance <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></span>
-                    </a>
+                    <div class="gfx-frame fp-viewer ej-viewer">
+                        <div class="fp-scroll ej-scroll" tabindex="0" aria-label="Character and stickers presentation">
+                            <!-- Розділ 0: обкладинка -->
+                            <figure class="ej-slide cs-slide" data-chapter="0" style="--y: 0; --h: 1402; --bg: #FFF6E9" data-zones="0 0 2800 1402">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0ec0d4241036803.694c4ce7acc9c.png" width="2800" height="5571" alt="Concept design and stickers for a college project, cover" loading="eager" decoding="async" data-lb-ignore>
+                            </figure>
+                            <!-- Розділ 1: завдання від коледжу -->
+                            <figure class="ej-slide cs-slide" data-chapter="1" style="--y: 1402; --h: 769; --bg: #4B0000" data-zones="0 1402 2800 769">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0ec0d4241036803.694c4ce7acc9c.png" width="2800" height="5571" alt="About the college task" loading="lazy" decoding="async" data-lb-ignore>
+                            </figure>
+                            <!-- Розділ 2: персонаж -->
+                            <figure class="ej-slide cs-slide" data-chapter="2" style="--y: 2171; --h: 1089; --bg: #FFF6E9" data-zones="0 2171 2800 1089">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0ec0d4241036803.694c4ce7acc9c.png" width="2800" height="5571" alt="Fear with a giant mock-up knife, front and back view" loading="lazy" decoding="async" data-lb-ignore>
+                            </figure>
+                            <!-- Розділ 3: палітра, картриджі, сумка -->
+                            <figure class="ej-slide cs-slide" data-chapter="3" style="--y: 3260; --h: 1147; --bg: #FFF6E9" data-zones="0 3260 2800 1147">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0ec0d4241036803.694c4ce7acc9c.png" width="2800" height="5571" alt="Colour palette, ink cartridges and bag of the character" loading="lazy" decoding="async" data-lb-ignore>
+                            </figure>
+                            <!-- Розділ 4: аркуш стікерів -->
+                            <figure class="ej-slide cs-slide" data-chapter="4" style="--y: 4407; --h: 1164" data-zones="0 4407 1403 1164">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/0ec0d4241036803.694c4ce7acc9c.png" width="2800" height="5571" alt="Sticker sheet with ten stickers and two knives" loading="lazy" decoding="async" data-lb-ignore>
+                            </figure>
+                            <!-- Розділ 5: стікери, ряди 1–3 -->
+                            <figure class="ej-slide cs-slide" data-chapter="5" style="--y: 0; --h: 3887" data-zones="0 0 1400 1296; 1400 0 1400 1296; 0 1296 1400 1296; 1400 1296 1400 1296; 0 2592 1400 1295; 1400 2592 1400 1295">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/ee9f32241036803.694c4ce7ad399.png" width="2800" height="9274" alt="Stickers: spilled ink, Бісить, trash bin, bow, Клас, Ха-ха" loading="lazy" decoding="async" data-lb-ignore>
+                            </figure>
+                            <!-- Розділ 6: стікери, ряди 4–5 -->
+                            <figure class="ej-slide cs-slide" data-chapter="6" style="--y: 3887; --h: 2592" data-zones="0 3887 1400 1296; 1400 3887 1400 1296; 0 5183 1400 1296; 1400 5183 1400 1296">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/ee9f32241036803.694c4ce7ad399.png" width="2800" height="9274" alt="Stickers: Спокій, Ой-йой, ghost, laptop" loading="lazy" decoding="async" data-lb-ignore>
+                            </figure>
+                            <!-- Розділ 7: мокапи й фінал -->
+                            <figure class="ej-slide cs-slide" data-chapter="7" style="--y: 6479; --h: 2795; --bg: #FFF6E9" data-zones="123 6616 1529 1409; 1731 6616 947 1409">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_webp/ee9f32241036803.694c4ce7ad399.png" width="2800" height="9274" alt="Printed sticker sheet on two mockups" loading="lazy" decoding="async" data-lb-ignore>
+                            </figure>
+                        </div>
+                        <span class="ej-hint" aria-hidden="true">Scroll inside the frame</span>
+                        <span class="fp-progress" aria-hidden="true"></span>
+                    </div>
                 </figure>
 
                 <div class="case-info">
@@ -163,7 +199,7 @@
                         </div>
                         <h1 class="case-title">Character &amp; Stickers</h1>
                         <div class="case-text">
-                            <p>A college project: first a concept and design for a character, then the same character recreated as a sticker pack.</p>
+                            <p data-i18n="case.stickers.desc">A college project: first a concept and design for a character, then the same character recreated as a sticker pack.</p>
                         </div>
 
                         <p class="case-look" data-i18n="case.look">You can take a look on project there</p>
@@ -175,7 +211,19 @@
                             <li><a href="https://www.linkedin.com/in/angelina-bilan-2b3ba3410/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-icon="i-linkedin">LinkedIn</a></li>
                         </ul>
 
-                        <p class="case-tags"><span>#study</span><span>#character</span><span>#stickers</span></p>
+                        <p class="case-tags"><span>#study</span><span>#illustration</span><span>#raster</span><span>#stickers</span></p>
+                    </div>
+
+                    <!-- Текст розділу: видно той, чиї кадри зараз посередині фрейму (порядок = data-chapter кадрів) -->
+                    <div class="fp-chapters ej-chapters" aria-live="polite">
+                        <p class="fp-chapter gfx-text is-active" data-i18n="case.stickers.ch0">The project has two parts: first I designed a character, then I turned him into a sticker pack. Scroll inside the frame to follow the way from the concept to the finished stickers.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.stickers.ch1">The task was to create a unique, expressive character and then show his emotions, poses and personality in stickers. I took one of my own characters and reworked his design so that he relates to graphic design.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.stickers.ch2">This is Fear, my main mascot. He fights creatures from the world of “artblock”, and his weapon is a giant mock-up knife, the tool designers use to work with packaging.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.stickers.ch3">Printer cartridges are his ink and fill up with emotions in a fight: cyan is sadness, magenta is aggression, yellow is joy, and black comes from the creatures. His bag holds a tablet and a sketchbook.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.stickers.ch4">I made ten stickers and added two of his knives as extra details on the sheet. Some have captions and some don’t, some are static and some dynamic, so the pack shows different sides of his character.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.stickers.ch5">Short Ukrainian captions make the emotion clear at a glance: “Бісить!” (annoying), “Клас!” (cool) and “Ха-ха!”. Other stickers work without words, like the one where Fear throws a file into the bin.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.stickers.ch6">Here Fear keeps calm, panics, meets a ghost and gets confused in front of a laptop. The white outline separates each sticker from the background, so it stays readable in a chat or in print.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.stickers.ch7">The finished pack is shown on mockups as a printed sheet. I worked in Procreate, Photoshop and Illustrator. Thanks for watching!</p>
                     </div>
 
                     <div class="urban-bottom">
@@ -194,58 +242,18 @@
                 </div>
             </div>
 
-            <!-- ===== 2. Концепт персонажа (1 фрейм) ===== -->
-            <section class="gfx-chapter">
-                <div class="gfx-frames">
-                    <div class="gfx-frame gfx-cut" data-cut="917 1863" style="--bg: #FFF6E9;" role="img" aria-label="Character concept and design: Fear with his weapon, turnaround, colour palette, ink cartridges and bag"></div>
-                </div>
-                <div class="gfx-side">
-                    <p class="gfx-step">01</p>
-                    <h2 class="gfx-title">Character concept</h2>
-                    <p class="gfx-text">The task was to come up with a unique, expressive character for the stickers. I took Fear, my main mascot, and reworked his design so he relates to graphic design. He fights creatures from the world of “artblock” with a mock-up knife, and printer cartridges are his ink: cyan, magenta, yellow and key fill up with emotions during the fight.</p>
-                    <p class="gfx-text">Tools: Photoshop, Illustrator, Procreate.</p>
-                </div>
-            </section>
-
-            <!-- ===== 3. Дизайн стікерів (2 фрейми) ===== -->
-            <section class="gfx-chapter">
-                <div class="gfx-frames">
-                    <div class="gfx-frame gfx-cut" data-cut="1863 2897" style="--bg: #350203;" role="img" aria-label="About sticker design: sticker sheet and the first row of stickers"></div>
-                    <div class="gfx-frame gfx-cut" data-cut="2897 3996" style="--bg: #350203;" role="img" aria-label="Stickers with different emotions and poses of the character"></div>
-                </div>
-                <div class="gfx-side">
-                    <p class="gfx-step">02</p>
-                    <h2 class="gfx-title">Sticker design</h2>
-                    <p class="gfx-text">Next the character had to become stickers that show different emotions, poses and his personality. I made 10 stickers and added two of his weapons as compositional extras. Some have text, some don’t; some are static, some dynamic.</p>
-                </div>
-            </section>
-
-            <!-- ===== 4. Готовий стікерпак на мокапах (2 фрейми) + кнопка замовлення ===== -->
-            <section class="gfx-chapter">
-                <div class="gfx-frames">
-                    <div class="gfx-frame gfx-cut" data-cut="3996 5091" style="--bg: #350203;" role="img" aria-label="The last stickers of the pack"></div>
-                    <a class="gfx-frame gfx-link gfx-cut" data-cut="5097 6277" style="--bg: #FFF6E9;" href="https://www.behance.net/gallery/241036803/CHracter-concept-stickers-design-College-project" target="_blank" rel="noopener noreferrer" aria-label="Sticker pack on mockups. View on Behance">
-                        <span class="pill gfx-badge">View on Behance <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg></span>
-                    </a>
-                </div>
-                <div class="gfx-side">
-                    <p class="gfx-step">03</p>
-                    <h2 class="gfx-title">Sticker pack</h2>
-                    <p class="gfx-text">The finished pack: ten stickers with Ukrainian captions, shown as a printed sheet on mockups.</p>
-                    <a class="pill pill--lg gfx-order" href="order.html">
-                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                        <span data-i18n="cta.order">Order Service</span>
-                    </a>
-                </div>
-            </section>
         </main>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=stickers2"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
     <script src="case.js"></script>
-    <script src="gfx.js"></script>
+    <script src="echoji07des.js"></script>
+    <script src="next-project.js?v=gfx1"></script>
+    <!-- Переглядач: зони для кліку ставить character-stickers.js -->
+    <script src="character-stickers.js"></script>
+    <script src="lightbox.js?v=crop1"></script>
 </body>
 </html>

@@ -113,7 +113,7 @@
                         </div>
                         <div class="settings-row">
                             <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
-                            <span class="settings-label" id="label-font" data-i18n="settings.font">Accessible Font</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
                             <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
                             <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
                         </div>
@@ -174,6 +174,12 @@
                         <button type="button" class="portfolio-industry-filter" data-industry="event-tech" aria-pressed="false" data-i18n="portfolio.industry.eventTech">EventTech</button>
                         <button type="button" class="portfolio-industry-filter" data-industry="b2b-b2c" aria-pressed="false" data-i18n="portfolio.industry.b2bB2c">B2B/B2C</button>
                     </div>
+                    <!-- Теги Graphic Design: ліворуч — сфера, праворуч — вид роботи (як в UI/UX). Показує portfolio.js за data-for -->
+                    <div class="portfolio-industry-filters" data-for="graphic-design" role="group" aria-label="Filter cases by industry" data-i18n-aria="portfolio.industryFilters" hidden>
+                        <button type="button" class="portfolio-industry-filter" data-industry="banking" aria-pressed="false" data-i18n="portfolio.industry.banking">Banking</button>
+                        <button type="button" class="portfolio-industry-filter" data-industry="personal" aria-pressed="false" data-i18n="portfolio.industry.personal">Personal</button>
+                        <button type="button" class="portfolio-industry-filter" data-industry="food" aria-pressed="false" data-i18n="portfolio.industry.food">Food</button>
+                    </div>
                 </div>
 
                 <div class="portfolio-tools">
@@ -188,7 +194,7 @@
                             <div class="portfolio-type-menu" id="portfolio-type-menu" role="menu" aria-label="Project types" data-i18n-aria="portfolio.types" hidden>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-type="uiux"><span data-i18n="portfolio.type.uiux">UI/UX &amp; Product design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-type="graphic-design"><span data-i18n="portfolio.type.graphic">Graphic Design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
-                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-type="illustration"><span data-i18n="portfolio.type.illustration">Illustration</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-type="motion"><span data-i18n="portfolio.type.motion">Motion Design</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                             </div>
                         </div>
                         <div class="portfolio-design-filter" id="portfolio-design-filter">
@@ -198,7 +204,7 @@
                                     <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </button>
-                            <!-- Пункти залежать від вибраного напряму (data-for). Без data-for — для UI/UX і Ілюстрації,
+                            <!-- Пункти залежать від вибраного напряму (data-for). Без data-for — для UI/UX і Motion Design,
                                  data-for="graphic-design" — окремі розділи графічного дизайну (Print / Branding / Digital / Illustration) -->
                             <div class="portfolio-type-menu portfolio-design-menu" id="portfolio-design-menu" role="menu" aria-label="Design types" data-i18n-aria="portfolio.designType.options" hidden>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-design-type="landing-page"><span data-i18n="portfolio.designType.landingPage">Landing Page</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
@@ -229,6 +235,13 @@
                         <button type="button" class="portfolio-case-filter" data-tag="interactive" aria-pressed="false" data-i18n="portfolio.tag.interactive">Interactive</button>
                         <button type="button" class="portfolio-case-filter" data-tag="motion" aria-pressed="false" data-i18n="portfolio.tag.motion">Motion</button>
                     </div>
+                    <div class="portfolio-case-filters" data-for="graphic-design" role="group" aria-label="Filter cases by tags" data-i18n-aria="portfolio.caseFilters" hidden>
+                        <button type="button" class="portfolio-case-filter" data-tag="redesign" aria-pressed="false" data-i18n="portfolio.tag.redesign">Redesign</button>
+                        <button type="button" class="portfolio-case-filter" data-tag="motion" aria-pressed="false" data-i18n="portfolio.tag.motion">Motion</button>
+                        <!-- Растр / Вектор — лише коли вибрано Design type «Illustration» (data-design-for) -->
+                        <button type="button" class="portfolio-case-filter" data-tag="raster" data-design-for="illustration" aria-pressed="false" data-i18n="portfolio.tag.raster" hidden>Raster</button>
+                        <button type="button" class="portfolio-case-filter" data-tag="vector" data-design-for="illustration" aria-pressed="false" data-i18n="portfolio.tag.vector" hidden>Vector</button>
+                    </div>
                 </div>
             </div>
 
@@ -253,7 +266,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="portfolio-card" data-category="commercial" data-type="uiux" data-design-type="product-design" data-industries="e-commerce" data-tags="commercial,e-commerce,ui-ux,redesign" data-order="2" data-date="2026-08-26">
+                <article class="portfolio-card" data-category="commercial" data-type="uiux" data-design-type="ui-ux" data-industries="e-commerce" data-tags="commercial,e-commerce,ui-ux,redesign" data-order="2" data-date="2026-08-26">
                     <img class="portfolio-card-image" src="images/gd-cashmere.png?v=3" alt="GD Cashmere website shown on a laptop and phone" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -273,7 +286,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="portfolio-card" data-category="commercial" data-type="uiux" data-design-type="product-design" data-industries="b2b-b2c" data-tags="commercial,b2b-b2c,ui-ux,shipped" data-order="3" data-date="2026-05-26">
+                <article class="portfolio-card" data-category="commercial" data-type="uiux" data-design-type="ui-ux" data-industries="b2b-b2c" data-tags="commercial,b2b-b2c,ui-ux,shipped" data-order="3" data-date="2026-05-26">
                     <img class="portfolio-card-image" src="images/olena-petrochenko.png" alt="Olena Petrochenko personal website shown on a laptop" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -317,8 +330,9 @@
                      1 VELOX Branding, 2 echoji07des, 3 CHIESA (чайна), 4 Ad Creatives,
                      5 Tea Packaging (комерційна ілюстрація «чай»), 6 Snowy Mountains (книжкова ілюстрація),
                      7 Character & Stickers, 8 My Art, 9 Film Posters -->
-                <!-- Брендинг необанку VELOX: обкладинка проєкту з Behance (ковер, max_808) -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="branding" data-industries="fintech" data-tags="study,branding,fintech" data-order="1" data-date="2026-08-24">
+                <!-- Брендинг необанку VELOX: обкладинка проєкту з Behance (ковер, max_808).
+                     data-sort-date — дата лише для сортування: ставить картку перед echoji07des, видима дата не змінюється -->
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="branding" data-industries="fintech,banking" data-tags="study,branding,fintech" data-order="1" data-date="2026-08-24" data-sort-date="2026-08-30">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/c19af6254742185.Y3JvcCw3MDgsNTU0LDYyMiwxODQ.png" alt="VELOX neobank branding cover" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -329,7 +343,7 @@
                         <div class="portfolio-card-footer">
                             <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
                                 <span class="portfolio-card-tag-row"><span>#study</span><span>#branding</span></span>
-                                <span class="portfolio-card-tag-row"><span>#fintech</span></span>
+                                <span class="portfolio-card-tag-row"><span>#banking</span></span>
                             </div>
                             <a class="portfolio-card-cta" href="portfolio-velox-branding.html" aria-label="Take a Look: VELOX Branding">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
@@ -339,7 +353,7 @@
                     </div>
                 </article>
                 <!-- Персональний брендинг echoji07des: обкладинка проєкту з Behance (ковер, max_808) -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="branding" data-industries="" data-tags="study,branding,identity" data-order="2" data-date="2026-08-30">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="branding" data-industries="personal" data-tags="study,branding,identity" data-order="2" data-date="2026-08-30">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/f3e34b254988631.Y3JvcCwxMzExLDEwMjUsNjEsMjU.png" alt="Echoji07des personal branding cover" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -350,7 +364,7 @@
                         <div class="portfolio-card-footer">
                             <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
                                 <span class="portfolio-card-tag-row"><span>#study</span><span>#branding</span></span>
-                                <span class="portfolio-card-tag-row"><span>#identity</span></span>
+                                <span class="portfolio-card-tag-row"><span>#personal</span></span>
                             </div>
                             <a class="portfolio-card-cta" href="portfolio-echoji07des.html" aria-label="Take a Look: echoji07des">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
@@ -360,20 +374,20 @@
                     </div>
                 </article>
                 <!-- Айдентика чайної CHIESA: картинка — меню з презентації на Behance (gallery/231436695) -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="branding" data-industries="" data-tags="study,branding,teahouse" data-order="3" data-date="2025-08-02">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="branding" data-industries="food" data-tags="study,branding,teahouse" data-order="3" data-date="2025-08-02">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/cf9f33231436695.688cda14ae146.png" alt="CHIESA teahouse menu on a table with tea and pastries" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
-                            <h2>CHIESA</h2>
+                            <h2>Chiesa</h2>
                             <time datetime="2025-08-02">02.08.2025</time>
                         </div>
                         <p class="portfolio-card-description">A college project, the identity of a teahouse inspired by old Europe — logo, menu, packaging, signage and social media.</p>
                         <div class="portfolio-card-footer">
                             <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
                                 <span class="portfolio-card-tag-row"><span>#study</span><span>#branding</span></span>
-                                <span class="portfolio-card-tag-row"><span>#teahouse</span></span>
+                                <span class="portfolio-card-tag-row"><span>#food</span></span>
                             </div>
-                            <a class="portfolio-card-cta" href="portfolio-chiesa.html" aria-label="Take a Look: CHIESA">
+                            <a class="portfolio-card-cta" href="portfolio-chiesa.html" aria-label="Take a Look: Chiesa">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
                                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
                             </a>
@@ -381,7 +395,7 @@
                     </div>
                 </article>
                 <!-- Графічний дизайн: картинка поки з Behance; можна замінити на images/film-posters.png -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="print" data-industries="" data-tags="study,print,poster" data-order="9" data-date="2025-05-18">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="print" data-industries="personal" data-tags="study,print,poster" data-order="9" data-date="2025-05-18">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/9de34e226942693.Y3JvcCwxNDAwLDEwOTUsMCw5MDQ.png" alt="Snowy Mountains film poster" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -401,20 +415,20 @@
                         </div>
                     </div>
                 </article>
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="print" data-industries="" data-tags="personal,print,poster" data-order="8" data-date="2025-06-30">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="print" data-industries="personal" data-tags="personal,print,poster" data-order="8" data-date="2025-06-30">
                     <img class="portfolio-card-image" src="images/my-art/cover.webp" alt="My Art poster design project cover" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
-                            <h2>My Art</h2>
+                            <h2>Poster x My Art</h2>
                             <time datetime="2025-06-30">30.06.2025</time>
                         </div>
                         <p class="portfolio-card-description">Poster design with my own hand-drawn art: original characters turned into posters in different styles.</p>
                         <div class="portfolio-card-footer">
                             <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
-                                <span class="portfolio-card-tag-row"><span>#personal</span><span>#poster</span></span>
-                                <span class="portfolio-card-tag-row"><span>#art</span></span>
+                                <span class="portfolio-card-tag-row"><span>#study</span><span>#print</span></span>
+                                <span class="portfolio-card-tag-row"><span>#poster</span></span>
                             </div>
-                            <a class="portfolio-card-cta" href="portfolio-my-art.html" aria-label="Take a Look: My Art">
+                            <a class="portfolio-card-cta" href="portfolio-my-art.html" aria-label="Take a Look: Poster x My Art">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
                                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
                             </a>
@@ -422,7 +436,7 @@
                     </div>
                 </article>
                 <!-- Персонаж і стікерпак: обкладинка поки з Behance -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="" data-tags="study,character,stickers" data-order="7" data-date="2025-12-24">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="" data-tags="study,character,stickers,raster" data-order="7" data-date="2025-12-24">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/357100241036803.Y3JvcCw2NzMzLDUyNjcsMCww.png" alt="Character concept and sticker pack design" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -432,8 +446,8 @@
                         <p class="portfolio-card-description">A college project: a concept and design for a character, then the same character recreated as a sticker pack.</p>
                         <div class="portfolio-card-footer">
                             <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
-                                <span class="portfolio-card-tag-row"><span>#study</span><span>#character</span></span>
-                                <span class="portfolio-card-tag-row"><span>#stickers</span></span>
+                                <span class="portfolio-card-tag-row"><span>#study</span><span>#illustration</span></span>
+                                <span class="portfolio-card-tag-row"><span>#raster</span><span>#stickers</span></span>
                             </div>
                             <a class="portfolio-card-cta" href="portfolio-character-stickers.html" aria-label="Take a Look: Character &amp; Stickers">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
@@ -443,7 +457,7 @@
                     </div>
                 </article>
                 <!-- Книжкові ілюстрації Snowy Mountains: обкладинка поки з Behance -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="" data-tags="study,print,illustration" data-order="6" data-date="2025-12-23">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="personal" data-tags="study,print,illustration,raster" data-order="6" data-date="2025-12-23">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/19cc41240872759.Y3JvcCwxMDAwMCw3ODIxLDAsMjIy.png" alt="Snowy Mountains book with cover illustration" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -453,8 +467,8 @@
                         <p class="portfolio-card-description">A college project: a book cover and six illustrations for my own original story, shown on print mockups.</p>
                         <div class="portfolio-card-footer">
                             <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
-                                <span class="portfolio-card-tag-row"><span>#study</span><span>#print</span></span>
-                                <span class="portfolio-card-tag-row"><span>#illustration</span></span>
+                                <span class="portfolio-card-tag-row"><span>#study</span><span>#illustration</span></span>
+                                <span class="portfolio-card-tag-row"><span>#raster</span><span>#cover</span></span>
                             </div>
                             <a class="portfolio-card-cta" href="portfolio-snowy-mountains.html" aria-label="Take a Look: Snowy Mountains">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
@@ -464,7 +478,7 @@
                     </div>
                 </article>
                 <!-- Комерційна ілюстрація для пакування чаю: обкладинка поки з Behance -->
-                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="" data-tags="study,packaging,illustration" data-order="5" data-date="2025-12-26">
+                <article class="portfolio-card" data-category="studies" data-type="graphic-design" data-design-type="illustration" data-industries="food" data-tags="study,packaging,illustration,raster" data-order="5" data-date="2025-12-26">
                     <img class="portfolio-card-image" src="https://mir-s3-cdn-cf.behance.net/projects/max_808/47c022241117683.Y3JvcCwzMzY3LDI2MzMsMCww.png" alt="Zodiac stamps on pu-erh tea packaging" loading="lazy">
                     <div class="portfolio-card-content">
                         <div class="portfolio-card-heading">
@@ -474,8 +488,8 @@
                         <p class="portfolio-card-description">A college project: a commercial illustration for Chinese pu-erh tea — the 12 zodiac signs as red stamps on the packaging.</p>
                         <div class="portfolio-card-footer">
                             <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
-                                <span class="portfolio-card-tag-row"><span>#study</span><span>#packaging</span></span>
-                                <span class="portfolio-card-tag-row"><span>#illustration</span></span>
+                                <span class="portfolio-card-tag-row"><span>#study</span><span>#illustration</span></span>
+                                <span class="portfolio-card-tag-row"><span>#raster</span><span>#packaging</span></span>
                             </div>
                             <a class="portfolio-card-cta" href="portfolio-tea-packing.html" aria-label="Take a Look: Tea Packaging">
                                 <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
@@ -518,10 +532,10 @@
         </main>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=motion1"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
-    <script src="portfolio.js?v=page12"></script>
+    <script src="portfolio.js?v=page15"></script>
 </body>
 </html>

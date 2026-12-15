@@ -7,6 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="case.css">
+    <link rel="stylesheet" href="lightbox.css">
     <!-- Шрифти з презентації проєкту: Archivo Black (заголовки) і Beau Rivage (рукописні підписи) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +114,7 @@
                         </div>
                         <div class="settings-row">
                             <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
-                            <span class="settings-label" id="label-font" data-i18n="settings.font">Accessible Font</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
                             <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
                             <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
                         </div>
@@ -153,16 +154,18 @@
                         <div class="fp-scroll" tabindex="0" aria-label="Film posters presentation">
 
                             <!-- ===== Розділ 0: обкладинка ===== -->
-                            <div class="fp-slide fp-cover" data-chapter="0" data-bottom="#3d3d42">
+                            <div class="fp-slide fp-cover" data-chapter="0" data-bottom="#3d3d42" data-lb-open="images/film-posters/poster-02.webp">
+                                <!-- Шари обкладинки в переглядач не йдуть (data-lb-ignore): клік відкриває цілий постер 02 -->
+                                <span hidden data-lb-src="images/film-posters/poster-02.webp" data-lb-alt="Snowy Mountains poster, final version"></span>
                                 <!-- Постер на всю ширину фрейму (оригінал 2453 × 3960 з Figma), гортається разом із слайдами. Три шари:
                                      1) cover-bg — постер, з якого прибрано сонце;
                                      2) SVG-сонце, що крутиться (23 промені, центр 990 / 2163 у пікселях постера);
                                      3) cover-mountain — гора з прозорим тлом, лежить поверх сонця. -->
-                                <img class="fp-cover-bg" src="images/film-posters/cover-bg.webp" width="2453" height="3960" alt="Snowy Mountains film poster">
+                                <img class="fp-cover-bg" data-lb-ignore src="images/film-posters/cover-bg.webp" width="2453" height="3960" alt="Snowy Mountains film poster">
                                 <svg class="fp-cover-sun" viewBox="0 0 2453 3960" aria-hidden="true" focusable="false">
                                     <polygon class="fp-cover-rays" fill="#FFCF31" points="1918,2408 1480,2367 1818,2649 1407,2492 1656,2854 1303,2592 1445,3008 1176,2661 1200,3100 1034,2692 939,3122 890,2685 683,3072 753,2638 449,2956 634,2557 255,2780 541,2446 116,2559 481,2314 41,2308 459,2171 37,2047 477,2028 104,1794 532,1894 236,1569 622,1781 424,1387 738,1695 655,1264 874,1645 910,1206 1018,1633 1171,1220 1160,1660 1418,1304 1289,1724 1634,1451 1397,1822 1802,1652 1474,1944 1910,1890 1515,2083 1950,2148 1517,2227"/>
                                 </svg>
-                                <img class="fp-cover-mountain" src="images/film-posters/cover-mountain.webp" width="2026" height="2064" alt="" aria-hidden="true">
+                                <img class="fp-cover-mountain" data-lb-ignore src="images/film-posters/cover-mountain.webp" width="2026" height="2064" alt="" aria-hidden="true">
                             </div>
 
                             <!-- ===== Розділ 1: усі постери + історія ===== -->
@@ -270,7 +273,7 @@
                         </div>
                         <h1 class="case-title">Film Posters</h1>
                         <div class="case-text">
-                            <p>A college project: a poster for a film from my own universe, “Snowy Mountains”. The task was to combine colour, type and geometry into a single composition.</p>
+                            <p data-i18n="case.film.desc">A college project: a poster for a film from my own universe, “Snowy Mountains”. The task was to combine colour, type and geometry into a single composition.</p>
                         </div>
 
                         <p class="case-look" data-i18n="case.look">You can take a look on project there</p>
@@ -288,11 +291,11 @@
                     <!-- Текст розділу — посередині між тегами і Open to work. Видно той абзац, чиї слайди зараз у фреймі
                          (порядок абзаців = data-chapter слайдів: 0 обкладинка, 1 постери, 2 мокапи, 3 мерч, 4 палітра) -->
                     <div class="fp-chapters" aria-live="polite">
-                        <p class="fp-chapter gfx-text is-active">Scroll inside the frame to go through the presentation.</p>
-                        <p class="fp-chapter gfx-text">Text about the concept will be here: where the idea came from, how the variations differ and why this one became the final choice.</p>
-                        <p class="fp-chapter gfx-text">Text about the mockups will be here: how the poster reads from a distance and in different surroundings.</p>
-                        <p class="fp-chapter gfx-text">Text about merch will be here.</p>
-                        <p class="fp-chapter gfx-text">Text about colour and typography will be here.</p>
+                        <p class="fp-chapter gfx-text is-active" data-i18n="case.film.ch0">“Snowy Mountains” is a story from my own universe, and here I imagined it as a film. The poster shows its main setting: a closed mountain territory with a bright sun rising behind the peak. Scroll inside the frame to see the whole project.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.film.ch1">I made six variations with the same mountain and title, changing the colour of the type, the sun and the red flag. For the final version I chose the yellow sun: it stands out against the cold blue and matches the title.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.film.ch2">A film poster lives on the street, so I placed it on a city kiosk, in a lightbox, and on wooden and brick walls. The large title and the contrast of yellow and blue help it stay noticeable in different surroundings.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.film.ch3">Films often come with merch, so I moved the poster onto a tote bag and a hoodie. This way the story goes beyond the poster, and fans of the universe can take a part of it with them.</p>
+                        <p class="fp-chapter gfx-text" data-i18n="case.film.ch4">The palette comes from the mountains: sky blue, snow white, night navy and a sunny yellow accent. Heavy Franklin Gothic gives the title weight, Edwardian Script adds a decorative “M”, and Myriad Pro keeps the small text readable.</p>
                     </div>
 
                     <div class="urban-bottom">
@@ -314,12 +317,15 @@
         </main>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=film1"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
     <script src="case.js"></script>
     <script src="gfx.js"></script>
     <script src="film-posters.js"></script>
+    <script src="next-project.js?v=gfx1"></script>
+    <!-- Переглядач: постери й мокапи відкриваються кліком, їх можна гортати й наближати -->
+    <script src="lightbox.js"></script>
 </body>
 </html>
