@@ -7,8 +7,8 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <!-- ?v=… — щоб браузер не брав старі файли з кешу після оновлень (міняйте цифру після правок) -->
-    <link rel="stylesheet" href="case.css?v=1215c">
-    <link rel="stylesheet" href="lightbox.css?v=1215c">
+    <link rel="stylesheet" href="case.css?v=1215f">
+    <link rel="stylesheet" href="lightbox.css?v=1215d">
     <script src="prefs.js"></script>
 </head>
 <body class="design-page case-page velox-page">
@@ -173,7 +173,8 @@
                         </div>
                         <h1 class="case-title">Velox</h1>
                         <div class="case-text">
-                            <p data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
+                            <p data-i18n="case.velox.p1">is a study project for a fintech service that offers loans and ready-made credit products. People are cautious with money, so the site had to build trust in seconds and lead calmly to an application.</p>
+                            <p data-i18n="case.velox.p2">The landing explains credit rules up front, lets people pick an amount and see the payment schedule, and leads to one clear action, “Get a Loan”.</p>
                         </div>
 
                         <p class="case-look" data-i18n="case.look">You can take a look on project there</p>
@@ -211,7 +212,7 @@
             <section class="velox-row" data-slides="dashboard" data-max="3" data-proto="velox/dashboard/index.html" data-proto-w="1600" data-proto-title="Velox dashboard prototype" data-alt="Velox user dashboard" style="--w: 1185; --h: 800;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
-                    <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
+                    <p class="velox-text" data-i18n="case.velox.dash">The dashboard shows total debt, the next payment and credit score at a glance. A calendar, charts and a payoff goal help people stay in control of their loans.</p>
                     <!-- Телефон — живий прототип velox/dashboard-mobile/ (ширина 360): гортається, бургер відкриває меню.
                          data-mob-media — що в телефоні на кожному кроці слайдера: 1 прототип, 2 мобільна анімація (кнопка Play),
                          3 статичний мокап дешборда, 4 його меню. Четвертий крок — лише для телефона (десктоп лишається на 3-му кадрі).
@@ -237,7 +238,7 @@
             <section class="velox-row" data-slides="login" data-max="6" data-first="1" data-proto="velox/signup/index.html" data-proto-stills="images/velox/signup-desktop.jpg images/velox/signup-mobile.png" data-proto-w="1600" data-proto-title="Velox sign up prototype" data-alt="Velox sign in screen with an input error" style="--w: 1185; --h: 800;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
-                    <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
+                    <p class="velox-text" data-i18n="case.velox.login">Sign up and sign in share one screen with a simple switch. Errors appear right next to the field, so people fix them without guessing.</p>
                     <!-- Телефон — живий мобільний прототип реєстрації (ширина 360), гортається й клікається;
                          Sign In всередині веде на мобільний вхід -->
                     <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;" data-mob="velox/signup-mobile/index.html">
@@ -256,7 +257,7 @@
             <section class="velox-row" data-slides="error404" data-max="6" data-proto="velox/404/index.html" data-proto-stills="images/velox/error404-2.jpg" data-proto-w="1920" data-proto-title="Velox 404 page prototype" data-alt="Velox 404 page" style="--w: 1185; --h: 807;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
-                    <p class="velox-text" data-i18n="case.olena.p1">is a real personal website for a Senior UI/UX designer, where you can view current projects and book the services offered.</p>
+                    <p class="velox-text" data-i18n="case.velox.e404">A broken link doesn’t break trust. The 404 page keeps the brand’s look, explains what happened and leads back with one button.</p>
                     <!-- Телефон — статичне фото мобільної 404 (images/velox/error404-mob), гортається всередині -->
                     <div class="velox-mob velox-mob--404" data-src="images/velox/error404-mob" data-alt="Velox 404 page, mobile" data-lb-ignore data-lb-open="images/velox/error404-mob-full.jpg"></div>
                     <!-- Для галереї: вся мобільна 404 однією картинкою (два макети, склеєні в один) -->
@@ -268,6 +269,35 @@
                 </div>
                 <div class="velox-dots"></div>
             </section>
+
+            <!-- Рядок внизу, як в Olena Petrochenko: картка проєкту ліворуч (без примітки).
+                 data-auto-next — next-project.js сам підставляє новіший UI/UX-проєкт із Portfolio,
+                 а якщо його немає — попередній. Картка нижче — запасний варіант (GD Cashmere) -->
+            <section class="case-next-row" data-auto-next aria-label="Previous project">
+                <div class="urban-next">
+                    <p class="caption" data-i18n="case.prev">Previous project</p>
+                    <article class="portfolio-card">
+                        <img class="portfolio-card-image" src="images/gd-cashmere.png?v=3" alt="GD Cashmere website shown on a laptop and phone" loading="lazy">
+                        <div class="portfolio-card-content">
+                            <div class="portfolio-card-heading">
+                                <h2>GD Cashmere</h2>
+                                <time datetime="2026-08-26">26.08.2026</time>
+                            </div>
+                            <p class="portfolio-card-description" data-i18n="portfolio.project.cashmere.description">A full-scale redesign of a premium clothing website. It required improved usability and the creation of a luxury brand feel.</p>
+                            <div class="portfolio-card-footer is-compact">
+                                <div class="portfolio-card-tags" role="group" aria-label="Project tags" data-i18n-aria="portfolio.card.tags">
+                                    <span class="portfolio-card-tag-row"><span>#comm</span><span>#e_commerce</span></span>
+                                    <span class="portfolio-card-tag-row"><span>#ui_ux</span><span>#redesign</span></span>
+                                </div>
+                                <a class="portfolio-card-cta" href="portfolio-gd-cashmere.html" aria-label="Take a Look: GD Cashmere">
+                                    <span class="portfolio-card-cta-label" data-i18n="portfolio.takeALook">Take a Look</span>
+                                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </main>
     </div>
 
@@ -278,5 +308,6 @@
     <script src="case.js"></script>
     <script src="lightbox.js?v=1215c"></script>
     <script src="velox.js?v=1215c"></script>
+    <script src="next-project.js?v=1"></script>
 </body>
 </html>

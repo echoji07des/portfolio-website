@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHIESA — Teahouse identity — echoji07</title>
+    <meta name="description" content="CHIESA — visual identity for a teahouse inspired by old Europe: logo, palette, menu, packaging, signage and social media.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="case.css">
+    <script src="prefs.js"></script>
+</head>
+<body class="design-page case-page gfx-page">
+
+    <!-- ===== SVG-спрайт іконок. Іконки соцмереж підтягує case.js зі спрайта index.html ===== -->
+    <svg class="sprite" id="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-burger" viewBox="0 0 24 24" fill="none">
+            <path d="M2.71997 5.19H21.28M2.71997 11.94H21.28M2.71997 18.81H21.28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-close" viewBox="-4 -4 32 32" fill="none">
+            <path d="M20 20 4 4m16 0L4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
+            <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
+            <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none">
+            <path d="m15 4-8 8 8 8" stroke="currentColor" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="i-cookie" viewBox="-3 -3 30 30" fill="none">
+            <path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 3.8 3.8 0 0 1-4.75-4.75A3.8 3.8 0 0 1 12 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-contrast" viewBox="-3 -3 30 30" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none">
+            <path d="M21 20L16.7501 15.7425M19.1053 10.0526C19.1053 12.1883 18.2569 14.2365 16.7467 15.7467C15.2365 17.2569 13.1883 18.1053 11.0526 18.1053C8.91694 18.1053 6.86872 17.2569 5.35856 15.7467C3.8484 14.2365 3 12.1883 3 10.0526C3 7.91694 3.8484 5.86872 5.35856 4.35856C6.86872 2.8484 8.91694 2 11.0526 2C13.1883 2 15.2365 2.8484 16.7467 4.35856C18.2569 5.86872 19.1053 7.91694 19.1053 10.0526Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-menu" aria-expanded="true" aria-label="Close menu">
+        <svg class="icon icon-burger" aria-hidden="true"><use href="#i-burger"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <aside class="menu" id="site-menu" aria-label="Site menu">
+
+        <form class="search" role="search" onsubmit="return false;">
+            <div class="search-field">
+                <input class="search-input" type="text" placeholder="Search by keywords..." data-i18n-placeholder="search.placeholder" aria-label="Search by keywords" data-i18n-aria="search.placeholder" autocomplete="off">
+                <button class="search-clear" type="button" aria-label="Clear" hidden>
+                    <svg class="search-clear-icon" aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
+                <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            </div>
+            <div class="search-results"></div>
+        </form>
+
+        <nav class="menu-nav" aria-label="Design sections">
+            <a href="design.html" class="menu-link">
+                <span data-i18n="menu.about">About me</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="order.html" class="menu-link">
+                <span data-i18n="menu.order">Order service</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="portfolio.html" class="menu-link is-active" aria-current="true">
+                <span data-i18n="menu.portfolio">Portfolio</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="products.html" class="menu-link">
+                <span data-i18n="menu.products">Products</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="legal.html" class="menu-link">
+                <span data-i18n="menu.legal">Legal</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+        </nav>
+
+        <p class="menu-handle">echoji07des</p>
+
+        <button type="button" class="pill menu-art">
+            <span data-i18n="nav.art">Art Side</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+        </button>
+    </aside>
+
+    <div class="page">
+
+        <header class="topbar">
+            <a href="index.html" class="pill">
+                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span data-i18n="nav.home">Home Page</span>
+            </a>
+
+            <div class="settings" id="settings">
+                <button type="button" class="settings-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-menu" data-i18n="settings.title">Settings</button>
+                <div class="settings-menu" id="settings-menu">
+                    <div class="settings-panel">
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-cookie"/></svg>
+                            <span class="settings-label" data-i18n="settings.cookies">Cookies</span>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Accessible Font</span>
+                            <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-contrast"/></svg>
+                            <span class="settings-label" id="label-theme" data-i18n="settings.theme">Light / Dark theme</span>
+                            <button type="button" class="switch" id="switch-theme" role="switch" aria-checked="false" aria-labelledby="label-theme"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lang" role="group" aria-label="Language">
+                <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UA</button>
+            </div>
+        </header>
+
+        <!--
+            CHIESA — Teahouse identity (Behance: gallery/231436695). Зроблено як VELOX Branding і echoji07des:
+            ліворуч один фрейм 1184 × 1176 (.ej-viewer), усередині — 21 кадр презентації з Behance (картинки й GIF,
+            ширина 1400) суцільною стрічкою, гортаються всередині фрейму.
+            Праворуч — опис проєкту і текст розділу, що міняється кожні 1–2 кадри:
+            data-chapter кадру = номер розділу (.fp-chapter по порядку, з нуля).
+            Тексти — за описом About / Concept / Key identity elements з Behance.
+            Стилі .ej-* у case.css, скрипт echoji07des.js (спільний для таких презентацій).
+        -->
+        <main class="gfx-case">
+            <a class="case-back" href="portfolio.html">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+                <span data-i18n="case.back">Go Back</span>
+            </a>
+
+            <div class="case-layout gfx-hero">
+                <figure class="case-media">
+                    <div class="gfx-frame fp-viewer ej-viewer">
+                        <div class="fp-scroll ej-scroll" tabindex="0" aria-label="CHIESA teahouse identity presentation">
+                            <!-- Розділ 0 -->
+                            <figure class="ej-slide" data-chapter="0">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/source/e1d8d1231436695.68892709f15fd.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="648" alt="CHIESA teahouse cover, animated logo over a cup of tea" loading="eager" decoding="async">
+                            </figure>
+                            <!-- Розділ 1 -->
+                            <figure class="ej-slide" data-chapter="1">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/81f379231436695.688cd1ba612b5.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="689" alt="About the project, concept and key identity elements" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 2 -->
+                            <figure class="ej-slide" data-chapter="2">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/source/38524f231436695.688cab021502c.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="446" alt="CHIESA logo variants on deep green" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 3 -->
+                            <figure class="ej-slide" data-chapter="3">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/cf9f33231436695.688cda14ae146.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="769" alt="CHIESA menu on a table with tea and pastries" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 4 -->
+                            <figure class="ej-slide" data-chapter="4">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/2a7935231436695.688cda14af434.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="650" alt="Staff apron, cap and branded tote" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="4">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/33fc71231436695.688cda14ad281.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="892" alt="White porcelain tea set with the CHIESA sign" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 5 -->
+                            <figure class="ej-slide" data-chapter="5">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/source/76b912231436695.688e51e43717a.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="648" alt="Business cards with a Welcome to us greeting" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="5">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/e5933b231436695.688cdc7842c74.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1013" alt="Receipt in a green envelope with a gold sticker" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 6 -->
+                            <figure class="ej-slide" data-chapter="6">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/569144231436695.688cda14ad9ce.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="659" alt="Leaf and cup pattern on pastry wrapping" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 7 -->
+                            <figure class="ej-slide" data-chapter="7">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/dc3ec1231436695.688cdc78427a1.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="612" alt="Gold CHIESA logo on a dark background" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="7">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/646f9e231436695.688cda14acdb2.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="659" alt="Branded bags, stickers and takeaway packaging" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 8 -->
+                            <figure class="ej-slide" data-chapter="8">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/29c483231436695.688e5018e289a.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="579" alt="Web banner with tea and desserts" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="8">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/20f249231436695.688cdc7843906.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1364" alt="Instagram feed and stories on phones" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 9 -->
+                            <figure class="ej-slide" data-chapter="9">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/b81782231436695.688cdc784455e.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1360" alt="Posters and a billboard in a nostalgic style" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="9">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/5a0a2e231436695.688cdc7843dd9.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1021" alt="Stationery set with the logo and a welcome card" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 10 -->
+                            <figure class="ej-slide" data-chapter="10">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/496c79231436695.688cdc784318d.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1097" alt="Fruit, green and white tea packs" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="10">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/source/67e5ab231436695.688e5d2cc7592.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="648" alt="Tea being poured into a vintage cup" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 11 -->
+                            <figure class="ej-slide" data-chapter="11">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/1656a5231436695.688cdc78416c5.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1783" alt="Labels for black and green tea" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="11">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/c468a2231436695.688cdc7842019.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1957" alt="Street signs with the logo and monogram" loading="lazy" decoding="async">
+                            </figure>
+                            <!-- Розділ 12 -->
+                            <figure class="ej-slide" data-chapter="12">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/52b747231436695.688de94eb43b9.png" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="551" alt="Colour palette and fonts" loading="lazy" decoding="async">
+                            </figure>
+                            <figure class="ej-slide" data-chapter="12">
+                                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/source/cab4cc231436695.688e61ee91c07.gif" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="648" alt="Thanks for watching" loading="lazy" decoding="async">
+                            </figure>
+                        </div>
+                        <!-- Підпис розділу (міняє echoji07des.js), підказка і смужка прогресу -->
+                        <span class="ej-label" aria-hidden="true">01 — Teahouse</span>
+                        <span class="ej-hint" aria-hidden="true">Scroll inside the frame</span>
+                        <span class="fp-progress" aria-hidden="true"></span>
+                    </div>
+                </figure>
+
+                <div class="case-info">
+                    <div>
+                        <!-- Кнопка Order Service ліворуч, дата проєкту праворуч на рівні верху кнопки -->
+                        <div class="urban-top">
+                            <a class="pill pill--lg pill--primary urban-order" href="order.html">
+                                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                                <span data-i18n="cta.order">Order Service</span>
+                            </a>
+                            <time class="case-date" datetime="2025-08-02">02.08.2025</time>
+                        </div>
+                        <h1 class="case-title">CHIESA</h1>
+                        <div class="case-text">
+                            <p>A college project, the visual identity of a teahouse inspired by old Europe. Logo, menu, packaging, signage and social media share one calm, golden mood, so a simple cup of tea feels like a warm memory.</p>
+                        </div>
+
+                        <p class="case-look" data-i18n="case.look">You can take a look on project there</p>
+                        <ul class="case-socials">
+                            <li><a href="https://www.behance.net/gallery/231436695/CHIESA-Teahouse-identity" target="_blank" rel="noopener noreferrer" aria-label="Behance" data-icon="i-behance">Behance</a></li>
+                            <li><a href="https://dribbble.com/angelina-bilan" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" data-icon="i-dribbble">Dribbble</a></li>
+                            <li><a href="https://www.instagram.com/echoji07des/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-icon="i-instagram">Instagram</a></li>
+                            <li><a href="https://www.pinterest.com/echoji007/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" data-icon="i-pinterest">Pinterest</a></li>
+                            <li><a href="https://www.linkedin.com/in/angelina-bilan-2b3ba3410/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-icon="i-linkedin">LinkedIn</a></li>
+                        </ul>
+
+                        <p class="case-tags"><span>#study</span><span>#branding</span><span>#teahouse</span></p>
+                    </div>
+
+                    <!-- Текст розділу: видно той, чиї кадри зараз посередині фрейму (порядок = data-chapter кадрів).
+                         Кожен розділ — 1–2 кадри. Номери розділів під текстом будує echoji07des.js -->
+                    <div class="ej-chapters-wrap">
+                        <div class="fp-chapters ej-chapters" aria-live="polite">
+                            <div class="fp-chapter is-active">
+                                <p class="gfx-step">01 / 13</p>
+                                <h2 class="gfx-title">Teahouse</h2>
+                                <p class="gfx-text">CHIESA is a teahouse that pays tribute to the charm of old Europe. It is not just a place to drink tea but a quiet refuge with soft light and fine porcelain. I created its full visual identity.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">02 / 13</p>
+                                <h2 class="gfx-title">The idea</h2>
+                                <p class="gfx-text">The concept is old-world European charm. A vintage chandelier, delicate cups and stories in every corner turn tea into a ritual, so the brand had to feel calm, golden and timeless.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">03 / 13</p>
+                                <h2 class="gfx-title">Logo</h2>
+                                <p class="gfx-text">A serif in the spirit of 19th-century Europe meets the silhouette of an elegant vintage tea set. Smooth lines and a leaf in the cup show how light and delicate tea drinking is.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">04 / 13</p>
+                                <h2 class="gfx-title">Menu</h2>
+                                <p class="gfx-text">The menu keeps the same quiet look, with a deep green cover, gold details and plenty of air, so guests read it slowly, like a small book.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">05 / 13</p>
+                                <h2 class="gfx-title">Staff &amp; tableware</h2>
+                                <p class="gfx-text">Aprons, caps and white porcelain with the gold sign carry the brand through the whole visit, from the welcome at the door to the last sip.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">06 / 13</p>
+                                <h2 class="gfx-title">Cards &amp; receipt</h2>
+                                <p class="gfx-text">Business cards greet guests with a warm “Welcome to us!”, and even the receipt arrives in a green envelope sealed with a gold sticker.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">07 / 13</p>
+                                <h2 class="gfx-title">Pattern</h2>
+                                <p class="gfx-text">A simple leaf-and-cup pattern wraps pastries and paper, so even the smallest details feel like one family.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">08 / 13</p>
+                                <h2 class="gfx-title">Bags &amp; stickers</h2>
+                                <p class="gfx-text">Gold on dark green looks rich on its own. On bags, stickers and takeaway packaging it makes the teahouse easy to recognise in the street.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">09 / 13</p>
+                                <h2 class="gfx-title">Social media</h2>
+                                <p class="gfx-text">Banners and Instagram stories use soft photos and short warm phrases that invite people to slow down and come in for a cup.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">10 / 13</p>
+                                <h2 class="gfx-title">Posters &amp; stationery</h2>
+                                <p class="gfx-text">Posters and a billboard keep the nostalgic mood, and the stationery set holds the logo, colours and type together on paper.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">11 / 13</p>
+                                <h2 class="gfx-title">Tea packaging</h2>
+                                <p class="gfx-text">Every tea has its own colour, from orange fruit tea to green and white tea, so the shelf is easy to read at a glance.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">12 / 13</p>
+                                <h2 class="gfx-title">Labels &amp; signage</h2>
+                                <p class="gfx-text">Labels for black and green tea repeat the system in a small format. Street signs use the logo and the monogram, so the teahouse is visible from afar.</p>
+                            </div>
+                            <div class="fp-chapter">
+                                <p class="gfx-step">13 / 13</p>
+                                <h2 class="gfx-title">Palette &amp; fonts</h2>
+                                <p class="gfx-text">The colours come from the teas, brown for black tea, then green, yellow, orange for fruit tea and beige for white tea. The fonts are Crake, Montserrat, Playfair Display and Monsieur La Doulaise.</p>
+                            </div>
+                        </div>
+                        <div class="fp-nav ej-nav" aria-label="Project sections"></div>
+                    </div>
+
+                    <div class="urban-bottom">
+                        <div>
+                            <p class="status">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span data-i18n="about.open">Open to work</span>
+                            </p>
+                            <p class="availability" data-i18n="about.available">Available: Mon-fri (10:00 - 18:00)</p>
+                            <p class="local-time">
+                                <span data-i18n="time.label">Local time (Kyiv):</span>
+                                <span id="kyiv-time">--:--</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="site.js"></script>
+    <script src="search.js"></script>
+    <script src="settings.js"></script>
+    <script src="design.js"></script>
+    <script src="case.js"></script>
+    <script src="echoji07des.js"></script>
+</body>
+</html>

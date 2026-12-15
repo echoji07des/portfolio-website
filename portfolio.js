@@ -30,9 +30,9 @@
     if (!tabs.length || !projectGrid || !typeToggle || !typeMenu || !typeLabel || !designToggle || !designMenu || !designLabel || !sortControl || !sortButton || !sortMenu || !pagination || !pageNumbers) return;
 
     const keyOf = tab => tab.id.replace(/^tab-/, "");
-    // Усі проєкти на одній сторінці (раніше було по 5 — частина губилась на другій сторінці).
-    // Якщо знову знадобляться сторінки — поставте тут число карток на сторінку.
-    const pageSize = 1000;   /* звичайне велике число: з Infinity розрахунок сторінок давав NaN і картки зникали */
+    // До 12 карток — усе на одній сторінці; 13-та й далі переходять на сторінку 2 (і так далі).
+    // Число не міняти на Infinity — з ним розрахунок сторінок давав NaN.
+    const pageSize = 12;
     const initialTab = tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0];
     let activeCategory = keyOf(initialTab);
     let activeType = typeLabel.dataset.type;
@@ -222,9 +222,8 @@
     }
 
     function updatePagination(pageCount) {
-        // Одна сторінка — нумерація не потрібна
-        pagination.hidden = pageCount <= 1;
-        if (pagination.hidden) return;
+        // Нумерація завжди видна: мінімум «1 2». Якщо другої сторінки ще немає — «2» і стрілка вперед неактивні
+        pagination.hidden = false;
         const displayedPageCount = Math.max(pageCount, 2);
         const previousButton = pagination.querySelector('[data-page-direction="-1"]');
         const nextButton = pagination.querySelector('[data-page-direction="1"]');

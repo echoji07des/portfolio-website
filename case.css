@@ -279,6 +279,16 @@
 .design-page .velox-proto--mobile { --s: calc(320 / 360); }
 /* Шторка над прототипом (velox.js): поки її не прибрали, коліщатко гортає сайт, а не прототип */
 .design-page .velox-proto > .proto-shield { position: absolute; inset: 0; z-index: 3; }
+/* Velox: рядок «Previous / Next project» стоїть за 44px під останнім слайдером, як в Olena Petrochenko */
+.design-page .velox-row:has(+ .case-next-row) { margin-bottom: 44px; }
+
+/* Velox: текст у бічній колонці слайдерів (після першого екрана) — по центру, на одній осі з телефоном і стрілками */
+.design-page.velox-page .velox-row .velox-text {
+    align-self: center;
+    margin-inline: auto;
+    text-align: center;
+}
+
 /* Телефон біля слайдера з data-mob-media (velox.js): на слайді з анімацією замість прототипу — відео на весь екран */
 .design-page .velox-proto > iframe[hidden] { display: none; }
 .design-page .velox-mob > .velox-mob-media {
@@ -1939,7 +1949,6 @@
     .design-page .ac-viewer::before { animation: none; }
 }
 
-<<<<<<< HEAD
 /* ---------- Кейс Tea Packaging (portfolio-tea-packing.html) ----------
    Як Snowy Mountains: один фрейм 1184 × 1176, усередині слайди .fp-slide суцільною стрічкою.
    Розміри в --u (1u = 1px при ширині слайда 1184). Кольори — з презентації: червоний печатки,
@@ -2179,7 +2188,8 @@
     .design-page .tp-ticker-track { animation: none; }
     .design-page .tp-cover-stamps[data-reveal] { filter: none; }
     .design-page .tp-signs .tp-stamp[data-reveal] { transform: none; }
-=======
+}
+
 /* ---------- Кейс Personal branding — echoji07des (portfolio-echoji07des.html) ----------
    Як Ad Creatives: один фрейм 1184 × 1176 (.ej-viewer), усередині 6 кадрів презентації з Behance (.ej-slide)
    на всю ширину, без проміжків — гортаються всередині фрейму. Скрипт echoji07des.js.
@@ -2293,5 +2303,15 @@
 @media (prefers-reduced-motion: reduce) {
     .design-page .ej-slide > img { opacity: 1; transform: none; transition: none; }
     .design-page .ej-hint::before, .design-page .ej-label.is-swap { animation: none; }
->>>>>>> bc34aadc51183d11ff36d40846b4ae3c1373e25c
 }
+
+/* ---------- Усі кейси Graphic Design: без номерів, як у My Art ----------
+   Праворуч лише опис розділу посередині колонки: ховаємо «01 / 13», назви розділів,
+   кнопки 01–13 під текстом і підпис «01 — …» у куті фрейму. Текст і далі міняється з гортанням. */
+.design-page.gfx-page .fp-nav,
+.design-page.gfx-page .gfx-step,
+.design-page.gfx-page .gfx-title,
+.design-page.gfx-page .ej-label,
+.design-page.gfx-page .ac-label { display: none; }
+.design-page.gfx-page .fp-chapter .gfx-text:first-of-type,
+.design-page.gfx-page .gfx-side .gfx-text:first-of-type { margin-top: 0; }

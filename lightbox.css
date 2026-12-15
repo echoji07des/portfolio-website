@@ -52,7 +52,9 @@ video.lb__media{background:#000; outline:none}
 .lb__arrow:hover{opacity:1}
 .lb__arrow--prev:hover{transform:translateX(-3px)}
 .lb__arrow--next:hover{transform:translateX(3px)}
-.lb__arrow:focus-visible{outline:2px solid rgba(255,255,255,.7); outline-offset:-6px; border-radius:12px}
+/* Без рамки фокусу навколо стрілок (фокус ставиться на стрілку при відкритті) — з клавіатури стрілка просто світлішає */
+.lb__arrow:focus,.lb__arrow:focus-visible{outline:none}
+.lb__arrow:focus-visible{opacity:1}
 .lb__arrow[disabled]{opacity:.18; cursor:default; transform:none}
 .lb.is-single .lb__arrow{display:none}
 
