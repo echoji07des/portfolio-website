@@ -2541,9 +2541,20 @@ body.design-page .products-empty .section-text--muted {
     max-width: 535px;
 }
 
+/* Order Service: блок на всю вільну ширину, щоб великий заголовок стояв в один рядок (ширину опису задано нижче окремо) */
+body.design-page .order-intro {
+    max-width: none;
+}
+
 /* Опис під великим заголовком сторінок Products / Portfolio / Order Service — вужчий, як текст у Legal */
 body.design-page .portfolio-intro .section-text {
     max-width: 560px;
+}
+
+/* Order Service: опис доходить до літери «C» у «ORDER SERVICE» (6em великого заголовка, той самий clamp, що в .section-title).
+   Коли заголовок менший, опис не вужчий за 560px */
+body.design-page .order-intro .section-text {
+    max-width: max(560px, calc(clamp(40px, 6cqw, 110px) * 6));
 }
 
 .design-page .products-empty .row-side {
@@ -2959,16 +2970,7 @@ body.design-page:not(.menu-open) .order-layout {
     text-align: center;
 }
 
-.design-page .order-note {
-    margin: 24px 0 0;
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 22px;
-    letter-spacing: -0.02em;
-    color: rgba(46, 9, 8, 0.6);
-}
-
-/* Блок під «Must read»: відступ 44px, заголовок капсом, текст 16 / 22 / -2% */
+/* Блок під списком послуг: відступ 44px, заголовок капсом, текст 16 / 22 / -2% */
 .design-page .order-services {
     align-self: stretch;      /* колонка послуг такої ж висоти, як форма */
     display: flex;
@@ -2978,7 +2980,7 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .order-why {
     margin-top: auto;         /* низ абзацу тримається низу соцмереж */
     margin-bottom: -5px;      /* базова лінія тексту на рівні низу іконок */
-    padding-top: 44px;        /* мінімальний відступ від «Must read» */
+    padding-top: 44px;        /* мінімальний відступ від списку послуг */
     font-size: 16px;
     font-weight: 300;
     line-height: 22px;
@@ -3301,10 +3303,10 @@ body.design-page:not(.menu-open) .order-layout {
     min-width: 0;   /* лівий край — разом із заголовком сторінки (без зсуву під «E», як у форми) */
 }
 
-/* Ліва колонка ширша (720), щоб рядки таблиці були в 2 рядки, як у макеті:
-   ціна «$350 – $500 (main page)» в один рядок, опис — у два. Права колонка та сама (558), що у послуг. */
+/* Ліва колонка ширша (860), щоб чотирьом колонкам Graphic Design вистачало простору і ціни не налазили на сусідні.
+   Права колонка та сама (558), що у послуг. */
 .design-page .order-pricing {
-    grid-template-columns: minmax(0, 720px) minmax(0, 558px);
+    grid-template-columns: minmax(0, 860px) minmax(0, 558px);
 }
 
 .design-page .order-pay {
@@ -3456,13 +3458,60 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 @container about (min-width: 641px) {
-    .design-page .price-table--digital td:nth-child(1) { width: 21%; }
-    .design-page .price-table--digital td:nth-child(2) { width: 25%; }
-    .design-page .price-table--digital td:nth-child(3) { width: 26%; }
+    .design-page .price-table--digital td:nth-child(1) { width: 19%; }
+    .design-page .price-table--digital td:nth-child(2) { width: 26%; }
+    .design-page .price-table--digital td:nth-child(3) { width: 27%; }
 
     .design-page .price-table--brand { width: 78%; }
     .design-page .price-table--brand td:nth-child(1) { width: 27%; }
     .design-page .price-table--brand td:nth-child(2) { width: 32%; }
+
+    /* Українські підписи довші — у чотирьох колонках стоять під ціною */
+    html[lang="uk"] .design-page .price-table--digital .price-line-note { display: block; }
+}
+
+/* Середня ширина: таблиці на всю колонку, підпис у дужках — під ціною */
+@container about (min-width: 641px) and (max-width: 1420px) {
+    .design-page .price-table--brand { width: 100%; }
+    .design-page .price-table--digital .price-line-note { display: block; }
+}
+
+/* Дві колонки сторінки на невеликому екрані (напр. 1366–1536 з відкритим меню): чотири колонки не вміщаються,
+   тому ціна за motion стоїть під основною ціною, а «Unavailable» не показується */
+@container about (min-width: 901px) and (max-width: 1180px) {
+    .design-page .price-line { white-space: normal; }
+    .design-page .price-line-note { display: block; }
+
+    .design-page .price-cell .pill {
+        padding-left: 14px;
+        padding-right: 14px;
+        gap: 6px;
+    }
+
+    .design-page .price-table--digital,
+    .design-page .price-table--digital tbody { display: block; }
+
+    .design-page .price-table--digital tr {
+        display: grid;
+        grid-template-columns: 27% 32% minmax(0, 1fr);
+        align-items: center;
+        padding: 32px 0 16px;
+        border-bottom: 1px solid rgba(46, 9, 8, 0.12);
+    }
+
+    .design-page .price-table--digital td:nth-child(n) {
+        width: auto;
+        padding: 0 16px;
+        border: 0;
+    }
+
+    .design-page .price-table--digital td:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+    .design-page .price-table--digital td:nth-child(2) { grid-area: 1 / 2 / 2 / 3; align-self: end; }
+    .design-page .price-table--digital td:nth-child(3) { grid-area: 2 / 2 / 3 / 3; align-self: start; }
+    .design-page .price-table--digital td:nth-child(4) { grid-area: 1 / 3 / 3 / 4; }
+
+    .design-page .price-table--digital .price-cell--off { display: none; }
+    .design-page .price-table--digital tr:has(.price-cell--off) td:nth-child(2) { grid-row: 1 / 3; align-self: center; }
 }
 
 /* Коли підпису співпраці немає, таблиця не прилипає до списку категорій */
@@ -4037,7 +4086,6 @@ body.design-page .portfolio-case-filter,
 body.design-page .portfolio-industry-filter,
 body.design-page .portfolio-card-description,
 body.design-page .order-acc .acc-title,
-body.design-page .order-note,
 body.design-page .order-check,
 body.design-page .order-status,
 body.design-page .order-or,

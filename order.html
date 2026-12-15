@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Service — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=intro1">
+    <link rel="stylesheet" href="style.css?v=price7">
     <script src="prefs.js"></script>
 </head>
 <!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
@@ -283,8 +283,6 @@
 
                     </div>
 
-                    <p class="order-note" data-i18n="order.mustRead">*Must read!</p>
-
                     <div class="order-why">
                         <h3 class="order-why-title" data-i18n="order.why.title">Why is it better to hire a designer for your needs?</h3>
                         <p class="order-why-text" data-i18n="order.why.text">AI is evolving, yet it cannot replace human critical thinking and precision in details. It won't build intuitive UX, prep materials for print and production, and often creates visual noise instead of highlighting what truly matters. A neural network can generate visuals, but only a human specialist can ensure a customer doesn't get lost, remembers the brand, and trusts it.</p>
@@ -315,7 +313,7 @@
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="email" data-label="E-mail"><span data-i18n="order.contact.email">E-mail</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="telegram" data-label="Telegram"><span data-i18n="order.contact.telegram">Telegram</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="discord" data-label="Discord"><span data-i18n="order.contact.discord">Discord</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
-                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="slack" data-label="Slack"><span data-i18n="order.contact.slack">Slack</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="whatsapp" data-label="WhatsApp"><span data-i18n="order.contact.whatsapp">WhatsApp</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="option" aria-selected="false" data-value="instagram" data-label="Instagram"><span data-i18n="order.contact.instagram">Instagram</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                             </div>
                             <input type="hidden" name="contact" id="order-contact-value">
@@ -429,6 +427,18 @@
 
                             <div class="acc-item">
                                 <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="faq-5-head" aria-expanded="false" aria-controls="faq-5">
+                                        <span class="acc-title" data-i18n="faq.q5">How do we get started?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="faq-5" role="region" aria-labelledby="faq-5-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a5">Fill out the contact form on this page or message me directly. I reply within 1–2 business days, we discuss your task, and I name the price and timeline. Then I prepare a sketch for your approval.</p></div></div>
+                                </div>
+                            </div>
+
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
                                     <button type="button" class="acc-head" id="faq-1-head" aria-expanded="false" aria-controls="faq-1">
                                         <span class="acc-title" data-i18n="faq.q1">How long does development take?</span>
                                         <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
@@ -453,6 +463,18 @@
 
                             <div class="acc-item">
                                 <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="faq-7-head" aria-expanded="false" aria-controls="faq-7">
+                                        <span class="acc-title" data-i18n="faq.q7">What may cost extra?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="faq-7" role="region" aria-labelledby="faq-7-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a7">Paid fonts, stock images, and icons, unless they’re in the estimate — I’ll warn you in advance. Work beyond the agreed scope, custom development, priority turnaround (+30%), and an NDA (+40%) are also paid separately.</p></div></div>
+                                </div>
+                            </div>
+
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
                                     <button type="button" class="acc-head" id="faq-3-head" aria-expanded="false" aria-controls="faq-3">
                                         <span class="acc-title" data-i18n="faq.q3">Is there cooperation with the developers?</span>
                                         <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
@@ -460,18 +482,6 @@
                                 </h3>
                                 <div class="acc-panel" id="faq-3" role="region" aria-labelledby="faq-3-head">
                                     <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a3">If your project requires custom software development, I can connect you with a trusted team of developers. They will build the project for an additional fee, and I will ensure a smooth design handoff.</p></div></div>
-                                </div>
-                            </div>
-
-                            <div class="acc-item">
-                                <h3 class="acc-heading">
-                                    <button type="button" class="acc-head" id="faq-4-head" aria-expanded="false" aria-controls="faq-4">
-                                        <span class="acc-title" data-i18n="faq.q4">Are we signing the contract?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
-                                    </button>
-                                </h3>
-                                <div class="acc-panel" id="faq-4" role="region" aria-labelledby="faq-4-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="faq.a4">Yes. Once the sketch (wireframe) is approved, I will send you a contract for electronic signature by both parties, outlining our mutual obligations as client and contractor.</p></div></div>
                                 </div>
                             </div>
 
@@ -573,12 +583,12 @@
         </main>
     </div>
 
-    <script src="site.js?v=why1"></script>
+    <script src="site.js?v=faq2"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=acc1"></script>
     <script src="order.js"></script>
-    <script src="price.js?v=price6"></script>
+    <script src="price.js?v=price7"></script>
     <script src="calendar.js?v=cal1"></script>
 </body>
 </html>

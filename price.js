@@ -580,7 +580,7 @@
         faq.querySelectorAll(".acc-panel").forEach(p => { height -= p.getBoundingClientRect().height; });
 
         const gap = anchor.getBoundingClientRect().bottom - payCopy.getBoundingClientRect().bottom - height;
-        faq.style.marginTop = Math.max(24, gap) + "px";
+        faq.style.marginTop = Math.max(16, gap) + "px";
     }
 
     if (window.ResizeObserver) {
