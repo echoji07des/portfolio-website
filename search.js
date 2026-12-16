@@ -34,7 +34,8 @@ const SUGGESTIONS = [
     { title: "Terms of Service", titleUk: "Умови користування", side: "design", url: "legal.html#terms-of-service", keywords: "terms service agreement timelines revisions nda disputes" },
     { title: "Disclaimer", titleUk: "Застереження", side: "design", url: "legal.html#disclaimer", keywords: "disclaimer availability liability results" },
     { title: "Copyright / DMCA", titleUk: "Авторські права / DMCA", side: "design", url: "legal.html#copyright-dmca-policy-title", keywords: "copyright dmca takedown intellectual property" },
-    { title: "Artist Side", titleUk: "Арт-сторона", side: "art", url: "art.html", keywords: "artist art illustration illustration art side" }
+    { title: "Artist Side", titleUk: "Арт-сторона", side: "art", url: "art.html", keywords: "artist art illustration illustration art side" },
+    { title: "Gallery", titleUk: "Галерея", side: "art", url: "gallery.html", keywords: "gallery art sketches references refs audience fanart characters галерея арти скетчі рефи персонажі" }
 ];
 
 // Підпис сторони береться з перекладів (site.js), щоб відповідати вибраній мові
@@ -70,7 +71,7 @@ function currentPageEntries() {
         entries.push({
             title,
             titleUk: title,
-            side: document.body.classList.contains("hub-page") ? "design" : "design",
+            side: document.body.classList.contains("art-page") ? "art" : "design",
             url: pageUrl + "#" + heading.id,
             keywords: heading.closest("section")?.textContent || title
         });

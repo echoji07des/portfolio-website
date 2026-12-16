@@ -1,0 +1,264 @@
+/* ==========================================================
+   Сторінка Gallery (gallery.html)
+   Шапка, вкладки, теги й випадні списки — ті самі класи, що в Portfolio (style.css).
+   Тут лише стрічка, підписи й розташування фільтрів.
+   ========================================================== */
+
+body.art-page.gallery-page {
+    --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
+}
+
+/* ---------- Фільтри ---------- */
+
+.gallery-page .gallery-controls {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 80px;
+}
+
+.gallery-page .gallery-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px 40px;
+}
+
+.gallery-page .tabs {
+    margin-top: 0;
+}
+
+/* Неактивні вкладки й теги темніші, ніж у Portfolio: тут вони — основний спосіб знайти арт */
+.gallery-page .tab:not([aria-selected="true"]),
+.gallery-page .portfolio-industry-filter[aria-pressed="false"] {
+    opacity: 1;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.gallery-page .portfolio-filter-row {
+    flex: none;
+    flex-wrap: nowrap;
+    min-height: 35px;
+}
+
+.gallery-page .portfolio-type-option,
+.gallery-page .portfolio-sort-option {
+    padding: 16px;
+}
+
+.gallery-page .portfolio-sort-menu {
+    width: max-content;
+}
+
+.gallery-page .portfolio-industry-filter[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Кількість робіт, «Лише разом», «Скинути» */
+.gallery-page .gallery-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    min-height: 38px;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--ink);
+}
+
+.gallery-page .gallery-reset {
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.gallery-page .gallery-reset[hidden],
+.gallery-page .gallery-status [hidden],
+.gallery-page .gallery-empty[hidden] {
+    display: none;
+}
+
+/* ---------- Стрічка: фрейми розставляє gallery.js ---------- */
+
+.gallery-page .gallery-feed {
+    min-height: 60vh;
+    margin: 16px 0 120px;
+}
+
+.gallery-page .gallery-empty {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 22px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.gallery-page .gallery-grid {
+    position: relative;
+    list-style: none;
+}
+
+.gallery-page .gallery-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-page .gallery-item.is-placing,
+.gallery-page .is-resizing .gallery-item {
+    transition: none;
+}
+
+.gallery-page .gallery-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: rgb(var(--ink-rgb) / 0.08);
+    cursor: zoom-in;
+}
+
+.gallery-page .gallery-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-page .gallery-caption {
+    padding: 8px 4px 4px;
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.gallery-credit[href] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Закріплений реф */
+.gallery-page .gallery-pin {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px 6px 8px;
+    border-radius: 999px;
+    background: #FFFCF9;
+    color: #131032;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.gallery-page .gallery-pin[hidden] {
+    display: none;
+}
+
+.gallery-pin svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Підпис при наведенні */
+.gallery-page .gallery-hover {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    padding: 48px 16px 14px;
+    background: linear-gradient(to top, rgba(8, 7, 47, 0.82), rgba(8, 7, 47, 0));
+    color: #FFFCF9;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.gallery-page .gallery-frame:focus-visible .gallery-hover {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .gallery-page .gallery-frame:hover .gallery-hover {
+        opacity: 1;
+    }
+}
+
+/* Підпис і кредит у перегляді на весь екран */
+.gallery-lb-caption {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 16px 0;
+    color: #FFFCF9;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.gallery-lb-caption a {
+    pointer-events: auto;
+}
+
+/* Вузька область: рік і сортування — під вкладками, імена гортаються одним рядком */
+@container about (max-width: 760px) {
+    .gallery-page .gallery-controls {
+        margin-top: 48px;
+    }
+
+    .gallery-page .gallery-top {
+        flex-direction: column;
+    }
+
+    .gallery-page .gallery-top .portfolio-filter-row {
+        align-self: stretch;
+        justify-content: space-between;
+    }
+
+    .gallery-page .portfolio-type-menu {
+        right: auto;
+        left: 0;
+    }
+
+    .gallery-page .gallery-characters {
+        flex-wrap: nowrap;
+        margin: 0 calc(-1 * var(--gutter));
+        padding: 4px var(--gutter);
+        overflow-x: auto;
+        max-width: none;
+        scrollbar-width: none;
+    }
+
+    .gallery-page .gallery-characters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery-page .gallery-characters .portfolio-industry-filter {
+        flex: none;
+    }
+}

@@ -227,6 +227,8 @@
     updateZoomBar();
     updateArrows();
     preload();
+    // Сторінка може показати свій підпис до слайда (gallery.js)
+    document.dispatchEvent(new CustomEvent('lbshow', { detail: { el: it.el, root: root } }));
 
     var ready = it.type === 'video'
       ? new Promise(function (r) { if (m.readyState >= 1) r(); else { m.addEventListener('loadedmetadata', r, { once: true }); m.addEventListener('error', r, { once: true }); } })

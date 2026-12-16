@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artist Side — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=chevron1">
     <script src="prefs.js"></script>
 </head>
 <!-- Art Side використовує ту саму розмітку й логіку, що Design Side (design-page),
@@ -25,6 +25,10 @@
         <!-- Стрілка вправо (Icon / Arrow right / 24): стрілка 16×16 у блоці 24×24 -->
         <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
             <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Шеврон списку About Universe (той самий, що в Experience на Design Side) -->
+        <symbol id="i-chevron-down" viewBox="-4 -4 24 24" fill="none">
+            <path fill="currentColor" fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
         </symbol>
         <!-- Діагональна стрілка для кнопки Design Side (Icon / Arrow right / 27) -->
         <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
@@ -74,9 +78,9 @@
                 <a href="art.html" class="menu-link menu-link--group is-active" aria-current="page">
                     <span data-i18n="artmenu.universe">About Universe</span>
                 </a>
-                <!-- Стрілка: згорнуто — вправо, розкрито — вниз -->
+                <!-- Шеврон: згорнуто — вниз, розкрито — вгору -->
                 <button type="button" class="menu-expand" id="universe-toggle" aria-expanded="false" aria-controls="universe-list" aria-label="About Universe sections">
-                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                 </button>
             </div>
             <div class="menu-sub" id="universe-list">
@@ -104,7 +108,7 @@
                 <span data-i18n="artmenu.shop">Shop</span>
                 <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
-            <a href="#" class="menu-link">
+            <a href="gallery.html" class="menu-link">
                 <span data-i18n="artmenu.gallery">Gallery</span>
                 <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
