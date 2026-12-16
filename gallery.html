@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=chevron1">
     <link rel="stylesheet" href="lightbox.css?v=plain1">
-    <link rel="stylesheet" href="gallery.css?v=4">
+    <link rel="stylesheet" href="gallery.css?v=10">
     <script src="prefs.js"></script>
 </head>
 <!-- Галерея Art Side: каркас як у art.html, фільтри й стрічка — gallery.js, список артів — gallery-data.js -->
@@ -185,6 +185,7 @@
                     <h1 class="section-title" id="gallery" data-i18n="artmenu.gallery">Gallery</h1>
                     <div class="section-text">
                         <p data-i18n="gallery.description">Here are my art and sketches from all the years, along with art from my audience, credited to the artists.</p>
+                        <p class="gallery-youtube"><span data-i18n="gallery.youtube">Curious how I draw? Speedpaints are waiting on</span> <a href="https://www.youtube.com/@echoji07" target="_blank" rel="noopener noreferrer">YouTube</a></p>
                     </div>
                 </section>
 
@@ -205,13 +206,13 @@
             <div class="gallery-controls">
                 <div class="gallery-top">
                     <div class="tabs" role="tablist" aria-label="Gallery sections" data-i18n-aria="gallery.tabs">
-                        <button type="button" class="tab" role="tab" id="tab-mine" data-tab="mine" aria-controls="gallery-feed" aria-selected="true" data-i18n="gallery.tab.mine">My art</button>
+                        <button type="button" class="tab" role="tab" id="tab-mine" data-tab="mine" aria-controls="gallery-feed" aria-selected="true" data-i18n="gallery.tab.mine">OC Art</button>
                         <button type="button" class="tab" role="tab" id="tab-refs" data-tab="refs" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.refs">References</button>
                         <button type="button" class="tab" role="tab" id="tab-commissions" data-tab="commissions" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.commissions">Commissions</button>
                         <button type="button" class="tab" role="tab" id="tab-audience" data-tab="audience" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.audience">From the audience</button>
                     </div>
                     <div class="portfolio-filter-row">
-                        <!-- Тип роботи — у розділах «Мій арт» і «Комішени» (показує gallery.js) -->
+                        <!-- Тип роботи — у розділах «OC Art» і «Комішени» (показує gallery.js) -->
                         <div class="portfolio-type-filter" id="gallery-kind">
                             <button type="button" class="portfolio-type-toggle" id="gallery-kind-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="gallery-kind-menu">
                                 <span id="gallery-kind-label">All types</span>
@@ -221,6 +222,8 @@
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="true" data-kind=""><span data-i18n="gallery.kind.all">All types</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="art"><span data-i18n="gallery.kind.art">Full render</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="sketch"><span data-i18n="gallery.kind.sketch">Sketch</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="trad"><span data-i18n="gallery.kind.trad">Traditional</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="request"><span data-i18n="gallery.kind.request">Request</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                                 <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="location"><span data-i18n="gallery.kind.location">Location</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
                             </div>
                         </div>
@@ -261,13 +264,13 @@
         </main>
     </div>
 
-    <script src="site.js?v=gallery7"></script>
+    <script src="site.js?v=gallery15"></script>
     <script src="search.js?v=gallery1"></script>
     <script src="settings.js"></script>
     <script src="art.js"></script>
     <script src="design.js"></script>
     <script src="lightbox.js?v=gallery1"></script>
-    <script src="gallery-data.js?v=14"></script>
-    <script src="gallery.js?v=7"></script>
+    <script src="gallery-data.js?v=33"></script>
+    <script src="gallery.js?v=14"></script>
 </body>
 </html>

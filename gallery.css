@@ -70,6 +70,13 @@ body.art-page.gallery-page {
     display: none;
 }
 
+/* Рядок під описом: запрошення на YouTube */
+.gallery-page .gallery-youtube a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 /* Імена ліворуч, кількість робіт праворуч на рівні першого рядка імен */
 .gallery-page .gallery-tags {
     display: flex;

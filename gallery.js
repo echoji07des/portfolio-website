@@ -1,6 +1,6 @@
 /* ==========================================================
    Сторінка Gallery (gallery.html). Дані — у gallery-data.js.
-   1) розділи: «Мій арт» (лише свої роботи, з фільтром за типом), «Референси»,
+   1) розділи: «OC Art» (лише свої роботи, з фільтром за типом), «Референси»,
       «Комішени» (теги кадру й фону замість імен, теж із типом), «Від аудиторії»;
       рік і сортування працюють у кожному розділі, персонажі (можна кілька) — в усіх, крім комішенів
    2) реф вибраного персонажа закріплений на початку стрічки
@@ -30,7 +30,7 @@
     const charById = new Map(data.characters.map(c => [c.id, c]));
     const charName = id => charById.has(id) ? charById.get(id)[lang()] : id;
 
-    const refs = data.refs.map((r, i) => Object.assign({}, r, { key: "r" + i, type: "ref", chars: [r.char] }));
+    const refs = data.refs.map((r, i) => Object.assign({}, r, { key: "r" + i, type: r.location ? "concept" : "ref", chars: r.chars || (r.char ? [r.char] : []) }));
     const works = data.works.map((w, i) => Object.assign({}, w, { key: "w" + i }));
     const commissions = (data.commissions || []).map((c, i) => Object.assign({}, c, { key: "c" + i, chars: [] }));
     const tagById = new Map((data.commissionTags || []).map(tag => [tag.id, tag]));
@@ -40,24 +40,32 @@
 
     const state = { tab: "mine", kind: "", chars: [], tags: [], year: "", sort: "new", together: false };
     const isCommissions = () => state.tab === "commissions";
-    const hasKind = () => state.tab === "mine" || isCommissions();   // де є список «Тип»
+    const isRefs = () => state.tab === "refs";
+    // Які типи пропонує список у кожному розділі (немає розділу — немає списку)
+    const KINDS = {
+        mine: ["art", "sketch", "trad", "location"],
+        refs: ["location"],
+        commissions: ["art", "sketch", "trad", "request"]
+    };
+    const kindsHere = () => KINDS[state.tab] || [];
+    const hasKind = () => kindsHere().length > 0;
     const picked = () => isCommissions() ? "tags" : "chars";          // що вибирають тегами в цьому розділі
 
-    // «Локація» є лише в «Мій арт»: у комішенах тип скидається на «Усі типи»
+    // Типу немає в цьому розділі — вибір скидається на перший пункт («Усі типи» або «Персонажі»)
     function fixKind() {
-        if (isCommissions() && state.kind === "location") state.kind = "";
+        if (hasKind() && !kindsHere().includes(state.kind)) state.kind = "";
     }
 
     function readUrl() {
         const q = new URLSearchParams(location.search);
         if (tabs.some(tab => tab.dataset.tab === q.get("tab"))) state.tab = q.get("tab");
-        if (["art", "sketch", "location"].includes(q.get("type"))) state.kind = q.get("type");
-        fixKind();
+        if (Object.values(KINDS).flat().includes(q.get("type"))) state.kind = q.get("type");
         state.chars = (q.get("char") || "").split(",").filter(id => charById.has(id));
         state.tags = (q.get("tags") || "").split(",").filter(id => tagById.has(id));
         if (years.includes(q.get("year"))) state.year = q.get("year");
         if (q.get("sort") === "old") state.sort = "old";
         state.together = q.get("together") === "1";
+        fixKind();
     }
 
     function writeUrl() {
@@ -95,15 +103,15 @@
     }
 
     function select() {
-        // «Мій арт» — лише свої роботи; тип (фул рендер / скетч) діє тут і в комішенах
-        const pool = state.tab === "refs" ? refs
+        // «OC Art» — лише свої роботи; тип (фул рендер / скетч) діє тут і в комішенах
+        const pool = isRefs() ? refs.filter(r => r.type === (state.kind === "location" ? "concept" : "ref"))
             : isCommissions() ? commissions.filter(c => !state.kind || c.type === state.kind)
             : state.tab === "audience" ? works.filter(w => w.type === "audience")
-            : works.filter(w => w.type !== "audience" && (!state.kind || w.type === state.kind));
+            : works.filter(w => KINDS.mine.includes(w.type) && (!state.kind || w.type === state.kind));
         const found = pool.filter(matches).sort(byDate);
         // Закріплені рефи не залежать від року й розділу: найновіший реф кожного вибраного персонажа
         const pinned = state.tab === "refs" || isCommissions() ? [] : state.chars
-            .map(id => refs.filter(r => r.char === id).sort((a, b) => a.date < b.date ? 1 : -1)[0])
+            .map(id => refs.filter(r => r.type === "ref" && r.char === id).sort((a, b) => a.date < b.date ? 1 : -1)[0])
             .filter(Boolean);
         return { pinned, found };
     }
@@ -127,7 +135,7 @@
     // Заглушка для запису без src
     function demo(item) {
         const w = 600, h = Math.round(600 * (item.h || 5) / (item.w || 4));
-        const tone = { art: "#D9DAEC", sketch: "#ECECF4", location: "#D5E0E6", audience: "#EADFE2", ref: "#C6C8E2" }[item.type];
+        const tone = { art: "#D9DAEC", sketch: "#ECECF4", trad: "#EDE6DC", location: "#D5E0E6", audience: "#EADFE2", request: "#E6DFEA", concept: "#D5E0E6", ref: "#C6C8E2" }[item.type];
         const line = (text, y, size) => '<text x="300" y="' + y + '" font-size="' + size + '">' + text + "</text>";
         const lines = labels(item).length ? labels(item) : [titleOf(item)].filter(Boolean);
         const top = h / 2 - lines.length * 22;
@@ -142,12 +150,12 @@
     const ratios = new Map();  // key -> висота / ширина
     const itemOf = new WeakMap();
 
-    // Кредит: автор арту від аудиторії (by) або співавтор колабу (collab)
-    const hasCredit = item => Boolean(item.by || item.collab);
-    const creditLabel = item => t(item.by ? "gallery.by" : "gallery.collab") + " ";
+    // Кредит: автор арту від аудиторії (by), співавтор колабу (collab) або для кого реквест (forWho)
+    const hasCredit = item => Boolean(item.by || item.collab || item.forWho);
+    const creditLabel = item => t(item.by ? "gallery.by" : item.collab ? "gallery.collab" : "gallery.for") + " ";
 
     function credit(item) {
-        const by = item.by || item.collab;
+        const by = item.by || item.collab || item.forWho;
         const el = document.createElement(by.url ? "a" : "span");
         el.className = "gallery-credit";
         el.textContent = by.name;
@@ -288,8 +296,12 @@
             btn.setAttribute("aria-pressed", state[picked()].includes(btn.dataset.id) ? "true" : "false");
         });
         kindBox.hidden = !hasKind();
-        kindMenu.querySelector('[data-kind="location"]').hidden = isCommissions();
-        kindLabel.textContent = t("gallery.kind." + (state.kind || "all"));
+        kindMenu.querySelectorAll("button").forEach(btn => { btn.hidden = Boolean(btn.dataset.kind) && !kindsHere().includes(btn.dataset.kind); });
+        const allKey = isRefs() ? "gallery.kind.refs" : "gallery.kind.all";   // у рефах перший пункт — «Персонажі»
+        const allText = kindMenu.querySelector('[data-kind=""] span');
+        allText.dataset.i18n = allKey;
+        allText.textContent = t(allKey);
+        kindLabel.textContent = t(state.kind ? "gallery.kind." + state.kind : allKey);
         kindMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.kind === state.kind ? "true" : "false"));
         yearLabel.textContent = state.year || t("gallery.year.all");
         yearMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.year === state.year ? "true" : "false"));
