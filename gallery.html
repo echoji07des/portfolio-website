@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=chevron1">
     <link rel="stylesheet" href="lightbox.css?v=plain1">
-    <link rel="stylesheet" href="gallery.css?v=1">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <script src="prefs.js"></script>
 </head>
 <!-- Галерея Art Side: каркас як у art.html, фільтри й стрічка — gallery.js, список артів — gallery-data.js -->
@@ -178,23 +178,52 @@
         <main>
             <div class="portfolio-head">
                 <section class="portfolio-intro" aria-labelledby="gallery">
+                    <p class="status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="about.open">Open to work</span>
+                    </p>
                     <h1 class="section-title" id="gallery" data-i18n="artmenu.gallery">Gallery</h1>
                     <div class="section-text">
                         <p data-i18n="gallery.description">Here are my art and sketches from all the years, along with art from my audience, credited to the artists.</p>
                     </div>
                 </section>
+
+                <div class="portfolio-meta">
+                    <p class="availability" data-i18n="about.available">Available: Mon-fri (10AM - 6PM)</p>
+                    <p class="local-time">
+                        <span data-i18n="time.label">Local time (Kyiv):</span>
+                        <span id="kyiv-time">--:--</span>
+                    </p>
+                    <!-- Веде одразу до форми замовлення на сторінці Order Service -->
+                    <a class="pill pill--lg pill--primary" href="order.html#order-form-title">
+                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        <span data-i18n="gallery.order">Order commission</span>
+                    </a>
+                </div>
             </div>
 
             <div class="gallery-controls">
                 <div class="gallery-top">
                     <div class="tabs" role="tablist" aria-label="Gallery sections" data-i18n-aria="gallery.tabs">
-                        <button type="button" class="tab" role="tab" id="tab-all" data-type="all" aria-controls="gallery-feed" aria-selected="true" data-i18n="gallery.tab.all">All</button>
-                        <button type="button" class="tab" role="tab" id="tab-art" data-type="art" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.art">Full art</button>
-                        <button type="button" class="tab" role="tab" id="tab-sketch" data-type="sketch" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.sketch">Sketches</button>
-                        <button type="button" class="tab" role="tab" id="tab-audience" data-type="audience" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.audience">From the audience</button>
-                        <button type="button" class="tab" role="tab" id="tab-ref" data-type="ref" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.ref">Character refs</button>
+                        <button type="button" class="tab" role="tab" id="tab-mine" data-tab="mine" aria-controls="gallery-feed" aria-selected="true" data-i18n="gallery.tab.mine">My art</button>
+                        <button type="button" class="tab" role="tab" id="tab-refs" data-tab="refs" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.refs">References</button>
+                        <button type="button" class="tab" role="tab" id="tab-commissions" data-tab="commissions" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.commissions">Commissions</button>
+                        <button type="button" class="tab" role="tab" id="tab-audience" data-tab="audience" aria-controls="gallery-feed" aria-selected="false" tabindex="-1" data-i18n="gallery.tab.audience">From the audience</button>
                     </div>
                     <div class="portfolio-filter-row">
+                        <!-- Тип роботи — у розділах «Мій арт» і «Комішени» (показує gallery.js) -->
+                        <div class="portfolio-type-filter" id="gallery-kind">
+                            <button type="button" class="portfolio-type-toggle" id="gallery-kind-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="gallery-kind-menu">
+                                <span id="gallery-kind-label">All types</span>
+                                <svg class="portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="portfolio-type-menu" id="gallery-kind-menu" role="menu" aria-label="Type" data-i18n-aria="gallery.kind.label" hidden>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="true" data-kind=""><span data-i18n="gallery.kind.all">All types</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="art"><span data-i18n="gallery.kind.art">Full render</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="sketch"><span data-i18n="gallery.kind.sketch">Sketch</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-kind="location"><span data-i18n="gallery.kind.location">Location</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                            </div>
+                        </div>
                         <div class="portfolio-type-filter">
                             <!-- Роки беруться з дат у gallery-data.js -->
                             <button type="button" class="portfolio-type-toggle" id="gallery-year-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="gallery-year-menu">
@@ -214,29 +243,31 @@
                         </div>
                     </div>
                 </div>
-                <!-- Імена персонажів за алфавітом ставить gallery.js -->
+                <!-- Ліворуч імена персонажів за алфавітом (ставить gallery.js), праворуч кількість робіт -->
+                <div class="gallery-tags">
                 <div class="portfolio-industry-filters gallery-characters" id="gallery-characters" role="group" aria-label="Filter by character" data-i18n-aria="gallery.characters"></div>
                 <div class="gallery-status">
                     <span id="gallery-count" aria-live="polite"></span>
                     <button type="button" class="portfolio-industry-filter" id="gallery-together" aria-pressed="false" data-i18n="gallery.together" hidden>Only together</button>
                     <button type="button" class="gallery-reset" id="gallery-reset" data-i18n="gallery.reset" hidden>Reset filters</button>
                 </div>
+                </div>
             </div>
 
-            <section class="gallery-feed" id="gallery-feed" role="tabpanel" aria-labelledby="tab-all">
+            <section class="gallery-feed" id="gallery-feed" role="tabpanel" aria-labelledby="tab-mine">
                 <p class="gallery-empty" id="gallery-empty" data-i18n="gallery.empty" hidden>Nothing here yet. Try another year or section.</p>
                 <ul class="gallery-grid" id="gallery-grid"></ul>
             </section>
         </main>
     </div>
 
-    <script src="site.js?v=gallery1"></script>
+    <script src="site.js?v=gallery7"></script>
     <script src="search.js?v=gallery1"></script>
     <script src="settings.js"></script>
     <script src="art.js"></script>
     <script src="design.js"></script>
     <script src="lightbox.js?v=gallery1"></script>
-    <script src="gallery-data.js?v=1"></script>
-    <script src="gallery.js?v=1"></script>
+    <script src="gallery-data.js?v=13"></script>
+    <script src="gallery.js?v=7"></script>
 </body>
 </html>

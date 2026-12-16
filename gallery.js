@@ -1,9 +1,11 @@
 /* ==========================================================
    Сторінка Gallery (gallery.html). Дані — у gallery-data.js.
-   1) фільтри: розділ, персонажі (можна кілька), рік, сортування — працюють разом
+   1) розділи: «Мій арт» (лише свої роботи, з фільтром за типом), «Референси»,
+      «Комішени» (теги кадру й фону замість імен, теж із типом), «Від аудиторії»;
+      рік і сортування працюють у кожному розділі, персонажі (можна кілька) — в усіх, крім комішенів
    2) реф вибраного персонажа закріплений на початку стрічки
    3) стрічка «як у Pinterest»: кожен фрейм стає в найкоротшу колонку
-   4) вибір зберігається в адресі: gallery.html?type=sketch&char=kashi&year=2025
+   4) вибір зберігається в адресі: gallery.html?type=sketch&char=kashi&year=2025, розділи — ?tab=refs, ?tab=commissions, ?tab=audience
    5) підпис і кредит під час перегляду на весь екран (подія lbshow з lightbox.js)
    ========================================================== */
 
@@ -18,6 +20,7 @@
     const tabs = Array.from(document.querySelectorAll(".gallery-controls .tab"));
     const charBox = $("gallery-characters");
     const yearToggle = $("gallery-year-toggle"), yearMenu = $("gallery-year-menu"), yearLabel = $("gallery-year-label");
+    const kindBox = $("gallery-kind"), kindToggle = $("gallery-kind-toggle"), kindMenu = $("gallery-kind-menu"), kindLabel = $("gallery-kind-label");
     const sortToggle = $("gallery-sort"), sortMenu = $("gallery-sort-menu");
     const count = $("gallery-count"), together = $("gallery-together"), reset = $("gallery-reset"), empty = $("gallery-empty");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -29,16 +32,29 @@
 
     const refs = data.refs.map((r, i) => Object.assign({}, r, { key: "r" + i, type: "ref", chars: [r.char] }));
     const works = data.works.map((w, i) => Object.assign({}, w, { key: "w" + i }));
-    const years = Array.from(new Set(works.concat(refs).map(i => i.date.slice(0, 4)))).sort().reverse();
+    const commissions = (data.commissions || []).map((c, i) => Object.assign({}, c, { key: "c" + i, chars: [] }));
+    const tagById = new Map((data.commissionTags || []).map(tag => [tag.id, tag]));
+    const years = Array.from(new Set(works.concat(refs, commissions).map(i => i.date.slice(0, 4)))).sort().reverse();
 
     /* ---------- Стан і адреса сторінки ---------- */
 
-    const state = { type: "all", chars: [], year: "", sort: "new", together: false };
+    const state = { tab: "mine", kind: "", chars: [], tags: [], year: "", sort: "new", together: false };
+    const isCommissions = () => state.tab === "commissions";
+    const hasKind = () => state.tab === "mine" || isCommissions();   // де є список «Тип»
+    const picked = () => isCommissions() ? "tags" : "chars";          // що вибирають тегами в цьому розділі
+
+    // «Локація» є лише в «Мій арт»: у комішенах тип скидається на «Усі типи»
+    function fixKind() {
+        if (isCommissions() && state.kind === "location") state.kind = "";
+    }
 
     function readUrl() {
         const q = new URLSearchParams(location.search);
-        if (tabs.some(tab => tab.dataset.type === q.get("type"))) state.type = q.get("type");
+        if (tabs.some(tab => tab.dataset.tab === q.get("tab"))) state.tab = q.get("tab");
+        if (["art", "sketch", "location"].includes(q.get("type"))) state.kind = q.get("type");
+        fixKind();
         state.chars = (q.get("char") || "").split(",").filter(id => charById.has(id));
+        state.tags = (q.get("tags") || "").split(",").filter(id => tagById.has(id));
         if (years.includes(q.get("year"))) state.year = q.get("year");
         if (q.get("sort") === "old") state.sort = "old";
         state.together = q.get("together") === "1";
@@ -46,11 +62,14 @@
 
     function writeUrl() {
         const q = [];
-        if (state.type !== "all") q.push("type=" + state.type);
-        if (state.chars.length) q.push("char=" + state.chars.join(","));
+        if (state.tab !== "mine") q.push("tab=" + state.tab);
+        if (hasKind() && state.kind) q.push("type=" + state.kind);
+        if (isCommissions()) {
+            if (state.tags.length) q.push("tags=" + state.tags.join(","));
+        } else if (state.chars.length) q.push("char=" + state.chars.join(","));
         if (state.year) q.push("year=" + state.year);
         if (state.sort === "old") q.push("sort=old");
-        if (state.together && state.chars.length > 1) q.push("together=1");
+        if (state.together && state.chars.length > 1 && !isCommissions()) q.push("together=1");
         history.replaceState(null, "", location.pathname + (q.length ? "?" + q.join("&") : ""));
     }
 
@@ -63,6 +82,12 @@
 
     function matches(item) {
         if (state.year && item.date.slice(0, 4) !== state.year) return false;
+        if (isCommissions()) {
+            // У межах групи — будь-який із тегів, між групами — обидва: «Фул боді» + «Простий фон» = фул боді на простому фоні
+            const groups = new Set(state.tags.map(id => tagById.get(id).group));
+            return Array.from(groups).every(group =>
+                state.tags.some(id => tagById.get(id).group === group && item.tags.includes(id)));
+        }
         if (!state.chars.length) return true;
         const has = id => item.chars.includes(id);
         // Реф — завжди про одного персонажа, тому «Лише разом» на рефи не діє
@@ -70,11 +95,14 @@
     }
 
     function select() {
-        // «Усі» — арти, скетчі й арти від аудиторії; рефи мають власний розділ
-        const pool = state.type === "ref" ? refs : works.filter(w => state.type === "all" || w.type === state.type);
+        // «Мій арт» — лише свої роботи; тип (фул рендер / скетч) діє тут і в комішенах
+        const pool = state.tab === "refs" ? refs
+            : isCommissions() ? commissions.filter(c => !state.kind || c.type === state.kind)
+            : state.tab === "audience" ? works.filter(w => w.type === "audience")
+            : works.filter(w => w.type !== "audience" && (!state.kind || w.type === state.kind));
         const found = pool.filter(matches).sort(byDate);
         // Закріплені рефи не залежать від року й розділу: найновіший реф кожного вибраного персонажа
-        const pinned = state.type === "ref" ? [] : state.chars
+        const pinned = state.tab === "refs" || isCommissions() ? [] : state.chars
             .map(id => refs.filter(r => r.char === id).sort((a, b) => a.date < b.date ? 1 : -1)[0])
             .filter(Boolean);
         return { pinned, found };
@@ -82,31 +110,44 @@
 
     /* ---------- Фрейми ---------- */
 
-    const names = item => item.chars.map(charName).join(", ");
+    // Підписи роботи: імена персонажів, а в комішенах — теги
+    const labels = item => item.tags ? item.tags.map(id => tagById.has(id) ? tagById.get(id)[lang()] : id) : item.chars.map(charName);
+    const names = item => labels(item).join(", ");
     const typeName = item => t("gallery.kind." + item.type);
     const titleOf = item => item.title && (item.title[lang()] || item.title.en) || "";
-    const describe = item => [titleOf(item) || names(item), typeName(item), item.date.slice(0, 4)].join(" · ");
+    // «листопад 2026» / «November 2026»; якщо в даних указано лише рік — тільки рік
+    function dateText(item) {
+        const [year, month] = item.date.split("-");
+        if (!month) return year;
+        const name = new Intl.DateTimeFormat(lang(), { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2000, month - 1, 1)));
+        return name + " " + year;
+    }
+    const describe = item => [titleOf(item) || names(item), typeName(item), dateText(item)].filter(Boolean).join(" · ");
 
     // Заглушка для запису без src
     function demo(item) {
         const w = 600, h = Math.round(600 * (item.h || 5) / (item.w || 4));
-        const tone = { art: "#D9DAEC", sketch: "#ECECF4", audience: "#EADFE2", ref: "#C6C8E2" }[item.type];
+        const tone = { art: "#D9DAEC", sketch: "#ECECF4", location: "#D5E0E6", audience: "#EADFE2", ref: "#C6C8E2" }[item.type];
         const line = (text, y, size) => '<text x="300" y="' + y + '" font-size="' + size + '">' + text + "</text>";
-        const lines = item.chars.map(charName);
+        const lines = labels(item).length ? labels(item) : [titleOf(item)].filter(Boolean);
         const top = h / 2 - lines.length * 22;
         return "data:image/svg+xml," + encodeURIComponent(
             '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '">' +
             '<rect width="100%" height="100%" fill="' + tone + '"/><g fill="#131032" font-family="Inter,Arial,sans-serif" text-anchor="middle">' +
             lines.map((name, i) => line(name, top + i * 46, 38)).join("") +
-            '<g opacity=".6">' + line(typeName(item) + " · " + item.date.slice(0, 4), top + lines.length * 46, 28) + "</g></g></svg>");
+            '<g opacity=".6">' + line(typeName(item) + " · " + dateText(item), top + lines.length * 46, 28) + "</g></g></svg>");
     }
 
     const nodes = new Map();   // key -> елемент
     const ratios = new Map();  // key -> висота / ширина
     const itemOf = new WeakMap();
 
+    // Кредит: автор арту від аудиторії (by) або співавтор колабу (collab)
+    const hasCredit = item => Boolean(item.by || item.collab);
+    const creditLabel = item => t(item.by ? "gallery.by" : "gallery.collab") + " ";
+
     function credit(item) {
-        const by = item.by;
+        const by = item.by || item.collab;
         const el = document.createElement(by.url ? "a" : "span");
         el.className = "gallery-credit";
         el.textContent = by.name;
@@ -130,7 +171,7 @@
             ratios.set(item.key, r);
             queueLayout();
         });
-        if (item.type === "ref" || item.by) {
+        if (item.type === "ref" || hasCredit(item)) {
             el.appendChild(document.createElement("p")).className = "gallery-caption";
         }
         itemOf.set(el.querySelector(".gallery-frame"), item);
@@ -149,7 +190,7 @@
         img.alt = describe(item);
         frame.dataset.alt = img.alt;
         el.querySelector(".gallery-hover-name").textContent = titleOf(item) || names(item);
-        el.querySelector(".gallery-hover-meta").textContent = typeName(item) + " · " + item.date.slice(0, 4);
+        el.querySelector(".gallery-hover-meta").textContent = typeName(item) + " · " + dateText(item);
         const pin = el.querySelector(".gallery-pin");
         pin.hidden = !isPinned;
         pin.lastChild.textContent = t("gallery.kind.ref");
@@ -157,7 +198,7 @@
         const caption = el.querySelector(".gallery-caption");
         if (caption) {
             caption.replaceChildren();
-            if (item.by) caption.append(t("gallery.by") + " ", credit(item));
+            if (hasCredit(item)) caption.append(creditLabel(item), credit(item));
             else caption.textContent = names(item);
         }
     }
@@ -237,40 +278,52 @@
         });
 
         tabs.forEach(tab => {
-            const on = tab.dataset.type === state.type;
+            const on = tab.dataset.tab === state.tab;
             tab.setAttribute("aria-selected", on ? "true" : "false");
             tab.tabIndex = on ? 0 : -1;
             if (on) grid.parentElement.setAttribute("aria-labelledby", tab.id);
         });
+        if (charBox.dataset.mode !== picked()) buildTags();
         charBox.querySelectorAll("button").forEach(btn => {
-            btn.setAttribute("aria-pressed", state.chars.includes(btn.dataset.char) ? "true" : "false");
+            btn.setAttribute("aria-pressed", state[picked()].includes(btn.dataset.id) ? "true" : "false");
         });
+        kindBox.hidden = !hasKind();
+        kindMenu.querySelector('[data-kind="location"]').hidden = isCommissions();
+        kindLabel.textContent = t("gallery.kind." + (state.kind || "all"));
+        kindMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.kind === state.kind ? "true" : "false"));
         yearLabel.textContent = state.year || t("gallery.year.all");
         yearMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.year === state.year ? "true" : "false"));
         sortMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.sort === state.sort ? "true" : "false"));
 
         count.textContent = countText(found.length);
         empty.hidden = found.length > 0;
-        together.hidden = state.chars.length < 2 || state.type === "ref";
+        together.hidden = state.chars.length < 2 || state.tab === "refs" || isCommissions();
         together.setAttribute("aria-pressed", state.together ? "true" : "false");
-        reset.hidden = state.type === "all" && !state.chars.length && !state.year;
+        reset.hidden = !(hasKind() && state.kind) && !state[picked()].length && !state.year;
     }
 
     function change(patch) {
         Object.assign(state, patch);
+        fixKind();
         if (state.chars.length < 2) state.together = false;
         writeUrl();
         render(true);
     }
 
-    // Імена за алфавітом поточної мови
-    function buildCharacters() {
-        const sorted = data.characters.slice().sort((a, b) => a[lang()].localeCompare(b[lang()], lang()));
-        charBox.replaceChildren(...sorted.map(c => {
+    // Імена за алфавітом поточної мови; у комішенах — теги кадру й фону в порядку з gallery-data.js
+    function buildTags() {
+        charBox.dataset.mode = picked();
+        const ariaKey = isCommissions() ? "gallery.tags" : "gallery.characters";
+        charBox.dataset.i18nAria = ariaKey;
+        charBox.setAttribute("aria-label", t(ariaKey));
+        const list = isCommissions() ? data.commissionTags
+            : data.characters.slice().sort((a, b) => (b.first ? 1 : 0) - (a.first ? 1 : 0) || a[lang()].localeCompare(b[lang()], lang()));
+        charBox.scrollLeft = 0;
+        charBox.replaceChildren(...list.map(c => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "portfolio-industry-filter";
-            btn.dataset.char = c.id;
+            btn.dataset.id = c.id;
             btn.textContent = c[lang()];
             return btn;
         }));
@@ -294,12 +347,12 @@
     /* ---------- Події ---------- */
 
     tabs.forEach((tab, i) => {
-        tab.addEventListener("click", () => change({ type: tab.dataset.type }));
+        tab.addEventListener("click", () => change({ tab: tab.dataset.tab }));
         tab.addEventListener("keydown", e => {
             const next = { ArrowRight: tabs[(i + 1) % tabs.length], ArrowLeft: tabs[(i - 1 + tabs.length) % tabs.length], Home: tabs[0], End: tabs[tabs.length - 1] }[e.key];
             if (!next) return;
             e.preventDefault();
-            change({ type: next.dataset.type });
+            change({ tab: next.dataset.tab });
             next.focus();
         });
     });
@@ -307,18 +360,18 @@
     charBox.addEventListener("click", e => {
         const btn = e.target.closest("button");
         if (!btn) return;
-        const id = btn.dataset.char;
-        change({ chars: state.chars.includes(id) ? state.chars.filter(c => c !== id) : state.chars.concat(id) });
+        const id = btn.dataset.id, key = picked(), now = state[key];
+        change({ [key]: now.includes(id) ? now.filter(c => c !== id) : now.concat(id) });
     });
 
     together.addEventListener("click", () => change({ together: !state.together }));
     reset.addEventListener("click", () => {
-        change({ type: "all", chars: [], year: "", together: false });
-        tabs[0].focus({ preventScroll: true });   // кнопка «Скинути» ховається — фокус лишається у фільтрах
+        change({ kind: "", chars: [], tags: [], year: "", together: false });   // розділ лишається той самий
+        tabs.find(tab => tab.dataset.tab === state.tab).focus({ preventScroll: true });   // кнопка «Скинути» ховається — фокус лишається у фільтрах
     });
 
-    // Випадні списки: рік і сортування
-    const menus = [[yearToggle, yearMenu, "year"], [sortToggle, sortMenu, "sort"]];
+    // Випадні списки: тип, рік і сортування
+    const menus = [[kindToggle, kindMenu, "kind"], [yearToggle, yearMenu, "year"], [sortToggle, sortMenu, "sort"]];
     function setMenu(toggle, menu, open) {
         menu.hidden = !open;
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -358,11 +411,11 @@
         box.replaceChildren();
         if (!item) return;
         box.append(describe(item));
-        if (item.by) box.append(" · " + t("gallery.by") + " ", credit(item));
+        if (hasCredit(item)) box.append(" · " + creditLabel(item), credit(item));
     });
 
     document.addEventListener("sitelanguagechange", () => {
-        buildCharacters();
+        buildTags();
         buildYears();
         render(false);
     });
@@ -370,7 +423,7 @@
     /* ---------- Запуск ---------- */
 
     readUrl();
-    buildCharacters();
+    buildTags();
     buildYears();
     render(false);
     if (window.ResizeObserver) {

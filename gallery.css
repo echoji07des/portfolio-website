@@ -8,6 +8,15 @@ body.art-page.gallery-page {
     --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
 }
 
+/* Кнопка «Замовити комішен» стоїть на рівні опису: її низ збігається з низом тексту */
+.gallery-page .portfolio-meta {
+    align-self: stretch;
+}
+
+.gallery-page .portfolio-meta .pill {
+    margin-top: auto;
+}
+
 /* ---------- Фільтри ---------- */
 
 .gallery-page .gallery-controls {
@@ -57,13 +66,31 @@ body.art-page.gallery-page {
     color: var(--paper);
 }
 
-/* Кількість робіт, «Лише разом», «Скинути» */
+.gallery-page .portfolio-type-filter[hidden] {
+    display: none;
+}
+
+/* Імена ліворуч, кількість робіт праворуч на рівні першого рядка імен */
+.gallery-page .gallery-tags {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px 40px;
+}
+
+.gallery-page .gallery-characters {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Кількість робіт, «Лише разом», «Скинути»: кількість завжди біля правого краю, кнопки під нею,
+   а на широкому екрані — ліворуч від неї. Ширина стала, щоб імена не перескакували */
 .gallery-page .gallery-status {
     display: flex;
-    flex-wrap: wrap;
+    flex: none;
+    flex-flow: row-reverse wrap;
     align-items: center;
-    gap: 8px 24px;
-    min-height: 38px;
+    gap: 0 24px;
+    width: 140px;
     font-size: 16px;
     line-height: 22px;
     color: var(--ink);
@@ -91,7 +118,7 @@ body.art-page.gallery-page {
 
 .gallery-page .gallery-feed {
     min-height: 60vh;
-    margin: 16px 0 120px;
+    margin: 32px 0 120px;
 }
 
 .gallery-page .gallery-empty {
@@ -225,6 +252,23 @@ body.art-page.gallery-page {
     pointer-events: auto;
 }
 
+/* Кількість і кнопки — висотою з рядок імен (40px) */
+.gallery-page .gallery-status > span {
+    line-height: 40px;
+    white-space: nowrap;
+}
+
+.gallery-page .gallery-status > button {
+    white-space: nowrap;
+}
+
+@container about (min-width: 1700px) {
+    .gallery-page .gallery-status {
+        flex-wrap: nowrap;
+        width: auto;
+    }
+}
+
 /* Вузька область: рік і сортування — під вкладками, імена гортаються одним рядком */
 @container about (max-width: 760px) {
     .gallery-page .gallery-controls {
@@ -237,7 +281,20 @@ body.art-page.gallery-page {
 
     .gallery-page .gallery-top .portfolio-filter-row {
         align-self: stretch;
-        justify-content: space-between;
+        justify-content: flex-start;
+    }
+
+    .gallery-page .portfolio-sort-control {
+        margin-left: auto;
+    }
+
+    .gallery-page .gallery-tags {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .gallery-page .gallery-status {
+        width: auto;
     }
 
     .gallery-page .portfolio-type-menu {
