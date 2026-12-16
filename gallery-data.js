@@ -94,6 +94,7 @@ window.GALLERY = {
         { type: "art",      chars: ["hiroshi"],                 date: "2025-09-19", w: 3, h: 4 },
         { type: "audience", chars: ["fuyo"],                    date: "2025-07-27", w: 3, h: 4, by: { name: "@artist_name" } },
         { type: "sketch",   chars: ["lai-sheng", "hiroshi"],    date: "2024-10-10", w: 4, h: 3 },
+        { type: "art",      chars: ["gagan"],                   date: "2024-07-23", w: 2000, h: 1871, src: "images/gallery/gagan-2024-07.webp", thumb: "images/gallery/gagan-2024-07-thumb.webp" },
         { type: "sketch",   chars: ["gagan"],                   date: "2024-05-28", w: 2137, h: 1580, src: "images/gallery/gagan-2024-05.webp", thumb: "images/gallery/gagan-2024-05-thumb.webp" },
         { type: "sketch",   chars: ["hokka"],                   date: "2024-05-06", w: 1, h: 1 },
         { type: "art",      chars: ["wang-mo"],                 date: "2024-02-28", w: 2, h: 3 },
