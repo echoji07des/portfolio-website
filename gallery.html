@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=chevron1">
+    <link rel="stylesheet" href="style.css?v=universe1">
     <link rel="stylesheet" href="lightbox.css?v=plain1">
     <link rel="stylesheet" href="gallery.css?v=10">
     <script src="prefs.js"></script>
@@ -26,10 +26,6 @@
         <!-- Стрілка вправо (Icon / Arrow right / 24): стрілка 16×16 у блоці 24×24 -->
         <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
             <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
-        </symbol>
-        <!-- Шеврон списку About Universe (той самий, що в Experience на Design Side) -->
-        <symbol id="i-chevron-down" viewBox="-4 -4 24 24" fill="none">
-            <path fill="currentColor" fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
         </symbol>
         <!-- Діагональна стрілка для кнопки Design Side (Icon / Arrow right / 27) -->
         <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
@@ -73,41 +69,11 @@
             <div class="search-results"></div>
         </form>
 
-        <!-- About Universe — список, що розкривається (art.js). За замовчуванням згорнутий.
-             У розкритому стані лінії між розділами 12%, остання (під Side stories) — повна.
-             Сторінок розділів ще немає: коли з'являться — замінити href="#" на адресу сторінки -->
         <nav class="menu-nav" aria-label="Art sections">
-          <div class="menu-group" id="universe-group">
-            <div class="menu-group-head">
-                <a href="art.html" class="menu-link menu-link--group">
-                    <span data-i18n="artmenu.universe">About Universe</span>
-                </a>
-                <!-- Шеврон: згорнуто — вниз, розкрито — вгору -->
-                <button type="button" class="menu-expand" id="universe-toggle" aria-expanded="false" aria-controls="universe-list" aria-label="About Universe sections">
-                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                </button>
-            </div>
-            <div class="menu-sub" id="universe-list">
-              <div class="menu-sub-inner">
-            <a href="#" class="menu-link menu-link--sub">
-                <span data-i18n="artmenu.characters">Characters</span>
+            <a href="art.html" class="menu-link">
+                <span data-i18n="artmenu.universe">About Universe</span>
                 <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
-            <a href="#" class="menu-link menu-link--sub">
-                <span data-i18n="artmenu.species">Species</span>
-                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-            <a href="#" class="menu-link menu-link--sub">
-                <span data-i18n="artmenu.locations">Locations</span>
-                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-            <a href="#" class="menu-link">
-                <span data-i18n="artmenu.stories">Side stories</span>
-                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-              </div>
-            </div>
-          </div>
             <a href="#" class="menu-link">
                 <span data-i18n="artmenu.shop">Shop</span>
                 <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -267,10 +233,9 @@
     <script src="site.js?v=gallery15"></script>
     <script src="search.js?v=gallery1"></script>
     <script src="settings.js"></script>
-    <script src="art.js"></script>
     <script src="design.js"></script>
     <script src="lightbox.js?v=gallery1"></script>
-    <script src="gallery-data.js?v=33"></script>
+    <script src="gallery-data.js?v=34"></script>
     <script src="gallery.js?v=14"></script>
 </body>
 </html>

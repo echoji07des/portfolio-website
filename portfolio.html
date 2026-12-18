@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=intro1">
+    <link rel="stylesheet" href="style.css?v=count1">
     <script src="prefs.js"></script>
 </head>
 <!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
@@ -86,11 +86,11 @@
 
         <p class="menu-handle">echoji07des</p>
 
-        <!-- Art Side: сторінка ще не готова, тому поки що лише hover. Коли з'явиться — замінити <button> на <a href="art.html"> -->
-        <button type="button" class="pill menu-art">
+        <!-- Перехід на Art Side -->
+        <a href="art.html" class="pill menu-art">
             <span data-i18n="nav.art">Art Side</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
-        </button>
+        </a>
     </aside>
 
     <!-- ===== Сторінка ===== -->
@@ -242,6 +242,12 @@
                         <button type="button" class="portfolio-case-filter" data-tag="raster" data-design-for="illustration" aria-pressed="false" data-i18n="portfolio.tag.raster" hidden>Raster</button>
                         <button type="button" class="portfolio-case-filter" data-tag="vector" data-design-for="illustration" aria-pressed="false" data-i18n="portfolio.tag.vector" hidden>Vector</button>
                     </div>
+                </div>
+
+                <!-- Кількість робіт у вибірці та скидання фільтрів (рахує portfolio.js) -->
+                <div class="portfolio-status">
+                    <span id="portfolio-count" aria-live="polite"></span>
+                    <button type="button" class="portfolio-reset" id="portfolio-reset" data-i18n="gallery.reset" hidden>Reset filters</button>
                 </div>
             </div>
 
@@ -532,10 +538,10 @@
         </main>
     </div>
 
-    <script src="site.js?v=motion1"></script>
+    <script src="site.js?v=count1"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
-    <script src="portfolio.js?v=page15"></script>
+    <script src="portfolio.js?v=count1"></script>
 </body>
 </html>

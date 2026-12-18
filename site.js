@@ -55,6 +55,25 @@
             "artmenu.about": "About me",
             "artmenu.legal": "Legal",
 
+            /* About Universe (art.html) */
+            "universe.cta": "Want to see full story illustrations? Head over to the gallery.",
+            "universe.p1": "The story of this universe follows Echo, a blind dragoness whose life was filled with pain and abuse from the start because she was weak and couldn’t see. A tragic accident changed her fate forever, turning her into a demon. For years she ravaged the city in an uncontrollable beast state, leaving dozens of victims behind.",
+            "universe.p2": "When her mind returned, Echo became the first demon capable of sincere remorse and empathy. She was kept alive only for research, but people never forgave the past. Even in the human form she takes for the safety of others, Echo remains an exile, met everywhere with hostility and the desire to kill her.",
+            "universe.p3": "Despite the hatred and the heavy burden of guilt, Echo’s main goal becomes finding her own meaning of life, the one thing she has lacked all her life. Longing for peace of mind and knowing the road to redemption will be long, she unexpectedly finds new acquaintances and friends who help her move closer to that goal, step by step.",
+            "universe.tabs": "Universe sections",
+            "universe.empty": "This section is still in the works.",
+            "character.species": "Species",
+            "character.sex.f": "Female",
+            "character.sex.m": "Male",
+            "character.sort": "Sort and filter characters",
+            "character.sort.az": "A to Z",
+            "character.sort.za": "Z to A",
+            "character.sort.young": "Youngest to oldest",
+            "character.sort.old": "Oldest to youngest",
+            "character.birthday": "Birthday",
+            "character.type": "Personality",
+            "character.height": "Height",
+
             /* Галерея (gallery.html) */
             "gallery.description": "Here are my art and sketches from all the years, along with art from my audience, credited to the artists.",
             "gallery.youtube": "Curious how I draw? Speedpaints are waiting on",
@@ -569,6 +588,25 @@
             "artmenu.gallery": "Галерея",
             "artmenu.about": "Про мене",
             "artmenu.legal": "Правова інформація",
+
+            /* About Universe (art.html) */
+            "universe.cta": "Хочете побачити повноцінні сюжетні ілюстрації? Переходьте до галереї.",
+            "universe.p1": "Історія цього всесвіту розгортається навколо сліпої драконихи Ехо, чиє життя від початку було сповнене болю та знущань через її слабкість і незрячість. Нещасний випадок назавжди змінив її долю, перетворивши на демона, через що вона роками в неконтрольованому звіриному стані нищила місто й залишала по собі десятки жертв.",
+            "universe.p2": "Коли свідомість повернулася, Ехо стала першим демоном, здатним на щире каяття й емпатію. Її залишили живою лише заради досліджень, проте люди не пробачили минулого. Навіть у людській подобі, яку вона приймає заради безпеки інших, Ехо залишається вигнанкою, яку всюди зустрічають з ворожістю та прагненням вбити.",
+            "universe.p3": "Попри ненависть та важкий тягар провини, головною метою Ехо стає пошук власного сенсу життя, якого їй так бракувало все життя. Прагнучи душевного спокою й усвідомлюючи, що шлях до спокути буде довгим, вона несподівано знаходить нових знайомих та друзів, які допомагають їй крок за кроком наближатися до цієї цілі.",
+            "universe.tabs": "Розділи всесвіту",
+            "universe.empty": "Цей розділ ще в роботі.",
+            "character.species": "Вид",
+            "character.sex.f": "Жінки",
+            "character.sex.m": "Чоловіки",
+            "character.sort": "Сортувати й фільтрувати персонажів",
+            "character.sort.az": "Від А до Я",
+            "character.sort.za": "Від Я до А",
+            "character.sort.young": "Від молодших до старших",
+            "character.sort.old": "Від старших до молодших",
+            "character.birthday": "День народження",
+            "character.type": "Тип особистості",
+            "character.height": "Зріст",
 
             /* Галерея (gallery.html) */
             "gallery.description": "Тут зібрані мої арти та скетчі за всі роки, а також арти від аудиторії з кредитами авторів.",

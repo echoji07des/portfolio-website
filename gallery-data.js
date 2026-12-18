@@ -115,7 +115,7 @@ window.GALLERY = {
         { type: "sketch",   chars: ["gagan"],                   date: "2025-12-12", w: 1828, h: 1612, src: "images/gallery/gagan-chibi-2024.webp", thumb: "images/gallery/gagan-chibi-2024-thumb.webp" },
         { type: "sketch",   chars: ["fuyo"],                    date: "2025-12-12", w: 2248, h: 1512, src: "images/gallery/fuyo-unmasked-2024.webp", thumb: "images/gallery/fuyo-unmasked-2024-thumb.webp" },
         { type: "art",      chars: ["tenshi"],                  date: "2025-11-25", w: 2560, h: 1327, src: "images/gallery/tenshi-candle-2024.webp", thumb: "images/gallery/tenshi-candle-2024-thumb.webp" },
-        { type: "art",      chars: ["gagan"],                   date: "2025-08-24", w: 1788, h: 1124, src: "images/gallery/gagan-snow-2024.webp", thumb: "images/gallery/gagan-snow-2024-thumb.webp" },
+        { type: "art",      chars: ["gagan"],                   date: "2025-08-24", w: 2560, h: 1123, src: "images/gallery/gagan-snow-2024.webp", thumb: "images/gallery/gagan-snow-2024-thumb.webp" },
         { type: "art",      chars: ["gagan"],                   date: "2025-08-20", w: 1877, h: 2576, src: "images/gallery/gagan-vest-2024.webp", thumb: "images/gallery/gagan-vest-2024-thumb.webp" },
         { type: "art",      chars: ["fear"],                    date: "2025-08-09", w: 2560, h: 1622, src: "images/gallery/fear-2024.webp", thumb: "images/gallery/fear-2024-thumb.webp" },
         { type: "art",      chars: ["tenshi"],                  date: "2025-05-25", w: 2560, h: 1435, src: "images/gallery/tenshi-blue-2024.webp", thumb: "images/gallery/tenshi-blue-2024-thumb.webp" },

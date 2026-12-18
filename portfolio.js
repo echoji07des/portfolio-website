@@ -27,6 +27,8 @@
         : [];
     const pagination = document.getElementById("portfolio-pagination");
     const pageNumbers = document.getElementById("portfolio-page-numbers");
+    const countLabel = document.getElementById("portfolio-count");
+    const resetButton = document.getElementById("portfolio-reset");
     if (!tabs.length || !projectGrid || !typeToggle || !typeMenu || !typeLabel || !designToggle || !designMenu || !designLabel || !sortControl || !sortButton || !sortMenu || !pagination || !pageNumbers) return;
 
     const keyOf = tab => tab.id.replace(/^tab-/, "");
@@ -220,6 +222,8 @@
             }
         });
         updatePagination(pageCount);
+        foundCount = matchingCards.length;
+        updateStatus();
         typeOptions.forEach(option => {
             const selected = option.dataset.type === activeType;
             option.setAttribute("aria-checked", selected ? "true" : "false");
@@ -234,6 +238,36 @@
             filter.setAttribute("aria-pressed", activeTags.has(filter.dataset.tag) ? "true" : "false");
         });
         saveState();
+    }
+
+    /* «12 робіт»: рахуємо всі роботи вибірки, а не лише ті, що на поточній сторінці.
+       Слова спільні з Gallery (gallery.count.* у site.js) */
+    let foundCount = 0;
+
+    function updateStatus() {
+        if (countLabel) {
+            const d = foundCount % 10, h = foundCount % 100;
+            const form = document.documentElement.lang !== "uk" ? (foundCount === 1 ? "one" : "many") : d === 1 && h !== 11 ? "one" : d >= 2 && d <= 4 && (h < 12 || h > 14) ? "few" : "many";
+            const key = "gallery.count." + form;
+            countLabel.textContent = foundCount + " " + (window.SiteI18n ? window.SiteI18n.t(key) : foundCount === 1 ? "work" : "works");
+        }
+        if (resetButton) resetButton.hidden = !(activeDesignType || activeIndustries.size || activeTags.size);
+    }
+
+    function clearDesignType() {
+        activeDesignType = "";
+        designLabel.dataset.i18n = "portfolio.designType.label";
+        designLabel.textContent = window.SiteI18n ? window.SiteI18n.t("portfolio.designType.label") : "Design type";
+    }
+
+    /* Скидає Design type і всі теги; розділ (All / Commercial …), напрям і сортування лишаються */
+    function resetFilters() {
+        clearDesignType();
+        activeIndustries.clear();
+        activeTags.clear();
+        activePage = 1;
+        updateProjects(true);
+        designToggle.focus();
     }
 
     function updatePagination(pageCount) {
@@ -268,9 +302,7 @@
         });
         const current = designOptions.find(option => option.dataset.designType === activeDesignType);
         if (activeDesignType && (!current || current.hidden)) {
-            activeDesignType = "";
-            designLabel.dataset.i18n = "portfolio.designType.label";
-            designLabel.textContent = window.SiteI18n ? window.SiteI18n.t("portfolio.designType.label") : "Design type";
+            clearDesignType();
         }
         document.querySelectorAll(".portfolio-case-filters, .portfolio-industry-filters").forEach(group => {
             group.hidden = (group.dataset.for || "") !== (isGraphic ? "graphic-design" : "");
@@ -410,6 +442,9 @@
             updateProjects(true);
         });
     });
+
+    if (resetButton) resetButton.addEventListener("click", resetFilters);
+    document.addEventListener("sitelanguagechange", updateStatus);
 
     pagination.addEventListener("click", event => {
         const pageButton = event.target.closest(".portfolio-page-number");

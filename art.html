@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artist Side — echoji07</title>
+    <title>About Universe — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=chevron1">
+    <link rel="stylesheet" href="style.css?v=universe23">
+    <link rel="stylesheet" href="relations.css?v=7">
     <script src="prefs.js"></script>
 </head>
 <!-- Art Side використовує ту саму розмітку й логіку, що Design Side (design-page),
      а клас art-page перефарбовує все в синій (#131032). menu-open: меню відкрите при завантаженні -->
-<body class="design-page art-page menu-open">
+<body class="design-page art-page universe-page menu-open">
 
     <!-- ===== SVG-спрайт іконок (колір береться з currentColor) ===== -->
     <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -26,10 +27,6 @@
         <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
             <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
         </symbol>
-        <!-- Шеврон списку About Universe (той самий, що в Experience на Design Side) -->
-        <symbol id="i-chevron-down" viewBox="-4 -4 24 24" fill="none">
-            <path fill="currentColor" fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
-        </symbol>
         <!-- Діагональна стрілка для кнопки Design Side (Icon / Arrow right / 27) -->
         <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
             <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
@@ -42,6 +39,10 @@
         <symbol id="i-contrast" viewBox="-3 -3 30 30" fill="none">
             <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
             <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </symbol>
+        <!-- Галочка вибраного пункту у списках -->
+        <symbol id="i-select-tick" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13.8636L8 18L20 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
         <!-- Лупа (akar-icons:search) -->
         <symbol id="i-search" viewBox="0 0 24 24" fill="none">
@@ -69,41 +70,11 @@
             <div class="search-results"></div>
         </form>
 
-        <!-- About Universe — список, що розкривається (art.js). За замовчуванням згорнутий.
-             У розкритому стані лінії між розділами 12%, остання (під Side stories) — повна.
-             Сторінок розділів ще немає: коли з'являться — замінити href="#" на адресу сторінки -->
         <nav class="menu-nav" aria-label="Art sections">
-          <div class="menu-group" id="universe-group">
-            <div class="menu-group-head">
-                <a href="art.html" class="menu-link menu-link--group is-active" aria-current="page">
-                    <span data-i18n="artmenu.universe">About Universe</span>
-                </a>
-                <!-- Шеврон: згорнуто — вниз, розкрито — вгору -->
-                <button type="button" class="menu-expand" id="universe-toggle" aria-expanded="false" aria-controls="universe-list" aria-label="About Universe sections">
-                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                </button>
-            </div>
-            <div class="menu-sub" id="universe-list">
-              <div class="menu-sub-inner">
-            <a href="#" class="menu-link menu-link--sub">
-                <span data-i18n="artmenu.characters">Characters</span>
+            <a href="art.html" class="menu-link is-active" aria-current="page">
+                <span data-i18n="artmenu.universe">About Universe</span>
                 <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
-            <a href="#" class="menu-link menu-link--sub">
-                <span data-i18n="artmenu.species">Species</span>
-                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-            <a href="#" class="menu-link menu-link--sub">
-                <span data-i18n="artmenu.locations">Locations</span>
-                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-            <a href="#" class="menu-link">
-                <span data-i18n="artmenu.stories">Side stories</span>
-                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-              </div>
-            </div>
-          </div>
             <a href="#" class="menu-link">
                 <span data-i18n="artmenu.shop">Shop</span>
                 <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -172,14 +143,95 @@
         </header>
 
         <main>
-            <!-- Контент About Universe: поки заглушка (замінити div на <img class="photo" src="..." alt="...">) -->
+            <!-- ===== Шапка сторінки: ті самі елементи, що в Portfolio і Gallery ===== -->
+            <div class="portfolio-head">
+                <section class="portfolio-intro" aria-labelledby="universe">
+                    <p class="status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="about.open">Open to work</span>
+                    </p>
+                    <h1 class="section-title" id="universe" data-i18n="artmenu.universe">About Universe</h1>
+                    <div class="section-text">
+                        <p data-i18n="universe.cta">Want to see full story illustrations? Head over to the gallery.</p>
+                    </div>
+                    <a class="pill pill--lg" href="gallery.html">
+                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        <span data-i18n="artmenu.gallery">Gallery</span>
+                    </a>
+                </section>
+
+                <div class="portfolio-meta">
+                    <p class="availability" data-i18n="about.available">Available: Mon-fri (10AM - 6PM)</p>
+                    <p class="local-time">
+                        <span data-i18n="time.label">Local time (Kyiv):</span>
+                        <span id="kyiv-time">--:--</span>
+                    </p>
+                </div>
+
+                <!-- Історія Ехо: праворуч, на рівні запрошення -->
+                <div class="section-text universe-story">
+                    <p data-i18n="universe.p1">The story of this universe follows Echo, a blind dragoness whose life was filled with pain and abuse from the start because she was weak and couldn’t see. A tragic accident changed her fate forever, turning her into a demon. For years she ravaged the city in an uncontrollable beast state, leaving dozens of victims behind.</p>
+                    <p data-i18n="universe.p2">When her mind returned, Echo became the first demon capable of sincere remorse and empathy. She was kept alive only for research, but people never forgave the past. Even in the human form she takes for the safety of others, Echo remains an exile, met everywhere with hostility and the desire to kill her.</p>
+                    <p data-i18n="universe.p3">Despite the hatred and the heavy burden of guilt, Echo’s main goal becomes finding her own meaning of life, the one thing she has lacked all her life. Longing for peace of mind and knowing the road to redemption will be long, she unexpectedly finds new acquaintances and friends who help her move closer to that goal, step by step.</p>
+                </div>
+
+                <!-- ===== Категорії (перемикає art.js): art.html#characters, #species, #locations, #stories ===== -->
+                <div class="universe-controls">
+                    <div class="tabs" role="tablist" aria-label="Universe sections" data-i18n-aria="universe.tabs">
+                        <button type="button" class="tab" role="tab" id="tab-characters" data-tab="characters" aria-controls="panel-characters" aria-selected="true" data-i18n="artmenu.characters">Characters</button>
+                        <button type="button" class="tab" role="tab" id="tab-species" data-tab="species" aria-controls="panel-species" aria-selected="false" tabindex="-1" data-i18n="artmenu.species">Species</button>
+                        <button type="button" class="tab" role="tab" id="tab-locations" data-tab="locations" aria-controls="panel-locations" aria-selected="false" tabindex="-1" data-i18n="artmenu.locations">Locations</button>
+                        <button type="button" class="tab" role="tab" id="tab-stories" data-tab="stories" aria-controls="panel-stories" aria-selected="false" tabindex="-1" data-i18n="artmenu.stories">Side stories</button>
+                    </div>
+
+                    <!-- Сортування і стать персонажів в одному меню (art.js), видно лише у вкладці Characters.
+                         Повторний клік по Female / Male знімає вибір -->
+                    <div class="portfolio-filter-row" id="character-filters">
+                        <div class="portfolio-sort-control">
+                            <button type="button" class="portfolio-sort" id="character-sort" aria-label="Sort characters" title="Sort characters" aria-haspopup="menu" aria-expanded="false" aria-controls="character-sort-menu" data-i18n-aria="character.sort" data-i18n-title="character.sort">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19V5m0 0L3.5 8.5M7 5l3.5 3.5M17 5v14m0 0 3.5-3.5M17 19l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="portfolio-sort-menu" id="character-sort-menu" role="menu" aria-label="Sort characters" data-i18n-aria="character.sort" hidden>
+                                <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="true" data-sort="az"><span data-i18n="character.sort.az">A to Z</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="false" data-sort="za"><span data-i18n="character.sort.za">Z to A</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="false" data-sort="young"><span data-i18n="character.sort.young">Youngest to oldest</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-sort-option" role="menuitemradio" aria-checked="false" data-sort="old"><span data-i18n="character.sort.old">Oldest to youngest</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-sort-option" role="menuitemcheckbox" aria-checked="false" data-sex="f"><span data-i18n="character.sex.f">Female</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-sort-option" role="menuitemcheckbox" aria-checked="false" data-sex="m"><span data-i18n="character.sex.m">Male</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вміст категорій: поки заглушка. Щоб наповнити розділ — замінити <p class="universe-empty"> на свій контент -->
+            <section class="tab-panel" role="tabpanel" id="panel-characters" aria-labelledby="tab-characters" tabindex="0">
+                <!-- Картки персонажів: малює art.js, дані — characters-data.js -->
+                <ul class="character-cards" id="character-cards"></ul>
+
+                <!-- Дошка взаємин: малює relations.js, дані — relations-data.js -->
+                <section class="relations" id="relations"></section>
+            </section>
+            <section class="tab-panel" role="tabpanel" id="panel-species" aria-labelledby="tab-species" tabindex="0" hidden>
+                <p class="universe-empty" data-i18n="universe.empty">This section is still in the works.</p>
+            </section>
+            <section class="tab-panel" role="tabpanel" id="panel-locations" aria-labelledby="tab-locations" tabindex="0" hidden>
+                <p class="universe-empty" data-i18n="universe.empty">This section is still in the works.</p>
+            </section>
+            <section class="tab-panel" role="tabpanel" id="panel-stories" aria-labelledby="tab-stories" tabindex="0" hidden>
+                <p class="universe-empty" data-i18n="universe.empty">This section is still in the works.</p>
+            </section>
         </main>
     </div>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=universe9"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
-    <script src="art.js"></script>
+    <script src="characters-data.js?v=15"></script>
+    <script src="art.js?v=cards9"></script>
+    <script src="gallery-data.js"></script>
+    <script src="relations-data.js?v=6"></script>
+    <script src="relations.js?v=5"></script>
     <script src="design.js"></script>
 </body>
 </html>

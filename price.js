@@ -448,10 +448,10 @@
             if (line.note) span.append(" ", el("span", "price-line-note", pick(line.note)));
             priceTd.appendChild(span);
         });
-        // Кнопка Art Side замість ціни. Поки арт-сторінка не готова, як і в меню, лише hover
+        // Кнопка Art Side замість ціни: веде на арт-сторінку, як і в меню
         if (row.artButton) {
-            const btn = el("button", "pill pill--lg");
-            btn.type = "button";
+            const btn = el("a", "pill pill--lg");
+            btn.href = "art.html";
             btn.appendChild(el("span", "", t("nav.art")));
             btn.insertAdjacentHTML("beforeend", '<svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>');
             priceTd.appendChild(btn);

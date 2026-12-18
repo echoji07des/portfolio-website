@@ -4200,7 +4200,7 @@ body.design-page .order-phone-mirror {
 body.art-page {
     --ink: #131032;
     --ink-soft: rgba(8, 7, 47, 0.32);   /* підпис echoji07 і плейсхолдер пошуку */
-    --ink-line: rgba(19, 16, 50, 0.12); /* тонкі лінії між розділами About Universe */
+    --ink-line: rgba(19, 16, 50, 0.12); /* тонкі лінії, напр. у результатах пошуку */
 }
 
 body.art-page .settings {
@@ -4228,81 +4228,273 @@ body.art-page .settings {
     color: var(--ink);
 }
 
-/* ---------- About Universe: список, що розкривається (art.js) ---------- */
+/* ---------- About Universe: шапка й категорії (вкладки перемикає art.js) ---------- */
 
-.art-page .menu-group-head {
-    position: relative;
+body.art-page.universe-page {
+    --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
 }
 
-/* Стрілка-кнопка стоїть на місці звичайної стрілки пункту (right 24px), зона натискання 48×48 */
-.art-page .menu-expand {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    width: 48px;
-    height: 48px;
+/* Шапка — сітка: ліворуч Open to work, заголовок в один рядок, запрошення, кнопка галереї й вкладки;
+   праворуч години роботи, а на рівні запрошення — історія Ехо. Вкладки — на 24px нижче історії */
+.universe-page .portfolio-head {
     display: grid;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    transform: translateY(-50%);
-    transition: color 0.25s ease;
+    grid-template-columns: auto minmax(0, 580px);   /* EN: четвертий рядок історії доходить щонайменше до половини */
+    grid-template-rows: auto auto auto auto 1fr;
+    gap: 0 48px;
 }
 
-.art-page .menu-expand .icon {
-    transition: transform var(--ease);
+/* UA: текст довший, вужче 620px з'являється п'ятий рядок */
+html[lang="uk"] .universe-page .portfolio-head {
+    grid-template-columns: auto minmax(0, 630px);
 }
 
-.art-page .menu-group.is-open .menu-expand .icon {
-    transform: rotate(180deg);   /* шеврон: згорнуто — вниз, розкрито — вгору */
+body.design-page.universe-page .portfolio-intro {
+    display: contents;
 }
 
-/* Hover на стрілці підсвічує весь рядок, як у звичайних пунктів */
-.art-page .menu-group-head:hover .menu-link--group {
-    background: var(--ink);
-    color: var(--paper);
+.universe-page .portfolio-intro > * {
+    grid-column: 1;
+    justify-self: start;
 }
 
-.art-page .menu-group-head:hover .menu-link--group::after,
-.art-page .menu-group-head:hover .menu-link--group:hover::after {
+body.design-page.universe-page .portfolio-intro .section-title {
+    white-space: nowrap;
+}
+
+body.design-page.universe-page .portfolio-intro .section-text {
+    max-width: 360px;
+    text-wrap: balance;
+}
+
+.universe-page .portfolio-meta {
+    grid-area: 1 / 2 / 3 / 3;
+    justify-self: end;
+}
+
+body.design-page.universe-page .universe-story {
+    grid-area: 3 / 2 / 6 / 3;
+    max-width: none;
+    margin-top: 12px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.universe-page .universe-controls {
+    position: relative;
+    z-index: 2;   /* випадні списки — над картками */
+    grid-area: 6 / 1 / 7 / 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px 40px;
+    margin-top: 48px;
+}
+
+.universe-page .universe-controls .tabs {
+    margin-top: 0;
+}
+
+/* Меню сортування і статі — як у Gallery */
+.universe-page .portfolio-filter-row {
+    flex: none;
+    flex-wrap: nowrap;
+    min-height: 35px;
+}
+
+.universe-page .portfolio-filter-row[hidden] {
+    display: none;
+}
+
+.universe-page .portfolio-sort-option {
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.universe-page .portfolio-sort-menu {
+    width: max-content;
+}
+
+/* Вузька область: усе одне під одним */
+@container about (max-width: 900px) {
+    .universe-page .portfolio-head {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    body.design-page.universe-page .portfolio-intro {
+        display: block;
+    }
+
+    body.design-page.universe-page .universe-story {
+        max-width: 740px;
+        margin-top: 0;
+    }
+
+    .universe-page .universe-controls {
+        margin-top: 8px;
+    }
+}
+
+/* Неактивні вкладки темніші, ніж у Portfolio, — як у Gallery */
+.universe-page .tab:not([aria-selected="true"]) {
+    opacity: 1;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.universe-page .tab-panel {
+    margin-top: 32px;
+}
+
+.universe-page .universe-empty {
+    font-size: 16px;
+    line-height: 22px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Картки персонажів (макет Figma 521:420): 4 у ряд, рамка, фото впритул до країв, знизу плашка з підписом.
+   Поки немає малюнка — сірий фон */
+.universe-page .character-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+}
+
+.universe-page .character-card {
+    container: character / inline-size;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+html[data-theme="dark"] .universe-page .character-card {
     background: var(--paper);
 }
 
-.art-page .menu-group-head:hover .menu-expand {
-    color: var(--paper);
+/* Наведення: картка плавно трохи збільшується й стає над сусідніми */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .universe-page .character-card {
+        transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .universe-page .character-card:hover {
+        z-index: 1;
+        scale: 1.03;
+    }
 }
 
-/* Згорнуто: під About Universe повна лінія. Розкрито: 12%, далі тонкі лінії між розділами,
-   а під Side stories знову повна — вона закриває групу. */
-.art-page .menu-link--group {
-    transition: background 0.25s ease, color 0.25s ease, border-color var(--ease);
+.universe-page .character-photo {
+    aspect-ratio: 8 / 9;
+    background: #363636;
 }
 
-.art-page .menu-group.is-open .menu-link--group,
-.art-page .menu-link--sub {
-    border-bottom-color: var(--ink-line);
+.universe-page .character-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-/* Плавне розкриття: висота 0 -> авто через grid. У згорнутому стані пункти не фокусуються */
-.art-page .menu-sub {
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    transition: grid-template-rows var(--ease), visibility 0s linear 0.35s;
+/* Підпис: ім'я — вік, вид — тип особистості, день народження — зріст */
+.universe-page .character-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;   /* на око: під ім'ям 20px, між видом і датою 14px */
+    padding: 10px 16px 11px;   /* від самих літер до країв виходить рівно 16px з усіх боків */
 }
 
-.art-page .menu-group.is-open .menu-sub {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition: grid-template-rows var(--ease), visibility 0s;
+.universe-page .character-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 20px;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
-.art-page .menu-sub-inner {
-    min-height: 0;
-    overflow: hidden;
+.universe-page .character-line > :last-child {
+    flex: none;
+    text-align: right;
+}
+
+.universe-page .character-head {
+    margin-bottom: 4px;
+}
+
+/* Вік: синій, як ім'я, але дрібніший і легший (!important — перебиває загальну типографіку сайту) */
+.universe-page .character-cards .character-card .character-age {
+    font-size: clamp(16px, 6.5cqi, 22px);
+    font-weight: 300 !important;
+    color: var(--ink);
+}
+
+.universe-page .character-name {
+    margin: 0;
+    font-size: clamp(22px, 9cqi, 32px);
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.universe-page .character-dot {
+    font-size: 12px;
+    line-height: 1;
+    vertical-align: 1.5px;   /* крапка лишається посередині рядка */
+}
+
+/* Режим Dyslexia: у шрифті Andika крапка стоїть вище, тому опускаємо */
+html.font-accessible .universe-page .character-dot {
+    vertical-align: 0;
+}
+
+/* Друге ім'я (кличка) — дрібніше, поруч з основним */
+.universe-page .character-alias {
+    margin-left: 4px;
+    font-size: 16px;
+    text-transform: none;
+    white-space: nowrap;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+@container character (max-width: 260px) {
+    .universe-page .character-info {
+        padding: 8px 12px 7px;
+    }
+
+    .universe-page .character-head {
+        margin-bottom: 6px;
+    }
+}
+
+@container character (max-width: 200px) {
+    .universe-page .character-info {
+        padding: 7px 10px 5px;
+    }
+
+    .universe-page .character-name {
+        font-size: 20px;
+    }
+
+    .universe-page .character-alias {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+@container about (max-width: 760px) {
+    .universe-page .character-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container about (max-width: 560px) {
+    .universe-page .character-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* Нік і кнопка Design Side не зливаються, навіть коли меню високе */
@@ -4403,6 +4595,32 @@ body.design-page .portfolio-industry-filter {
 .design-page.portfolio-page .portfolio-tools { gap: 24px; }
 .design-page.portfolio-page .portfolio-filter-row { min-height: 35px; }
 .design-page.portfolio-page .portfolio-grid { margin-top: 32px; }
+
+/* Кількість робіт і «Скинути фільтри» під тегами, ліворуч — як у Gallery */
+.design-page .portfolio-status {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0 24px;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .portfolio-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.design-page .portfolio-reset[hidden] { display: none; }
 
 /* ==========================================================
    Темна тема (тумблер у Settings, атрибут data-theme ставить prefs.js)

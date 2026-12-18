@@ -1,38 +1,209 @@
 /* ==========================================================
-   Сторінка Art Side:
-   список About Universe у меню розкривається й згортається.
-   За замовчуванням згорнутий. Шеврон: згорнуто — вниз, розкрито — вгору.
-   Підключати ПЕРЕД design.js (щоб клік по About Universe на цій сторінці
-   розкривав список, а не закривав мобільне меню).
+   Сторінка About Universe (art.html): категорії під описом.
+   Вкладка показує свій розділ. Вибір зберігається в адресі:
+   art.html#characters, #species, #locations, #stories —
+   туди ж ведуть чіпи Characters і Stories з головної.
    ========================================================== */
 
 (function () {
     "use strict";
 
-    const group  = document.getElementById("universe-group");
-    const toggle = document.getElementById("universe-toggle");
-    if (!group || !toggle) return;
+    const tabs = Array.from(document.querySelectorAll(".universe-controls .tab"));
+    if (!tabs.length) return;
 
-    const link = group.querySelector(".menu-link--group");
+    function show(tab) {
+        tabs.forEach(item => {
+            const active = item === tab;
+            item.setAttribute("aria-selected", active ? "true" : "false");
+            item.tabIndex = active ? 0 : -1;
+            document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
+        });
+        // Фільтр і сортування стосуються лише персонажів
+        document.getElementById("character-filters").hidden = tab.dataset.tab !== "characters";
+    }
 
-    function setOpen(open) {
-        group.classList.toggle("is-open", open);
+    function select(tab) {
+        show(tab);
+        history.replaceState(null, "", "#" + tab.dataset.tab);
+    }
+
+    function fromHash() {
+        const tab = tabs.find(item => item.dataset.tab === location.hash.slice(1));
+        if (tab) show(tab);
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => select(tab));
+
+        // Клавіатура: стрілки, Home і End
+        tab.addEventListener("keydown", event => {
+            const last = tabs.length - 1;
+            const next = {
+                ArrowRight: index === last ? 0 : index + 1,
+                ArrowLeft: index === 0 ? last : index - 1,
+                Home: 0,
+                End: last
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            select(tabs[next]);
+            tabs[next].focus();
+        });
+    });
+
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+})();
+
+/* ---------- Картки персонажів (дані — characters-data.js) ---------- */
+
+(function () {
+    "use strict";
+
+    const list = document.getElementById("character-cards");
+    const data = window.CHARACTERS;
+    if (!list || !data) return;
+
+    const t = key => window.SiteI18n ? window.SiteI18n.t(key) : key;
+    const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    // "09-29" → "29.09"
+    function birthday(value) {
+        return value ? value.split("-").reverse().join(".") : "";
+    }
+
+    // 23 → «23 роки» / "23 y.o."; "??" → «?? років»
+    function age(value) {
+        if (!value) return "";
+        if (lang() === "en") return value + " y.o.";
+        const form = typeof value === "number" ? new Intl.PluralRules("uk").select(value) : "many";
+        return value + " " + ({ one: "рік", few: "роки" }[form] || "років");
+    }
+
+    // «Дракон • Вітряний»: крапка — окремий елемент, щоб була дрібніша за текст
+    function species(value) {
+        if (!value) return "";
+        const [first, ...rest] = value[lang()].split(" • ");
+        const node = el("span", "", first);
+        rest.forEach(part => node.append(" ", el("span", "character-dot", "•"), " " + part));
+        return node;
+    }
+
+    // 198 → «198 см» / "198 cm"; { uk, en } — готовий текст
+    function height(value) {
+        if (!value) return "";
+        return typeof value === "number" ? value + (lang() === "uk" ? " см" : " cm") : value[lang()];
+    }
+
+    function card(person) {
+        const name = person.name[lang()];
+        const item = el("li", "character-card");
+
+        const photo = el("div", "character-photo");
+        if (person.src) {
+            const img = el("img");
+            img.src = person.src;
+            img.alt = name;
+            img.loading = "lazy";
+            photo.append(img);
+        }
+
+        // Рядок картки: ліве значення і праве. Назва поля — лише для екранних читачок, порожнє не показуємо
+        function line(...cells) {
+            const row = el("p", "character-line");
+            cells.forEach(([key, value]) => {
+                const cell = el("span");
+                if (value) cell.append(el("span", "visually-hidden", t(key) + ": "), value);
+                row.append(cell);
+            });
+            return row;
+        }
+
+        // «Кай Вей \\ Кеджин»: основне ім'я велике, кличка після \\ — дрібніша
+        const [mainName, alias] = name.split(" \\ ");
+        const title = el("h2", "character-name", mainName);
+        if (alias) title.append(" ", el("span", "character-alias", alias));
+
+        const head = el("div", "character-line character-head");
+        head.append(title, el("span", "character-age", age(person.age)));
+
+        const info = el("div", "character-info");
+        info.append(head,
+            line(["character.species", species(person.species)], ["character.type", person.type]),
+            line(["character.birthday", birthday(person.birthday)], ["character.height", height(person.height)]));
+
+        item.append(photo, info);
+        return item;
+    }
+
+    window.characterCard = card;   // ті самі картки бере дошка взаємин (relations.js)
+
+    /* ---------- Фільтр за статтю і сортування ---------- */
+
+    const state = { sex: "", sort: "az" };
+
+    // Без статі (sex не вказано) персонаж є і серед жінок, і серед чоловіків
+    const matches = person => !state.sex || !person.sex || person.sex === state.sex;
+
+    // А–Я: маскот перший, далі за алфавітом поточної мови; Я–А — навпаки.
+    // За віком: хто без віку або з «??», ті в кінці
+    function byName(a, b) {
+        return (b.first ? 1 : 0) - (a.first ? 1 : 0) || a.name[lang()].localeCompare(b.name[lang()], lang());
+    }
+
+    function compare(a, b) {
+        if (state.sort === "az") return byName(a, b);
+        if (state.sort === "za") return byName(b, a);
+        const known = person => typeof person.age === "number";
+        if (!known(a) || !known(b)) return known(b) - known(a) || byName(a, b);
+        return (a.age - b.age) * (state.sort === "old" ? -1 : 1) || byName(a, b);
+    }
+
+    const toggle = document.getElementById("character-sort");
+    const menu = document.getElementById("character-sort-menu");
+
+    function render() {
+        list.replaceChildren(...data.filter(matches).sort(compare).map(card));
+        menu.querySelectorAll("button").forEach(btn => {
+            const checked = btn.dataset.sort ? btn.dataset.sort === state.sort : btn.dataset.sex === state.sex;
+            btn.setAttribute("aria-checked", checked ? "true" : "false");
+        });
+    }
+
+    function setMenu(open) {
+        menu.hidden = !open;
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
-    setOpen(false);
+    toggle.addEventListener("click", () => setMenu(menu.hidden));
 
-    toggle.addEventListener("click", () => {
-        setOpen(!group.classList.contains("is-open"));
+    menu.addEventListener("click", event => {
+        const btn = event.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.sort) state.sort = btn.dataset.sort;
+        else state.sex = state.sex === btn.dataset.sex ? "" : btn.dataset.sex;   // повторний клік — знову всі
+        render();
+        setMenu(false);
+        toggle.focus();
     });
 
-    // Якщо About Universe — поточна сторінка, клік по назві теж розкриває/згортає список
-    if (link) {
-        link.addEventListener("click", event => {
-            if (new URL(link.href).pathname !== window.location.pathname) return;
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            setOpen(!group.classList.contains("is-open"));
-        });
-    }
+    document.addEventListener("click", event => {
+        if (!toggle.parentElement.contains(event.target)) setMenu(false);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || menu.hidden) return;
+        setMenu(false);
+        toggle.focus();
+    });
+
+    document.addEventListener("sitelanguagechange", render);
+    render();
 })();
