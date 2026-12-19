@@ -105,6 +105,7 @@
     function card(person) {
         const name = person.name[lang()];
         const item = el("li", "character-card");
+        item.dataset.id = person.id;
 
         const photo = el("div", "character-photo");
         if (person.src) {
@@ -203,6 +204,24 @@
         setMenu(false);
         toggle.focus();
     });
+
+    // Показати картку персонажа в анкеті: сюди веде кнопка з дошки взаємин (relations.js)
+    window.showCharacter = function (id) {
+        const person = data.find(item => item.id === id);
+        if (!person) return;
+        if (!matches(person)) {   // схований фільтром за статтю — знімаємо фільтр
+            state.sex = "";
+            render();
+        }
+        const item = list.querySelector('[data-id="' + id + '"]');
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        item.tabIndex = -1;
+        item.focus({ preventScroll: true });
+        item.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+        item.classList.remove("is-found");
+        void item.offsetWidth;
+        item.classList.add("is-found");
+    };
 
     document.addEventListener("sitelanguagechange", render);
     render();

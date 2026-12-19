@@ -7,12 +7,15 @@
            id персонажів — ті самі, що в characters-data.js.
            Нерівні почуття: замість одного виду — два, ["love", "friend"]. Перший — що відчуває перший
            персонаж, другий — що відчуває другий. Ниточка біля кожного має колір його почуття
-   layout  місця карток: [x, y] шпильки у відсотках дошки. wide — комп'ютер, tall — телефон
+   names   інше ім'я персонажа лише на дошці; в анкеті лишається те, що в characters-data.js
+   about   короткий опис поруч із відкритою карткою
+   layout  місця карток: [x, y] середини верхнього краю у відсотках дошки. wide — комп'ютер, tall — телефон
 
    Щоб додати стосунки, досить дописати рядок у links.
    Персонаж без ниточок теж висить на дошці, просто ні з ким не з'єднаний.
+   Кого немає в layout, того немає й на дошці (так прибрано маскота fear).
    Сторінка персонажа: поле page: "адреса.html" у characters-data.js. Поки його немає,
-   кнопка у віконці веде до артів персонажа в галереї.
+   кнопка біля відкритої картки веде до його картки в анкеті вище.
    ========================================================== */
 
 window.RELATIONS = {
@@ -21,12 +24,65 @@ window.RELATIONS = {
         family:  { color: "#FFD84D", uk: "Родина",             en: "Family" },
         friend:  { color: "#5CCB8A", uk: "Дружба",             en: "Friendship" },
         known:   { color: "#CDB79A", uk: "Знайомі",            en: "Acquaintances" },
+        care:    { color: "#5CC8F2", uk: "Опіка",              en: "Care" },
         tension: { color: "#FF9838", uk: "Напруга",            en: "Tension" },
         hurt:    { color: "#B79BFF", uk: "Образа",             en: "Resentment" },
         fear:    { color: "#7C5CFF", uk: "Страх",              en: "Fear" },
         hate:    { color: "#FF4B4B", uk: "Ненависть",          en: "Hatred" },
         broken:  { color: "#141418", uk: "Розірваний зв’язок", en: "Broken bond" },
         unsure:  { color: "#E9E9EE", uk: "Під питанням",       en: "Uncertain" }
+    },
+
+    names: {
+        "kai-wei": { uk: "Кеджин", en: "Kyojin" }
+    },
+
+    about: {
+        echo: {
+            uk: "Сліпа дракониха, яку нещасний випадок перетворив на демона. Тепер вона шукає спокою й власний сенс життя.",
+            en: "A blind dragoness turned into a demon by an accident. Now she is looking for peace and a meaning of her own." },
+        hiroshi: {
+            uk: "Майстер, який навчив Ехо битися й дав їй прихисток. Ручається за неї власним життям.",
+            en: "The master who taught Echo to fight and gave her shelter. He vouches for her with his own life." },
+        kashi: {
+            uk: "Юний винахідник, який разом із Кай Вен мріє підкорити небо. Вчиться в Лай Шена й Гагана.",
+            en: "A young inventor who dreams of conquering the sky with Kai Wen. He learns from Lai Sheng and Gagan." },
+        tenshi: {
+            uk: "Йокай, який ховається за колючим захистом і тримає інших на відстані. Поруч з Ехо його лід тане.",
+            en: "A yokai who hides behind prickly defences and keeps others at a distance. Around Echo, his ice melts." },
+        shugo: {
+            uk: "Дядько Ехо й напарник Токо. Своїм спокоєм гасить чужі спалахи, а разом із Токо рятує людей.",
+            en: "Echo’s uncle and Toko’s partner. His calm cools other people’s tempers, and together with Toko he saves lives." },
+        toko: {
+            uk: "Учителька, яка підібрала Шуго з вулиці й вивчила. Тепер вони напарники й рятують людей удвох.",
+            en: "The teacher who took Shugo off the streets and gave him an education. Now they save people together." },
+        "lai-sheng": {
+            uk: "Запальний цілитель, чий монастир розгромила Ехо. Навчає Каші готувати й захищатися.",
+            en: "A hot-tempered healer whose monastery Echo destroyed. He teaches Kashi to cook and defend himself." },
+        ikari: {
+            uk: "Морський дракон у вигнанні. Оберігає Каші змалку й уміє вислухати.",
+            en: "A marine dragon in exile. He has protected Kashi since childhood and knows how to listen." },
+        gagan: {
+            uk: "«Невизнаний», який довів, що здатен на більше. Має власний потяг і другу родину в Засніжених Горах.",
+            en: "An outcast who proved he can achieve more. He has his own train and a second family in the Snowy Mountains." },
+        hokka: {
+            uk: "Йокай і найкращий друг Каші. Трохи ревнивий, зате завжди підставить плече.",
+            en: "A yokai and Kashi’s best friend. A little jealous, but he always has your back." },
+        "kai-wen": {
+            uk: "Винахідниця й сестра Кеджина. Працює провідницею на потязі Гагана й мріє прославитися разом із Каші.",
+            en: "An inventor and Kyojin’s sister. She works as a conductor on Gagan’s train and dreams of fame with Kashi." },
+        "kai-wei": {
+            uk: "Брат Кай Вен, який ненавидить демонів і не терпить «невизнаних». Заради безпеки сестри готовий на все.",
+            en: "Kai Wen’s brother, who hates demons and can’t stand outcasts. He would do anything to keep his sister safe." },
+        "wang-mo": {
+            uk: "Мама Фуйо із Засніжених Гір. Прихистила Лай Шена від холоду й стала другою родиною для Гагана.",
+            en: "Fuyo’s mother from the Snowy Mountains. She sheltered Lai Sheng from the cold and became a second family to Gagan." },
+        fuyo: {
+            uk: "Дитина Ван Мо із Засніжених Гір. Мало з ким говорить, зате пише друзям довгі листи.",
+            en: "Wang Mo’s child from the Snowy Mountains. Talks to very few people, but writes long letters to friends." },
+        miran: {
+            uk: "Невизнана вітряного роду. Опікає Хокку й дружить із Гаганом.",
+            en: "An outcast of the Wind kin. She looks after Hokka and is friends with Gagan." }
     },
 
     links: [
@@ -155,45 +211,55 @@ window.RELATIONS = {
             "Shugo’s calm cools Sheng’s temper, and Sheng keeps him from shutting himself away. Warm and close."],
         ["ikari", "tenshi", "friend",
             "Ікарі першим вислухав його сповідь. Після розмови на березі Тенші тихо подякував за це.",
-            "Ikari was the first to hear him out. After that talk on the shore, Tenshi thanked him for listening."]
+            "Ikari was the first to hear him out. After that talk on the shore, Tenshi thanked him for listening."],
+
+        // Міран
+        ["miran", "gagan", "friend",
+            "Міран і Гаган дружать.",
+            "Miran and Gagan are friends."],
+        ["miran", "kashi", "known",
+            "Міран і Каші знайомі.",
+            "Miran and Kashi know each other."],
+        ["miran", "hokka", "care",
+            "Міран опікає Хокку.",
+            "Miran looks after Hokka."]
     ],
 
+    // За ескізом авторки: Ехо посередині, решта вільно розкидана довкола неї у два шари
     layout: {
         wide: {
-            fear: [7, 4],
-            echo: [50, 36.6],
-            fuyo: [70.3, 70],
-            gagan: [78.4, 38.5],
-            hiroshi: [75.6, 12.6],
-            hokka: [21.9, 71.1],
-            ikari: [9.5, 60.3],
-            "kai-wei": [34, 75.6],
-            "kai-wen": [27.8, 24],
-            kashi: [46.1, 72.7],
-            "lai-sheng": [58.3, 75.6],
-            miran: [94, 20],
-            shugo: [56.3, 3],
-            tenshi: [9.6, 33],
-            toko: [39.8, 3.3],
-            "wang-mo": [82.3, 71]
+            echo: [43.1, 43.6],
+            fuyo: [88.5, 72.2],
+            gagan: [82.5, 40.6],
+            hiroshi: [93, 16.9],
+            hokka: [30, 2],
+            ikari: [10.5, 78.5],
+            "kai-wei": [25.4, 30.1],
+            "kai-wen": [8.8, 22.2],
+            kashi: [48.2, 16.3],
+            "lai-sheng": [60.7, 45.6],
+            miran: [71.1, 10.6],
+            shugo: [52.8, 69.7],
+            tenshi: [6.7, 53.2],
+            toko: [29, 72.6],
+            "wang-mo": [72.5, 65]
         },
         tall: {
-            fear: [88.4, 65.7],
-            echo: [50, 40.8],
-            fuyo: [20.3, 83.3],
-            gagan: [37.5, 65.7],
-            hiroshi: [83.5, 47.6],
-            hokka: [11.1, 2.1],
-            ikari: [88.9, 11.6],
-            "kai-wei": [12, 23.3],
-            "kai-wen": [37.5, 5.4],
-            kashi: [25.4, 40.9],
-            "lai-sheng": [11.1, 63.9],
-            miran: [73.4, 83.3],
-            shugo: [61.3, 62.2],
-            tenshi: [66.8, 2.1],
-            toko: [78.4, 29.6],
-            "wang-mo": [47.1, 83.3]
+            echo: [49, 43.1],
+            fuyo: [18.1, 1.9],
+            gagan: [50.2, 0.3],
+            hiroshi: [14.4, 78.3],
+            hokka: [89.7, 42.2],
+            ikari: [11.7, 41.3],
+            "kai-wei": [83.3, 63.2],
+            "kai-wen": [73.4, 81.7],
+            kashi: [71.4, 24.8],
+            "lai-sheng": [38.8, 18.8],
+            miran: [78.1, 5.1],
+            shugo: [20.5, 58.2],
+            tenshi: [56, 65.2],
+            toko: [42.9, 82.5],
+            "wang-mo": [13.3, 22.7]
         }
     }
 };

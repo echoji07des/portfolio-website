@@ -2,7 +2,8 @@
    Дошка взаємин персонажів (art.html → Characters, під картками анкети).
    Розмітку малює relations.js, дані — relations-data.js.
    Дошка (.relations-board) займає частину сторінки, легенда — збоку; поле з картками (.relations-world) рухається й масштабується.
-   Шари поля знизу догори: ниточки → картки → пелена → вибране
+   Під полем лежить поверхня дошки (.relations-surface): вона рухається й масштабується разом із картками.
+   Шари поля знизу догори: ниточки → картки. Над усім — сцена (.relations-stage) з вибраним
    ========================================================== */
 
 .relations {
@@ -32,7 +33,7 @@
 /* ---------- Дошка ---------- */
 
 .relations-board {
-    --board: #4A4B52;
+    --board: #1A1A1A;       /* колір, поки вантажиться текстура */
     position: relative;
     overflow: hidden;
     aspect-ratio: 1000 / 820;
@@ -49,13 +50,39 @@
     -webkit-user-select: none;
 }
 
-html[data-theme="dark"] .relations-board {
-    --board: #33343A;
-    border-color: var(--ink-line);
-}
+html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
 
 .relations-board.is-dragging,
 .relations-board.is-dragging * { cursor: grabbing !important; }
+
+/* ---------- Поверхня дошки ---------- */
+
+/* Розмір однієї плитки й положення ставить relations.js. Плитка в центрі — сама текстура,
+   довкола неї дзеркальні копії, щоб біля країв не було видно ні шва, ні порожнечі */
+.relations-surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
+.relations-tile,
+.relations-haze {
+    position: absolute;
+    background-size: 100% 100%;
+}
+
+.relations-tile { background-image: url("images/relations/board.webp"); }
+
+/* Світлі плями й порошинки з тієї ж текстури: ледь помітно пливуть над дошкою */
+.relations-haze {
+    inset: -8%;
+    background-image: url("images/relations/haze.webp");
+    opacity: 0.16;
+}
+
+.relations-haze + .relations-haze { rotate: 180deg; }
 
 .relations-world {
     --k: 1;
@@ -75,25 +102,36 @@ html[data-theme="dark"] .relations-board {
 }
 
 .relations-threads { z-index: 2; }
-.relations-focus { z-index: 6; }
 
-/* ---------- Ниточки: товщина ділиться на масштаб (--k), тому на екрані вона однакова ---------- */
+/* ---------- Ниточки: тонка скручена нитка. Товщина ділиться на масштаб (--k), тому на екрані вона однакова ---------- */
 
 .relations-thread path {
     fill: none;
     stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.relations-line {
-    stroke-width: calc(2.5px * var(--k));
+/* До натискання ниточка напівпрозора, після — на повну */
+.relations-thread {
+    opacity: 0.5;
     transition: opacity 0.25s;
 }
 
-/* Темна підкладка відділяє кольорову нитку від дошки й інших ниток */
-.relations-shade {
-    stroke: rgba(20, 20, 26, 0.4);
-    stroke-width: calc(5px * var(--k));
-    transition: opacity 0.25s;
+.relations-focus .relations-thread,
+.relations-thread.is-chosen { opacity: 1; }
+.relations-thread.is-faded { opacity: 0.08; }
+
+.relations-line { stroke-width: calc(1.1px * var(--k)); }
+
+/* М'яке світіння: два широкі прозорі мазки замість фільтра, щоб дошка рухалася плавно */
+.relations-thread .relations-glow { stroke-linecap: butt; }
+.relations-glow { stroke-width: calc(4.5px * var(--k)); stroke-opacity: 0.2; }
+.relations-glow.is-wide { stroke-width: calc(10px * var(--k)); stroke-opacity: 0.1; }
+
+/* Дві волосинки біля самої нитки: здалеку зливаються з нею, зблизька видно, що вона жива */
+.relations-ply {
+    stroke-width: calc(0.6px * var(--k));
+    stroke-opacity: 0.6;
 }
 
 .relations-thread .relations-hit {
@@ -103,16 +141,19 @@ html[data-theme="dark"] .relations-board {
     cursor: pointer;
 }
 
-.relations-thread.is-hover .relations-line,
-.relations-focus .relations-line {
-    stroke-width: calc(4.5px * var(--k));
-}
+/* Ниточка, на яку натиснули */
+.relations-focus .relations-line { stroke-width: calc(1.6px * var(--k)); }
+.relations-focus .relations-ply { stroke-width: calc(0.8px * var(--k)); stroke-opacity: 0.85; }
 
-.relations-thread.is-faded .relations-line { opacity: 0.1; }
-.relations-thread.is-faded .relations-shade { opacity: 0; }
 .relations-thread.is-off .relations-hit { pointer-events: none; }
 
-/* ---------- Картки: вигляд з анкети (.character-card у style.css), тут лише місце, нахил і шпилька ---------- */
+/* Розірваний зв'язок — чорна нитка: на темній дошці її видно завдяки світлій підкладці */
+.relations-shade {
+    stroke: rgba(233, 233, 238, 0.55);
+    stroke-width: calc(3px * var(--k));
+}
+
+/* ---------- Картки: вигляд з анкети (.character-card у style.css), тут лише місце ---------- */
 
 .relations-card {
     position: absolute;
@@ -124,7 +165,6 @@ html[data-theme="dark"] .relations-board {
     border-radius: 12px;
     box-shadow: 0 8px 22px rgba(15, 15, 22, 0.35);
     transform-origin: 50% 0;
-    rotate: var(--tilt);
     transition: opacity 0.25s;
     cursor: pointer;
 }
@@ -135,131 +175,123 @@ html[data-theme="dark"] .relations-board {
 }
 
 /* В анкеті це правило прив'язане до сітки .character-cards */
-.universe-page .relations-card .character-card .character-age {
+.universe-page .relations-figure .character-card .character-age {
     font-size: clamp(16px, 6.5cqi, 22px);
     font-weight: 300 !important;
     color: var(--ink);
 }
 
+/* У полі в підписі лише ім'я, подробиці — у сцені */
+.universe-page :is(.relations-card, .relations-figure.is-brief) :is(.character-age, .character-line:not(.character-head)) { display: none; }
+.universe-page :is(.relations-card, .relations-figure.is-brief) .character-head { justify-content: center; margin-bottom: 0; text-align: center; }
+
+/* На дошці картки не реагують на наведення */
+.universe-page .relations-card .character-card:hover { scale: none; }
+
 .relations-card.is-faded { opacity: 0.35; }
-.relations-card.is-lifted { z-index: 7; }
+.relations-card.is-out { visibility: hidden; }   /* картка зараз у сцені */
 
 .design-page .relations-card:focus-visible {
     outline: calc(3px * var(--k)) solid #FFFFFF;
     outline-offset: calc(3px * var(--k));
 }
 
-.relations-card::before {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: -9px;
-    left: 50%;
-    width: 18px;
-    height: 18px;
-    margin-left: -9px;
-    border-radius: 50%;
-    background: #F4F4F6;
-    box-shadow: 0 0 0 3px #131032, 0 4px 6px 1px rgba(15, 15, 22, 0.4);
-}
+/* ---------- Сцена: картка або зв'язок зблизька ---------- */
 
-/* ---------- Пелена й віконце ---------- */
-
-.relations-veil {
+/* Дошка під сценою сильно розмита й трохи темніша */
+.relations-stage {
+    --k: 1;
+    container: stage / size;
     position: absolute;
     z-index: 5;
-    inset: -150%;   /* накриває дошку за будь-якого масштабу */
-    background: rgba(14, 14, 20, 0.6);
+    inset: 0;
+    display: flex;
+    overflow: hidden auto;
+    background: rgba(10, 10, 14, 0.5);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
+    cursor: default;
+    touch-action: pan-y;
     transition: opacity 0.3s, visibility 0.3s;
 }
 
-.relations-board.is-open .relations-veil {
+.relations-board.is-open .relations-stage {
     opacity: 1;
     visibility: visible;
-    pointer-events: auto;
 }
 
-/* Розмиваємо все, що не вибрано */
-.relations-board.is-open :is(.relations-threads, .relations-card:not(.is-lifted)) { filter: blur(calc(4px * var(--k))); }
+/* Біла панель масштабу крізь розмиття світилася б плямою */
+.relations-board.is-open .relations-tools { visibility: hidden; }
 
-.relations-note:focus,
-.design-page .relations-note:focus-visible { outline: none; }
+.relations-stage:focus,
+.design-page .relations-stage:focus-visible { outline: none; }
 
-.relations-note {
-    position: absolute;
-    z-index: 8;
-    width: min(300px, calc(100% - 24px));
-    max-height: calc(100% - 24px);
-    overflow-y: auto;
+.relations-scene {
+    position: relative;
+    flex: none;
+    margin: auto;
+}
+
+.relations-figure {
+    position: relative;
+    width: var(--w);
+    transform-origin: 0 0;
+}
+
+.relations-figure .character-card { box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45); }
+
+.relations-text {
     padding: 16px;
-    cursor: default;
-    touch-action: pan-y;
-    user-select: text;
-    -webkit-user-select: text;
     border-radius: 12px;
     background: var(--paper);
     color: var(--ink);
     font-size: 16px;
     line-height: 22px;
-    box-shadow: 0 16px 40px rgba(10, 10, 16, 0.45);
+    user-select: text;
+    -webkit-user-select: text;
 }
 
-.relations-note[hidden] { display: none; }
-
-html[data-theme="dark"] .relations-note { border: 1px solid var(--ink-line); }
-
-.relations-note h3 {
-    padding-right: 32px;
-    font-size: 22px;
-    color: var(--ink);
+/* Зв'язок: один нижче ліворуч, другий вище праворуч, коментар — над ниточкою */
+.relations-scene.is-link {
+    --w: min(230px, 24cqw, (100cqh - 270px) / 1.55);
+    width: min(100cqw - 112px, 800px);
+    height: min(100cqh - 64px, 600px);
 }
 
-.relations-note h3 + * { margin-top: 10px; }
+.is-link .relations-figure {
+    position: absolute;
+    cursor: pointer;
+}
+
+.is-link .is-first { left: 0; bottom: 0; }
+.is-link .is-second { right: 0; top: 0; }
+
+.is-link .relations-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(360px, 100% - var(--w) - 48px);
+}
+
+.relations-scene > .relations-focus {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
 
 .relations-kind {
     display: flex;
     align-items: center;
     gap: 8px;
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
-.relations-kind + p:not(.relations-kind) { margin-top: 10px; }
-
-.relations-facts {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 4px 16px;
-}
-
-.relations-facts dt { color: rgb(var(--ink-rgb) / 0.6); }
-.relations-facts dd { text-align: right; }
-
-.relations-people {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 14px;
-    margin-top: 12px;
-    padding-top: 8px;
-    border-top: 1px solid var(--ink-line);
-    list-style: none;
-}
-
-.relations-people button {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-}
-
-.relations-people button:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
+.relations-kind + p:not(.relations-kind) { margin-top: 6px; }
 
 .relations-dot {
     flex: none;
@@ -269,19 +301,69 @@ html[data-theme="dark"] .relations-note { border: 1px solid var(--ink-line); }
     box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 0.35);
 }
 
-.relations-note .pill { margin-top: 14px; }
+/* Картка: велика ліворуч, праворуч опис і кнопка під ним */
+.relations-scene.is-person {
+    --w: min(340px, 40cqw, (100cqh - 64px - 112px) / 1.125);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.relations-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: min(320px, 100cqw - var(--w) - 136px);
+}
+
+.design-page .relations-side .pill {
+    border-color: var(--paper);
+    background: var(--paper);
+}
+
+.design-page .relations-side .pill:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+}
 
 .relations-close {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 12px;
+    right: 12px;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     border: 0;
     background: none;
+    color: #FFFFFF;
     cursor: pointer;
+}
+
+/* Телефон: коментар зверху на всю ширину, картка — над описом */
+@container stage (max-width: 600px) {
+    .relations-scene.is-link {
+        --w: min(150px, 40cqw);
+        width: calc(100cqw - 32px);
+        height: min(100cqh - 76px, 580px);
+        margin-top: max(60px, (100cqh - 580px) / 2);   /* зверху місце для хрестика */
+    }
+
+    .is-link .relations-text { width: 100%; }
+    .is-link .is-second { top: clamp(150px, 34%, 200px); }
+
+    .relations-scene.is-person {
+        --w: min(230px, 62cqw, max(200px, (100cqh - 366px) / 1.125));
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px 0;
+    }
+
+    .relations-side {
+        align-items: center;
+        width: min(340px, 100cqw - 32px);
+    }
 }
 
 /* ---------- Легенда збоку ---------- */
@@ -319,13 +401,18 @@ html[data-theme="dark"] .relations-note { border: 1px solid var(--ink-line); }
     width: 44px;
     height: 22px;
     border-radius: 6px;
-    background: #4A4B52;
+    background: #1A1A1A;
 }
 
 .relations-swatch path {
     fill: none;
-    stroke-width: 3;
+    stroke-width: 1.5;
     stroke-linecap: round;
+}
+
+.relations-swatch .is-dark {
+    stroke: rgba(233, 233, 238, 0.55);
+    stroke-width: 3.5;
 }
 
 /* ---------- Кнопки масштабу ---------- */
@@ -372,15 +459,44 @@ html[data-theme="dark"] .relations-tools { border-color: var(--ink-line); }
 /* ---------- Рух ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-    .relations-note:not([hidden]) { animation: relations-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    /* Текст і ниточка проявляються, коли картки вже майже на місці */
+    .relations-board.is-open .relations-stage:not(.is-still) :is(.relations-text, .relations-side .pill, .relations-focus) {
+        animation: relations-show 0.4s 0.25s ease-out backwards;
+    }
+
+    .relations-haze {
+        will-change: transform, opacity;
+        animation: relations-drift 26s ease-in-out infinite alternate;
+    }
+
+    .relations-haze + .relations-haze {
+        animation-duration: 34s;
+        animation-delay: -17s;
+    }
+
+    /* Дошки не видно на екрані або вона розмита — рух стоїть */
+    .relations-board:is(.is-away, .is-open) .relations-haze { animation-play-state: paused; }
 }
 
-@keyframes relations-pop {
-    from { opacity: 0; scale: 0.7; }
+@keyframes relations-drift {
+    from { opacity: 0.05; transform: translate(-2.2%, -1.2%) scale(1); }
+    to { opacity: 0.2; transform: translate(2.2%, 1.2%) scale(1.05); }
+}
+
+@keyframes relations-show {
+    from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .relations-card, .relations-line, .relations-shade, .relations-veil { transition: none; }
+    .relations-card, .relations-thread, .relations-stage { transition: none; }
+}
+
+/* Картка в анкеті, до якої привела кнопка з дошки: на мить обведена */
+.universe-page .character-card:focus { outline: none; }
+.universe-page .character-card.is-found { animation: relations-found 2.4s ease-out; }
+
+@keyframes relations-found {
+    0%, 60% { box-shadow: 0 0 0 4px var(--ink); }
 }
 
 /* ---------- Вужчі екрани: легенда над дошкою ---------- */

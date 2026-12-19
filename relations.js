@@ -3,7 +3,8 @@
    1) дошка займає частину сторінки, а поле з картками на ній більше: його можна рухати й масштабувати
       (перетягування, кнопки + і −, подвійний клік, коліщатко після кліку по дошці, щипок на телефоні)
    2) картки — ті самі, що в анкеті (їх робить art.js), Ехо в центрі, між ними — кольорові ниточки
-   3) клік на картку — віконце з інформацією, клік на ниточку — коментар про стосунки двох
+   3) дошка розмивається: клік на картку — вона велика, з описом і кнопкою до анкети,
+      клік на ниточку — двоє сходяться, а над ниточкою коментар про їхні стосунки
    4) легенда збоку: клік лишає яскравими ниточки одного виду
    ========================================================== */
 
@@ -24,17 +25,12 @@
         zoomFit: { uk: "Показати всю дошку", en: "Show the whole board" },
         legend: { uk: "Види взаємин", en: "Types of relationships" },
         close: { uk: "Закрити", en: "Close" },
-        age: { uk: "Вік", en: "Age" },
-        species: { uk: "Вид", en: "Species" },
-        type: { uk: "Тип", en: "Type" },
-        birthday: { uk: "День народження", en: "Birthday" },
-        height: { uk: "Зріст", en: "Height" },
-        page: { uk: "Сторінка персонажа", en: "Character page" },
-        art:  { uk: "Арти персонажа", en: "Character art" }
+        page: { uk: "Анкета персонажа", en: "Character profile" }
     };
     const t = key => TEXT[key][lang()];
 
-    const people = new Map(window.CHARACTERS.map(person => [person.id, person]));
+    const people = new Map(window.CHARACTERS.map(person =>
+        [person.id, data.names[person.id] ? Object.assign({}, person, { name: data.names[person.id] }) : person]));   // ім'я лише для дошки
     const links = data.links
         .filter(([a, b, type]) => people.has(a) && people.has(b) && [].concat(type).every(name => data.types[name]))
         // types — почуття першого і другого; якщо вказано одне, воно спільне
@@ -61,7 +57,7 @@
         return node;
     }
 
-    // Випадковий нахил карток, щоразу той самий
+    // Випадкові числа, щоразу ті самі: з них малюнок волосинок на ниточках
     function random(seed) {
         return () => {
             seed = (seed * 16807) % 2147483647;
@@ -81,36 +77,66 @@
     const legend = el("ul", "relations-legend");
     const layer = name => svg("svg", { class: name, "aria-hidden": "true" });
     const layout = el("div", "relations-layout");
+    const surface = el("div", "relations-surface");   // текстура дошки: їде й масштабується разом із полем
     const world = el("div", "relations-world");   // поле з картками: рухається й масштабується
     const tools = el("div", "relations-tools");
     const threads = layer("relations-threads");
     const focus = layer("relations-focus");
-    const veil = el("div", "relations-veil");
-    const note = el("div", "relations-note");
-    // role="button" на ниточках і пелені: клік по них не згортає бічне меню сайту (правило в design.js)
-    veil.setAttribute("role", "button");
-    veil.setAttribute("aria-hidden", "true");
-    note.hidden = true;
-    note.setAttribute("role", "dialog");
-    note.tabIndex = -1;
+    // Сцена: те, що відкрили, стоїть над розмитою дошкою
+    const stage = el("div", "relations-stage");
+    const scene = el("div", "relations-scene");
+    stage.setAttribute("role", "dialog");
+    stage.tabIndex = -1;
 
-    world.append(threads, veil, focus);
-    board.append(world, tools, note);
+    world.append(threads);
+    surface.setAttribute("aria-hidden", "true");
+    board.append(surface, world, tools, stage);
     layout.append(board, legend);
     root.append(title, hint, layout);
 
     // Розмір поля: картка завширшки 260px, як в анкеті. Розкладки — wide і tall у даних
-    const SIZES = { wide: [2600, 1895], tall: [1430, 2760] };
+    const SIZES = { wide: [2960, 2140], tall: [1430, 2620] };
     const cards = new Map();
     let shape = "wide";
     let places = data.layout.wide;
     let [width, height] = SIZES.wide;
     let chosenType = "";
-    let opener = null;       // id картки, на яку повернути фокус після закриття віконця
+    let opener = null;       // id картки, на яку повернути фокус після закриття сцени
 
-    const point = id => [places[id][0] * width / 100, places[id][1] * height / 100];
+    // Кінці ниточок сховані трохи нижче верхнього краю картки, щоб не стирчали над нею
+    // Поки малюється ниточка для сцени, spot тримає місця двох карток у ній: кінці — посередині карток
+    let spot = null;
+    const point = id => spot ? [spot[id].x + spot[id].w / 2, spot[id].y + spot[id].h / 2] : [places[id][0] * width / 100, places[id][1] * height / 100 + 24];
+
+    /* ---------- Поверхня дошки ---------- */
+
+    const TEXTURE = 2358 / 1638;   // пропорції images/relations/board.webp
+    let surfaceLeft = 0, surfaceTop = 0;
+
+    // Плитка закриває все поле; вісім дзеркальних довкола видно лише тоді, коли дошку відтягнули за край
+    for (let row = -1; row <= 1; row++) {
+        for (let column = -1; column <= 1; column++) {
+            const tile = el("div", "relations-tile");
+            tile.style.cssText = "width:100%;height:100%;left:" + column * 100 + "%;top:" + row * 100 + "%;" +
+                "transform:scale(" + (column ? -1 : 1) + "," + (row ? -1 : 1) + ")";
+            surface.append(tile);
+        }
+    }
+    surface.append(el("div", "relations-haze"), el("div", "relations-haze"));
+
+    function sizeSurface() {
+        const w = Math.max(width, height * TEXTURE), h = w / TEXTURE;
+        surface.style.width = w + "px";
+        surface.style.height = h + "px";
+        surfaceLeft = (width - w) / 2;
+        surfaceTop = (height - h) / 2;
+    }
+
+    new IntersectionObserver(entries => board.classList.toggle("is-away", !entries[entries.length - 1].isIntersecting)).observe(board);
 
     /* ---------- Ниточки ---------- */
+
+    const DARK = "broken";   // чорна нитка: їй потрібна світла підкладка
 
     function route(link) {
         const [ax, ay] = point(link.a), [bx, by] = point(link.b);
@@ -118,12 +144,37 @@
         return "M" + num(ax) + " " + num(ay) + "Q" + num((ax + bx) / 2) + " " + num((ay + by) / 2 + sag) + " " + num(bx) + " " + num(by);
     }
 
+    // Волосинка лежить біля самої нитки й блукає довкола неї нерівно. У кожної свій малюнок, але щоразу той самий
+    function ply(link, strand) {
+        const [ax, ay] = point(link.a), [bx, by] = point(link.b);
+        const length = Math.hypot(bx - ax, by - ay) || 1;
+        const sag = Math.abs(bx - ax) * 0.05;
+        const rnd = random((links.indexOf(link) * 2 + strand) * 977 + 131);
+        // Кілька хвиль різної довжини: разом вони ніколи не повторюються
+        const waves = [[1.5, 31], [0.9, 17], [0.4, 9.5]].map(([size, step]) =>
+            ({ size: size * (0.7 + rnd() * 0.6), step: step * (0.75 + rnd() * 0.5), phase: rnd() * Math.PI * 2 }));
+        const steps = Math.max(4, Math.ceil(length / 12));
+        const at = i => {
+            const t = i / steps;
+            const shift = waves.reduce((sum, wave) => sum + wave.size * Math.sin(t * length / wave.step + wave.phase), 0);
+            return [ax + (bx - ax) * t - (by - ay) / length * shift,
+                ay + (by - ay) * t + 2 * sag * t * (1 - t) + (bx - ax) / length * shift];
+        };
+        let d = "M" + at(0).map(num).join(" ");
+        for (let i = 1; i < steps; i++) {
+            const [x, y] = at(i), [nx, ny] = at(i + 1);
+            d += "Q" + num(x) + " " + num(y) + " " + num((x + nx) / 2) + " " + num((y + ny) / 2);
+        }
+        return d;
+    }
+
     // Де ділити двоколірну ниточку: посередині тієї частини, що видно між двома картками (0 — перший, 1 — другий)
     function middle(link) {
         const [ax, ay] = point(link.a), [bx, by] = point(link.b);
         const covered = (id, from, to) => {
             const card = cards.get(id);
-            const left = card.offsetLeft, top = card.offsetTop, right = left + card.offsetWidth, bottom = top + card.offsetHeight;
+            const left = spot ? spot[id].x : card.offsetLeft, top = spot ? spot[id].y : card.offsetTop;
+            const right = left + (spot ? spot[id].w : card.offsetWidth), bottom = top + (spot ? spot[id].h : card.offsetHeight);
             let step = 0;
             while (step < 0.5) {
                 const x = from[0] + (to[0] - from[0]) * step, y = from[1] + (to[1] - from[1]) * step;
@@ -150,8 +201,11 @@
             group.append(gradient);
             color = "url(#" + id + ")";
         }
-        group.append(svg("path", { class: "relations-shade", d }),
-            svg("path", { class: "relations-line", d, stroke: color }));
+        if (link.types.includes(DARK)) group.append(svg("path", { class: "relations-shade", d }));
+        group.append(svg("path", { class: "relations-glow is-wide", d, stroke: color }),
+            svg("path", { class: "relations-glow", d, stroke: color }),
+            svg("path", { class: "relations-line", d, stroke: color }),
+            svg("path", { class: "relations-ply", d: ply(link, 0) + ply(link, 1), stroke: color }));
         return group;
     }
 
@@ -159,8 +213,6 @@
         threads.replaceChildren(...links.map(link => {
             const group = thread(link);
             const hit = svg("path", { class: "relations-hit", role: "button", d: route(link) });
-            hit.addEventListener("pointerenter", () => highlight(other => other === link, [link.a, link.b], link));
-            hit.addEventListener("pointerleave", () => highlight());
             hit.addEventListener("click", () => openLink(link, link.a));
             group.append(hit);
             link.node = group;
@@ -168,26 +220,23 @@
         }));
     }
 
-    // Яскравими лишаються ниточки, що пройшли перевірку, і картки зі списку. Без аргументів — стан за легендою
-    function highlight(test, ids, hovered) {
+    // Вид взаємин, вибраний у легенді: яскравими лишаються його ниточки й картки на їхніх кінцях
+    function highlight() {
         const byType = link => !chosenType || link.types.includes(chosenType);
-        const pass = test || byType;
-        const active = ids || (chosenType ? links.filter(byType).flatMap(link => [link.a, link.b]) : null);
+        const active = chosenType ? links.filter(byType).flatMap(link => [link.a, link.b]) : null;
         links.forEach(link => {
-            link.node.classList.toggle("is-faded", !pass(link));
+            link.node.classList.toggle("is-faded", !byType(link));
             link.node.classList.toggle("is-off", !byType(link));
-            link.node.classList.toggle("is-hover", link === hovered);
+            link.node.classList.toggle("is-chosen", !!chosenType && byType(link));
         });
         cards.forEach((card, id) => card.classList.toggle("is-faded", !!active && !active.includes(id)));
     }
 
-    const linksOf = id => links.filter(link => link.a === id || link.b === id);
     const other = (link, id) => link.a === id ? link.b : link.a;
 
     /* ---------- Картки ---------- */
 
     function drawCards() {
-        const rnd = random(29);
         cards.forEach(card => card.remove());
         cards.clear();
         people.forEach((person, id) => {
@@ -198,17 +247,10 @@
             card.setAttribute("aria-label", mainName(person));
             card.style.setProperty("--x", places[id][0]);
             card.style.setProperty("--y", places[id][1]);
-            card.style.setProperty("--tilt", num(id === CENTER ? 0 : rnd() * 4 - 2) + "deg");
             // Та сама картка, що в анкеті
             const face = el("div", "character-card");
             face.append(...window.characterCard(person).childNodes);
             card.append(face);
-            const mine = linksOf(id);
-            const near = [id].concat(mine.map(link => other(link, id)));
-            card.addEventListener("pointerenter", event => {
-                if (event.pointerType === "mouse") highlight(link => mine.includes(link), near);
-            });
-            card.addEventListener("pointerleave", () => highlight());
             card.addEventListener("click", () => openPerson(id, id));
             card.addEventListener("keydown", event => {
                 if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
@@ -218,14 +260,14 @@
             // Клавіатура: картка за краєм екрана сама заїжджає в поле зору
             card.addEventListener("focus", () => {
                 board.scrollTop = board.scrollLeft = 0;
-                if (card.matches(":focus-visible")) reveal([id]);
+                if (card.matches(":focus-visible")) reveal(id);
             });
             cards.set(id, card);
-            world.insertBefore(card, veil);
+            world.append(card);
         });
     }
 
-    /* ---------- Віконце ---------- */
+    /* ---------- Сцена: картка або зв'язок зблизька ---------- */
 
     function closeButton() {
         const button = el("button", "relations-close");
@@ -238,167 +280,156 @@
         return button;
     }
 
-    // Кружечок виду взаємин; two — почуття другого, тоді кружечок двоколірний
-    function dot(type, two) {
+    function dot(type) {
         const node = el("span", "relations-dot");
-        node.style.background = two && two !== type
-            ? "linear-gradient(90deg, " + data.types[type].color + " 50%, " + data.types[two].color + " 50%)"
-            : data.types[type].color;
+        node.style.background = data.types[type].color;
         return node;
     }
 
-    // Підняти вибране над пеленою і показати віконце там, де воно найменше затуляє картки avoid
-    function open(heading, content, ids, shown, avoid, origin) {
-        const name = el("h3", "", heading);
-        name.id = "relations-note-title";
-        note.setAttribute("aria-labelledby", name.id);
-        note.replaceChildren(name, ...content, closeButton());
-        note.scrollTop = 0;
-        highlight();
-        cards.forEach((card, id) => {
-            card.classList.toggle("is-lifted", ids.includes(id));
-            if (ids.includes(id)) card.classList.remove("is-faded");
-        });
-        focus.replaceChildren(...shown.map(thread));
-        board.classList.add("is-open");
-        note.hidden = true;
-        void note.offsetWidth;   // щоб поява програвалася й тоді, коли віконце вже було відкрите
-        note.hidden = false;
-        reveal(avoid);
-        settle = () => place(ids, avoid, origin);
-        settle();
-        note.focus({ preventScroll: true });
+    // Копія картки для сцени: сама картка лишається на своєму місці в полі
+    function figure(id) {
+        const node = el("div", "relations-figure");
+        const face = el("div", "character-card");
+        face.append(...window.characterCard(people.get(id)).childNodes);
+        node.append(face);
+        return { id, node };
     }
 
-    // Місце картки на екрані дошки після всіх рухів (goal — куди їде поле)
-    function box(id) {
+    // Місце картки на екрані дошки
+    function box(id, from) {
         const card = cards.get(id);
-        return { x: card.offsetLeft * goal.k + goal.x, y: card.offsetTop * goal.k + goal.y,
-            w: card.offsetWidth * goal.k, h: card.offsetHeight * goal.k };
+        return { x: card.offsetLeft * from.k + from.x, y: card.offsetTop * from.k + from.y,
+            w: card.offsetWidth * from.k, h: card.offsetHeight * from.k };
     }
 
-    function place(ids, avoid, origin) {
-        const W = board.clientWidth, H = board.clientHeight, w = note.offsetWidth, h = note.offsetHeight;
-        // Головні картки не затуляємо, сусідні — якщо є куди відсунутись
-        const boxes = ids.map(id => Object.assign(box(id), { weight: avoid.includes(id) ? 10 : 0.005 }));
-        // Кнопки масштабу по змозі теж не накриваємо
-        boxes.push({ x: tools.offsetLeft, y: tools.offsetTop, w: tools.offsetWidth, h: tools.offsetHeight, weight: 0.05 });
-        // І саму ниточку
-        if (avoid.length === 2) {
-            const [from, to] = avoid.map(point);
-            for (let i = 1; i < 12; i++) {
-                boxes.push({ x: (from[0] + (to[0] - from[0]) * i / 12) * goal.k + goal.x - 15,
-                    y: (from[1] + (to[1] - from[1]) * i / 12) * goal.k + goal.y - 15, w: 30, h: 30, weight: 0.12 });
-            }
-        }
-        const ox = origin[0] * goal.k + goal.x, oy = origin[1] * goal.k + goal.y;
-        let best = null;
-        for (let x = 12; x <= Math.max(12, W - w - 12); x += 16) {
-            for (let y = 12; y <= Math.max(12, H - h - 12); y += 16) {
-                const cover = boxes.reduce((sum, item) => sum + item.weight *
-                    Math.max(0, Math.min(x + w + 12, item.x + item.w) - Math.max(x - 12, item.x)) *
-                    Math.max(0, Math.min(y + h + 12, item.y + item.h) - Math.max(y - 16, item.y)), 0);
-                const cost = cover + Math.hypot(x + w / 2 - ox, y + h / 2 - oy);
-                if (!best || cost < best.cost) best = { cost, x, y };
-            }
-        }
-        note.style.left = best.x + "px";
-        note.style.top = best.y + "px";
-        // Віконце «виростає» з картки або ниточки
-        note.style.transformOrigin = (ox - best.x) + "px " + (oy - best.y) + "px";
+    const moves = () => !reduced.matches;
+    const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-        // Дошку видно не всю — докручуємо сторінку, щоб віконце було на екрані
-        const top = board.getBoundingClientRect().top + best.y;
-        if (top < 12 || top + h > window.innerHeight - 12) {
-            window.scrollTo({ top: window.scrollY + board.getBoundingClientRect().top, behavior: reduced.matches ? "auto" : "smooth" });
-        }
+    // Картка летить зі свого місця в полі на місце у сцені (back — назад)
+    function fly(item, back) {
+        const start = box(item.id, view), end = item.node;
+        const away = "translate(" + num(start.x - end.offsetLeft - scene.offsetLeft) + "px," +
+            num(start.y - end.offsetTop - scene.offsetTop + stage.scrollTop) + "px) scale(" + (start.w / end.offsetWidth).toFixed(4) + ")";
+        const frames = [{ transform: away }, { transform: "none" }];
+        end.animate(back ? frames.reverse() : frames, { duration: back ? 320 : 600, easing: EASE, fill: back ? "forwards" : "none" });
     }
 
-    function openPerson(id, from) {
+    let figures = [];        // картки у сцені
+    let closing = 0;         // таймер: сцена закривається, картки летять на місця
+    let opened = false;
+    let settle = null;       // перемалювати ниточку, напр. після зміни ширини дошки
+    let reopen = null;       // що відкрито зараз: перемалювати після зміни мови
+
+    // Показати сцену над розмитою дошкою. still — без польоту карток (зміна мови)
+    function open(kind, label, ids, content, still) {
+        clearTimeout(closing);
+        figures = ids.map(figure);
+        scene.className = "relations-scene is-" + kind;
+        figures.forEach((item, i) => item.node.classList.add(i ? "is-second" : "is-first"));
+        scene.replaceChildren(focus, ...figures.map(item => item.node), ...content);
+        stage.replaceChildren(scene, closeButton());
+        stage.setAttribute("aria-label", label);
+        stage.classList.toggle("is-still", !!still);
+        stage.scrollTop = 0;
+        highlight();
+        // На вузькій картці подробиці не вміщаються: лишаємо ім'я
+        figures.forEach(item => item.node.classList.toggle("is-brief", kind === "link" && item.node.offsetWidth < 180));
+        cards.forEach((card, id) => card.classList.toggle("is-out", ids.includes(id)));
+        board.classList.add("is-open");
+        opened = true;
+        if (moves() && !still) figures.forEach(item => fly(item));
+        // Дошку видно не всю — докручуємо до неї сторінку
+        const rect = board.getBoundingClientRect();
+        if (!still && (rect.top < 0 || rect.bottom > window.innerHeight)) {
+            window.scrollTo({ top: window.scrollY + rect.top - Math.max(0, (window.innerHeight - rect.height) / 2), behavior: moves() ? "smooth" : "auto" });
+        }
+        stage.focus({ preventScroll: true });
+    }
+
+    // Картка: велика й повна, поруч короткий опис і кнопка до анкети
+    function openPerson(id, from, still) {
         if (from) opener = from;
         const person = people.get(id);
-        const value = field => field && typeof field === "object" ? field[lang()] : field;
-        const facts = el("dl", "relations-facts");
-        const heightText = typeof person.height === "number" ? person.height + (lang() === "uk" ? " см" : " cm") : value(person.height);
-        [["age", person.age], ["species", value(person.species)], ["type", person.type],
-            ["birthday", person.birthday && person.birthday.split("-").reverse().join(".")], ["height", heightText]]
-            .filter(row => row[1])
-            .forEach(([key, text]) => facts.append(el("dt", "", t(key)), el("dd", "", text)));
-        const content = [facts];
-
-        const mine = linksOf(id);
-        if (mine.length) {
-            const list = el("ul", "relations-people");
-            mine.forEach(link => {
-                const button = el("button");
-                button.type = "button";
-                button.append(dot(feeling(link, id), feeling(link, other(link, id))), mainName(people.get(other(link, id))),
-                    el("span", "visually-hidden", ", " + data.types[feeling(link, id)][lang()]));
-                button.addEventListener("click", () => openLink(link));
-                const item = el("li");
-                item.append(button);
-                list.append(item);
+        const side = el("div", "relations-side");
+        const about = data.about[id];
+        if (about) side.append(el("p", "relations-text", about[lang()]));
+        // Сторінка персонажа (page у characters-data.js), а поки її немає — його картка в анкеті на цій самій сторінці
+        const go = el(person.page ? "a" : "button", "pill");
+        if (person.page) go.href = person.page;
+        else {
+            go.type = "button";
+            go.addEventListener("click", () => {
+                close(false);
+                window.showCharacter(id);
             });
-            content.push(list);
         }
-
-        // Сторінка персонажа (page у characters-data.js), а поки її немає — його арти в галереї
-        const gallery = window.GALLERY;
-        const hasArt = gallery && gallery.works.some(work => (work.chars || []).includes(id) && work.type !== "audience");
-        if (person.page || hasArt) {
-            const go = el("a", "pill");
-            go.href = person.page || "gallery.html?char=" + id;
-            const icon = svg("svg", { class: "icon", "aria-hidden": "true" });
-            icon.append(svg("use", { href: "#i-arrow-out" }));
-            go.append(el("span", "", t(person.page ? "page" : "art")), icon);
-            content.push(go);
-        }
-
-        const [x, y] = point(id);
-        open(person.name[lang()], content, [id].concat(mine.map(link => other(link, id))), mine, [id], [x, y + cards.get(id).offsetHeight / 2]);
-        reopen = () => openPerson(id);
+        const icon = svg("svg", { class: "icon", "aria-hidden": "true" });
+        icon.append(svg("use", { href: "#i-arrow-out" }));
+        go.append(el("span", "", t("page")), icon);
+        side.append(go);
+        focus.replaceChildren();
+        open("person", mainName(person), [id], [side], still);
+        settle = null;
+        reopen = () => openPerson(id, null, true);
     }
 
-    function openLink(link, from) {
+    // Зв'язок: двоє сходяться ближче, ниточка між ними, над нею — короткий коментар
+    function openLink(link, from, still) {
         if (from) opener = from;
+        const text = el("div", "relations-text");
         // Нерівні почуття — два рядки: хто до кого що відчуває
-        const kinds = (uneven(link) ? [link.a, link.b] : [link.a]).map(id => {
+        (uneven(link) ? [link.a, link.b] : [link.a]).forEach(id => {
             const type = feeling(link, id), name = data.types[type][lang()];
             const kind = el("p", "relations-kind");
             kind.append(dot(type), uneven(link)
                 ? mainName(people.get(id)) + " → " + mainName(people.get(other(link, id))) + ": " + name.toLowerCase()
                 : name);
-            return kind;
+            text.append(kind);
         });
-        const [ax, ay] = point(link.a), [bx, by] = point(link.b);
-        open(mainName(people.get(link.a)) + " — " + mainName(people.get(link.b)), [...kinds, el("p", "", link.text[lang()])],
-            [link.a, link.b], [link], [link.a, link.b], [(ax + bx) / 2, (ay + by) / 2]);
-        reopen = () => openLink(link);
+        text.append(el("p", "", link.text[lang()]));
+        // Хто на дошці лівіше, той і тут ліворуч
+        const ids = [link.a, link.b].sort((a, b) => places[a][0] - places[b][0]);
+        open("link", mainName(people.get(link.a)) + " — " + mainName(people.get(link.b)), ids, [text], still);
+        figures.forEach(item => item.node.addEventListener("click", () => openPerson(item.id)));
+        settle = () => {
+            spot = {};
+            figures.forEach(({ id, node }) => {
+                spot[id] = { x: node.offsetLeft, y: node.offsetTop, w: node.offsetWidth, h: node.offsetHeight };
+            });
+            focus.replaceChildren(thread(link));
+            spot = null;
+        };
+        settle();
+        reopen = () => openLink(link, null, true);
     }
 
-    let settle = null;       // поставити віконце на місце, напр. після зміни ширини дошки
-    let reopen = null;       // що відкрито зараз: перемалювати після зміни мови
-
     function close(returnFocus) {
-        if (note.hidden) return;
-        note.hidden = true;
+        if (!opened) return;
+        opened = false;
         board.classList.remove("is-open");
-        focus.replaceChildren();
-        cards.forEach(card => card.classList.remove("is-lifted"));
         reopen = settle = null;
+        const done = () => cards.forEach(card => card.classList.remove("is-out"));
+        if (moves()) {
+            figures.forEach(item => fly(item, true));
+            closing = setTimeout(done, 300);
+        } else done();
         if (returnFocus && cards.has(opener)) cards.get(opener).focus({ preventScroll: true });
         opener = null;
     }
 
-    veil.addEventListener("click", () => close(false));
-    // Escape закриває лише віконце, а бічне меню сайту лишає як було
+    // Клік повз картки й текст закриває сцену. Далі клік не йде: інакше він згорне бічне меню сайту (правило в design.js)
+    stage.addEventListener("click", event => {
+        event.stopPropagation();
+        if (!event.target.closest(".relations-figure, .relations-text, .pill, .relations-close")) close(false);
+    });
+    // Escape закриває лише сцену, а бічне меню сайту лишає як було
     window.addEventListener("keydown", event => {
-        if (event.key !== "Escape" || note.hidden) return;
+        if (event.key !== "Escape" || !opened) return;
         event.stopPropagation();
         close(true);
     }, true);
-    // Картка над пеленою теж натискається, а Tab за межі віконця закриває його
-    note.addEventListener("focusout", event => {
+    // Tab за межі сцени закриває її
+    stage.addEventListener("focusout", event => {
         if (event.relatedTarget && !board.contains(event.relatedTarget)) close(false);
     });
 
@@ -412,6 +443,7 @@
             button.type = "button";
             button.setAttribute("aria-pressed", type === chosenType ? "true" : "false");
             const swatch = svg("svg", { class: "relations-swatch", viewBox: "0 0 44 22", "aria-hidden": "true" });
+            if (type === DARK) swatch.append(svg("path", { class: "is-dark", d: "M6 10Q22 14 38 10" }));
             swatch.append(svg("path", { d: "M6 10Q22 14 38 10", stroke: info.color }));
             button.append(swatch, info[lang()]);
             button.addEventListener("click", () => {
@@ -445,7 +477,7 @@
             h: Math.max(...all.map(card => card.offsetTop + card.offsetHeight)) - y };
     }
 
-    const fitScale = () => Math.min((board.clientWidth - 40) / bounds.w, (board.clientHeight - 48) / bounds.h);
+    const fitScale = () => Math.min((board.clientWidth - 40) / bounds.w, (board.clientHeight - 72) / bounds.h);
     const minScale = () => Math.min(fitScale(), 0.45);
 
     // Не даємо полю загубитися: менше за дошку — тримається біля центру, більше — з запасом по краях
@@ -461,6 +493,8 @@
     }
 
     function paint() {
+        surface.style.transform = "translate(" + (view.x + surfaceLeft * view.k).toFixed(2) + "px," +
+            (view.y + surfaceTop * view.k).toFixed(2) + "px) scale(" + view.k.toFixed(4) + ")";
         world.style.transform = "translate(" + view.x.toFixed(2) + "px," + view.y.toFixed(2) + "px) scale(" + view.k.toFixed(4) + ")";
         world.style.setProperty("--k", (1 / view.k).toFixed(3));   // нитки однаково товсті за будь-якого масштабу
     }
@@ -509,27 +543,11 @@
         else centerOn(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, k, instant);
     }
 
-    // Показати картки повністю й лишити місце для віконця: якщо вже видно, поле не рухається
-    function reveal(ids) {
-        const boxes = ids.map(box), W = board.clientWidth, H = board.clientHeight;
-        const left = Math.min(...boxes.map(b => b.x)), right = Math.max(...boxes.map(b => b.x + b.w));
-        const top = Math.min(...boxes.map(b => b.y)), bottom = Math.max(...boxes.map(b => b.y + b.h));
-        const tall = shape === "tall";
-        const free = note.hidden || !tall ? 0 : Math.min(note.offsetHeight + 24, H * 0.72);   // знизу на телефоні — віконце
-        const side = note.hidden || tall ? 0 : note.offsetWidth + 24;
-        const fits = right - left + side <= W - 24 || bottom - top + note.offsetHeight + 24 <= H - 24;
-        if (left >= 8 && top >= 12 && right <= W - 8 && bottom <= H - free - 8 && fits) return;
-        const k = Math.min(goal.k, goal.k * (W - side - 32) / (right - left), goal.k * (H - free - 40) / (bottom - top));
-        const cx = ((left + right) / 2 - goal.x) / goal.k, cy = ((top + bottom) / 2 - goal.y) / goal.k;
-        // Тут межі поля не діють, інакше крайні картки не відсунулися б від віконця
-        goal = { k, x: (W - side) / 2 - cx * k, y: (H - free) / 2 - cy * k + 6 };
-        if (reduced.matches) moveToGoal();
-        else if (!frame) frame = requestAnimationFrame(glide);
-    }
-
-    function moveToGoal() {
-        Object.assign(view, goal);
-        paint();
+    // Картка за краєм дошки сама заїжджає в поле зору (клавіатура)
+    function reveal(id) {
+        const { x, y, w, h } = box(id, goal), W = board.clientWidth, H = board.clientHeight;
+        if (x >= 8 && y >= 12 && x + w <= W - 8 && y + h <= H - 8) return;
+        moveTo({ k: goal.k, x: goal.x + (W - w) / 2 - x, y: goal.y + (H - h) / 2 - y });
     }
 
     /* Миша й дотик: один палець рухає, два — масштабують */
@@ -541,7 +559,7 @@
         const rect = board.getBoundingClientRect();
         return [event.clientX - rect.left, event.clientY - rect.top];
     };
-    const onPanel = event => event.target.closest(".relations-note, .relations-tools");
+    const onPanel = event => event.target.closest(".relations-stage, .relations-tools");
     const spread = () => {
         const [a, b] = Array.from(pointers.values());
         return { size: Math.hypot(a[0] - b[0], a[1] - b[1]), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
@@ -651,7 +669,8 @@
         hint.textContent = t("hint");
         world.style.width = width + "px";
         world.style.height = height + "px";
-        [threads, focus].forEach(node => node.setAttribute("viewBox", "0 0 " + width + " " + height));
+        sizeSurface();
+        threads.setAttribute("viewBox", "0 0 " + width + " " + height);
         drawCards();
         drawThreads();
         drawLegend();
