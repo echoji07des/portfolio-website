@@ -1,0 +1,14 @@
+{
+  "title": "echoji07 character relationships",
+  "page": "https://echoji07des.github.io/portfolio-website/art.html#characters",
+  "repository": "https://github.com/echoji07des/portfolio-website",
+  "sources": {
+    "humanReadableHTML": "https://github.com/echoji07des/portfolio-website/blob/main/relations-text.html",
+    "structuredJSON": "https://raw.githubusercontent.com/echoji07des/portfolio-website/main/relations.json",
+    "sourceCharacters": "https://raw.githubusercontent.com/echoji07des/portfolio-website/main/characters-data.js",
+    "sourceRelationships": "https://raw.githubusercontent.com/echoji07des/portfolio-website/main/relations-data.js",
+    "staticHTMLRaw": "https://raw.githubusercontent.com/echoji07des/portfolio-website/main/relations-text.html"
+  },
+  "instructions": "Use relations.json as the primary structured source. Use sourceCharacters and sourceRelationships to verify names and relationship comments. Use relations-text.html for a human-readable bilingual review.",
+  "language": ["uk", "en"]
+}
