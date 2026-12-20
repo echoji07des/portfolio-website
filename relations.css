@@ -31,6 +31,44 @@
     margin-bottom: 120px;
 }
 
+/* ---------- Текстовий експорт для читачів і AI-переглядачів ---------- */
+
+.relations-text-export {
+    margin-top: 48px;
+    padding: 24px;
+    border: 1px solid var(--ink-line);
+    border-radius: 8px;
+    background: var(--paper);
+}
+
+.relations-text-export summary {
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.relations-text-list {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0 0;
+    padding-left: 24px;
+}
+
+.relations-text-list li {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink-line);
+}
+
+.relations-text-list strong,
+.relations-text-list p {
+    display: block;
+}
+
+.relations-text-list p {
+    margin: 6px 0 0;
+    line-height: 1.55;
+}
+
 /* ---------- Дошка ---------- */
 
 .relations-board {
