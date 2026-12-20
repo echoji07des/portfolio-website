@@ -599,7 +599,6 @@
 
     const pointers = new Map();
     let dragged = false, startX = 0, startY = 0, pinch = 0, active = false;
-    let pointerFrame = 0;
 
     const local = event => {
         const rect = board.getBoundingClientRect();
@@ -631,35 +630,31 @@
             dragged = touched = true;
             board.classList.add("is-dragging");
             close(false);
-            highlight();
         }
         if (pointers.size === 2) {
             const was = spread();
             pointers.set(event.pointerId, now);
             const next = spread();
             zoomAt(next.x, next.y, goal.k * next.size / (pinch || next.size), true);
-            moveTo({ k: goal.k, x: goal.x + next.x - was.x, y: goal.y + next.y - was.y }, true);
+            Object.assign(goal, clamp({ k: goal.k, x: goal.x + next.x - was.x, y: goal.y + next.y - was.y }));
+            Object.assign(view, goal);
+            paint();
             pinch = next.size;
             return;
         }
         pointers.set(event.pointerId, now);
-        if (pointerFrame) cancelAnimationFrame(pointerFrame);
         const dx = now[0] - before[0], dy = now[1] - before[1];
-        pointerFrame = requestAnimationFrame(() => {
-            pointerFrame = 0;
-            const y = goal.y;
-            moveTo({ k: goal.k, x: goal.x + dx, y: y + dy }, true);
-            // Поле вже біля краю — палець гортає сторінку далі, щоб не застрягти на дошці
-            const extra = dy - (goal.y - y);
-            if (event.pointerType !== "mouse" && Math.abs(extra) > 0.5) {
-                window.scrollBy({ top: -extra, behavior: "instant" });
-            }
-        });
+        Object.assign(goal, clamp({ k: goal.k, x: goal.x + dx, y: goal.y + dy }));
+        Object.assign(view, goal);
+        paint();
     });
 
     ["pointerup", "pointercancel"].forEach(type => window.addEventListener(type, event => {
         if (!pointers.delete(event.pointerId)) return;
-        if (!pointers.size) board.classList.remove("is-dragging");
+        if (!pointers.size) {
+            board.classList.remove("is-dragging");
+            updateTools();
+        }
     }));
 
     // Кінець перетягування — не клік по картці чи ниточці
