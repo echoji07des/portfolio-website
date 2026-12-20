@@ -15,7 +15,8 @@
 }
 
 .relations-hint {
-    max-width: 520px;
+    max-width: 720px;       /* на комп'ютері — два рядки */
+    text-wrap: balance;     /* рядки приблизно однакові, без «хвостика» з одного слова */
     margin-top: 16px;
     font-size: 16px;
     line-height: 22px;
@@ -304,11 +305,11 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 0.35);
 }
 
-/* Картка: велика ліворуч, праворуч опис і кнопка під ним */
+/* Картка: велика ліворуч, праворуч заголовок, опис і лінійна кнопка. Дошка темна в обох темах, тому кольори тут сталі */
 .relations-scene.is-person {
     --w: min(340px, 40cqw, (100cqh - 64px - 112px) / 1.125);
     display: flex;
-    align-items: center;
+    align-items: flex-start;   /* заголовок — від верхнього краю картки */
     gap: 40px;
 }
 
@@ -316,18 +317,43 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-    width: min(320px, 100cqw - var(--w) - 136px);
+    width: min(460px, 100cqw - var(--w) - 136px);
+    color: #FFFCF9;
+    user-select: text;
+    -webkit-user-select: text;
 }
+
+body.universe-page .relations-side .relations-side-title {
+    margin-top: -0.13em;       /* верх літер — врівень із верхом картки */
+    font-size: clamp(36px, 7.8cqw, 80px);
+    font-weight: 300 !important;   /* на щабель тонше за інші заголовки (400) */
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: rgba(255, 252, 249, 0.7);
+}
+
+.relations-about {
+    max-width: 400px;
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 22px;
+    color: rgba(255, 252, 249, 0.7);
+}
+
+.relations-about + .relations-about { margin-top: 12px; }
 
 .design-page .relations-side .pill {
-    border-color: var(--paper);
-    background: var(--paper);
+    margin-top: 44px;
+    border-color: #FFFCF9;
+    background: transparent;
+    color: #FFFCF9;
 }
 
-.design-page .relations-side .pill:hover {
-    border-color: var(--ink);
-    background: var(--ink);
+.design-page .relations-side .pill:is(:hover, :focus-visible) {
+    border-color: #FFFCF9;
+    background: #FFFCF9;
+    color: #131032;
 }
 
 .relations-close {
@@ -357,15 +383,17 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     .is-link .is-second { top: clamp(150px, 34%, 200px); }
 
     .relations-scene.is-person {
-        --w: min(230px, 62cqw, max(200px, (100cqh - 366px) / 1.125));
+        --w: min(230px, 62cqw, max(200px, (100cqh - 396px) / 1.125));
         flex-direction: column;
-        gap: 20px;
+        align-items: center;
+        gap: 24px;
         padding: 24px 0;
     }
 
     .relations-side {
         align-items: center;
         width: min(340px, 100cqw - 32px);
+        text-align: center;
     }
 }
 
@@ -381,7 +409,8 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     list-style: none;
 }
 
-.relations-legend button {
+.relations-legend button,
+.relations-filter button {
     display: flex;
     align-items: flex-start;   /* довга назва переноситься, квадратик лишається біля першого рядка */
     gap: 8px;
@@ -396,12 +425,191 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     cursor: pointer;
 }
 
-.relations-legend button[aria-pressed="true"] {
+.relations-legend button[aria-pressed="true"],
+.relations-names button[aria-pressed="true"] {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
 .relations-legend.has-choice button[aria-pressed="false"] { color: rgb(var(--ink-rgb) / 0.6); }
+.relations-names.has-choice button[aria-pressed="false"] { color: rgb(var(--ink-rgb) / 0.32); }   /* решта імен, коли одне вибрано */
+
+/* Разом із вибраним персонажем чи видом нічого не покаже */
+.relations-legend button.is-none,
+.relations-names:not(.has-choice) button.is-none { opacity: 0.4; }
+
+/* Пояснення до двоколірних ниточок */
+.relations-two {
+    max-width: 380px;
+    margin-top: -8px;
+    font-size: 16px;
+    line-height: 22px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* ---------- Табличка зі статистикою персонажа: у лівому верхньому кутку дошки ---------- */
+
+.relations-stats {
+    position: absolute;
+    z-index: 4;
+    top: 10px;
+    left: 10px;
+    min-width: 164px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(20, 20, 20, 0.6);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    font-size: 16px;
+    line-height: 22px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+}
+
+/* Звичайно табличка ледь помітна, під курсором — на повну */
+.relations-stats.is-shown {
+    opacity: 0.32;
+    visibility: visible;
+}
+
+.relations-stats.is-shown:is(:hover, :has(:focus-visible)) { opacity: 1; }
+
+/* На телефоні курсора немає: табличка завжди на повну */
+@media (hover: none) {
+    .relations-stats.is-shown { opacity: 1; }
+}
+
+.relations-board.is-open .relations-stats { visibility: hidden; }
+
+/* Ім'я і стрілочка — одна кнопка */
+.relations-stats-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.design-page .relations-stats-name:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 4px; }
+
+.relations-stats-name svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate 0.25s;
+}
+
+.relations-stats.is-full .relations-stats-name svg { rotate: 180deg; }
+
+/* Кількість зв'язків */
+.relations-stats-count {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* Подробиці згорнуті, поки не натиснули стрілочку */
+.relations-stats-more {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.25s, visibility 0.25s;
+}
+
+.relations-stats-more > div { min-height: 0; overflow: hidden; }
+
+.relations-stats.is-shown.is-full .relations-stats-more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.relations-board.is-open .relations-stats .relations-stats-more { visibility: hidden; }
+
+.relations-stats-label { padding-top: 10px; color: rgba(255, 255, 255, 0.65); }
+
+.relations-stats ul {
+    margin-top: 8px;
+    list-style: none;
+}
+
+.relations-stats li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.relations-stats li + li { margin-top: 2px; }
+.relations-stats .relations-dot { box-shadow: none; }
+
+.relations-count {
+    margin-left: auto;
+    padding-left: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Фільтр за персонажем: унизу збоку, врівень із нижнім краєм дошки ---------- */
+
+.relations-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.relations-filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 16px;
+    margin-top: auto;
+}
+
+.relations-filter-title {
+    font-size: 16px;
+    line-height: 22px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Хрестик: скинути вибір. Від'ємні відступи — щоб зручна для кліку зона не розсувала рядок */
+.relations-filter .relations-filter-reset {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: -7px -8px -7px 0;
+    padding: 0;
+}
+
+.relations-filter-reset.is-hidden { visibility: hidden; }
+
+.relations-names {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    list-style: none;
+}
+
+.relations-names button {
+    width: auto;
+    padding: 3px 0;
+    white-space: nowrap;
+}
 
 /* Квадратик кольору ниточки; тонкий контур — щоб світлі кольори не губилися на світлій сторінці */
 .relations-swatch {
@@ -516,9 +724,13 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
 
 @media (prefers-reduced-motion: no-preference) {
     /* Текст і ниточка проявляються, коли картки вже майже на місці */
-    .relations-board.is-open .relations-stage:not(.is-still) :is(.relations-text, .relations-side .pill, .relations-focus) {
+    .relations-board.is-open .relations-stage:not(.is-still) :is(.relations-text, .relations-side, .relations-focus) {
         animation: relations-show 0.4s 0.25s ease-out backwards;
     }
+
+    /* Картки левітують у полі. Розмах ділиться на масштаб (--k), тому на екрані він однаковий;
+       кінці ниточок сховані під карткою глибше, ніж вона зсувається */
+    .relations-card { animation: relations-float var(--float-time, 3.6s) var(--float-from, 0s) ease-in-out infinite alternate; }
 
     .relations-haze {
         will-change: transform, opacity;
@@ -531,7 +743,7 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     }
 
     /* Дошки не видно на екрані або вона розмита — рух стоїть */
-    .relations-board:is(.is-away, .is-open) .relations-haze { animation-play-state: paused; }
+    .relations-board:is(.is-away, .is-open) :is(.relations-haze, .relations-card) { animation-play-state: paused; }
 }
 
 @keyframes relations-drift {
@@ -539,12 +751,17 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     to { opacity: 0.2; transform: translate(2.2%, 1.2%) scale(1.05); }
 }
 
+@keyframes relations-float {
+    from { translate: calc(-0.75px * var(--k) * var(--float-side, 1)) calc(-2px * var(--k)); }
+    to { translate: calc(0.75px * var(--k) * var(--float-side, 1)) calc(2px * var(--k)); }
+}
+
 @keyframes relations-show {
     from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .relations-card, .relations-thread, .relations-stage,
+    .relations-card, .relations-thread, .relations-stage, .relations-stats, .relations-stats-more, .relations-stats-name svg,
     .relations-threads .relations-thread path:not(.relations-hit) { transition: none; }
 }
 
@@ -556,6 +773,11 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     0%, 60% { box-shadow: 0 0 0 4px var(--ink); }
 }
 
+/* Невеликий ноут: рядки легенди щільніші, щоб усе збоку вмістилося поруч із дошкою */
+@container about (max-width: 1100px) {
+    .relations-legend button { padding: 5px 0; }
+}
+
 /* ---------- Вужчі екрани: легенда над дошкою ---------- */
 
 @container about (max-width: 940px) {
@@ -564,15 +786,26 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
         gap: 16px;
     }
 
-    .relations-legend {
+    .relations-aside {
         order: -1;
-        gap: 0 40px;
+        gap: 16px;
     }
+
+    .relations-legend { gap: 0 40px; }
 
     .relations-legend button { padding: 6px 0; }
 }
 
 @container about (max-width: 640px) {
+    /* Телефон: імена в один рядок, його гортають пальцем */
+    .relations-names {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .relations-names button { padding: 10px 0; }
+
     .relations-board {
         aspect-ratio: auto;
         height: 78vh;

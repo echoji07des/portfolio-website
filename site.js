@@ -12,7 +12,7 @@
     const I18N = {
         en: {
             "design.title": "Design Side",
-            "design.desc": "Hi! I’m Anhelina, UI/UX designer that don’t just design interfaces — I bring them to life with code, creating digital products from idea to launch.",
+            "design.desc": "Hi! I’m Anhelina, a Brand Designer & Design Engineer. I don’t just design interfaces — I bring them to life with code, creating digital products from idea to launch.",
             "art.title": "Artist Side",
             "art.desc": "Hi! I’m Anhelina, an artist who specializes in digital 2D illustration with original characters. I also write stories about them.",
             "explore": "explore",
@@ -116,7 +116,7 @@
 
             "about.open": "Open to work",
             "about.available": "Available: Mon-fri (10AM - 6PM)",
-            "about.p1": "Hi! I’m Angelina, a Brand & UI/UX Designer. I create brands people remember, and websites and apps they understand right away. I can also code your website, so you get a live site, not just a layout.",
+            "about.p1": "Hi! I’m Angelina, a Brand Designer & Design Engineer. I create brands people remember and design websites and apps they understand right away. Then I build the website in code myself, so you get a live site, not just a layout.",
             "about.p3": "Design should work for your business, not just look good. So I start with questions: what you offer, who it’s for, and what result you need. Colors and style come after that.",
             "about.p2": "I’ve been in design since 2023. I also do print, media visuals, and illustration. Behind my work are a Graphic Design degree and 9 years of art school. That’s where my eye for color, composition, and detail comes from. I work with international clients and teams.",
 
@@ -244,7 +244,7 @@
             "legal.toc": "Privacy Policy sections",
             "legal.pp.intro": "Here I explain what data you share with me through this website, why I need it, where it is kept and how to have it deleted.",
             "legal.pp.who.title": "Who I am",
-            "legal.pp.who.p1": "I’m Anhelina Bilan, a UI/UX and graphic designer from Ukraine. I run this website myself, and I’m the only person who handles your data.",
+            "legal.pp.who.p1": "I’m Anhelina Bilan, a brand designer and design engineer from Ukraine. I run this website myself, and I’m the only person who handles your data.",
             "legal.pp.who.p2": "I follow the Law of Ukraine “On Personal Data Protection” and, for visitors from the EU, the GDPR.",
             "legal.pp.data.title": "What data I receive",
             "legal.pp.data.intro": "Through the order form:",
@@ -527,7 +527,7 @@
 
             "exp4.title": "Graphic Designer - Print House (Nov 2026 - Present)",
             "exp4.a": "Preparing layouts for print, designing custom print materials on request, and producing branded merchandise, from artwork setup to the finished item. I also take photos for clients and work in CorelDRAW.",
-            "exp1.title": "Freelance - UI/UX designer (May 2026 - Present)",
+            "exp1.title": "Freelance - Brand Designer & Design Engineer (May 2026 - Present)",
             "exp1.a.name": "Garden Prostir",
             "exp1.a.text": "— end-to-end mobile website for an event agency, streamlining service discovery and boosting consultation bookings.",
             "exp1.b.name": "GD Cashmere",
@@ -546,7 +546,7 @@
         },
         uk: {
             "design.title": "Дизайн",
-            "design.desc": "Привіт! Я Ангеліна, UI/UX-дизайнерка, яка не просто створює інтерфейси — я оживляю їх кодом, створюючи цифрові продукти від ідеї до запуску.",
+            "design.desc": "Привіт! Я Ангеліна, бренд-дизайнерка й дизайн-інженерка. Я не просто створюю інтерфейси, а оживляю їх кодом і веду цифрові продукти від ідеї до запуску.",
             "art.title": "Арт",
             "art.desc": "Привіт! Я Ангеліна, художниця, що спеціалізується на цифровій 2D-ілюстрації з авторськими персонажами. Також пишу історії про них.",
             "explore": "відкрити",
@@ -650,7 +650,7 @@
 
             "about.open": "Відкрита до роботи",
             "about.available": "Доступна: пн–пт (10:00 – 18:00)",
-            "about.p1": "Привіт! Я Ангеліна, бренд- і UI/UX-дизайнерка. Створюю бренди, які запам’ятовують, а також сайти й застосунки, зрозумілі з першого погляду. Сайт можу ще й зверстати, тож ви отримаєте не просто макет, а готову сторінку в інтернеті.",
+            "about.p1": "Привіт! Я Ангеліна, бренд-дизайнерка й дизайн-інженерка. Створюю бренди, які запам’ятовують, і проєктую сайти й застосунки, зрозумілі з першого погляду. Сайт сама ж і втілюю в коді, тож ви отримаєте не просто макет, а готову сторінку в інтернеті.",
             "about.p3": "Дизайн має працювати на ваш бізнес, а не просто гарно виглядати. Тому я починаю з питань: що ви пропонуєте, кому та який результат потрібен. Кольори й стиль будуть потім.",
             "about.p2": "У дизайні я з 2023 року. Ще роблю поліграфію, візуали для медіа та ілюстрації. За плечима диплом із графічного дизайну й 9 років художньої школи. Звідти й увага до кольору, композиції та деталей. Працюю з міжнародними клієнтами й командами.",
 
@@ -778,7 +778,7 @@
             "legal.toc": "Розділи Політики конфіденційності",
             "legal.pp.intro": "Тут я пояснюю, які дані ви передаєте мені через цей сайт, навіщо вони мені, де зберігаються і як їх видалити.",
             "legal.pp.who.title": "Хто я",
-            "legal.pp.who.p1": "Я Ангеліна Білан, UI/UX- і графічна дизайнерка з України. Я сама веду цей сайт і сама працюю з вашими даними.",
+            "legal.pp.who.p1": "Я Ангеліна Білан, бренд-дизайнерка й дизайн-інженерка з України. Я сама веду цей сайт і сама працюю з вашими даними.",
             "legal.pp.who.p2": "Я дотримуюся Закону України «Про захист персональних даних», а для відвідувачів з ЄС — GDPR.",
             "legal.pp.data.title": "Які дані я отримую",
             "legal.pp.data.intro": "Через форму замовлення:",
@@ -1061,7 +1061,7 @@
 
             "exp4.title": "Графічна дизайнерка — поліграфія (листопад 2026 — дотепер)",
             "exp4.a": "Підготовка макетів до друку, дизайн поліграфічної продукції на замовлення та виготовлення сувенірної продукції: від підготовки макета до готового виробу. Також роблю фото для клієнтів і працюю в CorelDRAW.",
-            "exp1.title": "Фріланс — UI/UX дизайнерка (травень 2026 — дотепер)",
+            "exp1.title": "Фріланс — бренд-дизайнерка й дизайн-інженерка (травень 2026 — дотепер)",
             "exp1.a.name": "Garden Prostir",
             "exp1.a.text": "— мобільний вебсайт «під ключ» для івент-агенції, що спрощує пошук послуг і збільшує кількість записів на консультацію.",
             "exp1.b.name": "GD Cashmere",

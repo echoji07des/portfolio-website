@@ -5,7 +5,8 @@
    2) картки — ті самі, що в анкеті (їх робить art.js), Ехо в центрі, між ними — кольорові ниточки
    3) дошка розмивається: клік на картку — вона велика, з описом і кнопкою до анкети,
       клік на ниточку — двоє сходяться, а над ниточкою коментар про їхні стосунки
-   4) легенда збоку: клік лишає яскравими ниточки одного виду
+   4) легенда збоку: клік лишає яскравими ниточки одного виду; під нею імена — клік лишає ниточки одного персонажа.
+      Вид і персонажа можна вибрати разом
    ========================================================== */
 
 (function () {
@@ -18,13 +19,18 @@
     const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
     const TEXT = {
         title: { uk: "Взаємини", en: "Relationships" },
-        hint:  { uk: "Натисніть на картку або на ниточку між двома. Дошку можна перетягувати, а після кліку по ній — наближати коліщатком.",
-                 en: "Select a card or a thread between two. Drag the board to move around, and click it once to zoom with the wheel." },
+        hint:  { uk: "Натисніть на картку, щоб дізнатися про персонажа. Або натисніть на ниточку зв’язку між персонажами, щоб дізнатися про їхні взаємини. Дошку можна перетягувати та наближати.",
+                 en: "Select a card to learn about a character. Or select a thread between two characters to learn about their relationship. You can drag the board and zoom in." },
         zoom: { uk: "Масштаб", en: "Zoom" },
         zoomIn: { uk: "Наблизити", en: "Zoom in" },
         zoomOut: { uk: "Віддалити", en: "Zoom out" },
         zoomFit: { uk: "Повернути 100%", en: "Back to 100%" },
         legend: { uk: "Види взаємин", en: "Types of relationships" },
+        people: { uk: "Натисніть на ім’я, щоб дізнатися зв’язки конкретного персонажа", en: "Select a name to see that character’s connections" },
+        reset: { uk: "Скинути", en: "Reset" },
+        two: { uk: "Два кольори на ниточці — персонажі ставляться одне до одного по-різному. Наприклад, один відчуває страх, а другий — ворожість.",
+               en: "Two colours on a thread mean the characters feel differently about each other. For example, one feels fear and the other feels hostility." },
+        feels: { uk: "Почуття до інших:", en: "Feelings for others:" },
         close: { uk: "Закрити", en: "Close" },
         page: { uk: "Анкета персонажа", en: "Character profile" }
     };
@@ -75,7 +81,32 @@
     root.setAttribute("aria-labelledby", title.id);
     const hint = el("p", "relations-hint");
     const board = el("div", "relations-board");
+    const aside = el("div", "relations-aside");
     const legend = el("ul", "relations-legend");
+    const filter = el("div", "relations-filter");
+    const filterTitle = el("p", "relations-filter-title");
+    const filterReset = el("button", "relations-filter-reset");
+    const names = el("ul", "relations-names");
+    const filterIcon = svg("svg", { class: "icon", "aria-hidden": "true" });
+    filterIcon.append(svg("use", { href: "#i-close" }));
+    filterReset.append(filterIcon);
+    filterReset.type = "button";
+    filter.append(filterTitle, filterReset, names);
+    // Пояснення до двоколірних ниточок
+    const two = el("p", "relations-two");
+    aside.append(legend, two, filter);
+    // Табличка зліва на дошці: скільки яких почуттів у вибраного персонажа
+    const stats = el("div", "relations-stats");
+    const statsHead = el("button", "relations-stats-name");   // ім'я і стрілочка: розгортає подробиці
+    const statsName = el("span");
+    const statsArrow = svg("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
+    const statsCount = el("p", "relations-stats-count");
+    const statsMore = el("div", "relations-stats-more");
+    statsArrow.append(svg("path", { d: "M3 5.5l5 5 5-5" }));
+    statsHead.type = "button";
+    statsHead.setAttribute("aria-expanded", "false");
+    statsHead.append(statsName, statsArrow);
+    stats.append(statsHead, statsCount, statsMore);
     const layer = name => svg("svg", { class: name, "aria-hidden": "true" });
     const layout = el("div", "relations-layout");
     const surface = el("div", "relations-surface");   // текстура дошки: їде й масштабується разом із полем
@@ -92,8 +123,8 @@
 
     world.append(threads);
     surface.setAttribute("aria-hidden", "true");
-    board.append(surface, world, tools, stage);
-    layout.append(board, legend);
+    board.append(surface, world, stats, tools, stage);
+    layout.append(board, aside);
     root.append(title, hint, layout);
 
     // Розмір поля: картка завширшки 260px, як в анкеті. Розкладки — wide і tall у даних
@@ -103,6 +134,7 @@
     let places = data.layout.wide;
     let [width, height] = SIZES.wide;
     let chosenType = "";
+    let chosenPerson = "";   // id персонажа, вибраного під легендою
     let opener = null;       // id картки, на яку повернути фокус після закриття сцени
 
     // Кінці ниточок сховані трохи нижче верхнього краю картки, щоб не стирчали над нею
@@ -231,14 +263,18 @@
         }));
     }
 
-    // Вид взаємин, вибраний у легенді: яскравими лишаються його ниточки й картки на їхніх кінцях
+    const byType = link => !chosenType || link.types.includes(chosenType);
+    const byPerson = link => !chosenPerson || link.a === chosenPerson || link.b === chosenPerson;
+
+    // Вибраний вид взаємин або персонаж: яскравими лишаються їхні ниточки й картки на кінцях
     function highlight() {
-        const byType = link => !chosenType || link.types.includes(chosenType);
-        const active = chosenType ? links.filter(byType).flatMap(link => [link.a, link.b]) : null;
+        const chosen = !!(chosenType || chosenPerson);
+        const fits = link => byType(link) && byPerson(link);
+        const active = chosen ? links.filter(fits).flatMap(link => [link.a, link.b]).concat(chosenPerson) : null;
         links.forEach(link => {
-            link.node.classList.toggle("is-faded", !byType(link));
-            link.node.classList.toggle("is-off", !byType(link));
-            link.node.classList.toggle("is-chosen", !!chosenType && byType(link));
+            link.node.classList.toggle("is-faded", !fits(link));
+            link.node.classList.toggle("is-off", !fits(link));
+            link.node.classList.toggle("is-chosen", chosen && fits(link));
         });
         cards.forEach((card, id) => card.classList.toggle("is-faded", !!active && !active.includes(id)));
     }
@@ -258,6 +294,12 @@
             card.setAttribute("aria-label", mainName(person));
             card.style.setProperty("--x", places[id][0]);
             card.style.setProperty("--y", places[id][1]);
+            // Картки ледь левітують (relations.css): у кожної свій темп, початок і бік, щоб не рухалися хором
+            const rnd = random((cards.size + 1) * 7919 + 17);
+            rnd();
+            card.style.setProperty("--float-time", (2.8 + rnd() * 1.8).toFixed(2) + "s");
+            card.style.setProperty("--float-from", (-rnd() * 9).toFixed(2) + "s");
+            card.style.setProperty("--float-side", rnd() < 0.5 ? -1 : 1);
             // Та сама картка, що в анкеті
             const face = el("div", "character-card");
             face.append(...window.characterCard(person).childNodes);
@@ -363,7 +405,8 @@
         const person = people.get(id);
         const side = el("div", "relations-side");
         const about = data.about[id];
-        if (about) side.append(el("p", "relations-text", about[lang()]));
+        side.append(el("h3", "relations-side-title", mainName(person)));
+        if (about) about[lang()].split("\n").forEach(text => side.append(el("p", "relations-about", text)));   // \n — новий абзац
         // Сторінка персонажа (page у characters-data.js), а поки її немає — його картка в анкеті на цій самій сторінці
         const go = el(person.page ? "a" : "button", "pill");
         if (person.page) go.href = person.page;
@@ -431,7 +474,7 @@
     // Клік повз картки й текст закриває сцену. Далі клік не йде: інакше він згорне бічне меню сайту (правило в design.js)
     stage.addEventListener("click", event => {
         event.stopPropagation();
-        if (!event.target.closest(".relations-figure, .relations-text, .pill, .relations-close")) close(false);
+        if (!event.target.closest(".relations-figure, .relations-text, .relations-side, .relations-close")) close(false);
     });
     // Escape закриває лише сцену, а бічне меню сайту лишає як було
     window.addEventListener("keydown", event => {
@@ -458,16 +501,98 @@
             button.append(swatch, info[lang()]);
             button.addEventListener("click", () => {
                 chosenType = chosenType === type ? "" : type;   // повторний клік — знову всі
-                close(false);
-                drawLegend();
-                highlight();
+                refilter();
                 legend.children[Object.keys(data.types).indexOf(type)].firstChild.focus({ preventScroll: true });
+            });
+            // У вибраного персонажа такого виду немає
+            button.classList.toggle("is-none", !!chosenPerson && !links.some(link => byPerson(link) && link.types.includes(type)));
+            const item = el("li");
+            item.append(button);
+            return item;
+        }));
+        two.textContent = t("two");
+        drawNames();
+        drawStats();
+    }
+
+    const plural = n => {
+        if (lang() === "en") return n === 1 ? "connection" : "connections";
+        const ten = n % 10, hundred = n % 100;
+        if (ten === 1 && hundred !== 11) return "зв’язок";
+        return ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14) ? "зв’язки" : "зв’язків";
+    };
+
+    // Рахуємо те, що відчуває сам персонаж: сума рядків дорівнює кількості його зв'язків
+    function drawStats() {
+        stats.classList.toggle("is-shown", !!chosenPerson);
+        if (!chosenPerson) return;
+        const own = links.filter(byPerson).map(link => feeling(link, chosenPerson));
+        const list = el("ul");
+        Object.entries(data.types)
+            .map(([type, info]) => [type, info, own.filter(name => name === type).length])
+            .filter(([, , count]) => count)
+            .sort((a, b) => b[2] - a[2])
+            .forEach(([type, info, count]) => {
+                const row = el("li");
+                row.append(dot(type), el("span", "", info[lang()]), el("span", "relations-count", String(count)));
+                list.append(row);
+            });
+        statsName.textContent = mainName(people.get(chosenPerson));
+        statsCount.textContent = own.length + " " + plural(own.length);
+        const inner = el("div");
+        inner.append(el("p", "relations-stats-label", t("feels")), list);
+        statsMore.replaceChildren(inner);
+    }
+
+    // Згорнута чи розгорнута — лишається так само й для наступного персонажа
+    statsHead.addEventListener("click", () => {
+        const opened = stats.classList.toggle("is-full");
+        statsHead.setAttribute("aria-expanded", String(opened));
+        // Розгорнута табличка могла накрити картку вибраного персонажа
+        if (opened) setTimeout(() => { if (chosenPerson && stats.classList.contains("is-full")) reveal(chosenPerson); }, 300);
+    });
+
+    // Імена під легендою за абеткою: клік лишає яскравими ниточки цього персонажа
+    function drawNames() {
+        filterTitle.textContent = t("people");
+        filterReset.setAttribute("aria-label", t("reset"));
+        filterReset.classList.toggle("is-hidden", !chosenType && !chosenPerson);
+        names.setAttribute("aria-label", t("people"));
+        names.classList.toggle("has-choice", !!chosenPerson);
+        const list = Array.from(people.values()).filter(person => places[person.id])
+            .sort((a, b) => mainName(a).localeCompare(mainName(b), lang()));
+        names.replaceChildren(...list.map((person, i) => {
+            const id = person.id;
+            const button = el("button", "", mainName(person));
+            button.type = "button";
+            button.setAttribute("aria-pressed", id === chosenPerson ? "true" : "false");
+            button.classList.toggle("is-none", !!chosenType && !links.some(link => byType(link) && (link.a === id || link.b === id)));
+            button.addEventListener("click", () => {
+                const left = names.scrollLeft;
+                chosenPerson = chosenPerson === id ? "" : id;   // повторний клік — знову всі
+                unpark();
+                refilter();
+                names.scrollLeft = left;
+                names.children[i].firstChild.focus({ preventScroll: true });
+                if (chosenPerson) reveal(id);
             });
             const item = el("li");
             item.append(button);
             return item;
         }));
     }
+
+    function refilter() {
+        close(false);
+        drawLegend();
+        highlight();
+    }
+
+    filterReset.addEventListener("click", () => {
+        chosenType = chosenPerson = "";
+        unpark();
+        refilter();
+    });
 
     /* ---------- Рух і масштаб ---------- */
 
@@ -498,13 +623,14 @@
     // Не даємо полю загубитися: менше за дошку — тримається біля центру, більше — з запасом по краях
     function clamp(next) {
         const k = Math.max(minScale(), Math.min(MAX, next.k));
-        const axis = (value, size, room) => {
+        const axis = (value, size, room, more = 0) => {   // more — додатковий запас біля верхнього краю
             const slack = shape === "tall" ? 60 : room * 0.3;
             const low = Math.min((room - size * k) / 2, room - size * k) - slack;
-            const high = Math.max((room - size * k) / 2, 0) + slack;
+            const high = Math.max((room - size * k) / 2, 0) + slack + more;
             return Math.max(low, Math.min(high, value));
         };
-        return { k, x: axis(next.x, width, board.clientWidth), y: axis(next.y, height, board.clientHeight) };
+        return { k, x: axis(next.x, width, board.clientWidth), y: axis(next.y, height, board.clientHeight,
+            shape === "tall" && chosenPerson ? stats.offsetHeight : 0) };   // на телефоні верхні картки мають вийти з-під таблички
     }
 
     function paint() {
@@ -550,6 +676,7 @@
 
     // Масштаб навколо точки (x, y) дошки: те, що під курсором, лишається на місці
     function zoomAt(x, y, k, instant) {
+        parked = null;
         const next = Math.max(minScale(), Math.min(MAX, k));
         const ratio = next / goal.k;
         moveTo({ k: next, x: x - (x - goal.x) * ratio, y: y - (y - goal.y) * ratio }, instant);
@@ -565,6 +692,7 @@
 
     function showAll() {
         touched = false;
+        parked = null;
         close(false);
         base();
     }
@@ -588,11 +716,29 @@
         else base(instant);
     }
 
-    // Картка за краєм дошки сама заїжджає в поле зору (клавіатура)
+    // Картка за краєм дошки сама заїжджає в поле зору (клавіатура або вибір імені)
     function reveal(id) {
         const { x, y, w, h } = box(id, goal), W = board.clientWidth, H = board.clientHeight;
-        if (x >= 8 && y >= 12 && x + w <= W - 8 && y + h <= H - 8) return;
-        moveTo({ k: goal.k, x: goal.x + (W - w) / 2 - x, y: goal.y + (H - h) / 2 - y });
+        const right = stats.offsetLeft + stats.offsetWidth + 12;
+        const bottom = stats.offsetTop + stats.offsetHeight + 12;
+        const under = !!chosenPerson && x < right && y < bottom;   // картка під табличкою
+        const seen = x >= 8 && y >= 12 && x + w <= W - 8 && y + h <= H - 8;
+        if (seen && !under) return;
+        if (!parked) parked = { goal: Object.assign({}, goal), touched };
+        touched = true;
+        if (seen && shape === "wide") return moveTo({ k: goal.k, x: goal.x + right - x, y: goal.y });
+        const from = chosenPerson && shape === "tall" ? bottom : 0;   // на телефоні картка стає під табличкою
+        moveTo({ k: goal.k, x: goal.x + (W - w) / 2 - x, y: goal.y + (from + H - h) / 2 - y });
+    }
+
+    // Дошку підсунув вибір імені — після скидання вона повертається, де була
+    let parked = null;
+
+    function unpark() {
+        if (!parked) return;
+        touched = parked.touched;
+        moveTo(parked.goal);
+        parked = null;
     }
 
     /* Миша й дотик: один палець рухає, два — масштабують */
@@ -628,6 +774,7 @@
         if (!dragged && pointers.size < 2 && Math.hypot(now[0] - startX, now[1] - startY) < 6) return;
         if (!dragged) {
             dragged = touched = true;
+            parked = null;
             board.classList.add("is-dragging");
             close(false);
         }
