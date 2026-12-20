@@ -599,6 +599,7 @@
 
     const pointers = new Map();
     let dragged = false, startX = 0, startY = 0, pinch = 0, active = false;
+    let pointerFrame = 0;
 
     const local = event => {
         const rect = board.getBoundingClientRect();
@@ -642,15 +643,18 @@
             return;
         }
         pointers.set(event.pointerId, now);
-        const dy = now[1] - before[1];
-        const y = goal.y;
-        moveTo({ k: goal.k, x: goal.x + now[0] - before[0], y: y + dy }, true);
-        // Поле вже біля краю — палець гортає сторінку далі, щоб не застрягти на дошці
-        const extra = dy - (goal.y - y);
-        if (event.pointerType !== "mouse" && Math.abs(extra) > 0.5) {
-            window.scrollBy({ top: -extra, behavior: "instant" });
-            pointers.set(event.pointerId, local(event));
-        }
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        const dx = now[0] - before[0], dy = now[1] - before[1];
+        pointerFrame = requestAnimationFrame(() => {
+            pointerFrame = 0;
+            const y = goal.y;
+            moveTo({ k: goal.k, x: goal.x + dx, y: y + dy }, true);
+            // Поле вже біля краю — палець гортає сторінку далі, щоб не застрягти на дошці
+            const extra = dy - (goal.y - y);
+            if (event.pointerType !== "mouse" && Math.abs(extra) > 0.5) {
+                window.scrollBy({ top: -extra, behavior: "instant" });
+            }
+        });
     });
 
     ["pointerup", "pointercancel"].forEach(type => window.addEventListener(type, event => {
@@ -743,6 +747,7 @@
     }
 
     // Вузька сторінка бере високу розкладку; межа та сама, що в relations.css (640px)
+    let resizeFrame = 0;
     function fit() {
         if (!board.clientWidth) return;   // вкладка схована
         measure();
@@ -766,5 +771,11 @@
     document.addEventListener("sitelanguagechange", render);
     render();
     fit();
-    new ResizeObserver(fit).observe(board);
+    new ResizeObserver(() => {
+        if (resizeFrame) cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => {
+            resizeFrame = 0;
+            fit();
+        });
+    }).observe(board);
 })();
