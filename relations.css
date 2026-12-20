@@ -24,7 +24,7 @@
 
 .relations-layout {
     display: grid;
-    grid-template-columns: 75% minmax(0, 1fr);   /* дошка: ліва половина + 50% правої */
+    grid-template-columns: calc(75% - 50px) minmax(0, 1fr);   /* дошка: три чверті сторінки без 50px */
     gap: 32px;
     margin-top: 32px;
     margin-bottom: 120px;
@@ -169,11 +169,6 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     cursor: pointer;
 }
 
-.relations-card.is-center {
-    width: 338px;
-    margin-left: -169px;
-}
-
 /* В анкеті це правило прив'язане до сітки .character-cards */
 .universe-page .relations-figure .character-card .character-age {
     font-size: clamp(16px, 6.5cqi, 22px);
@@ -222,7 +217,7 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     visibility: visible;
 }
 
-/* Біла панель масштабу крізь розмиття світилася б плямою */
+/* Поки сцена відкрита, масштаб не потрібен */
 .relations-board.is-open .relations-tools { visibility: hidden; }
 
 .relations-stage:focus,
@@ -415,45 +410,103 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     stroke-width: 3.5;
 }
 
-/* ---------- Кнопки масштабу ---------- */
+/* ---------- Панель масштабу: вигляд, як у лайтбоксі (lightbox.css), але стоїть посередині правого краю: +, повзунок, −, відсотки ---------- */
 
 .relations-tools {
     position: absolute;
     z-index: 4;
-    right: 16px;
-    bottom: 16px;
-    border: 1px solid var(--ink);
-    border-radius: 12px;
-    background: var(--paper);
-    color: var(--ink);
-    cursor: default;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 40px;
+    background: rgba(20, 20, 20, 0.6);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    cursor: default;
 }
 
 .relations-tools button {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     border: 0;
+    border-radius: 40px;
     background: none;
     color: inherit;
     cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
 }
 
-html[data-theme="dark"] .relations-tools { border-color: var(--ink-line); }
+.relations-tools .relations-percent {
+    width: 44px;
+    font-size: 13px;
+    font-weight: 400 !important;   /* на щабель тонше за інші кнопки (500) */
+    line-height: 18px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
 
-.relations-tools button + button { border-top: 1px solid var(--ink-line); }
+/* Вертикальний повзунок: угору — ближче */
+.relations-slider {
+    --line: linear-gradient(to top, #FFFFFF var(--part, 0%), rgba(255, 255, 255, 0.28) 0);
+    appearance: none;
+    -webkit-appearance: none;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 40px;
+    height: 140px;
+    margin: 2px 0;
+    background: var(--line) center / 2px 100% no-repeat;
+    cursor: grab;
+    touch-action: none;
+}
+
+.relations-slider:active { cursor: grabbing; }
+
+.relations-slider::-webkit-slider-runnable-track { background: none; }
+.relations-slider::-moz-range-track { background: none; }
+
+.relations-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.relations-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.relations-tools button:hover { background: rgba(255, 255, 255, 0.12); }
+.design-page .relations-slider:focus-visible { outline: none; }   /* замість рамки — кільце на самому повзунку */
+.relations-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); }
+.relations-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25); }
+.design-page .relations-tools button:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: -2px; }
+.relations-tools button:disabled { cursor: default; background: none; }
+.relations-tools button:disabled:not(.relations-percent) { opacity: 0.3; }
 
 .relations-tools svg {
-    width: 22px;
-    height: 22px;
+    width: 16px;
+    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
-    stroke-linejoin: round;
 }
 
 /* ---------- Рух ---------- */

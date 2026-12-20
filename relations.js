@@ -20,9 +20,10 @@
         title: { uk: "Взаємини", en: "Relationships" },
         hint:  { uk: "Натисніть на картку або на ниточку між двома. Дошку можна перетягувати, а після кліку по ній — наближати коліщатком.",
                  en: "Select a card or a thread between two. Drag the board to move around, and click it once to zoom with the wheel." },
+        zoom: { uk: "Масштаб", en: "Zoom" },
         zoomIn: { uk: "Наблизити", en: "Zoom in" },
         zoomOut: { uk: "Віддалити", en: "Zoom out" },
-        zoomFit: { uk: "Показати всю дошку", en: "Show the whole board" },
+        zoomFit: { uk: "Повернути 100%", en: "Back to 100%" },
         legend: { uk: "Види взаємин", en: "Types of relationships" },
         close: { uk: "Закрити", en: "Close" },
         page: { uk: "Анкета персонажа", en: "Character profile" }
@@ -80,6 +81,7 @@
     const surface = el("div", "relations-surface");   // текстура дошки: їде й масштабується разом із полем
     const world = el("div", "relations-world");   // поле з картками: рухається й масштабується
     const tools = el("div", "relations-tools");
+    tools.setAttribute("role", "group");
     const threads = layer("relations-threads");
     const focus = layer("relations-focus");
     // Сцена: те, що відкрили, стоїть над розмитою дошкою
@@ -95,7 +97,7 @@
     root.append(title, hint, layout);
 
     // Розмір поля: картка завширшки 260px, як в анкеті. Розкладки — wide і tall у даних
-    const SIZES = { wide: [2960, 2140], tall: [1430, 2620] };
+    const SIZES = { wide: [2876, 2057], tall: [1432, 3404] };
     const cards = new Map();
     let shape = "wide";
     let places = data.layout.wide;
@@ -241,7 +243,7 @@
         cards.clear();
         people.forEach((person, id) => {
             if (!places[id]) return;
-            const card = el("div", "relations-card" + (id === CENTER ? " is-center" : ""));
+            const card = el("div", "relations-card");
             card.tabIndex = 0;
             card.setAttribute("role", "button");
             card.setAttribute("aria-label", mainName(person));
@@ -462,6 +464,7 @@
     /* ---------- Рух і масштаб ---------- */
 
     const MAX = 1.6;
+    const STEP = 1.5;                    // на скільки разів змінює масштаб одне натискання + / −, як у лайтбоксі
     const view = { x: 0, y: 0, k: 1 };   // що на екрані зараз
     let goal = { x: 0, y: 0, k: 1 };     // куди поле плавно їде
     let frame = 0;
@@ -477,8 +480,9 @@
             h: Math.max(...all.map(card => card.offsetTop + card.offsetHeight)) - y };
     }
 
-    const fitScale = () => Math.min((board.clientWidth - 40) / bounds.w, (board.clientHeight - 72) / bounds.h);
-    const minScale = () => Math.min(fitScale(), 0.45);
+    // 100% — уся композиція; праворуч лишається місце для панелі масштабу
+    const fitScale = () => Math.min((board.clientWidth - (shape === "tall" ? 40 : 94)) / bounds.w, (board.clientHeight - 48) / bounds.h);
+    const minScale = fitScale;           // менше за 100% не віддаляємо
 
     // Не даємо полю загубитися: менше за дошку — тримається біля центру, більше — з запасом по краях
     function clamp(next) {
@@ -508,8 +512,22 @@
         if (step < 1) frame = requestAnimationFrame(glide);
     }
 
+    function updateTools() {
+        if (!board.clientWidth) return;
+        const whole = goal.k <= minScale() * 1.005;
+        const part = Math.max(0, Math.min(100, Math.log(goal.k / minScale()) / Math.log(MAX / minScale()) * 100));
+        percent.textContent = Math.round(goal.k / minScale() * 100) + "%";
+        slider.setAttribute("aria-valuetext", percent.textContent);
+        if (Math.abs(slider.value - part) > 0.6) slider.value = part;   // поки тягнуть повзунок, не смикаємо його
+        slider.style.setProperty("--part", part.toFixed(1) + "%");
+        zoomOut.disabled = whole;
+        zoomIn.disabled = goal.k >= MAX * 0.995;
+        percent.disabled = whole && !touched;
+    }
+
     function moveTo(next, instant) {
         goal = clamp(next);
+        updateTools();
         if (instant || reduced.matches) {
             cancelAnimationFrame(frame);
             frame = 0;
@@ -525,7 +543,22 @@
         moveTo({ k: next, x: x - (x - goal.x) * ratio, y: y - (y - goal.y) * ratio }, instant);
     }
 
+    // Вигляд на 100%
+    function base(instant) {
+        const W = board.clientWidth, H = board.clientHeight, k = fitScale();
+        // Вужча дошка: відсуваємо картки від панелі масштабу
+        const aside = shape === "wide" && W / H < 1.6 ? 24 : 0;
+        moveTo({ k, x: W / 2 - aside - (bounds.x + bounds.w / 2) * k, y: H / 2 - (bounds.y + bounds.h / 2) * k }, instant);
+    }
+
+    function showAll() {
+        touched = false;
+        close(false);
+        base();
+    }
+
     function zoomBy(factor) {
+        if (goal.k * factor < minScale() * 1.05) return showAll();
         touched = true;
         close(false);
         zoomAt(board.clientWidth / 2, board.clientHeight / 2, goal.k * factor);
@@ -535,12 +568,12 @@
         moveTo({ k, x: board.clientWidth / 2 - x * k, y: board.clientHeight / 2 - y * k }, instant);
     }
 
-    // Початковий вигляд: уся дошка, а на телефоні — ближче, з Ехо посередині
+    // Початковий вигляд: 100%, а на телефоні — ближче, з Ехо посередині
     function home(instant) {
         const k = shape === "tall" ? Math.max(fitScale(), 0.5) : fitScale();
         const [x, y] = point(CENTER);
         if (k > fitScale()) centerOn(x, y + cards.get(CENTER).offsetHeight / 2, k, instant);
-        else centerOn(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, k, instant);
+        else base(instant);
     }
 
     // Картка за краєм дошки сама заїжджає в поле зору (клавіатура)
@@ -624,8 +657,10 @@
 
     board.addEventListener("dblclick", event => {
         if (onPanel(event) || event.target.closest(".relations-card, .relations-hit")) return;
+        // Як у лайтбоксі: наблизити до місця кліку, а якщо вже наближено — повернути 100%
+        if (goal.k > minScale() * 1.05) return showAll();
         touched = true;
-        zoomAt(...local(event), goal.k * 1.6);
+        zoomAt(...local(event), goal.k * 2.2);
     });
 
     // Коліщатко гортає сторінку, поки по дошці не клікнули; Ctrl + коліщатко й щипок тачпада масштабують завжди
@@ -641,24 +676,40 @@
     }, { passive: false });
     board.addEventListener("pointerleave", event => { if (event.pointerType === "mouse" && !pointers.size) active = false; });
 
+    // Панель масштабу збоку: +, повзунок, −, відсотки
+    const slider = el("input", "relations-slider");
+    const percent = el("button", "relations-percent");
+    const zoomIn = el("button"), zoomOut = el("button");
+    slider.type = "range";
+    slider.min = 0;
+    slider.max = 100;
+    slider.step = 0.5;
+    [[zoomIn, "M2 8h12M8 2v12", () => zoomBy(STEP)], [zoomOut, "M2 8h12", () => zoomBy(1 / STEP)]].forEach(([button, d, run]) => {
+        const icon = svg("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
+        icon.append(svg("path", { d }));
+        button.append(icon);
+        button.addEventListener("click", run);
+    });
+    percent.addEventListener("click", showAll);
+    [zoomIn, zoomOut, percent].forEach(button => { button.type = "button"; });
+    tools.append(zoomIn, slider, zoomOut, percent);
+
+    // Крок повзунка змінює масштаб у стільки ж разів угорі й унизу, тому рух рівномірний
+    slider.addEventListener("input", () => {
+        const part = slider.value / 100;
+        if (!part) return showAll();
+        touched = true;
+        close(false);
+        zoomAt(board.clientWidth / 2, board.clientHeight / 2, minScale() * (MAX / minScale()) ** part);
+    });
+
     function drawTools() {
-        const icons = { zoomIn: "M12 5v14M5 12h14", zoomOut: "M5 12h14", zoomFit: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" };
-        const run = { zoomIn: () => zoomBy(1.4), zoomOut: () => zoomBy(1 / 1.4), zoomFit: () => {
-            touched = false;
-            close(false);
-            centerOn(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, fitScale());
-        } };
-        tools.replaceChildren(...Object.keys(icons).map(key => {
-            const button = el("button");
-            button.type = "button";
-            button.title = t(key);
-            button.setAttribute("aria-label", t(key));
-            const icon = svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
-            icon.append(svg("path", { d: icons[key] }));
-            button.append(icon);
-            button.addEventListener("click", run[key]);
-            return button;
-        }));
+        tools.setAttribute("aria-label", t("zoom"));
+        slider.setAttribute("aria-label", t("zoom"));
+        zoomIn.setAttribute("aria-label", t("zoomIn"));
+        zoomOut.setAttribute("aria-label", t("zoomOut"));
+        percent.setAttribute("aria-label", t("zoomFit"));
+        updateTools();
     }
 
     /* ---------- Малювання ---------- */
