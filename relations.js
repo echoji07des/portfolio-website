@@ -431,16 +431,16 @@
     function openLink(link, from, still) {
         if (from) opener = from;
         const text = el("div", "relations-text");
-        // Нерівні почуття — два рядки: хто до кого що відчуває
+        // Спершу коментар, під ним вид взаємин. Нерівні почуття — два рядки: хто до кого що відчуває
+        text.append(el("p", "", link.text[lang()]));
         (uneven(link) ? [link.a, link.b] : [link.a]).forEach(id => {
             const type = feeling(link, id), name = data.types[type][lang()];
             const kind = el("p", "relations-kind");
             kind.append(dot(type), uneven(link)
-                ? mainName(people.get(id)) + " → " + mainName(people.get(other(link, id))) + ": " + name.toLowerCase()
+                ? mainName(people.get(id)) + " — " + mainName(people.get(other(link, id))) + ": " + name.toLowerCase()
                 : name);
             text.append(kind);
         });
-        text.append(el("p", "", link.text[lang()]));
         // Хто на дошці лівіше, той і тут ліворуч
         const ids = [link.a, link.b].sort((a, b) => places[a][0] - places[b][0]);
         open("link", mainName(people.get(link.a)) + " — " + mainName(people.get(link.b)), ids, [text], still);
