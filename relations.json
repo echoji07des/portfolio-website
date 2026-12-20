@@ -1,0 +1,1777 @@
+{
+  "language": [
+    "uk",
+    "en"
+  ],
+  "count": 68,
+  "pairs": [
+    {
+      "from": "echo",
+      "to": "hiroshi",
+      "names": {
+        "en": "Echo & Hiroshi Koi",
+        "uk": "Ехо & Хіроші Кої"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        }
+      ],
+      "comment": {
+        "uk": "Майстер, який навчив її битися й дав прихисток. Тепер він ручається за Ехо власним життям.",
+        "en": "The master who taught her to fight and gave her shelter. Now he vouches for Echo with his own life."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "kashi",
+      "names": {
+        "en": "Echo & Kashi",
+        "uk": "Ехо & Каші"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Він знає про її минуле й усе одно вірить, що вона змінилася. Одне для одного вони майже рідні.",
+        "en": "He knows about her past and still believes she has changed. They are almost family to each other."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "tenshi",
+      "names": {
+        "en": "Echo & Tenshi",
+        "uk": "Ехо & Тенші"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Зійшлися в запеклому двобої, а стали вірними союзниками. Поруч із нею його лід тане.",
+        "en": "They met in a fierce duel and became loyal allies. Around her, his ice starts to melt."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "shugo",
+      "names": {
+        "en": "Echo & Shugo",
+        "uk": "Ехо & Шуго"
+      },
+      "types": [
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        },
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        }
+      ],
+      "comment": {
+        "uk": "Дядько, який досі шкодує, що не забрав її з племені. Тепер вони тихо розмовляють за чаєм.",
+        "en": "The uncle who still regrets not taking her away from the tribe. Now they talk quietly over tea."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "toko",
+      "names": {
+        "en": "Echo & Toko",
+        "uk": "Ехо & Токо"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Колись Токо хотіла назавжди її позбутися. Тепер ставиться до Ехо байдуже-нейтрально.",
+        "en": "Toko once wanted to get rid of her for good. Now she treats Echo with cool indifference."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "lai-sheng",
+      "names": {
+        "en": "Echo & Lai Sheng",
+        "uk": "Ехо & Лай Шен"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "hate",
+          "en": "Hostility",
+          "uk": "Ворожість",
+          "color": "#9E0031"
+        }
+      ],
+      "comment": {
+        "uk": "Вона розгромила його монастир. Ехо просила вибачення, але Шен їй не вірить і не пробачає.",
+        "en": "She destroyed his monastery. Echo has apologised, but Sheng neither trusts nor forgives her."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "ikari",
+      "names": {
+        "en": "Echo & Ikari",
+        "uk": "Ехо & Ікарі"
+      },
+      "types": [
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        },
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        }
+      ],
+      "comment": {
+        "uk": "Її пазурі лишили шрам на його боці, а він — її страх перед водою. Ехо перепросила, але він досі обережний.",
+        "en": "Her claws left a scar on his side, and he left her with a fear of water. She apologised, yet he stays wary."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "gagan",
+      "names": {
+        "en": "Echo & Gagan",
+        "uk": "Ехо & Гаган"
+      },
+      "types": [
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        },
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        }
+      ],
+      "comment": {
+        "uk": "Колись він вирвав їй око, а вона не стала мститися. У Засніжених Горах вони порозумілися, та напруга лишилася.",
+        "en": "He once tore out her eye, and she never took revenge. In the Snowy Mountains they made peace, but the tension remains."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "hokka",
+      "names": {
+        "en": "Echo & Hokka",
+        "uk": "Ехо & Хокка"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Подружилися через Каші. Коли дітям загрожує небезпека, вони разом стають на захист.",
+        "en": "They became friends through Kashi. When the children are in danger, both step in to protect them."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "kai-wen",
+      "names": {
+        "en": "Echo & Kai Wen",
+        "uk": "Ехо & Кай Вен"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Вен входить до компанії Каші, з якою Ехо щиро подружилася.",
+        "en": "Wen is part of Kashi’s circle, and Echo has sincerely befriended them all."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "kai-wei",
+      "names": {
+        "en": "Echo & Kyojin",
+        "uk": "Ехо & Кеджин"
+      },
+      "types": [
+        {
+          "id": "hate",
+          "en": "Hostility",
+          "uk": "Ворожість",
+          "color": "#9E0031"
+        },
+        {
+          "id": "hate",
+          "en": "Hostility",
+          "uk": "Ворожість",
+          "color": "#9E0031"
+        }
+      ],
+      "comment": {
+        "uk": "Для нього вона демон, якого треба вбити. Їхнє перемир’я тримається лише заради спокою його сестри.",
+        "en": "To him she is a demon to be killed. Their truce holds only for his sister’s peace of mind."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "wang-mo",
+      "names": {
+        "en": "Echo & Wang Mo",
+        "uk": "Ехо & Ван Мо"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Познайомилися в Засніжених Горах, куди Ехо приїхала допомогти Каші.",
+        "en": "They met in the Snowy Mountains, where Echo came to help Kashi."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "fuyo",
+      "names": {
+        "en": "Echo & Fuyo",
+        "uk": "Ехо & Фуйо"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Нове знайомство з подорожі до Засніжених Гір.",
+        "en": "A new bond from the journey to the Snowy Mountains."
+      }
+    },
+    {
+      "from": "gagan",
+      "to": "lai-sheng",
+      "names": {
+        "en": "Gagan & Lai Sheng",
+        "uk": "Гаган & Лай Шен"
+      },
+      "types": [
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        },
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        }
+      ],
+      "comment": {
+        "uk": "Двоюрідні брати. У дитинстві Шен ділився з ним їжею, потім вони загубили один одного й помирилися на пероні.",
+        "en": "Cousins. As a child Sheng shared his food with him, then they lost each other and made up on a station platform."
+      }
+    },
+    {
+      "from": "gagan",
+      "to": "fuyo",
+      "names": {
+        "en": "Gagan & Fuyo",
+        "uk": "Гаган & Фуйо"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        }
+      ],
+      "comment": {
+        "uk": "Виросли поруч у Горах і стали майже рідними. У розлуці пишуть одне одному листи.",
+        "en": "They grew up side by side in the Mountains and became almost siblings. When apart, they write letters."
+      }
+    },
+    {
+      "from": "gagan",
+      "to": "wang-mo",
+      "names": {
+        "en": "Gagan & Wang Mo",
+        "uk": "Гаган & Ван Мо"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        }
+      ],
+      "comment": {
+        "uk": "У її домі він знайшов другу родину, а вона спокійно лишала на нього свою дитину.",
+        "en": "In her home he found a second family, and she trusted him to look after her child."
+      }
+    },
+    {
+      "from": "wang-mo",
+      "to": "fuyo",
+      "names": {
+        "en": "Wang Mo & Fuyo",
+        "uk": "Ван Мо & Фуйо"
+      },
+      "types": [
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        },
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        }
+      ],
+      "comment": {
+        "uk": "Мати й дитина. Ван Мо любить Фуйо понад усе й стоїть поруч у найважчі дні.",
+        "en": "Mother and child. Wang Mo loves Fuyo above all and stays close through the hardest days."
+      }
+    },
+    {
+      "from": "lai-sheng",
+      "to": "wang-mo",
+      "names": {
+        "en": "Lai Sheng & Wang Mo",
+        "uk": "Лай Шен & Ван Мо"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        }
+      ],
+      "comment": {
+        "uk": "Вона прихистила його від холоду й розповіла, що його брат живий.",
+        "en": "She sheltered him from the cold and told him that his brother was alive."
+      }
+    },
+    {
+      "from": "lai-sheng",
+      "to": "fuyo",
+      "names": {
+        "en": "Lai Sheng & Fuyo",
+        "uk": "Лай Шен & Фуйо"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        }
+      ],
+      "comment": {
+        "uk": "Шен — один із небагатьох, з ким Фуйо говорить. Він шукає, як допомогти.",
+        "en": "Sheng is one of the few people Fuyo talks to. He keeps looking for ways to help."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "lai-sheng",
+      "names": {
+        "en": "Kashi & Lai Sheng",
+        "uk": "Каші & Лай Шен"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        }
+      ],
+      "comment": {
+        "uk": "Учитель і учень. Шен навчив його готувати й захищатися та допоміг облаштувати власну домівку.",
+        "en": "Teacher and student. Sheng taught him to cook and defend himself, and helped him set up his own home."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "ikari",
+      "names": {
+        "en": "Kashi & Ikari",
+        "uk": "Каші & Ікарі"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        }
+      ],
+      "comment": {
+        "uk": "Дракон оберігає Каші змалку, навіть у вигнанні. Найближчий друг і майже рідня.",
+        "en": "The dragon has protected Kashi since he was little, even in exile. His closest friend, almost kin."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "hokka",
+      "names": {
+        "en": "Kashi & Hokka",
+        "uk": "Каші & Хокка"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Найкращі друзі. Хокка трохи ревнує його до інших, зате завжди підставить плече.",
+        "en": "Best friends. Hokka gets a little jealous of others, but he always has Kashi’s back."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "kai-wen",
+      "names": {
+        "en": "Kashi & Kai Wen",
+        "uk": "Каші & Кай Вен"
+      },
+      "types": [
+        {
+          "id": "unsure",
+          "en": "Uncertainty",
+          "uk": "Невизначеність",
+          "color": "#B8B8D1"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Однокласники й винахідники з однією мрією: разом прославитися і підкорити небо.",
+        "en": "Classmates and inventors with one dream: to become famous together and conquer the sky."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "tenshi",
+      "names": {
+        "en": "Kashi & Tenshi",
+        "uk": "Каші & Тенші"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Тенші врятував його в лісі, а Каші не побоявся повернутися й подякувати.",
+        "en": "Tenshi saved him in the forest, and Kashi was not afraid to come back and thank him."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "fuyo",
+      "names": {
+        "en": "Kashi & Fuyo",
+        "uk": "Каші & Фуйо"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Познайомилися в Засніжених Горах і відтоді обмінюються довгими листами.",
+        "en": "They met in the Snowy Mountains and have been exchanging long letters ever since."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "gagan",
+      "names": {
+        "en": "Kashi & Gagan",
+        "uk": "Каші & Гаган"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Гаган довів, що «невизнані» здатні на більше. Каші напросився до нього в учні.",
+        "en": "Gagan proved that outcasts can achieve more. Kashi talked his way into becoming his apprentice."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "kai-wei",
+      "names": {
+        "en": "Kashi & Kyojin",
+        "uk": "Каші & Кеджин"
+      },
+      "types": [
+        {
+          "id": "fear",
+          "en": "Fear",
+          "uk": "Страх",
+          "color": "#9D4EDD"
+        },
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        }
+      ],
+      "comment": {
+        "uk": "Кеджин не терпить «невизнаних» і вже нападав на нього. Тепер дозволяє дружбу з сестрою, але з умовами.",
+        "en": "Kyojin can’t stand outcasts and has attacked him before. Now he allows the friendship with his sister, on his terms."
+      }
+    },
+    {
+      "from": "kai-wei",
+      "to": "kai-wen",
+      "names": {
+        "en": "Kyojin & Kai Wen",
+        "uk": "Кеджин & Кай Вен"
+      },
+      "types": [
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        },
+        {
+          "id": "family",
+          "en": "Family",
+          "uk": "Родина",
+          "color": "#E76F51"
+        }
+      ],
+      "comment": {
+        "uk": "Брат і сестра. Заради її безпеки він готовий на все, навіть проти її волі.",
+        "en": "Brother and sister. He would do anything to keep her safe, even against her will."
+      }
+    },
+    {
+      "from": "kai-wei",
+      "to": "hokka",
+      "names": {
+        "en": "Kyojin & Hokka",
+        "uk": "Кеджин & Хокка"
+      },
+      "types": [
+        {
+          "id": "hate",
+          "en": "Hostility",
+          "uk": "Ворожість",
+          "color": "#9E0031"
+        },
+        {
+          "id": "fear",
+          "en": "Fear",
+          "uk": "Страх",
+          "color": "#9D4EDD"
+        }
+      ],
+      "comment": {
+        "uk": "Кеджин ненавидить демонів і ледь не вбив Хокку. Бачити його поруч із сестрою він не хоче.",
+        "en": "Kyojin hates demons and nearly killed Hokka. He does not want to see him near his sister."
+      }
+    },
+    {
+      "from": "kai-wei",
+      "to": "lai-sheng",
+      "names": {
+        "en": "Kyojin & Lai Sheng",
+        "uk": "Кеджин & Лай Шен"
+      },
+      "types": [
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        },
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        }
+      ],
+      "comment": {
+        "uk": "Шен лікував його сестру, а той замахнувся на нього мечем. Тепер вони просто терплять один одного.",
+        "en": "Sheng was treating his sister when he raised a sword at him. Now they simply tolerate each other."
+      }
+    },
+    {
+      "from": "kai-wen",
+      "to": "hokka",
+      "names": {
+        "en": "Kai Wen & Hokka",
+        "uk": "Кай Вен & Хокка"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Спершу він ревнував до неї Каші, а тепер вони нерозлучна компанія.",
+        "en": "At first he was jealous of her friendship with Kashi. Now they are an inseparable crew."
+      }
+    },
+    {
+      "from": "kai-wen",
+      "to": "tenshi",
+      "names": {
+        "en": "Kai Wen & Tenshi",
+        "uk": "Кай Вен & Тенші"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Вона з друзями принесла йому ліки, коли він хворів, і так пробилася крізь його колючий захист.",
+        "en": "She and her friends brought him medicine when he was ill, and so got past his prickly defences."
+      }
+    },
+    {
+      "from": "kai-wen",
+      "to": "gagan",
+      "names": {
+        "en": "Kai Wen & Gagan",
+        "uk": "Кай Вен & Гаган"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Гаган підтримав її у скрутну ніч і взяв провідницею на свій потяг.",
+        "en": "Gagan supported her on a hard night and took her on as a conductor on his train."
+      }
+    },
+    {
+      "from": "kai-wen",
+      "to": "toko",
+      "names": {
+        "en": "Kai Wen & Toko",
+        "uk": "Кай Вен & Токо"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Учителька, яка помітила її самотність і підштовхнула до дружби з Каші.",
+        "en": "The teacher who noticed how lonely she was and nudged her towards a friendship with Kashi."
+      }
+    },
+    {
+      "from": "hokka",
+      "to": "tenshi",
+      "names": {
+        "en": "Hokka & Tenshi",
+        "uk": "Хокка & Тенші"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Хокка боявся його через чутки, а тепер береже його таємницю.",
+        "en": "Hokka used to fear him because of the rumours. Now he keeps his secret."
+      }
+    },
+    {
+      "from": "toko",
+      "to": "shugo",
+      "names": {
+        "en": "Toko & Shugo",
+        "uk": "Токо & Шуго"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Вона підібрала його з вулиці й вивчила. Тепер вони напарники й рятують людей удвох.",
+        "en": "She took him off the streets and gave him an education. Now they are partners who save people together."
+      }
+    },
+    {
+      "from": "toko",
+      "to": "tenshi",
+      "names": {
+        "en": "Toko & Tenshi",
+        "uk": "Токо & Тенші"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "hurt",
+          "en": "Resentment",
+          "uk": "Образа",
+          "color": "#3A86FF"
+        }
+      ],
+      "comment": {
+        "uk": "Вона хотіла його врятувати, а він вважає це зрадою й досі тримає її на відстані.",
+        "en": "She wanted to save him, but he sees it as a betrayal and still keeps her at a distance."
+      }
+    },
+    {
+      "from": "shugo",
+      "to": "lai-sheng",
+      "names": {
+        "en": "Shugo & Lai Sheng",
+        "uk": "Шуго & Лай Шен"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "love",
+          "en": "Crush",
+          "uk": "Закоханість",
+          "color": "#FF8FA3"
+        }
+      ],
+      "comment": {
+        "uk": "Спокій Шуго гасить спалахи Шена, а Шен не дає йому закритися в собі. Теплі й близькі стосунки.",
+        "en": "Shugo’s calm cools Sheng’s temper, and Sheng keeps him from shutting himself away. Warm and close."
+      }
+    },
+    {
+      "from": "ikari",
+      "to": "tenshi",
+      "names": {
+        "en": "Ikari & Tenshi",
+        "uk": "Ікарі & Тенші"
+      },
+      "types": [
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Ікарі першим вислухав його сповідь. Після розмови на березі Тенші тихо подякував за це.",
+        "en": "Ikari was the first to hear him out. After that talk on the shore, Tenshi thanked him for listening."
+      }
+    },
+    {
+      "from": "miran",
+      "to": "gagan",
+      "names": {
+        "en": "Miran & Gagan",
+        "uk": "Міран & Гаган"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Міран і Гаган дружать.",
+        "en": "Miran and Gagan are friends."
+      }
+    },
+    {
+      "from": "miran",
+      "to": "kashi",
+      "names": {
+        "en": "Miran & Kashi",
+        "uk": "Міран & Каші"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Познайомилися випадково, через Гагана. Каші зайшов до Міран у гості й так дізнався, де живе Хокка.",
+        "en": "They met by chance, through Gagan. Kashi came to visit Miran and found out where Hokka lives."
+      }
+    },
+    {
+      "from": "miran",
+      "to": "hokka",
+      "names": {
+        "en": "Miran & Hokka",
+        "uk": "Міран & Хокка"
+      },
+      "types": [
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        },
+        {
+          "id": "care",
+          "en": "Care",
+          "uk": "Опіка",
+          "color": "#52B788"
+        }
+      ],
+      "comment": {
+        "uk": "Міран опікає Хокку.",
+        "en": "Miran looks after Hokka."
+      }
+    },
+    {
+      "from": "echo",
+      "to": "miran",
+      "names": {
+        "en": "Echo & Miran",
+        "uk": "Ехо & Міран"
+      },
+      "types": [
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        },
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        }
+      ],
+      "comment": {
+        "uk": "Міран хоче зловити Ехо для експериментів.",
+        "en": "Miran wants to capture Echo for experiments."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "wang-mo",
+      "names": {
+        "en": "Kashi & Wang Mo",
+        "uk": "Каші & Ван Мо"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Каші й Ван Мо дружать.",
+        "en": "Kashi and Wang Mo are friends."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "hiroshi",
+      "names": {
+        "en": "Kashi & Hiroshi Koi",
+        "uk": "Каші & Хіроші Кої"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Каші й Хіроші знайомі.",
+        "en": "Kashi and Hiroshi know each other."
+      }
+    },
+    {
+      "from": "kashi",
+      "to": "toko",
+      "names": {
+        "en": "Kashi & Toko",
+        "uk": "Каші & Токо"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Каші й Токо знайомі.",
+        "en": "Kashi and Toko know each other."
+      }
+    },
+    {
+      "from": "tenshi",
+      "to": "gagan",
+      "names": {
+        "en": "Tenshi & Gagan",
+        "uk": "Тенші & Гаган"
+      },
+      "types": [
+        {
+          "id": "hurt",
+          "en": "Resentment",
+          "uk": "Образа",
+          "color": "#3A86FF"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Колись Гаган прийшов до Тенші укласти договір, щоб у нього все склалося. Тенші тримає на нього образу.",
+        "en": "Gagan once came to Tenshi to make a deal, so that things would work out for him. Tenshi holds a grudge against him."
+      }
+    },
+    {
+      "from": "tenshi",
+      "to": "kai-wei",
+      "names": {
+        "en": "Tenshi & Kyojin",
+        "uk": "Тенші & Кеджин"
+      },
+      "types": [
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        },
+        {
+          "id": "hate",
+          "en": "Hostility",
+          "uk": "Ворожість",
+          "color": "#9E0031"
+        }
+      ],
+      "comment": {
+        "uk": "Кеджин ненавидить демонів, і Тенші не виняток. Тенші поруч із ним насторожі.",
+        "en": "Kyojin hates demons, and Tenshi is no exception. Tenshi stays on guard around him."
+      }
+    },
+    {
+      "from": "tenshi",
+      "to": "fuyo",
+      "names": {
+        "en": "Tenshi & Fuyo",
+        "uk": "Тенші & Фуйо"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Тенші й Фуйо дружать.",
+        "en": "Tenshi and Fuyo are friends."
+      }
+    },
+    {
+      "from": "tenshi",
+      "to": "lai-sheng",
+      "names": {
+        "en": "Tenshi & Lai Sheng",
+        "uk": "Тенші & Лай Шен"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Тенші знає про Лай Шена, але особисто вони не знайомі.",
+        "en": "Tenshi knows of Lai Sheng, but they have never met."
+      }
+    },
+    {
+      "from": "hokka",
+      "to": "fuyo",
+      "names": {
+        "en": "Hokka & Fuyo",
+        "uk": "Хокка & Фуйо"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Хокка й Фуйо дружать.",
+        "en": "Hokka and Fuyo are friends."
+      }
+    },
+    {
+      "from": "fuyo",
+      "to": "kai-wen",
+      "names": {
+        "en": "Fuyo & Kai Wen",
+        "uk": "Фуйо & Кай Вен"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Для Фуйо це дружба, а для Кай Вен — поки що знайомство.",
+        "en": "To Fuyo it is a friendship, to Kai Wen it is an acquaintance so far."
+      }
+    },
+    {
+      "from": "lai-sheng",
+      "to": "hiroshi",
+      "names": {
+        "en": "Lai Sheng & Hiroshi Koi",
+        "uk": "Лай Шен & Хіроші Кої"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Лай Шен і Хіроші знайомі.",
+        "en": "Lai Sheng and Hiroshi know each other."
+      }
+    },
+    {
+      "from": "lai-sheng",
+      "to": "hokka",
+      "names": {
+        "en": "Lai Sheng & Hokka",
+        "uk": "Лай Шен & Хокка"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Лай Шен і Хокка знайомі.",
+        "en": "Lai Sheng and Hokka know each other."
+      }
+    },
+    {
+      "from": "lai-sheng",
+      "to": "kai-wen",
+      "names": {
+        "en": "Lai Sheng & Kai Wen",
+        "uk": "Лай Шен & Кай Вен"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Лай Шен і Кай Вен знайомі.",
+        "en": "Lai Sheng and Kai Wen know each other."
+      }
+    },
+    {
+      "from": "shugo",
+      "to": "gagan",
+      "names": {
+        "en": "Shugo & Gagan",
+        "uk": "Шуго & Гаган"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Шуго й Гаган знайомі.",
+        "en": "Shugo and Gagan know each other."
+      }
+    },
+    {
+      "from": "shugo",
+      "to": "wang-mo",
+      "names": {
+        "en": "Shugo & Wang Mo",
+        "uk": "Шуго & Ван Мо"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Шуго й Ван Мо знайомі.",
+        "en": "Shugo and Wang Mo know each other."
+      }
+    },
+    {
+      "from": "gagan",
+      "to": "hokka",
+      "names": {
+        "en": "Gagan & Hokka",
+        "uk": "Гаган & Хокка"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Гаган і Хокка знайомі.",
+        "en": "Gagan and Hokka know each other."
+      }
+    },
+    {
+      "from": "ikari",
+      "to": "hokka",
+      "names": {
+        "en": "Ikari & Hokka",
+        "uk": "Ікарі & Хокка"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Ікарі й Хокка знайомі.",
+        "en": "Ikari and Hokka know each other."
+      }
+    },
+    {
+      "from": "ikari",
+      "to": "kai-wen",
+      "names": {
+        "en": "Ikari & Kai Wen",
+        "uk": "Ікарі & Кай Вен"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        }
+      ],
+      "comment": {
+        "uk": "Ікарі й Кай Вен знайомі.",
+        "en": "Ikari and Kai Wen know each other."
+      }
+    },
+    {
+      "from": "ikari",
+      "to": "lai-sheng",
+      "names": {
+        "en": "Ikari & Lai Sheng",
+        "uk": "Ікарі & Лай Шен"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Ікарі знає про Лай Шена, але особисто вони не знайомі.",
+        "en": "Ikari knows of Lai Sheng, but they have never met."
+      }
+    },
+    {
+      "from": "ikari",
+      "to": "gagan",
+      "names": {
+        "en": "Ikari & Gagan",
+        "uk": "Ікарі & Гаган"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Ікарі знає про Гагана, але особисто вони не знайомі.",
+        "en": "Ikari knows of Gagan, but they have never met."
+      }
+    },
+    {
+      "from": "ikari",
+      "to": "fuyo",
+      "names": {
+        "en": "Ikari & Fuyo",
+        "uk": "Ікарі & Фуйо"
+      },
+      "types": [
+        {
+          "id": "known",
+          "en": "Acquaintances",
+          "uk": "Знайомі",
+          "color": "#4CC9F0"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Ікарі знає про Фуйо, але особисто вони не знайомі.",
+        "en": "Ikari knows of Fuyo, but they have never met."
+      }
+    },
+    {
+      "from": "ikari",
+      "to": "kai-wei",
+      "names": {
+        "en": "Ikari & Kyojin",
+        "uk": "Ікарі & Кеджин"
+      },
+      "types": [
+        {
+          "id": "tension",
+          "en": "Tension",
+          "uk": "Напруга",
+          "color": "#E9C46A"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Особисто вони не знайомі. До драконів Кеджин ставиться більш-менш спокійно, але Ікарі з ним насторожі.",
+        "en": "They have never met. Kyojin is more or less fine with dragons, but Ikari is still wary of him."
+      }
+    },
+    {
+      "from": "gagan",
+      "to": "kai-wei",
+      "names": {
+        "en": "Gagan & Kyojin",
+        "uk": "Гаган & Кеджин"
+      },
+      "types": [
+        {
+          "id": "fear",
+          "en": "Fear",
+          "uk": "Страх",
+          "color": "#9D4EDD"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Особисто вони не знайомі. Гаган чув про Кеджина чутки й знає, що його провідниця Кай Вен — сестра того самого Кеджина, тому боїться його.",
+        "en": "They have never met. Gagan has heard the rumours and knows that Kai Wen, his conductor, is Kyojin’s sister, so he is afraid of him."
+      }
+    },
+    {
+      "from": "fuyo",
+      "to": "kai-wei",
+      "names": {
+        "en": "Fuyo & Kyojin",
+        "uk": "Фуйо & Кеджин"
+      },
+      "types": [
+        {
+          "id": "fear",
+          "en": "Fear",
+          "uk": "Страх",
+          "color": "#9D4EDD"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Особисто вони не знайомі. Фуйо боїться Кеджина через історію від Каші: той ударив його так сильно, що Каші знепритомнів.",
+        "en": "They have never met. Fuyo fears Kyojin because of Kashi’s story: Kyojin once hit him so hard that he passed out."
+      }
+    },
+    {
+      "from": "miran",
+      "to": "kai-wei",
+      "names": {
+        "en": "Miran & Kyojin",
+        "uk": "Міран & Кеджин"
+      },
+      "types": [
+        {
+          "id": "fear",
+          "en": "Fear",
+          "uk": "Страх",
+          "color": "#9D4EDD"
+        },
+        {
+          "id": "stranger",
+          "en": "Strangers",
+          "uk": "Незнайомі",
+          "color": "#8D99AE"
+        }
+      ],
+      "comment": {
+        "uk": "Особисто вони не знайомі. Міран чула, що Кеджин ненавидить «невизнаних» і вбиває їх без жалю, тому боїться зустрічі з ним.",
+        "en": "They have never met. Miran has heard that Kyojin hates outcasts and kills them without mercy, so she is afraid of running into him."
+      }
+    },
+    {
+      "from": "shugo",
+      "to": "fuyo",
+      "names": {
+        "en": "Shugo & Fuyo",
+        "uk": "Шуго & Фуйо"
+      },
+      "types": [
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        },
+        {
+          "id": "friend",
+          "en": "Friendship",
+          "uk": "Дружба",
+          "color": "#F4A261"
+        }
+      ],
+      "comment": {
+        "uk": "Шуго й Фуйо дружать.",
+        "en": "Shugo and Fuyo are friends."
+      }
+    }
+  ]
+}
