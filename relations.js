@@ -97,7 +97,7 @@
     root.append(title, hint, layout);
 
     // Розмір поля: картка завширшки 260px, як в анкеті. Розкладки — wide і tall у даних
-    const SIZES = { wide: [2876, 2057], tall: [1432, 3404] };
+    const SIZES = { wide: [2876, 2600], tall: [1432, 3404] };
     const cards = new Map();
     let shape = "wide";
     let places = data.layout.wide;
@@ -138,7 +138,12 @@
 
     /* ---------- Ниточки ---------- */
 
-    const DARK = "broken";   // чорна нитка: їй потрібна світла підкладка
+    // Темний колір на темній дошці губиться: під таку ниточку лягає світла підкладка
+    const SHADE = "#E9E9EE";
+    const isDark = type => {
+        const [r, g, b] = [1, 3, 5].map(i => (parseInt(data.types[type].color.slice(i, i + 2), 16) / 255) ** 2.2);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.06;
+    };
 
     function route(link) {
         const [ax, ay] = point(link.a), [bx, by] = point(link.b);
@@ -191,21 +196,25 @@
     let gradients = 0;
 
     function thread(link) {
-        let color = data.types[link.types[0]].color;
+        let color = data.types[link.types[0]].color, shade = SHADE;
         const group = svg("g", { class: "relations-thread" });
         const d = route(link);
         if (uneven(link)) {
             const [x1, y1] = point(link.a), [x2, y2] = point(link.b);
-            const id = "relations-two-" + (++gradients);
-            const gradient = svg("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1, y1, x2, y2 });
             const offset = middle(link).toFixed(3);
-            link.types.forEach(type => gradient.append(svg("stop", { offset, "stop-color": data.types[type].color })));
-            group.append(gradient);
-            color = "url(#" + id + ")";
+            const halves = look => {
+                const id = "relations-two-" + (++gradients);
+                const gradient = svg("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1, y1, x2, y2 });
+                link.types.forEach(type => gradient.append(svg("stop", Object.assign({ offset }, look(type)))));
+                group.append(gradient);
+                return "url(#" + id + ")";
+            };
+            color = halves(type => ({ "stop-color": data.types[type].color }));
+            shade = halves(type => ({ "stop-color": SHADE, "stop-opacity": isDark(type) ? 1 : 0 }));   // підкладка лише під темною половиною
         }
-        if (link.types.includes(DARK)) group.append(svg("path", { class: "relations-shade", d }));
         group.append(svg("path", { class: "relations-glow is-wide", d, stroke: color }),
             svg("path", { class: "relations-glow", d, stroke: color }),
+            ...(link.types.some(isDark) ? [svg("path", { class: "relations-shade", d, stroke: shade })] : []),
             svg("path", { class: "relations-line", d, stroke: color }),
             svg("path", { class: "relations-ply", d: ply(link, 0) + ply(link, 1), stroke: color }));
         return group;
@@ -444,9 +453,8 @@
             const button = el("button");
             button.type = "button";
             button.setAttribute("aria-pressed", type === chosenType ? "true" : "false");
-            const swatch = svg("svg", { class: "relations-swatch", viewBox: "0 0 44 22", "aria-hidden": "true" });
-            if (type === DARK) swatch.append(svg("path", { class: "is-dark", d: "M6 10Q22 14 38 10" }));
-            swatch.append(svg("path", { d: "M6 10Q22 14 38 10", stroke: info.color }));
+            const swatch = el("span", "relations-swatch");
+            swatch.style.background = info.color;
             button.append(swatch, info[lang()]);
             button.addEventListener("click", () => {
                 chosenType = chosenType === type ? "" : type;   // повторний клік — знову всі
@@ -480,8 +488,11 @@
             h: Math.max(...all.map(card => card.offsetTop + card.offsetHeight)) - y };
     }
 
-    // 100% — уся композиція; праворуч лишається місце для панелі масштабу
-    const fitScale = () => Math.min((board.clientWidth - (shape === "tall" ? 40 : 94)) / bounds.w, (board.clientHeight - 48) / bounds.h);
+    // 100% — композиція на всю ширину дошки: на низькій дошці верхні й нижні картки виходять за край, до них дошку тягнуть.
+    // Праворуч лишається місце для панелі масштабу. На телефоні 100% — уся композиція
+    const fitScale = () => shape === "tall"
+        ? Math.min((board.clientWidth - 40) / bounds.w, (board.clientHeight - 48) / bounds.h)
+        : Math.min(board.clientWidth - 94, board.clientWidth * 0.87) / bounds.w;
     const minScale = fitScale;           // менше за 100% не віддаляємо
 
     // Не даємо полю загубитися: менше за дошку — тримається біля центру, більше — з запасом по краях
@@ -515,6 +526,7 @@
     function updateTools() {
         if (!board.clientWidth) return;
         const whole = goal.k <= minScale() * 1.005;
+        board.classList.toggle("is-whole", whole);   // на 100% ниточки сірі (relations.css)
         const part = Math.max(0, Math.min(100, Math.log(goal.k / minScale()) / Math.log(MAX / minScale()) * 100));
         percent.textContent = Math.round(goal.k / minScale() * 100) + "%";
         slider.setAttribute("aria-valuetext", percent.textContent);
@@ -546,8 +558,8 @@
     // Вигляд на 100%
     function base(instant) {
         const W = board.clientWidth, H = board.clientHeight, k = fitScale();
-        // Вужча дошка: відсуваємо картки від панелі масштабу
-        const aside = shape === "wide" && W / H < 1.6 ? 24 : 0;
+        // Відсуваємо картки від панелі масштабу, на вужчій дошці — більше
+        const aside = shape === "tall" ? 0 : W / H < 1.6 ? 24 : 9;
         moveTo({ k, x: W / 2 - aside - (bounds.x + bounds.w / 2) * k, y: H / 2 - (bounds.y + bounds.h / 2) * k }, instant);
     }
 

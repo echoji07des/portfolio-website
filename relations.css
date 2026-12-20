@@ -147,11 +147,18 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
 
 .relations-thread.is-off .relations-hit { pointer-events: none; }
 
-/* Розірваний зв'язок — чорна нитка: на темній дошці її видно завдяки світлій підкладці */
+/* Світла підкладка: з'являється сама, якщо в relations-data.js задано колір, надто темний для дошки */
 .relations-shade {
-    stroke: rgba(233, 233, 238, 0.55);
-    stroke-width: calc(3px * var(--k));
+    stroke-width: calc(3.2px * var(--k));
+    stroke-opacity: 0.6;
 }
+
+.relations-shade + .relations-line { stroke-width: calc(1.8px * var(--k)); }
+
+/* На 100% усі ниточки сірі, щоб дошка була чистою; колір з'являється з наближенням або коли вид вибрано в легенді */
+.relations-threads .relations-thread path:not(.relations-hit) { transition: stroke 0.35s; }
+.relations-board.is-whole .relations-threads .relations-thread:not(.is-chosen) path:not(.relations-hit) { stroke: #A9A9B2; }
+.relations-board.is-whole .relations-threads .relations-thread:not(.is-chosen) .relations-shade { display: none; }
 
 /* ---------- Картки: вигляд з анкети (.character-card у style.css), тут лише місце ---------- */
 
@@ -361,17 +368,22 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     }
 }
 
-/* ---------- Легенда збоку ---------- */
+/* ---------- Легенда збоку: два стовпчики по шість ---------- */
 
 .relations-legend {
+    display: grid;
+    grid-template: repeat(6, auto) / minmax(min-content, max-content) max-content;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 0 clamp(8px, 10cqi - 88px, 40px);
     align-self: start;
     list-style: none;
 }
 
 .relations-legend button {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-start;   /* довга назва переноситься, квадратик лишається біля першого рядка */
+    gap: 8px;
     width: 100%;
     padding: 9px 0;
     border: 0;
@@ -390,24 +402,14 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
 
 .relations-legend.has-choice button[aria-pressed="false"] { color: rgb(var(--ink-rgb) / 0.6); }
 
-/* Зразок нитки лежить на шматочку дошки: кольори ті самі, що й на ній */
+/* Квадратик кольору ниточки; тонкий контур — щоб світлі кольори не губилися на світлій сторінці */
 .relations-swatch {
     flex: none;
-    width: 44px;
-    height: 22px;
-    border-radius: 6px;
-    background: #1A1A1A;
-}
-
-.relations-swatch path {
-    fill: none;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-}
-
-.relations-swatch .is-dark {
-    stroke: rgba(233, 233, 238, 0.55);
-    stroke-width: 3.5;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.2);
 }
 
 /* ---------- Панель масштабу: вигляд, як у лайтбоксі (lightbox.css), але стоїть посередині правого краю: +, повзунок, −, відсотки ---------- */
@@ -541,7 +543,8 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .relations-card, .relations-thread, .relations-stage { transition: none; }
+    .relations-card, .relations-thread, .relations-stage,
+    .relations-threads .relations-thread path:not(.relations-hit) { transition: none; }
 }
 
 /* Картка в анкеті, до якої привела кнопка з дошки: на мить обведена */
@@ -554,7 +557,7 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
 
 /* ---------- Вужчі екрани: легенда над дошкою ---------- */
 
-@container about (max-width: 900px) {
+@container about (max-width: 940px) {
     .relations-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
@@ -562,9 +565,7 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
 
     .relations-legend {
         order: -1;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 24px;
+        gap: 0 40px;
     }
 
     .relations-legend button { padding: 6px 0; }
