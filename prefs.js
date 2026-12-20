@@ -124,5 +124,14 @@
 
     applyFont(read(FONT_KEY) === "accessible");
     applyTheme(read(THEME_KEY) === "dark" ? "dark" : "light");
-    checkCountry();
+
+    var idle = window.requestIdleCallback || function (callback) { window.setTimeout(callback, 1); };
+    idle(checkCountry);
+})();
+
+(function () {
+    var script = document.createElement("script");
+    script.src = "performance.js?v=1";
+    script.defer = true;
+    document.head.appendChild(script);
 })();
