@@ -34,11 +34,11 @@ window.CHARACTERS = [
       species: { uk: "Дракон • Морський", en: "Dragon • Marine" } },
     { id: "kai-wei", name: { uk: "Кай Вей \\ Кеджин", en: "Kai Wei \\ Kyojin" }, sex: "m", age: 27, height: 205, birthday: "05-09", type: "ESTJ",
       species: { uk: "Людина", en: "Human" } },
-    { id: "kai-wen", name: { uk: "Кай Вен", en: "Kai Wen" }, sex: "f", age: 14, height: 173, birthday: "02-05", type: "ESFJ",
+    { id: "kai-wen", name: { uk: "Кай Вен", en: "Kai Wen" }, sex: "f", age: 14, height: 173, birthday: "02-05", type: "ENFP",
       species: { uk: "Людина", en: "Human" } },
     { id: "kashi", name: { uk: "Каші", en: "Kashi" }, sex: "m", age: 13, height: 167, birthday: "07-07", type: "ENTP",
       species: { uk: "Невизнаний • Правітряний", en: "Outcast • Ancient Wind" } },
-    { id: "lai-sheng", name: { uk: "Лай Шен", en: "Lai Sheng" }, sex: "m", age: 24, height: 175, birthday: "02-15", type: "ISFP",
+    { id: "lai-sheng", name: { uk: "Лай Шен", en: "Lai Sheng" }, sex: "m", age: 24, height: 175, birthday: "02-15", type: "INFJ",
       species: { uk: "Невизнаний • Вогняний", en: "Outcast • Flame" } },
     { id: "miran", name: { uk: "Міран", en: "Miran" }, sex: "f", age: 26, height: 182, birthday: "07-12", type: "??",
       species: { uk: "Невизнана • Вітряна", en: "Outcast • Wind" } },
@@ -51,3 +51,7 @@ window.CHARACTERS = [
     { id: "wang-mo", name: { uk: "Ван Мо", en: "Wang Mo" }, sex: "f", age: 33, height: 157, birthday: "10-21", type: "ENFJ",
       species: { uk: "Людина", en: "Human" } }
 ];
+
+// Сторінка кожного персонажа — character.html?id=… (одна на всіх, малює character.js).
+// Туди ведуть картки в анкеті й кнопка на дошці взаємин
+window.CHARACTERS.forEach(person => { person.page = person.page || "character.html?id=" + person.id; });

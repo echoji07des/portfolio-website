@@ -102,7 +102,8 @@
         return typeof value === "number" ? value + (lang() === "uk" ? " см" : " cm") : value[lang()];
     }
 
-    function card(person) {
+    // linked — картка в анкеті веде на сторінку персонажа; на дошці взаємин (relations.js) — ні
+    function card(person, linked) {
         const name = person.name[lang()];
         const item = el("li", "character-card");
         item.dataset.id = person.id;
@@ -129,7 +130,13 @@
 
         // «Кай Вей \\ Кеджин»: основне ім'я велике, кличка після \\ — дрібніша
         const [mainName, alias] = name.split(" \\ ");
-        const title = el("h2", "character-name", mainName);
+        const title = el("h2", "character-name", linked ? undefined : mainName);
+        if (linked) {
+            // Ім'я — посилання на сторінку персонажа; клікабельна вся картка (character-link::after)
+            const link = el("a", "character-link", mainName);
+            link.href = person.page || "character.html?id=" + person.id;
+            title.append(link);
+        }
         if (alias) title.append(" ", el("span", "character-alias", alias));
 
         const head = el("div", "character-line character-head");
@@ -171,7 +178,7 @@
     const menu = document.getElementById("character-sort-menu");
 
     function render() {
-        list.replaceChildren(...data.filter(matches).sort(compare).map(card));
+        list.replaceChildren(...data.filter(matches).sort(compare).map(person => card(person, true)));
         menu.querySelectorAll("button").forEach(btn => {
             const checked = btn.dataset.sort ? btn.dataset.sort === state.sort : btn.dataset.sex === state.sex;
             btn.setAttribute("aria-checked", checked ? "true" : "false");

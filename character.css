@@ -1,0 +1,629 @@
+/* ==========================================================
+   Сторінка персонажа (character.html, макет Figma 553:422). Вміст малює character.js.
+   Розміри з макета 1920: смуга 550px, портрет 324×446 заходить на смугу на 176px,
+   ім'я 96px, вкладки праворуч на рівні низу портрета.
+   ========================================================== */
+
+.character-page {
+    --char-banner: clamp(260px, 28.65vw, 550px);
+    --char-portrait: clamp(180px, 16.875vw, 324px);
+}
+
+/* ---------- Шапка ---------- */
+
+/* Темна смуга на всю ширину сторінки, донизу м'яко переходить у фон */
+.character-page .char-banner {
+    height: var(--char-banner);
+    margin: 0 calc(-1 * var(--gutter));
+    background: linear-gradient(to bottom, #262626 0%, #262626 82%, var(--paper) 100%);
+}
+
+.character-page .char-head {
+    display: grid;
+    grid-template-columns: var(--char-portrait) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0 40px;
+    margin-top: calc(var(--char-portrait) * -0.5432);   /* 176 з 324: портрет заходить на смугу */
+}
+
+.character-page .char-portrait {
+    aspect-ratio: 324 / 446;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+html[data-theme="dark"] .character-page .char-portrait {
+    background: #363636;
+}
+
+.character-page .char-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Ім'я й опис: низ опису — на рівні низу портрета */
+.character-page .char-title {
+    align-self: end;
+}
+
+.character-page .char-name {
+    margin: 0;
+    font-size: clamp(48px, 5vw, 96px);
+    font-weight: 300;
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.character-page .char-alias {
+    font-size: 0.33em;
+    text-transform: none;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-tagline {
+    display: grid;
+    gap: 8px;
+    max-width: 760px;   /* другий абзац опису Ехо — 3 рядки */
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-tabs {
+    flex-wrap: nowrap;
+    margin: 0;
+}
+
+/* Коротка довідка під портретом */
+.character-page .char-facts {
+    display: grid;
+    gap: 6px;
+    width: max(var(--char-portrait), 260px);
+    margin-top: 80px;
+}
+
+.character-page .char-fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.character-page .char-fact dt {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-fact dd {
+    margin: 0;
+    text-align: right;
+    color: var(--ink);
+}
+
+/* ---------- Вміст вкладок ---------- */
+
+.character-page .char-panel {
+    min-height: 30vh;
+    margin: 64px 0 120px;
+}
+
+.character-page .char-empty {
+    font-size: 16px;
+    line-height: 22px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-subtitle {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Біографія з помітками: текст ліворуч, «Збережене» праворуч.
+   Абзац до ~400 знаків = до 4 рядків */
+.character-page .char-read {
+    display: grid;
+    grid-template-columns: minmax(0, 800px) minmax(240px, 340px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 40px;
+}
+
+.character-page .char-bio {
+    display: grid;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+/* Вирівнювання по ширині (як у документах): рівні обидва краї.
+   Переноси слів прибирають великі пробіли між словами; мова переносів — з <html lang> */
+.character-page .char-bio p {
+    margin: 0;
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+/* Речення: клікабельне; збережене — тонко підкреслене */
+.character-page .char-s {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: opacity 0.3s ease, text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) {
+    .character-page .char-s:hover {
+        text-decoration-color: rgb(var(--ink-rgb) / 0.32);
+    }
+}
+
+.character-page .char-s.is-saved {
+    text-decoration-color: rgb(var(--ink-rgb) / 0.4);
+}
+
+/* Виділене речення — чітке підкреслення, решта тексту напівпрозора */
+.character-page .char-bio.is-focus .char-s {
+    opacity: 0.32;
+}
+
+.character-page .char-bio.is-focus .char-s.is-active {
+    opacity: 1;
+    text-decoration-color: var(--ink);
+    text-decoration-thickness: 1.5px;
+}
+
+/* Сторінки біографії */
+.character-page .char-read-main {
+    display: grid;
+    gap: 32px;
+    min-width: 0;
+}
+
+.character-page .char-bio-page {
+    display: grid;
+    gap: 16px;
+}
+
+.character-page .char-bio-page[hidden] {
+    display: none;
+}
+
+.character-page .char-pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgb(var(--ink-rgb) / 0.12);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+/* Верхній — лише номери, тонша лінія знизу */
+.character-page .char-pager--top {
+    padding: 0 0 16px;
+    border-top: 0;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+}
+
+.character-page .char-pager-btn,
+.character-page .char-pager-num {
+    padding: 4px;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.character-page .char-pager-btn:disabled {
+    opacity: 0.24;
+    cursor: default;
+}
+
+.character-page .char-pager-nums {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+}
+
+.character-page .char-pager-num {
+    min-width: 28px;
+    color: rgb(var(--ink-rgb) / 0.4);
+}
+
+.character-page .char-pager-num:hover {
+    color: var(--ink);
+}
+
+.character-page .char-pager-num[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.character-page .char-saved {
+    position: sticky;
+    top: 24px;
+    display: grid;
+    gap: 12px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding: 20px;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.character-page .char-saved-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.character-page .char-saved-toggle {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: rgb(var(--ink-rgb) / 0.6);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.character-page .char-saved-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.character-page .char-saved-count,
+.character-page .char-saved-hint,
+.character-page .char-saved-para {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-saved-hint {
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.character-page .char-saved-list {
+    display: grid;
+    list-style: none;
+}
+
+.character-page .char-saved-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    border-top: 1px solid rgb(var(--ink-rgb) / 0.12);
+}
+
+.character-page .char-saved-go {
+    flex: 1;
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.character-page .char-saved-para {
+    font-size: 14px;
+    line-height: 18px;
+}
+
+/* Текст помітки — до двох рядків */
+.character-page .char-saved-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.character-page .char-saved-item.is-active .char-saved-text {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.character-page .char-saved-del {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(var(--ink-rgb) / 0.6);
+    cursor: pointer;
+}
+
+.character-page .char-saved-del:hover {
+    color: var(--ink);
+}
+
+.character-page .char-saved-del .icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Галерея: реф великим на всю ширину, під ним сітка артів */
+.character-page .char-ref {
+    margin-bottom: 64px;
+}
+
+.character-page .char-ref-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    cursor: zoom-in;
+}
+
+.character-page .char-ref-empty {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 7;
+    border: 1px dashed rgb(var(--ink-rgb) / 0.32);
+    border-radius: 12px;
+    font-size: 16px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-art-grid {
+    columns: 4 260px;
+    column-gap: 12px;
+}
+
+.character-page .char-art {
+    break-inside: avoid;
+    margin: 0 0 12px;
+}
+
+.character-page .char-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+
+.character-page .char-credit {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 18px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-credit a {
+    color: inherit;
+}
+
+/* Взаємини: таблиця ліворуч, коментар до вибраного рядка — збоку, притиснутий донизу */
+.character-page .char-rel {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    align-items: end;
+    gap: 40px;
+}
+
+.character-page .char-rel-scroll {
+    overflow-x: auto;
+}
+
+.character-page .char-rel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.character-page .char-rel-table thead th {
+    padding: 0 12px 10px 0;
+    font-weight: 300;
+    text-align: left;
+    color: rgb(var(--ink-rgb) / 0.6);
+    border-bottom: 1px solid var(--ink);
+}
+
+.character-page .char-rel-row {
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.character-page .char-rel-row > * {
+    padding: 8px 12px 8px 0;
+    font-weight: 300;
+    text-align: left;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+}
+
+.character-page .char-rel-row:hover,
+.character-page .char-rel-row.is-selected {
+    background: rgb(var(--ink-rgb) / 0.05);
+}
+
+.character-page .char-rel-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.character-page .char-rel-row.is-selected .char-rel-pick {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.character-page .char-rel-avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: #363636;
+}
+
+.character-page .char-rel-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.character-page .char-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.character-page .char-chip-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.character-page .char-rel-note {
+    position: sticky;
+    bottom: 24px;
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: var(--paper);   /* на телефоні коментар пливе над таблицею */
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.character-page .char-rel-note-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.character-page .char-rel-note-link {
+    justify-self: start;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* ---------- Планшет і телефон ---------- */
+
+@media (max-width: 900px) {
+    .character-page .char-head {
+        grid-template-columns: var(--char-portrait) minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .character-page .char-tabs {
+        grid-column: 1 / -1;
+        flex-wrap: wrap;
+    }
+
+    .character-page .char-facts {
+        margin-top: 32px;
+    }
+
+    .character-page .char-panel {
+        margin-top: 40px;
+    }
+
+    .character-page .char-rel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    /* Телефон: «Збережене» — над текстом і прилипає згори */
+    .character-page .char-read {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .character-page .char-saved {
+        order: -1;
+        top: 8px;
+        z-index: 2;
+        max-height: 50vh;
+        padding: 12px 16px;
+    }
+
+    .character-page .char-saved-toggle {
+        display: block;
+    }
+
+    .character-page .char-saved:not(.is-open) .char-saved-hint,
+    .character-page .char-saved:not(.is-open) .char-saved-list {
+        display: none;
+    }
+
+    .character-page .char-rel-note {
+        bottom: 12px;
+    }
+
+    .character-page .char-rel-avatar {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 560px) {
+    .character-page .char-head {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .character-page .char-portrait {
+        width: var(--char-portrait);
+    }
+}

@@ -4433,6 +4433,32 @@ html[data-theme="dark"] .universe-page .character-card {
     color: var(--ink);
 }
 
+/* Уся картка веде на сторінку персонажа (character.html) */
+.universe-page .character-card {
+    position: relative;
+}
+
+.universe-page .character-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.universe-page .character-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.universe-page .character-link:focus-visible {
+    outline: none;
+}
+
+.universe-page .character-card:has(.character-link:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
 .universe-page .character-name {
     margin: 0;
     font-size: clamp(22px, 9cqi, 32px);
