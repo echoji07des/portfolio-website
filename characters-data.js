@@ -4,12 +4,13 @@
 
    name      { uk, en }
    sex       "f" або "m" — для фільтра. Без нього персонаж є в обох списках: маскот (стать невідома), Фуйо (інтерсекс)
+   intersex  true — у довідці на сторінці персонажа стать «Інтерсекс»
    age       число або "??", якщо вік невідомий
    species   { uk, en } — вид • рід, обидва з великої: "Outcast • Marine"
    birthday  "ММ-ДД", напр. "09-29" = 29 вересня, або "??"
    type      тип особистості (MBTI)
    height    зріст у см або { uk, en } готовим текстом
-   dragonSize  розмір у драконячій подобі (на картці не показується)
+   dragonSize  { uk, en } — розмір у драконячій подобі: на сторінці персонажа після зросту, через риску
    src       малюнок для картки, 8:9, напр. 1200×1350: "images/characters/gagan.webp".
              Без src — сірий фон
    first     true — картка стоїть перед усіма
@@ -18,11 +19,11 @@
    ========================================================== */
 
 window.CHARACTERS = [
-    { id: "fear", name: { uk: 'Маскот \\ "Fear"', en: 'Mascot \\ "Fear"' }, first: true, age: "??", height: { uk: "?? см", en: "?? cm" }, birthday: "??", type: "ENTP",
+    { id: "fear", name: { uk: '"Fear" \\ Маскот', en: '"Fear" \\ Mascot' }, first: true, age: "??", height: { uk: "?? см", en: "?? cm" }, birthday: "??", type: "ENTP",
       species: { uk: "??", en: "??" } },
-    { id: "echo", name: { uk: "Ехо", en: "Echo" }, sex: "f", age: 32, height: 210, dragonSize: "3,5×15 м", birthday: "12-30", type: "ISFJ",
+    { id: "echo", name: { uk: "Ехо", en: "Echo" }, sex: "f", age: 32, height: 210, dragonSize: { uk: "3,5×15 м", en: "3.5×15 m" }, birthday: "12-30", type: "ISFJ",
       species: { uk: "Дракон • Вітряний • Йокай", en: "Dragon • Wind • Yokai" } },
-    { id: "fuyo", name: { uk: "Фуйо", en: "Fuyo" }, age: 15, height: 177, birthday: "12-27", type: "INFP",
+    { id: "fuyo", name: { uk: "Фуйо", en: "Fuyo" }, intersex: true, age: 15, height: 177, birthday: "12-27", type: "INFP",
       species: { uk: "Людина", en: "Human" } },
     { id: "gagan", name: { uk: "Гаган", en: "Gagan" }, sex: "m", age: 23, height: 198, birthday: "09-29", type: "ESTP",
       species: { uk: "Невизнаний • Морський", en: "Outcast • Marine" } },
