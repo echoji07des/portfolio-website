@@ -22,7 +22,7 @@ window.CHARACTERS = [
       species: { uk: "??", en: "??" } },
     { id: "echo", name: { uk: "Ехо", en: "Echo" }, sex: "f", age: 32, height: 210, dragonSize: "3,5×15 м", birthday: "12-30", type: "ISFJ",
       species: { uk: "Дракон • Вітряний • Йокай", en: "Dragon • Wind • Yokai" } },
-    { id: "fuyo", name: { uk: "Фуйо", en: "Fuyo" }, age: 15, height: 177, birthday: "11-27", type: "INFP",
+    { id: "fuyo", name: { uk: "Фуйо", en: "Fuyo" }, age: 15, height: 177, birthday: "12-27", type: "INFP",
       species: { uk: "Людина", en: "Human" } },
     { id: "gagan", name: { uk: "Гаган", en: "Gagan" }, sex: "m", age: 23, height: 198, birthday: "09-29", type: "ESTP",
       species: { uk: "Невизнаний • Морський", en: "Outcast • Marine" } },
@@ -48,7 +48,7 @@ window.CHARACTERS = [
       species: { uk: "Йокай", en: "Yokai" } },
     { id: "toko", name: { uk: "Токо", en: "Toko" }, sex: "f", age: 65, height: 183, birthday: "10-11", type: "ISTJ",
       species: { uk: "Йокай • Мононоке", en: "Yokai • Mononoke" } },
-    { id: "wang-mo", name: { uk: "Ван Мо", en: "Wang Mo" }, sex: "f", age: 33, height: 157, birthday: "10-21", type: "ENFJ",
+    { id: "wang-mo", name: { uk: "Ван Мо", en: "Wang Mo" }, sex: "f", age: 33, height: 157, birthday: "12-21", type: "ENFJ",
       species: { uk: "Людина", en: "Human" } }
 ];
 

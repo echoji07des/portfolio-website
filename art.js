@@ -62,7 +62,7 @@
 
     const list = document.getElementById("character-cards");
     const data = window.CHARACTERS;
-    if (!list || !data) return;
+    if (!data) return;
 
     const t = key => window.SiteI18n ? window.SiteI18n.t(key) : key;
     const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
@@ -152,6 +152,7 @@
     }
 
     window.characterCard = card;   // ті самі картки бере дошка взаємин (relations.js)
+    if (!list) return;             // сторінка персонажа: потрібні лише картки для дошки
 
     /* ---------- Фільтр за статтю і сортування ---------- */
 

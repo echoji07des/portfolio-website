@@ -257,6 +257,17 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     -webkit-user-select: text;
 }
 
+/* Заголовок — імена обох персонажів */
+body.universe-page .relations-text .relations-text-title {
+    margin-bottom: 8px;
+    font-size: 22px;
+    font-weight: 400 !important;
+    line-height: 26px;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
 /* Зв'язок: один нижче ліворуч, другий вище праворуч, коментар — над ниточкою */
 .relations-scene.is-link {
     --w: min(230px, 24cqw, (100cqh - 270px) / 1.55);
@@ -295,7 +306,7 @@ html[data-theme="dark"] .relations-board { border-color: var(--ink-line); }
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
-p:not(.relations-kind) + .relations-kind { margin-top: 8px; }   /* коментар зверху, вид взаємин під ним */
+p:not(.relations-kind) + .relations-kind { margin-top: 12px; }   /* коментар зверху, вид взаємин під ним */
 
 .relations-dot {
     flex: none;
@@ -380,7 +391,7 @@ body.universe-page .relations-side .relations-side-title {
     }
 
     .is-link .relations-text { width: 100%; }
-    .is-link .is-second { top: clamp(150px, 34%, 200px); }
+    .is-link .is-second { top: 240px; }   /* під найдовшим текстом */
 
     .relations-scene.is-person {
         --w: min(230px, 62cqw, max(200px, (100cqh - 396px) / 1.125));

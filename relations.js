@@ -12,7 +12,7 @@
 (function () {
     "use strict";
 
-    const root = document.getElementById("relations");
+    const root = document.getElementById("relations") || document.getElementById("relations-board");
     const data = window.RELATIONS;
     if (!root || !data || !window.CHARACTERS || !window.characterCard) return;
 
@@ -44,7 +44,9 @@
         .map(([a, b, type, uk, en]) => ({ a, b, types: Array.isArray(type) ? type : [type, type], text: { uk, en } }));
     const uneven = link => link.types[0] !== link.types[1];
     const feeling = (link, id) => link.types[link.a === id ? 0 : 1];
-    const CENTER = "echo";
+    // Сторінка персонажа (character.js): дошка закріплена на ньому, вибрати іншого не можна
+    const LOCK = root.dataset.person || "";
+    const CENTER = LOCK || "echo";
     const mainName = person => person.name[lang()].split(" \\ ")[0];
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -78,7 +80,7 @@
 
     const title = el("h2", "section-title");
     title.id = "relations-title";
-    root.setAttribute("aria-labelledby", title.id);
+    if (!LOCK) root.setAttribute("aria-labelledby", title.id);
     const hint = el("p", "relations-hint");
     const board = el("div", "relations-board");
     const aside = el("div", "relations-aside");
@@ -94,7 +96,8 @@
     filter.append(filterTitle, filterReset, names);
     // Пояснення до двоколірних ниточок
     const two = el("p", "relations-two");
-    aside.append(legend, two, filter);
+    aside.append(legend, two);
+    if (!LOCK) aside.append(filter);
     // Табличка зліва на дошці: скільки яких почуттів у вибраного персонажа
     const stats = el("div", "relations-stats");
     const statsHead = el("button", "relations-stats-name");   // ім'я і стрілочка: розгортає подробиці
@@ -125,7 +128,8 @@
     surface.setAttribute("aria-hidden", "true");
     board.append(surface, world, stats, tools, stage);
     layout.append(board, aside);
-    root.append(title, hint, layout);
+    if (!LOCK) root.append(title);   // на сторінці персонажа заголовок — сама вкладка
+    root.append(hint, layout);
 
     // Розмір поля: картка завширшки 260px, як в анкеті. Розкладки — wide і tall у даних
     const SIZES = { wide: [2876, 2600], tall: [1432, 3404] };
@@ -134,7 +138,7 @@
     let places = data.layout.wide;
     let [width, height] = SIZES.wide;
     let chosenType = "";
-    let chosenPerson = "";   // id персонажа, вибраного під легендою
+    let chosenPerson = LOCK;   // id персонажа, вибраного під легендою
     let opener = null;       // id картки, на яку повернути фокус після закриття сцени
 
     // Кінці ниточок сховані трохи нижче верхнього краю картки, щоб не стирчали над нею
@@ -420,7 +424,7 @@
         const icon = svg("svg", { class: "icon", "aria-hidden": "true" });
         icon.append(svg("use", { href: "#i-arrow-out" }));
         go.append(el("span", "", t("page")), icon);
-        side.append(go);
+        if (id !== LOCK) side.append(go);   // ми вже на його сторінці
         focus.replaceChildren();
         open("person", mainName(person), [id], [side], still);
         settle = null;
@@ -431,7 +435,9 @@
     function openLink(link, from, still) {
         if (from) opener = from;
         const text = el("div", "relations-text");
-        // Спершу коментар, під ним вид взаємин. Нерівні почуття — два рядки: хто до кого що відчуває
+        // Заголовок — імена обох
+        text.append(el("h3", "relations-text-title", mainName(people.get(link.a)) + " — " + mainName(people.get(link.b))));
+        // Далі коментар, під ним вид взаємин. Нерівні почуття — два рядки: хто до кого що відчуває
         text.append(el("p", "", link.text[lang()]));
         (uneven(link) ? [link.a, link.b] : [link.a]).forEach(id => {
             const type = feeling(link, id), name = data.types[type][lang()];
@@ -906,7 +912,15 @@
         drawThreads();   // місце поділу двоколірних ниточок залежить від розміру карток
         highlight();
         if (touched) moveTo(goal, true);
-        else home(true);
+        else {
+            home(true);
+            // Закріплений персонаж не ховається під табличкою; це ще не рух відвідувача
+            if (LOCK) {
+                reveal(LOCK);
+                touched = false;
+                parked = null;
+            }
+        }
         if (settle) settle();
     }
 

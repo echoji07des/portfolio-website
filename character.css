@@ -150,6 +150,54 @@ html[data-theme="dark"] .character-page .char-portrait {
     color: var(--ink);
 }
 
+/* Заголовок над текстом, посередині */
+.character-page .char-bio-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: -0.03em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+/* Примітка авторки: окрема сторінка із зірочкою */
+.character-page .char-bio-note-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+/* Попередження й позначка про спільну біографію — під заголовком */
+.character-page .char-bio-notes {
+    display: grid;
+    gap: 4px;
+    margin-top: -16px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.character-page .char-bio-notes a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Текст стоїть на одній лінії з описом під ім'ям: ширина портрета + проміжок у шапці.
+   На вужчій сторінці місця для цього немає */
+@container about (min-width: 1180px) {
+    .character-page .char-read {
+        padding-left: calc(var(--char-portrait) + 40px);
+    }
+}
+
 /* Вирівнювання по ширині (як у документах): рівні обидва краї.
    Переноси слів прибирають великі пробіли між словами; мова переносів — з <html lang> */
 .character-page .char-bio p {
@@ -219,13 +267,6 @@ html[data-theme="dark"] .character-page .char-portrait {
     letter-spacing: -0.02em;
 }
 
-/* Верхній — лише номери, тонша лінія знизу */
-.character-page .char-pager--top {
-    padding: 0 0 16px;
-    border-top: 0;
-    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
-}
-
 .character-page .char-pager-btn,
 .character-page .char-pager-num {
     padding: 4px;
@@ -234,6 +275,16 @@ html[data-theme="dark"] .character-page .char-portrait {
     font: inherit;
     color: var(--ink);
     cursor: pointer;
+}
+
+/* Стрілка — та сама, що в меню; зона натискання 40px, а сама стрілка стоїть по краю тексту */
+.character-page .char-pager-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 -8px;
+    padding: 0;
 }
 
 .character-page .char-pager-btn:disabled {
@@ -409,14 +460,66 @@ html[data-theme="dark"] .character-page .char-portrait {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
+/* Арти: ліворуч назва, кількість і «Скинути», праворуч фільтри — ті самі, що в галереї */
+.character-page .char-arts-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 40px;
+    margin-bottom: 16px;
+}
+
+.character-page .char-arts-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.character-page .char-arts-info .char-subtitle {
+    margin: 0;
+}
+
+.character-page .char-arts-count {
+    color: var(--ink);
+}
+
+.character-page .char-arts-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.character-page .char-arts-reset[hidden],
+.character-page .char-arts .char-empty[hidden] {
+    display: none;
+}
+
+.character-page .portfolio-type-option {
+    padding: 16px;
+}
+
+/* Арти розставляє character.js: кожен — у найкоротшу колонку */
 .character-page .char-art-grid {
-    columns: 4 260px;
-    column-gap: 12px;
+    position: relative;
 }
 
 .character-page .char-art {
-    break-inside: avoid;
-    margin: 0 0 12px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
 }
 
 .character-page .char-art img {
@@ -438,125 +541,14 @@ html[data-theme="dark"] .character-page .char-portrait {
     color: inherit;
 }
 
-/* Взаємини: таблиця ліворуч, коментар до вибраного рядка — збоку, притиснутий донизу */
-.character-page .char-rel {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-    align-items: end;
-    gap: 40px;
+/* Взаємини: дошка (relations.css) стоїть одразу під вкладками, відступи дає сама вкладка */
+.character-page .relations,
+.character-page .relations-hint {
+    margin-top: 0;
 }
 
-.character-page .char-rel-scroll {
-    overflow-x: auto;
-}
-
-.character-page .char-rel-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 16px;
-    line-height: 22px;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-}
-
-.character-page .char-rel-table thead th {
-    padding: 0 12px 10px 0;
-    font-weight: 300;
-    text-align: left;
-    color: rgb(var(--ink-rgb) / 0.6);
-    border-bottom: 1px solid var(--ink);
-}
-
-.character-page .char-rel-row {
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.character-page .char-rel-row > * {
-    padding: 8px 12px 8px 0;
-    font-weight: 300;
-    text-align: left;
-    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
-}
-
-.character-page .char-rel-row:hover,
-.character-page .char-rel-row.is-selected {
-    background: rgb(var(--ink-rgb) / 0.05);
-}
-
-.character-page .char-rel-pick {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.character-page .char-rel-row.is-selected .char-rel-pick {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.character-page .char-rel-avatar {
-    flex: none;
-    width: 36px;
-    height: 36px;
-    overflow: hidden;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    background: #363636;
-}
-
-.character-page .char-rel-avatar img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.character-page .char-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
-}
-
-.character-page .char-chip-dot {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-.character-page .char-rel-note {
-    position: sticky;
-    bottom: 24px;
-    display: grid;
-    gap: 12px;
-    padding: 20px;
-    border: 1px solid var(--ink);
-    border-radius: 12px;
-    background: var(--paper);   /* на телефоні коментар пливе над таблицею */
-    font-size: 16px;
-    line-height: 22px;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-}
-
-.character-page .char-rel-note-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 400;
-}
-
-.character-page .char-rel-note-link {
-    justify-self: start;
-    color: rgb(var(--ink-rgb) / 0.6);
+.character-page .relations-layout {
+    margin-bottom: 0;
 }
 
 /* ---------- Планшет і телефон ---------- */
@@ -576,13 +568,14 @@ html[data-theme="dark"] .character-page .char-portrait {
         margin-top: 32px;
     }
 
-    .character-page .char-panel {
-        margin-top: 40px;
+    /* Списки відкриваються від лівого краю, щоб не вилазити за екран */
+    .character-page .portfolio-type-menu {
+        right: auto;
+        left: 0;
     }
 
-    .character-page .char-rel {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
+    .character-page .char-panel {
+        margin-top: 40px;
     }
 
     /* Телефон: «Збережене» — над текстом і прилипає згори */
@@ -606,15 +599,6 @@ html[data-theme="dark"] .character-page .char-portrait {
     .character-page .char-saved:not(.is-open) .char-saved-hint,
     .character-page .char-saved:not(.is-open) .char-saved-list {
         display: none;
-    }
-
-    .character-page .char-rel-note {
-        bottom: 12px;
-    }
-
-    .character-page .char-rel-avatar {
-        width: 28px;
-        height: 28px;
     }
 }
 

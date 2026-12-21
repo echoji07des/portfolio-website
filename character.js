@@ -7,9 +7,8 @@
       а поки її немає — опис з relations-data.js (about)
    2) Галерея — зверху великий реф персонажа (refs у gallery-data.js),
       під ним усі арти, де він є (chars у works)
-   3) Взаємини — таблиця всіх зв'язків цього персонажа (links у relations-data.js):
-      хто, як він ставиться, як ставляться до нього. Коментар до вибраного рядка — збоку внизу.
-      Ехо завжди перша: історія крутиться навколо неї
+   3) Взаємини — та сама дошка, що на About Universe (relations.js), але закріплена на цьому персонажі:
+      яскраві лише його ниточки, вибрати іншого не можна
 
    Повні біографії й довгі описи — character-bios.js (формат описано на початку файлу).
 
@@ -17,7 +16,7 @@
    Помітки в біографії: клік по реченню — воно підкреслюється, решта тексту стає напівпрозорою,
    а речення потрапляє в список «Збережене» збоку. Поміток може бути кілька; клік по пункту списку
    переносить до речення. Клік по вже вибраному реченню прибирає помітку, клік повз текст або Esc — знімає затемнення.
-   Браузер пам'ятає помітки (localStorage, ключ echoji07-marks: { echo: [{ p: 4, s: 1 }] } — номер абзацу й речення).
+   Браузер пам'ятає помітки (localStorage, ключ echoji07-marks-2: { echo: [{ p: 4, s: 1 }] } — номер абзацу й речення).
    Дані лишаються на пристрої читача, на сервер нічого не йде.
    ========================================================== */
 
@@ -33,7 +32,6 @@
     const person = people.find(item => item.id === id) || people.find(item => item.id === "echo");
     if (!person) return;
 
-    const byId = new Map(people.map(item => [item.id, item]));
     const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
 
     // Підписи сторінки (EN / UA)
@@ -42,27 +40,27 @@
             bio: "Biography", gallery: "Gallery", relations: "Relationships", tabs: "Character sections",
             species: "Species", age: "Age", birthday: "Birthday", height: "Height", type: "Personality",
             noBio: "The biography is still in the works.",
+            remark: "Important note",
+            pair: "These two stories are connected, so the biography is shared with",
             saved: "Saved", hint: "Click a sentence to mark it. Click it again to remove the mark.",
             para: "paragraph {n}", show: "Show", hide: "Hide",
             pages: "Biography pages", prev: "Previous", next: "Next", page: "Page {n}", pageShort: "Page {n}", remove: "Remove mark", go: "Go to the mark",
             ref: "Reference", noRef: "The reference sheet will appear here soon.",
-            arts: "Art", noArts: "No art yet.", by: "Art by",
-            who: "Character", mine: "{name} feels", theirs: "Feels about {name}",
-            noLinks: "No relationships on the board yet.",
-            pick: "Choose a row to read about their relationship."
+            arts: "Art", noArts: "No art yet.", noMatch: "Nothing here yet. Try another year.", whose: "Whose art", mine: "By the author", all: "All", by: "Art by",
+            noLinks: "No relationships on the board yet."
         },
         uk: {
             bio: "Біографія", gallery: "Галерея", relations: "Взаємини", tabs: "Розділи персонажа",
             species: "Вид", age: "Вік", birthday: "День народження", height: "Зріст", type: "Тип особистості",
             noBio: "Біографія ще в роботі.",
+            remark: "Важлива примітка",
+            pair: "Ці історії пов’язані, тому біографія спільна. Другий персонаж:",
             saved: "Збережене", hint: "Натисніть на речення, щоб зробити помітку. Ще раз — щоб прибрати її.",
             para: "абзац {n}", show: "Показати", hide: "Сховати",
             pages: "Сторінки біографії", prev: "Попередня", next: "Наступна", page: "Сторінка {n}", pageShort: "Стор. {n}", remove: "Прибрати помітку", go: "Перейти до помітки",
             ref: "Референс", noRef: "Тут незабаром з'явиться референс.",
-            arts: "Арти", noArts: "Артів поки немає.", by: "Автор арту",
-            who: "Персонаж", mine: "Як ставиться {name}", theirs: "Як ставляться до {name}",
-            noLinks: "Взаємин на дошці поки немає.",
-            pick: "Виберіть рядок, щоб прочитати про їхні стосунки."
+            arts: "Арти", noArts: "Артів поки немає.", noMatch: "Тут поки порожньо. Спробуйте інший рік.", whose: "Чиї арти", mine: "Від автора", all: "Усі", by: "Автор арту",
+            noLinks: "Взаємин на дошці поки немає."
         }
     };
     const t = key => TEXT[lang()][key];
@@ -142,7 +140,7 @@
 
     /* ---------- 1. Біографія з помітками ---------- */
 
-    const MARKS_KEY = "echoji07-marks";
+    const MARKS_KEY = "echoji07-marks-2";   // нове число — коли змінилися номери абзаців: старі помітки показували б не на ті речення
 
     function readMarks() {
         try {
@@ -188,6 +186,15 @@
     let activeMark = null;
     let savedOpen = false;   // телефон: розгорнутий список «Збережене»   // «абзац:речення», яке зараз виділене (решта тексту напівпрозора)
 
+    // «Біографія Гагана»: імена, що відмінюються, — у родовому відмінку, решта лишаються як є
+    const GENITIVE = { fear: "Маскота", gagan: "Гагана", hokka: "Хокки", "kai-wei": "Кай Вея", "lai-sheng": "Лай Шена" };
+
+    function bioTitle() {
+        const own = bios[person.id];
+        if (own && own.title) return own.title[lang()];   // спільна біографія двох персонажів
+        return lang() === "uk" ? "Біографія " + (GENITIVE[person.id] || mainName(person)) : mainName(person) + "’s biography";
+    }
+
     function renderBio() {
         const panel = document.getElementById("panel-bio");
         const own = bios[person.id] && bios[person.id].bio;
@@ -226,6 +233,15 @@
             box.append(node);
             return node;
         });
+        // Примітка авторки — остання, окрема сторінка; у гортанні вона позначена зірочкою
+        const remark = own && bios[person.id].note && bios[person.id].note[lang()];
+        if (remark) {
+            const node = el("div", "char-bio-page");
+            node.append(el("h3", "char-bio-note-title", "* " + t("remark")), ...remark.map(text => el("p", "", text)));
+            box.append(node);
+            pages.push(node);
+            pageCount++;
+        }
         let page = Math.min(readPage(), pageCount - 1);
 
         list.forEach((text, p) => {
@@ -240,8 +256,8 @@
             pages[pageOf[p]].append(para);
         });
 
-        // Гортання: ← Попередня · 3 / 9 · Наступна →, під текстом і над ним
-        const pagers = [el("nav", "char-pager char-pager--top"), el("nav", "char-pager")];
+        // Гортання: ← · 1 2 3 · →, під текстом
+        const pagers = [el("nav", "char-pager")];
 
         function showPage(next, scrollUp) {
             page = Math.max(0, Math.min(pageCount - 1, next));
@@ -249,20 +265,25 @@
             pages.forEach((node, i) => { node.hidden = i !== page; });
             pagers.forEach(nav => {
                 nav.setAttribute("aria-label", t("pages"));
-                const prev = el("button", "char-pager-btn", "← " + t("prev"));
+                const prev = el("button", "char-pager-btn");
                 prev.type = "button";
+                prev.setAttribute("aria-label", t("prev"));
+                prev.innerHTML = '<svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
                 prev.disabled = page === 0;
                 prev.addEventListener("click", () => showPage(page - 1, true));
-                const nextBtn = el("button", "char-pager-btn", t("next") + " →");
+                const nextBtn = el("button", "char-pager-btn");
                 nextBtn.type = "button";
+                nextBtn.setAttribute("aria-label", t("next"));
+                nextBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
                 nextBtn.disabled = page === pageCount - 1;
                 nextBtn.addEventListener("click", () => showPage(page + 1, true));
                 // Номери сторінок
                 const nums = el("div", "char-pager-nums");
                 for (let i = 0; i < pageCount; i++) {
-                    const num = el("button", "char-pager-num", String(i + 1));
+                    const isRemark = remark && i === pageCount - 1;
+                    const num = el("button", "char-pager-num", isRemark ? "*" : String(i + 1));
                     num.type = "button";
-                    num.setAttribute("aria-label", t("page").replace("{n}", i + 1));
+                    num.setAttribute("aria-label", isRemark ? t("remark") : t("page").replace("{n}", i + 1));
                     if (i === page) num.setAttribute("aria-current", "page");
                     num.addEventListener("click", () => showPage(i, true));
                     nums.append(num);
@@ -369,7 +390,20 @@
             }
         });
 
-        main.append(pagers[0], box, pagers[1]);
+        main.append(el("h2", "char-bio-title", bioTitle()));
+        // Попередження про важкі сцени й позначка, що біографія спільна
+        const notes = el("div", "char-bio-notes");
+        const pair = own && people.find(item => item.id === bios[person.id].pair);
+        if (own && bios[person.id].warning) notes.append(el("p", "", bios[person.id].warning[lang()]));
+        if (pair) {
+            const link = el("a", "", mainName(pair));
+            link.href = "character.html?id=" + pair.id;
+            const note = el("p", "", t("pair") + " ");
+            note.append(link, ".");
+            notes.append(note);
+        }
+        if (notes.children.length) main.append(notes);
+        main.append(box, pagers[0]);
         layout.append(main, side);
         panel.replaceChildren(layout);
         showPage(page, false);
@@ -419,132 +453,193 @@
         return figure;
     }
 
+    // Фільтри артів: чиї (mine — авторки, audience — від аудиторії, "" — усі), рік, сортування.
+    // Спершу показуємо арти авторки
+    const artState = { kind: "mine", year: "", sort: "new" };
+    const site = key => window.SiteI18n ? window.SiteI18n.t(key) : key;   // підписи галереї (site.js)
+    const CHEVRON = '<svg class="portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const SORT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19V5m0 0L3.5 8.5M7 5l3.5 3.5M17 5v14m0 0 3.5-3.5M17 19l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const TICK = '<svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg>';
+
+    function countText(n) {
+        const form = lang() === "uk" ? new Intl.PluralRules("uk").select(n) : n === 1 ? "one" : "many";
+        return n + " " + site("gallery.count." + form);
+    }
+
+    function closeMenus(except) {
+        document.querySelectorAll("#panel-gallery [role='menu']").forEach(menu => {
+            if (menu === except) return;
+            menu.hidden = true;
+            menu.previousElementSibling.setAttribute("aria-expanded", "false");
+        });
+    }
+
+    // Випадний список: key — поле в artState, options — [значення, підпис]
+    function dropdown(key, label, options, onChange) {
+        const sort = key === "sort";
+        const box = el("div", sort ? "portfolio-sort-control" : "portfolio-type-filter");
+        const toggle = el("button", sort ? "portfolio-sort" : "portfolio-type-toggle");
+        const text = el("span");
+        const menu = el("div", sort ? "portfolio-sort-menu" : "portfolio-type-menu");
+        toggle.type = "button";
+        toggle.setAttribute("aria-haspopup", "menu");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.innerHTML = sort ? SORT : CHEVRON;
+        if (sort) toggle.title = label;
+        else toggle.prepend(text);
+        menu.setAttribute("role", "menu");
+        menu.setAttribute("aria-label", label);
+        menu.hidden = true;
+        options.forEach(([value, name]) => {
+            const option = el("button", sort ? "portfolio-sort-option" : "portfolio-type-option");
+            option.type = "button";
+            option.setAttribute("role", "menuitemradio");
+            option.dataset.value = value;
+            option.append(el("span", "", name));
+            option.insertAdjacentHTML("beforeend", TICK);
+            option.addEventListener("click", () => {
+                artState[key] = value;
+                closeMenus();
+                onChange();
+                toggle.focus();
+            });
+            menu.append(option);
+        });
+        toggle.addEventListener("click", () => {
+            closeMenus(menu);
+            menu.hidden = !menu.hidden;
+            toggle.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+        });
+        box.append(toggle, menu);
+        const paint = () => {
+            const current = options.find(([value]) => value === artState[key]);
+            text.textContent = current[1];
+            toggle.setAttribute("aria-label", label + ": " + current[1]);
+            menu.querySelectorAll("button").forEach(option =>
+                option.setAttribute("aria-checked", option.dataset.value === artState[key] ? "true" : "false"));
+        };
+        return { box, paint };
+    }
+
+    document.addEventListener("click", event => {
+        if (!event.target.closest("#panel-gallery .portfolio-type-filter, #panel-gallery .portfolio-sort-control")) closeMenus();
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        const open = document.querySelector("#panel-gallery [role='menu']:not([hidden])");
+        if (!open) return;
+        closeMenus();
+        open.previousElementSibling.focus();
+    });
+
+    // Кожен арт стає в найкоротшу колонку, тому найновіші (або найстаріші) завжди у верхньому ряду
+    function layoutArts(grid) {
+        const width = grid.clientWidth, gap = 12;
+        if (!width) return;   // вкладка схована
+        const cols = Math.max(1, Math.min(4, Math.floor((width + gap) / (260 + gap))));
+        const colW = (width - gap * (cols - 1)) / cols;
+        const heights = new Array(cols).fill(0);
+        const items = Array.from(grid.children);
+        items.forEach(item => { item.style.width = colW + "px"; });
+        const sizes = items.map(item => item.offsetHeight);
+        items.forEach((item, i) => {
+            const col = heights.indexOf(Math.min(...heights));
+            item.style.transform = "translate(" + col * (colW + gap) + "px," + heights[col] + "px)";
+            heights[col] += sizes[i] + gap;
+        });
+        grid.style.height = Math.max(0, Math.max(...heights) - gap) + "px";
+    }
+
+    const artResize = new ResizeObserver(entries => entries.forEach(entry => layoutArts(entry.target)));
+
+    function artSection(works) {
+        const block = el("section", "char-arts");
+        const title = el("h2", "char-subtitle", t("arts"));
+        if (!works.length) {
+            block.append(title, el("p", "char-empty", t("noArts")));
+            return block;
+        }
+
+        const figures = new Map(works.map(item => [item, picture(item, "char-art")]));
+        const yearOf = item => item.date.slice(0, 4);
+        const years = Array.from(new Set(works.map(yearOf))).sort().reverse();
+        const kindOf = item => item.type === "audience" ? "audience" : "mine";
+        // Є арти і авторки, і аудиторії — є з чого вибирати; інакше списку немає і видно все
+        const mixed = new Set(works.map(kindOf)).size > 1;
+        const first = mixed ? "mine" : "";
+        if (!mixed) artState.kind = "";
+
+        const head = el("div", "char-arts-head");
+        const info = el("div", "char-arts-info");
+        const count = el("span", "char-arts-count");
+        count.setAttribute("aria-live", "polite");
+        const reset = el("button", "char-arts-reset", site("gallery.reset"));
+        reset.type = "button";
+        const grid = el("div", "char-art-grid");
+        const empty = el("p", "char-empty", t("noMatch"));
+
+        const lists = [
+            ...(mixed ? [dropdown("kind", t("whose"), [["mine", t("mine")], ["audience", site("gallery.kind.audience")], ["", t("all")]], update)] : []),
+            dropdown("year", site("gallery.year.label"), [["", site("gallery.year.all")]].concat(years.map(year => [year, year])), update),
+            dropdown("sort", site("gallery.sort"), [["new", site("portfolio.sort.newOld")], ["old", site("portfolio.sort.oldNew")]], update)
+        ];
+
+        function update() {
+            const found = works
+                .filter(item => (!artState.kind || kindOf(item) === artState.kind) && (!artState.year || yearOf(item) === artState.year))
+                .sort((a, b) => a.date.localeCompare(b.date) * (artState.sort === "old" ? 1 : -1));
+            grid.replaceChildren(...found.map(item => figures.get(item)));
+            layoutArts(grid);
+            count.textContent = countText(found.length);
+            empty.hidden = found.length > 0;
+            reset.hidden = artState.kind === first && !artState.year;
+            lists.forEach(list => list.paint());
+        }
+
+        reset.addEventListener("click", () => {
+            artState.kind = first;
+            artState.year = "";
+            update();
+            lists[0].box.firstChild.focus({ preventScroll: true });
+        });
+        grid.addEventListener("load", () => layoutArts(grid), true);   // якщо в даних немає розмірів картинки
+
+        info.append(title, count, reset);
+        head.append(info);
+        if (works.length > 1) {   // один арт фільтрувати немає сенсу
+            const row = el("div", "portfolio-filter-row");
+            row.append(...lists.map(list => list.box));
+            head.append(row);
+        }
+        block.append(head, empty, grid);
+        update();
+        artResize.disconnect();
+        artResize.observe(grid);
+        return block;
+    }
+
     function renderGallery() {
         const panel = document.getElementById("panel-gallery");
         const refs = (gallery.refs || []).filter(item => item.char === person.id || (item.chars || []).includes(person.id));
         const works = (gallery.works || [])
-            .filter(item => item.src && (item.chars || []).includes(person.id))
-            .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+            .filter(item => item.src && (item.chars || []).includes(person.id));
 
         const refBlock = el("section", "char-ref");
         refBlock.append(el("h2", "char-subtitle", t("ref")));
         if (refs.length) refs.forEach(item => refBlock.append(picture(item, "char-ref-img")));
         else refBlock.append(el("div", "char-ref-empty", t("noRef")));
 
-        const artBlock = el("section", "char-arts");
-        artBlock.append(el("h2", "char-subtitle", t("arts")));
-        if (works.length) {
-            const grid = el("div", "char-art-grid");
-            works.forEach(item => grid.append(picture(item, "char-art")));
-            artBlock.append(grid);
-        } else artBlock.append(el("p", "char-empty", t("noArts")));
-
-        panel.replaceChildren(refBlock, artBlock);
+        panel.replaceChildren(refBlock, artSection(works));
     }
 
-    /* ---------- 3. Взаємини: таблиця + коментар збоку внизу ---------- */
+    /* ---------- 3. Взаємини: дошка з About Universe, закріплена на цьому персонажі (малює relations.js) ---------- */
 
-    // Рядки: [інший персонаж, почуття цього персонажа, почуття іншого, коментар UA, EN]
-    function rows() {
-        const list = [];
-        rel.links.forEach(([a, b, kind, uk, en]) => {
-            if (a !== person.id && b !== person.id) return;
-            const [first, second] = Array.isArray(kind) ? kind : [kind, kind];
-            const mine = a === person.id;
-            const other = mine ? b : a;
-            if (!byId.has(other)) return;
-            list.push({ other, me: mine ? first : second, them: mine ? second : first, uk, en });
-        });
-        // Ехо — перша, решта в порядку дошки
-        return list.sort((x, y) => (y.other === "echo") - (x.other === "echo"));
-    }
-
-    function chip(kind) {
-        const type = rel.types[kind];
-        const node = el("span", "char-chip");
-        if (!type) return node;
-        const dot = el("span", "char-chip-dot");
-        dot.style.background = type.color;
-        node.append(dot, type[lang()]);
-        return node;
-    }
-
-    let selected = null;
+    const board = document.getElementById("relations-board");
+    const onBoard = !!(rel.layout && rel.layout.wide[person.id]) && rel.links.some(([a, b]) => a === person.id || b === person.id);
+    if (onBoard) board.dataset.person = person.id;
 
     function renderRelations() {
-        const panel = document.getElementById("panel-relations");
-        const list = rows();
-        if (!list.length) {
-            panel.replaceChildren(el("p", "char-empty", t("noLinks")));
-            return;
-        }
-        if (!list.some(row => row.other === selected)) selected = list[0].other;
-
-        const name = mainName(person);
-        const wrap = el("div", "char-rel");
-        const table = el("table", "char-rel-table");
-        const head = el("thead");
-        const headRow = el("tr");
-        [t("who"), t("mine").replace("{name}", name), t("theirs").replace("{name}", name)]
-            .forEach(text => headRow.append(Object.assign(el("th", "", text), { scope: "col" })));
-        head.append(headRow);
-
-        const body = el("tbody");
-        const note = el("aside", "char-rel-note");
-        note.setAttribute("aria-live", "polite");
-
-        function showNote(row) {
-            const other = byId.get(row.other);
-            const title = el("h3", "char-rel-note-title", name + " — " + mainName(other));
-            const link = el("a", "char-rel-note-link", mainName(other) + " →");
-            link.href = "character.html?id=" + row.other + "#relations";
-            note.replaceChildren(title, el("p", "", row[lang()]), link);
-        }
-
-        list.forEach(row => {
-            const other = byId.get(row.other);
-            const tr = el("tr", "char-rel-row");
-            const who = el("th");
-            who.scope = "row";
-            // Кнопка вибирає рядок: коментар з'являється збоку
-            const pick = el("button", "char-rel-pick");
-            pick.type = "button";
-            const avatar = el("span", "char-rel-avatar");
-            if (other.src) {
-                const img = el("img");
-                img.src = other.src;
-                img.alt = "";
-                img.loading = "lazy";
-                avatar.append(img);
-            }
-            pick.append(avatar, el("span", "", mainName(other)));
-            who.append(pick);
-
-            const me = el("td"); me.append(chip(row.me));
-            const them = el("td"); them.append(chip(row.them));
-            tr.append(who, me, them);
-
-            const choose = () => {
-                selected = row.other;
-                body.querySelectorAll(".char-rel-row").forEach(item => item.classList.toggle("is-selected", item === tr));
-                body.querySelectorAll(".char-rel-pick").forEach(btn => btn.setAttribute("aria-pressed", btn === pick ? "true" : "false"));
-                showNote(row);
-            };
-            pick.addEventListener("click", choose);
-            tr.addEventListener("click", event => { if (!event.target.closest("button")) choose(); });
-            if (row.other === selected) {
-                tr.classList.add("is-selected");
-                pick.setAttribute("aria-pressed", "true");
-                showNote(row);
-            } else pick.setAttribute("aria-pressed", "false");
-            body.append(tr);
-        });
-
-        table.append(head, body);
-        const scroller = el("div", "char-rel-scroll");
-        scroller.append(table);
-        wrap.append(scroller, note);
-        panel.replaceChildren(wrap);
+        if (!onBoard) document.getElementById("panel-relations").replaceChildren(el("p", "char-empty", t("noLinks")));
     }
 
     /* ---------- Вкладки ---------- */
