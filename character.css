@@ -162,6 +162,83 @@ html[data-theme="dark"] .character-page .char-portrait {
     color: var(--ink);
 }
 
+/* Важка сцена: текст розмитий, поверх нього по центру табличка з попередженням */
+.character-page .char-bio-page.is-closed {
+    position: relative;
+}
+
+.character-page .char-bio-page.is-closed > p {
+    filter: blur(6px);
+    user-select: none;
+}
+
+/* Табличка стоїть посередині тексту, а якщо він довший за екран — тримається в межах екрана */
+.character-page .char-gate-layer {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.character-page .char-gate {
+    position: sticky;
+    top: 24px;
+    bottom: 24px;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    box-sizing: border-box;
+    width: min(400px, 100% - 16px);
+    padding: 32px 24px 24px;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.character-page .char-bio .char-gate p {
+    margin: 0;
+    text-align: center;
+    text-align-last: center;
+    text-wrap: balance;
+    hyphens: manual;
+}
+
+.character-page .char-gate-title {
+    margin: 0 0 -6px;   /* до тексту 8px: 14 - 6 */
+    text-transform: uppercase;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: -0.03em;
+}
+
+.character-page .char-gate-actions {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.character-page .char-gate-read {
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: rgb(var(--ink-rgb) / 0.6);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+/* На телефоні табличка не заходить під «Збережене» та кнопку меню */
+@media (max-width: 640px) {
+    .character-page .char-gate {
+        top: 80px;
+        bottom: 96px;
+    }
+}
+
 /* Примітка авторки: окрема сторінка із зірочкою */
 .character-page .char-bio-note-title {
     margin: 0;

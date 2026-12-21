@@ -41,6 +41,8 @@
             species: "Species", age: "Age", birthday: "Birthday", height: "Height", type: "Personality",
             noBio: "The biography is still in the works.",
             remark: "Important note",
+            gateTitle: "Difficult scene", gatePage: "Page {a} contains", gatePages: "Pages {a}–{b} contain",
+            gateShort: "In short:", gateSkip: "Skip to page {n}", gateRead: "Read the scene",
             pair: "These two stories are connected, so the biography is shared with",
             saved: "Saved", hint: "Click a sentence to mark it. Click it again to remove the mark.",
             para: "paragraph {n}", show: "Show", hide: "Hide",
@@ -54,6 +56,8 @@
             species: "Вид", age: "Вік", birthday: "День народження", height: "Зріст", type: "Тип особистості",
             noBio: "Біографія ще в роботі.",
             remark: "Важлива примітка",
+            gateTitle: "Важка сцена", gatePage: "На сторінці {a} —", gatePages: "На сторінках {a}–{b} —",
+            gateShort: "Коротко:", gateSkip: "Пропустити, до сторінки {n}", gateRead: "Читати сцену",
             pair: "Ці історії пов’язані, тому біографія спільна. Другий персонаж:",
             saved: "Збережене", hint: "Натисніть на речення, щоб зробити помітку. Ще раз — щоб прибрати її.",
             para: "абзац {n}", show: "Показати", hide: "Сховати",
@@ -195,6 +199,8 @@
         return lang() === "uk" ? "Біографія " + (GENITIVE[person.id] || mainName(person)) : mainName(person) + "’s biography";
     }
 
+    const openGates = new Set();   // важкі сцени, які читач погодився прочитати (до перезавантаження сторінки)
+
     function renderBio() {
         const panel = document.getElementById("panel-bio");
         const own = bios[person.id] && bios[person.id].bio;
@@ -256,13 +262,62 @@
             pages[pageOf[p]].append(para);
         });
 
+        // Важкі сцени (gates у character-bios.js): замість тексту — попередження, короткий зміст і вибір.
+        // Межі задані початком абзацу, тому не зсуваються, якщо змінити кількість сторінок
+        const gates = (own && bios[person.id].gates || []).map((gate, i) => {
+            const at = start => base.findIndex(text => text.startsWith(start));
+            const from = pageOf[at(gate.from)], to = pageOf[at(gate.to)];
+            if (from === undefined || to === undefined) console.warn("Важка сцена: не знайдено абзац", gate);
+            return { id: i, from, to, about: gate.about[lang()], short: gate.short[lang()] };
+        });
+        const closedGate = i => gates.find(gate => !openGates.has(gate.id) && i >= gate.from && i <= gate.to);
+        const gateBox = el("div", "char-gate");
+        const gateLayer = el("div", "char-gate-layer");
+        gateLayer.append(gateBox);
+
+        function drawGate(gate) {
+            const range = gate.from === gate.to
+                ? t("gatePage").replace("{a}", gate.from + 1)
+                : t("gatePages").replace("{a}", gate.from + 1).replace("{b}", gate.to + 1);
+            const skip = el("button", "pill", t("gateSkip").replace("{n}", gate.to + 2));
+            const read = el("button", "char-gate-read", t("gateRead"));
+            skip.type = read.type = "button";
+            skip.addEventListener("click", () => showPage(gate.to + 1, true));
+            read.addEventListener("click", () => {
+                openGates.add(gate.id);
+                showPage(page, true);
+            });
+            const actions = el("div", "char-gate-actions");
+            actions.append(skip, read);
+            gateBox.replaceChildren(el("h3", "char-gate-title", t("gateTitle")), el("p", "", range + " " + gate.about),
+                el("p", "", t("gateShort") + " " + gate.short), actions);
+        }
+
+        // Стрілка на закритій сцені переходить через неї всю
+        function step(way) {
+            const gate = closedGate(page);
+            showPage(gate ? (way > 0 ? gate.to + 1 : gate.from - 1) : page + way, true);
+        }
+
         // Гортання: ← · 1 2 3 · →, під текстом
         const pagers = [el("nav", "char-pager")];
 
         function showPage(next, scrollUp) {
             page = Math.max(0, Math.min(pageCount - 1, next));
             savePage(page);
-            pages.forEach((node, i) => { node.hidden = i !== page; });
+            const gate = closedGate(page);
+            gateLayer.remove();
+            pages.forEach((node, i) => {
+                const closed = !!gate && i === page;
+                node.hidden = i !== page;
+                node.classList.toggle("is-closed", closed);
+                // Розмитий текст не можна виділити, і його не озвучує програма читання з екрана
+                [...node.children].forEach(para => { para.inert = closed; });
+            });
+            if (gate) {
+                drawGate(gate);
+                pages[page].append(gateLayer);
+            }
             pagers.forEach(nav => {
                 nav.setAttribute("aria-label", t("pages"));
                 const prev = el("button", "char-pager-btn");
@@ -270,13 +325,13 @@
                 prev.setAttribute("aria-label", t("prev"));
                 prev.innerHTML = '<svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
                 prev.disabled = page === 0;
-                prev.addEventListener("click", () => showPage(page - 1, true));
+                prev.addEventListener("click", () => step(-1));
                 const nextBtn = el("button", "char-pager-btn");
                 nextBtn.type = "button";
                 nextBtn.setAttribute("aria-label", t("next"));
                 nextBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
                 nextBtn.disabled = page === pageCount - 1;
-                nextBtn.addEventListener("click", () => showPage(page + 1, true));
+                nextBtn.addEventListener("click", () => step(1));
                 // Номери сторінок
                 const nums = el("div", "char-pager-nums");
                 for (let i = 0; i < pageCount; i++) {
@@ -296,7 +351,7 @@
                 if (window.scrollY > top) window.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
             }
         }
-        goToPage = showPage;
+        goToPage = step;
 
         // Збережене: збоку, прилипає під час прокрутки
         const side = el("aside", "char-saved");
@@ -415,7 +470,7 @@
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         if (document.getElementById("panel-bio").hidden || !goToPage) return;
         if (event.target.closest("input, textarea, [role='tab'], .lb") || event.altKey || event.ctrlKey || event.metaKey) return;
-        goToPage(readPage() + (event.key === "ArrowRight" ? 1 : -1), true);
+        goToPage(event.key === "ArrowRight" ? 1 : -1);
     });
 
     // Клік повз біографію або Esc — знімаємо затемнення (помітки лишаються)

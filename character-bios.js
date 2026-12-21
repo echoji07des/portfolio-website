@@ -1596,3 +1596,29 @@ window.CHARACTER_BIOS["wang-mo"].note = window.CHARACTER_BIOS.fuyo.note = {
         "The events of this universe take place in the past, when medicine and a normal attitude to people who differ from others in some way were not yet well developed. That is why these terms are used, and she/her pronouns for Fuyo: she was raised as a girl and grew up in that atmosphere."
     ]
 };
+
+// Важкі сцени: замість цих сторінок спершу попередження, читач сам вирішує, читати чи пропустити.
+// from і to — початок першого й останнього абзацу сцени. Якщо змінюєш початок цих абзаців у тексті, зміни й тут
+window.CHARACTER_BIOS["wang-mo"].gates = window.CHARACTER_BIOS.fuyo.gates = [
+    {
+        from: "Усередині кімнати, за цим мовчанням",
+        to: "Не раз мати заставала",
+        about: { uk: "детальний опис самоушкодження.", en: "a detailed description of self-harm." },
+        short: { uk: "тут описано, як у Фуйо формується саморуйнівна звичка.", en: "this is where Fuyo’s self-destructive habit takes shape." }
+    },
+    {
+        from: "Ці слова не просто вразили підлітка",
+        to: "Коли зір став чіткішим",
+        about: { uk: "детальний опис самоушкодження та спроби самогубства.", en: "a detailed description of self-harm and a suicide attempt." },
+        short: { uk: "Фуйо завдала собі таких ушкоджень, що їй довелося надавати невідкладну медичну допомогу в храмі. Вона вижила.", en: "Fuyo hurt herself so badly that she needed emergency medical help at the temple. She survived." }
+    }
+];
+
+window.CHARACTER_BIOS["kai-wei"].gates = window.CHARACTER_BIOS["kai-wen"].gates = [
+    {
+        from: "За кілька хвилин, наближаючись до виходу",
+        to: "Весь цей час кішка, що сиділа поруч",
+        about: { uk: "жорстокий опис наслідків пожежі: загиблі, важкі опіки дитини та думки про самогубство.", en: "a graphic description of the aftermath of a fire: the dead, a child’s severe burns and suicidal thoughts." },
+        short: { uk: "поселення згоріло, батьки Вея та Вен загинули. Вей знайшов сестру живою, але з важкими опіками, і поніс її до майстра, до якого їх повела кішка.", en: "the settlement burned down, and Wei and Wen’s parents died. Wei found his sister alive but badly burned and carried her towards a master’s hut, led by a cat." }
+    }
+];
