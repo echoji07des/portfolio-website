@@ -7,6 +7,7 @@
 .character-page {
     --char-banner: clamp(260px, 28.65vw, 550px);
     --char-portrait: clamp(180px, 16.875vw, 324px);
+    --char-facts: clamp(240px, 17.7vw, 340px);   /* на 1920 — як «Збережене» */
 }
 
 /* ---------- Шапка ---------- */
@@ -18,11 +19,34 @@
     background: linear-gradient(to bottom, #262626 0%, #262626 82%, var(--paper) 100%);
 }
 
+/* Кнопка «Назад» на темній смузі: смуга темна в обох темах, тому колір завжди світлий */
+.character-page .char-hero {
+    position: relative;
+}
+
+.character-page .char-back {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFDFA;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.character-page .char-back:hover {
+    opacity: 0.6;
+}
+
 .character-page .char-head {
     display: grid;
-    grid-template-columns: var(--char-portrait) minmax(0, 1fr) auto;
+    grid-template-columns: var(--char-portrait) minmax(0, 1fr);
     align-items: end;
     gap: 0 40px;
+    padding-right: calc(var(--char-facts) + 40px);   /* місце для довідки праворуч */
     margin-top: calc(var(--char-portrait) * -0.5432);   /* 176 з 324: портрет заходить на смугу */
 }
 
@@ -77,26 +101,44 @@ html[data-theme="dark"] .character-page .char-portrait {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
+/* Вкладки під портретом, на всю його ширину: перша — по лівому краю, остання — по правому */
 .character-page .char-tabs {
     flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+    width: var(--char-portrait);
+    min-width: max-content;
+    margin: 80px 0 0;
+}
+
+/* Коротка довідка праворуч: низ — на рівні низу портрета.
+   Якщо портрет замалий, таблиця починається одразу під темною смугою */
+.character-page .char-facts {
+    position: absolute;
+    top: calc(var(--char-banner) + 16px);
+    right: 0;
+    display: grid;
+    align-content: safe end;
+    width: var(--char-facts);
+    height: calc(var(--char-portrait) * 0.8333 - 16px);
     margin: 0;
 }
 
-/* Коротка довідка під портретом */
-.character-page .char-facts {
-    display: grid;
-    gap: 6px;
-    width: max(var(--char-portrait), 260px);
-    margin-top: 80px;
-}
-
+/* Між рядками — лінія 12%, як усюди на сайті */
 .character-page .char-fact {
     display: flex;
     justify-content: space-between;
     gap: 16px;
+    padding: 9px 0 8px;   /* між рядками 18px: 8 + лінія 1 + 9 */
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     font-size: 16px;
     line-height: 22px;
     letter-spacing: -0.02em;
+}
+
+.character-page .char-fact:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
 }
 
 .character-page .char-fact dt {
@@ -634,15 +676,18 @@ html[data-theme="dark"] .character-page .char-portrait {
     .character-page .char-head {
         grid-template-columns: var(--char-portrait) minmax(0, 1fr);
         gap: 24px;
+        padding-right: 0;
     }
 
     .character-page .char-tabs {
-        grid-column: 1 / -1;
-        flex-wrap: wrap;
+        margin-top: 32px;
     }
 
     .character-page .char-facts {
-        margin-top: 32px;
+        position: static;
+        width: 100%;
+        height: auto;
+        margin-top: 20px;
     }
 
     /* Списки відкриваються від лівого краю, щоб не вилазити за екран */
