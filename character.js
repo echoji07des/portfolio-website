@@ -38,7 +38,7 @@
     const TEXT = {
         en: {
             bio: "Biography", gallery: "Gallery", relations: "Relationships", tabs: "Character sections",
-            species: "Species", age: "Age", birthday: "Birthday", height: "Height", type: "Personality",
+            species: "Species", sex: "Sex", female: "Female", male: "Male", intersex: "Intersex", age: "Age", birthday: "Birthday", height: "Height", type: "Personality",
             noBio: "The biography is still in the works.",
             remark: "Important note",
             gateTitle: "Difficult scene", gatePage: "Page {a} contains", gatePages: "Pages {a}–{b} contain",
@@ -53,7 +53,7 @@
         },
         uk: {
             bio: "Біографія", gallery: "Галерея", relations: "Взаємини", tabs: "Розділи персонажа",
-            species: "Вид", age: "Вік", birthday: "День народження", height: "Зріст", type: "Тип особистості",
+            species: "Вид", sex: "Стать", female: "Жіноча", male: "Чоловіча", intersex: "Інтерсекс", age: "Вік", birthday: "День народження", height: "Зріст", type: "Тип особистості",
             noBio: "Біографія ще в роботі.",
             remark: "Важлива примітка",
             gateTitle: "Важка сцена", gatePage: "На сторінці {a} —", gatePages: "На сторінках {a}–{b} —",
@@ -94,6 +94,20 @@
     }
 
     const height = value => !value ? "" : typeof value === "number" ? value + (lang() === "uk" ? " см" : " cm") : value[lang()];
+    // Ехо має дві подоби: «210 см / 3,5×15 м» — зріст і розмір у драконячій
+    const heights = item => [height(item.height), item.dragonSize && item.dragonSize[lang()]].filter(Boolean).join(" / ");
+
+    // Вид через кому: дракони — лише рід («Морський», «Вітряний, Йокай»), невизнані — «Невизнаний, Вогняний»
+    function species(value) {
+        if (!value) return "";
+        const parts = value[lang()].split(" • ");
+        if (/^(Дракон|Dragon)$/.test(parts[0]) && parts.length > 1) parts.shift();
+        return parts.join(", ");
+    }
+
+    // Стать: f, m або інтерсекс; якщо не вказана (маскот) — «??»
+    const sex = item => item.intersex ? t("intersex") : item.sex ? t(item.sex === "f" ? "female" : "male") : "??";
+
     const birthday = value => value ? value.split("-").reverse().join(".") : "";
 
     // Опис під ім'ям: довгий з character-bios.js, а поки його немає — перше речення опису з дошки
@@ -128,8 +142,8 @@
 
         const facts = document.getElementById("char-facts");
         facts.replaceChildren();
-        [["species", person.species && person.species[lang()]], ["age", age(person.age)],
-         ["birthday", birthday(person.birthday)], ["height", height(person.height)], ["type", person.type]]
+        [["species", species(person.species)], ["sex", sex(person)], ["age", age(person.age)],
+         ["birthday", birthday(person.birthday)], ["height", heights(person)], ["type", person.type]]
             .filter(([, value]) => value)
             .forEach(([key, value]) => {
                 const row = el("div", "char-fact");
@@ -213,6 +227,7 @@
 
         const layout = el("div", "char-read");
         const main = el("div", "char-read-main");
+        const head = el("div", "char-read-head");   // заголовок і попередження: окремий рядок, щоб «Збережене» стояло на рівні тексту
         const box = el("div", "char-bio");
         const spans = new Map();   // «p:s» → <span>
 
@@ -347,7 +362,7 @@
             });
             if (scrollUp) {
                 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                const top = main.getBoundingClientRect().top + window.scrollY - 24;
+                const top = head.getBoundingClientRect().top + window.scrollY - 24;
                 if (window.scrollY > top) window.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
             }
         }
@@ -445,7 +460,7 @@
             }
         });
 
-        main.append(el("h2", "char-bio-title", bioTitle()));
+        head.append(el("h2", "char-bio-title", bioTitle()));
         // Попередження про важкі сцени й позначка, що біографія спільна
         const notes = el("div", "char-bio-notes");
         const pair = own && people.find(item => item.id === bios[person.id].pair);
@@ -457,9 +472,9 @@
             note.append(link, ".");
             notes.append(note);
         }
-        if (notes.children.length) main.append(notes);
+        if (notes.children.length) head.append(notes);
         main.append(box, pagers[0]);
-        layout.append(main, side);
+        layout.append(head, main, side);
         panel.replaceChildren(layout);
         showPage(page, false);
         update();
