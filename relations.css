@@ -317,7 +317,7 @@ p:not(.relations-kind) + .relations-kind { margin-top: 8px; }   /* комент�
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: min(460px, 100cqw - var(--w) - 136px);
+    max-width: min(740px, 100cqw - var(--w) - 136px);   /* на великій дошці кожен абзац — до трьох рядків */
     color: #FFFCF9;
     user-select: text;
     -webkit-user-select: text;
@@ -334,7 +334,7 @@ body.universe-page .relations-side .relations-side-title {
 }
 
 .relations-about {
-    max-width: 400px;
+    text-wrap: pretty;      /* без одного слова в останньому рядку */
     margin-top: 4px;
     font-size: 16px;
     line-height: 22px;
@@ -393,6 +393,7 @@ body.universe-page .relations-side .relations-side-title {
     .relations-side {
         align-items: center;
         width: min(340px, 100cqw - 32px);
+        max-width: none;
         text-align: center;
     }
 }
