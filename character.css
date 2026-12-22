@@ -178,6 +178,67 @@ html[data-theme="dark"] .character-page .char-portrait {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
+/* Формат біографії: «Текст» або «Ілюстрація (комікс)» — перемикач над текстом, по центру його колонки */
+.character-page .char-format {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.character-page .char-format-row {
+    margin-bottom: 32px;
+}
+
+.character-page .char-format-btn {
+    padding: 8px 16px;
+    border: 1px solid rgb(var(--ink-rgb) / 0.24);
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.character-page .char-format-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.character-page .char-format-btn[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: default;
+}
+
+/* Сторінки коміксу — одна під одною, на ширину колонки тексту */
+.character-page .char-comic {
+    align-content: start;
+    gap: 16px;
+    min-height: 100vh;   /* щоб сторінка не стрибала, коли перемикаєш формат, а коміксу ще немає */
+}
+
+.character-page .char-comic .char-bio-title {
+    margin-bottom: 16px;
+}
+
+.character-page .char-comic .char-empty {
+    text-align: center;
+}
+
+.character-page .char-comic img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+
 /* Біографія з помітками: текст ліворуч, «Збережене» праворуч.
    Абзац до ~400 знаків = до 4 рядків */
 .character-page .char-read {
