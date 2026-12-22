@@ -639,23 +639,113 @@ html[data-theme="dark"] .character-page .char-portrait {
     height: 18px;
 }
 
-/* Галерея: реф великим на всю ширину, під ним сітка артів */
+/* Галерея: рамка з рефом тягнеться від лівого краю до кінця опису під ім'ям, збоку кнопка завантаження
+   й цікаві факти; нижче сітка артів */
 .character-page .char-ref {
     margin-bottom: 64px;
 }
 
+.character-page .char-ref-title {
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.character-page .char-ref-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.character-page .char-ref-row + .char-ref-row {
+    margin-top: 32px;
+}
+
+.character-page .char-ref-img,
+.character-page .char-ref-empty {
+    flex: none;
+    width: 100%;
+    margin: 0;
+}
+
+/* Правий край — як у опису (.char-tagline): портрет + 40 + 680, але не далі довідки праворуч */
+@media (min-width: 901px) {
+    .character-page .char-ref-img,
+    .character-page .char-ref-empty {
+        width: min(var(--char-portrait) + 720px, 100% - var(--char-facts) - 40px);
+    }
+}
+
+/* Реф видно цілим, нічого не обрізано; клік відкриває його на весь екран */
 .character-page .char-ref-img img {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     height: auto;
+    aspect-ratio: 1;
+    max-height: 640px;
+    object-fit: contain;
+    border: 1px solid rgb(var(--ink-rgb) / 0.12);
     border-radius: 12px;
     cursor: zoom-in;
+}
+
+.character-page .char-ref-side {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Цікаві факти під кнопкою */
+.character-page .char-facts-title {
+    margin: 32px 0 16px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.character-page .char-facts-list {
+    display: grid;
+    gap: 12px;
+    max-width: 480px;
+    padding-left: 22px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+    color: var(--ink);
+}
+
+/* Абзац замість списку (маскот) */
+.character-page .char-facts-text {
+    max-width: 480px;
+    margin-top: 32px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+    color: var(--ink);
+}
+
+.character-page .char-facts-list li::marker {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Рефа ще немає — завантажувати нічого */
+.character-page .char-ref-download:disabled {
+    opacity: 0.32;
+    pointer-events: none;
 }
 
 .character-page .char-ref-empty {
     display: grid;
     place-items: center;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 1;
+    max-height: 640px;
+    box-sizing: border-box;
+    padding: 24px;
+    text-align: center;
     border: 1px dashed rgb(var(--ink-rgb) / 0.32);
     border-radius: 12px;
     font-size: 16px;
@@ -806,6 +896,14 @@ html[data-theme="dark"] .character-page .char-portrait {
     .character-page .char-saved:not(.is-open) .char-saved-hint,
     .character-page .char-saved:not(.is-open) .char-saved-list {
         display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Планшет і телефон: кнопка й факти під рефом */
+    .character-page .char-ref-row {
+        flex-direction: column;
+        gap: 16px;
     }
 }
 

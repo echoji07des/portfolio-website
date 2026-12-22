@@ -471,70 +471,32 @@ body.universe-page .relations-side .relations-side-title {
 
 .relations-stats.is-shown { display: block; }
 
-/* Ім'я і стрілочка — одна кнопка */
-.relations-stats-name {
+/* Ім'я ліворуч, кількість зв'язків навпроти, по правому краю */
+.relations-stats-head {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: baseline;
     gap: 16px;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font-size: 16px;
-    line-height: 22px;
-    text-align: left;
-    text-transform: uppercase;
-    cursor: pointer;
 }
 
-.design-page .relations-stats-name:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-
-.relations-stats-name svg {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: rotate 0.25s;
-}
-
-.relations-stats.is-full .relations-stats-name svg { rotate: 180deg; }
-
-/* Кількість зв'язків */
+.relations-stats-name,
 .relations-stats-count {
-    margin-top: 2px;
     font-size: 16px;
     line-height: 22px;
 }
 
-/* Подробиці згорнуті, поки не натиснули стрілочку */
-.relations-stats-more {
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    transition: grid-template-rows 0.25s, visibility 0.25s;
-}
-
-.relations-stats-more > div { min-height: 0; overflow: hidden; }
-
-.relations-stats.is-shown.is-full .relations-stats-more {
-    grid-template-rows: 1fr;
-    visibility: visible;
-}
+.relations-stats-name { font-size: 18px; }
+.relations-stats-count { white-space: nowrap; }
 
 .relations-stats-label { padding-top: 10px; color: rgb(var(--ink-rgb) / 0.6); }
 
-/* Почуття у два стовпчики, згори донизу */
+/* Почуття у два стовпчики на всю ширину: перший — від лівого краю, другий — до правого.
+   Між цифрами першого й словами другого 100px, а де тісно — скільки вміщається */
 .relations-stats ul {
     display: grid;
-    grid-template: repeat(var(--rows, 6), auto) / auto auto;   /* --rows ставить relations.js */
+    grid-template: repeat(var(--rows, 6), auto) / minmax(max-content, 1fr) minmax(8px, 100px) minmax(max-content, 1fr);   /* --rows ставить relations.js */
     grid-auto-flow: column;
-    gap: 2px 24px;
+    gap: 2px 0;
     margin-top: 8px;
     list-style: none;
 }
@@ -549,7 +511,7 @@ body.universe-page .relations-side .relations-side-title {
 
 .relations-count {
     margin-left: auto;
-    padding-left: 12px;
+    padding-left: 6px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -749,7 +711,7 @@ body.universe-page .relations-side .relations-side-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .relations-card, .relations-thread, .relations-stage, .relations-stats-more, .relations-stats-name svg,
+    .relations-card, .relations-thread, .relations-stage,
     .relations-threads .relations-thread path:not(.relations-hit) { transition: none; }
 }
 
@@ -766,7 +728,6 @@ body.universe-page .relations-side .relations-side-title {
     .relations-legend button { padding: 5px 0; }
 
     /* Щільніше, щоб два стовпчики таблички вміщалися й тут */
-    .relations-stats ul { column-gap: 8px; }
     .relations-stats li { gap: 6px; }
     .relations-count { padding-left: 2px; }
 }

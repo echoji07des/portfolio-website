@@ -97,18 +97,14 @@
     // Пояснення до двоколірних ниточок
     const two = el("p", "relations-two");
     aside.append(legend, two);
-    // Табличка збоку внизу, одразу розгорнута: скільки яких почуттів у вибраного персонажа
-    const stats = el("div", "relations-stats is-full");
-    const statsHead = el("button", "relations-stats-name");   // ім'я і стрілочка: розгортає подробиці
-    const statsName = el("span");
-    const statsArrow = svg("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
+    // Табличка збоку внизу, завжди розгорнута: скільки яких почуттів у вибраного персонажа
+    const stats = el("div", "relations-stats");
+    const statsName = el("p", "relations-stats-name");
     const statsCount = el("p", "relations-stats-count");
     const statsMore = el("div", "relations-stats-more");
-    statsArrow.append(svg("path", { d: "M3 5.5l5 5 5-5" }));
-    statsHead.type = "button";
-    statsHead.setAttribute("aria-expanded", "true");
-    statsHead.append(statsName, statsArrow);
-    stats.append(statsHead, statsCount, statsMore);
+    const statsHead = el("div", "relations-stats-head");   // ім'я ліворуч, кількість зв'язків навпроти
+    statsHead.append(statsName, statsCount);
+    stats.append(statsHead, statsMore);
     if (!LOCK) aside.append(filter);
     aside.append(stats);
     const layer = name => svg("svg", { class: name, "aria-hidden": "true" });
@@ -544,19 +540,14 @@
                 row.append(dot(type), el("span", "", info[lang()]), el("span", "relations-count", String(count)));
                 list.append(row);
             });
-        list.style.setProperty("--rows", Math.ceil(list.children.length / 2));   // два стовпчики порівну
+        // Два стовпчики порівну; між ними — порожня колонка-проміжок (relations.css)
+        const rows = Math.ceil(list.children.length / 2);
+        list.style.setProperty("--rows", rows);
+        Array.from(list.children).forEach((row, i) => { row.style.gridColumn = i < rows ? 1 : 3; });
         statsName.textContent = mainName(people.get(chosenPerson));
         statsCount.textContent = own.length + " " + plural(own.length);
-        const inner = el("div");
-        inner.append(el("p", "relations-stats-label", t("feels")), list);
-        statsMore.replaceChildren(inner);
+        statsMore.replaceChildren(el("p", "relations-stats-label", t("feels")), list);
     }
-
-    // Згорнута чи розгорнута — лишається так само й для наступного персонажа
-    statsHead.addEventListener("click", () => {
-        const opened = stats.classList.toggle("is-full");
-        statsHead.setAttribute("aria-expanded", String(opened));
-    });
 
     // Імена під легендою за абеткою: клік лишає яскравими ниточки цього персонажа
     function drawNames() {

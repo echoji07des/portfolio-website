@@ -10,6 +10,8 @@
    commissions — комішени: type "art" | "sketch" | "trad" | "request" (реквест, forWho — для кого), date, src і tags — кадр та фон (id зі списку commissionTags):
      { type: "art", tags: ["full-body", "simple-bg"], date: "2026-05", src: "images/gallery/…" }
    refs — рефи: char, date, src. Реф вибраного персонажа закріплюється на початку галереї.
+     png — оригінал для кнопки «Завантажити PNG» на сторінці персонажа (повний розмір, без втрат якості):
+     { char: "echo", date: "2026-12", src: "images/gallery/ref-echo.webp", png: "files/refs/ref-echo.png" }
      Концепт локації (тип «Локація» в «Референсах»): location: true, date, src і title; персонажі — за бажанням, у chars:
      { location: true, title: { uk: "Храм", en: "Temple" }, chars: ["tenshi"], date: "2026-05", src: "images/gallery/…" }
 

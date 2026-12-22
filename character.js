@@ -52,7 +52,8 @@
             saved: "Saved", hint: "Click a sentence to mark it. Click it again to remove the mark.",
             para: "paragraph {n}", show: "Show", hide: "Hide",
             pages: "Biography pages", prev: "Previous", next: "Next", page: "Page {n}", pageShort: "Page {n}", remove: "Remove mark", go: "Go to the mark",
-            ref: "Reference", noRef: "The reference sheet will appear here soon.",
+            facts: "Fun facts",
+            refDownload: "Download PNG", noRef: "The reference sheet will appear here soon.",
             arts: "Art", noArts: "No art yet.", noMatch: "Nothing here yet. Try another year.", whose: "Whose art", mine: "By the author", all: "All", by: "Art by",
             pdf: "Download PDF",
             noLinks: "No relationships on the board yet."
@@ -70,7 +71,8 @@
             saved: "Збережене", hint: "Натисніть на речення, щоб зробити помітку. Ще раз — щоб прибрати її.",
             para: "абзац {n}", show: "Показати", hide: "Сховати",
             pages: "Сторінки біографії", prev: "Попередня", next: "Наступна", page: "Сторінка {n}", pageShort: "Стор. {n}", remove: "Прибрати помітку", go: "Перейти до помітки",
-            ref: "Референс", noRef: "Тут незабаром з'явиться референс.",
+            facts: "Цікаві факти",
+            refDownload: "Завантажити PNG", noRef: "Тут незабаром з'явиться референс.",
             arts: "Арти", noArts: "Артів поки немає.", noMatch: "Тут поки порожньо. Спробуйте інший рік.", whose: "Чиї арти", mine: "Від автора", all: "Усі", by: "Автор арту",
             pdf: "Завантажити PDF",
             noLinks: "Взаємин на дошці поки немає."
@@ -773,6 +775,42 @@
         return block;
     }
 
+    // «Референс Гагана» — у тому самому відмінку, що й «Біографія Гагана»
+    function refTitle() {
+        return lang() === "uk" ? "Референс " + (GENITIVE[person.id] || mainName(person)) : mainName(person) + "’s reference";
+    }
+
+    // Реф у рамці, збоку — кнопка завантаження й цікаві факти (character-facts.js). Без рефа — рамка-заглушка й неактивна кнопка.
+    // Завантажується png з gallery-data.js (оригінал без втрат), а на сторінці видно легкий src
+    function refRow(item, index) {
+        const row = el("div", "char-ref-row");
+        const side = el("div", "char-ref-side");
+        const link = el(item ? "a" : "button", "pill pill--lg char-ref-download");
+        if (item) {
+            const file = item.png || item.src;
+            link.href = file;
+            link.download = refTitle() + file.match(/\.\w+(?=$|\?)/)[0];
+        } else {
+            link.type = "button";
+            link.disabled = true;
+        }
+        link.append(el("span", "", t("refDownload")));
+        link.insertAdjacentHTML("beforeend", '<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>');
+        side.append(link);
+        const facts = (window.CHARACTER_FACTS || {})[person.id];
+        if (facts && index === 0) {   // рефів може бути кілька, факти — лише біля першого
+            const own = facts[lang()];
+            if (typeof own === "string") side.append(el("p", "char-facts-text", own));   // маскот: один абзац
+            else {
+                const list = el("ol", "char-facts-list");
+                list.append(...own.map(text => el("li", "", text)));
+                side.append(el("h3", "char-facts-title", t("facts")), list);
+            }
+        }
+        row.append(item ? picture(item, "char-ref-img") : el("div", "char-ref-empty", t("noRef")), side);
+        return row;
+    }
+
     function renderGallery() {
         const panel = document.getElementById("panel-gallery");
         const refs = (gallery.refs || []).filter(item => item.char === person.id || (item.chars || []).includes(person.id));
@@ -780,9 +818,7 @@
             .filter(item => item.src && (item.chars || []).includes(person.id));
 
         const refBlock = el("section", "char-ref");
-        refBlock.append(el("h2", "char-subtitle", t("ref")));
-        if (refs.length) refs.forEach(item => refBlock.append(picture(item, "char-ref-img")));
-        else refBlock.append(el("div", "char-ref-empty", t("noRef")));
+        refBlock.append(el("h2", "char-subtitle char-ref-title", refTitle()), ...(refs.length ? refs : [null]).map(refRow));
 
         panel.replaceChildren(refBlock, artSection(works));
     }
