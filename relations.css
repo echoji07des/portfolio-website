@@ -459,42 +459,17 @@ body.universe-page .relations-side .relations-side-title {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
-/* ---------- Табличка зі статистикою персонажа: у лівому верхньому кутку дошки ---------- */
+/* ---------- Табличка зі статистикою персонажа: збоку, врівень із нижнім краєм дошки ---------- */
 
 .relations-stats {
-    position: absolute;
-    z-index: 4;
-    top: 10px;
-    left: 10px;
-    min-width: 164px;
-    padding: 12px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 12px;
-    background: rgba(20, 20, 20, 0.6);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    color: #FFFFFF;
+    display: none;
+    margin-top: auto;
+    color: var(--ink);
     font-size: 16px;
     line-height: 22px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s, visibility 0.25s;
 }
 
-/* Звичайно табличка ледь помітна, під курсором — на повну */
-.relations-stats.is-shown {
-    opacity: 0.32;
-    visibility: visible;
-}
-
-.relations-stats.is-shown:is(:hover, :has(:focus-visible)) { opacity: 1; }
-
-/* На телефоні курсора немає: табличка завжди на повну */
-@media (hover: none) {
-    .relations-stats.is-shown { opacity: 1; }
-}
-
-.relations-board.is-open .relations-stats { visibility: hidden; }
+.relations-stats.is-shown { display: block; }
 
 /* Ім'я і стрілочка — одна кнопка */
 .relations-stats-name {
@@ -514,7 +489,7 @@ body.universe-page .relations-side .relations-side-title {
     cursor: pointer;
 }
 
-.design-page .relations-stats-name:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 4px; }
+.design-page .relations-stats-name:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 .relations-stats-name svg {
     flex: none;
@@ -533,8 +508,8 @@ body.universe-page .relations-side .relations-side-title {
 /* Кількість зв'язків */
 .relations-stats-count {
     margin-top: 2px;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 22px;
 }
 
 /* Подробиці згорнуті, поки не натиснули стрілочку */
@@ -552,11 +527,14 @@ body.universe-page .relations-side .relations-side-title {
     visibility: visible;
 }
 
-.relations-board.is-open .relations-stats .relations-stats-more { visibility: hidden; }
+.relations-stats-label { padding-top: 10px; color: rgb(var(--ink-rgb) / 0.6); }
 
-.relations-stats-label { padding-top: 10px; color: rgba(255, 255, 255, 0.65); }
-
+/* Почуття у два стовпчики, згори донизу */
 .relations-stats ul {
+    display: grid;
+    grid-template: repeat(var(--rows, 6), auto) / auto auto;   /* --rows ставить relations.js */
+    grid-auto-flow: column;
+    gap: 2px 24px;
     margin-top: 8px;
     list-style: none;
 }
@@ -567,8 +545,7 @@ body.universe-page .relations-side .relations-side-title {
     gap: 8px;
 }
 
-.relations-stats li + li { margin-top: 2px; }
-.relations-stats .relations-dot { box-shadow: none; }
+.relations-stats .relations-dot { box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.2); }
 
 .relations-count {
     margin-left: auto;
@@ -576,7 +553,7 @@ body.universe-page .relations-side .relations-side-title {
     font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Фільтр за персонажем: унизу збоку, врівень із нижнім краєм дошки ---------- */
+/* ---------- Фільтр за персонажем: під легендою, щоб імена не стрибали, коли внизу з'являється табличка ---------- */
 
 .relations-aside {
     display: flex;
@@ -588,7 +565,6 @@ body.universe-page .relations-side .relations-side-title {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px 16px;
-    margin-top: auto;
 }
 
 .relations-filter-title {
@@ -773,7 +749,7 @@ body.universe-page .relations-side .relations-side-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .relations-card, .relations-thread, .relations-stage, .relations-stats, .relations-stats-more, .relations-stats-name svg,
+    .relations-card, .relations-thread, .relations-stage, .relations-stats-more, .relations-stats-name svg,
     .relations-threads .relations-thread path:not(.relations-hit) { transition: none; }
 }
 
@@ -788,6 +764,11 @@ body.universe-page .relations-side .relations-side-title {
 /* Невеликий ноут: рядки легенди щільніші, щоб усе збоку вмістилося поруч із дошкою */
 @container about (max-width: 1100px) {
     .relations-legend button { padding: 5px 0; }
+
+    /* Щільніше, щоб два стовпчики таблички вміщалися й тут */
+    .relations-stats ul { column-gap: 8px; }
+    .relations-stats li { gap: 6px; }
+    .relations-count { padding-left: 2px; }
 }
 
 /* ---------- Вужчі екрани: легенда над дошкою ---------- */
@@ -804,6 +785,7 @@ body.universe-page .relations-side .relations-side-title {
     }
 
     .relations-legend { gap: 0 40px; }
+    .relations-stats { max-width: 460px; }
 
     .relations-legend button { padding: 6px 0; }
 }

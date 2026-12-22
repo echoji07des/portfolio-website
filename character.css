@@ -510,9 +510,8 @@ html[data-theme="dark"] .character-page .char-portrait {
     text-underline-offset: 6px;
 }
 
+/* Нерухомо стоїть біля початку тексту й гортається разом зі сторінкою, по екрану не їздить */
 .character-page .char-saved {
-    position: sticky;
-    top: 24px;
     display: grid;
     gap: 12px;
     margin-top: 5px;   /* верх таблички — на рівні верху літер першого рядка */
@@ -787,6 +786,7 @@ html[data-theme="dark"] .character-page .char-portrait {
     .character-page .char-saved {
         order: -1;
         margin-top: 0;
+        position: sticky;
         top: 8px;
         z-index: 2;
         max-height: 50vh;

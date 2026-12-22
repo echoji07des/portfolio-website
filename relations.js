@@ -97,9 +97,8 @@
     // Пояснення до двоколірних ниточок
     const two = el("p", "relations-two");
     aside.append(legend, two);
-    if (!LOCK) aside.append(filter);
-    // Табличка зліва на дошці: скільки яких почуттів у вибраного персонажа
-    const stats = el("div", "relations-stats");
+    // Табличка збоку внизу, одразу розгорнута: скільки яких почуттів у вибраного персонажа
+    const stats = el("div", "relations-stats is-full");
     const statsHead = el("button", "relations-stats-name");   // ім'я і стрілочка: розгортає подробиці
     const statsName = el("span");
     const statsArrow = svg("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
@@ -107,9 +106,11 @@
     const statsMore = el("div", "relations-stats-more");
     statsArrow.append(svg("path", { d: "M3 5.5l5 5 5-5" }));
     statsHead.type = "button";
-    statsHead.setAttribute("aria-expanded", "false");
+    statsHead.setAttribute("aria-expanded", "true");
     statsHead.append(statsName, statsArrow);
     stats.append(statsHead, statsCount, statsMore);
+    if (!LOCK) aside.append(filter);
+    aside.append(stats);
     const layer = name => svg("svg", { class: name, "aria-hidden": "true" });
     const layout = el("div", "relations-layout");
     const surface = el("div", "relations-surface");   // текстура дошки: їде й масштабується разом із полем
@@ -126,7 +127,7 @@
 
     world.append(threads);
     surface.setAttribute("aria-hidden", "true");
-    board.append(surface, world, stats, tools, stage);
+    board.append(surface, world, tools, stage);
     layout.append(board, aside);
     if (!LOCK) root.append(title);   // на сторінці персонажа заголовок — сама вкладка
     root.append(hint, layout);
@@ -543,6 +544,7 @@
                 row.append(dot(type), el("span", "", info[lang()]), el("span", "relations-count", String(count)));
                 list.append(row);
             });
+        list.style.setProperty("--rows", Math.ceil(list.children.length / 2));   // два стовпчики порівну
         statsName.textContent = mainName(people.get(chosenPerson));
         statsCount.textContent = own.length + " " + plural(own.length);
         const inner = el("div");
@@ -554,8 +556,6 @@
     statsHead.addEventListener("click", () => {
         const opened = stats.classList.toggle("is-full");
         statsHead.setAttribute("aria-expanded", String(opened));
-        // Розгорнута табличка могла накрити картку вибраного персонажа
-        if (opened) setTimeout(() => { if (chosenPerson && stats.classList.contains("is-full")) reveal(chosenPerson); }, 300);
     });
 
     // Імена під легендою за абеткою: клік лишає яскравими ниточки цього персонажа
@@ -629,14 +629,13 @@
     // Не даємо полю загубитися: менше за дошку — тримається біля центру, більше — з запасом по краях
     function clamp(next) {
         const k = Math.max(minScale(), Math.min(MAX, next.k));
-        const axis = (value, size, room, more = 0) => {   // more — додатковий запас біля верхнього краю
+        const axis = (value, size, room) => {
             const slack = shape === "tall" ? 60 : room * 0.3;
             const low = Math.min((room - size * k) / 2, room - size * k) - slack;
-            const high = Math.max((room - size * k) / 2, 0) + slack + more;
+            const high = Math.max((room - size * k) / 2, 0) + slack;
             return Math.max(low, Math.min(high, value));
         };
-        return { k, x: axis(next.x, width, board.clientWidth), y: axis(next.y, height, board.clientHeight,
-            shape === "tall" && chosenPerson ? stats.offsetHeight : 0) };   // на телефоні верхні картки мають вийти з-під таблички
+        return { k, x: axis(next.x, width, board.clientWidth), y: axis(next.y, height, board.clientHeight) };
     }
 
     function paint() {
@@ -725,16 +724,10 @@
     // Картка за краєм дошки сама заїжджає в поле зору (клавіатура або вибір імені)
     function reveal(id) {
         const { x, y, w, h } = box(id, goal), W = board.clientWidth, H = board.clientHeight;
-        const right = stats.offsetLeft + stats.offsetWidth + 12;
-        const bottom = stats.offsetTop + stats.offsetHeight + 12;
-        const under = !!chosenPerson && x < right && y < bottom;   // картка під табличкою
-        const seen = x >= 8 && y >= 12 && x + w <= W - 8 && y + h <= H - 8;
-        if (seen && !under) return;
+        if (x >= 8 && y >= 12 && x + w <= W - 8 && y + h <= H - 8) return;   // картку й так видно
         if (!parked) parked = { goal: Object.assign({}, goal), touched };
         touched = true;
-        if (seen && shape === "wide") return moveTo({ k: goal.k, x: goal.x + right - x, y: goal.y });
-        const from = chosenPerson && shape === "tall" ? bottom : 0;   // на телефоні картка стає під табличкою
-        moveTo({ k: goal.k, x: goal.x + (W - w) / 2 - x, y: goal.y + (from + H - h) / 2 - y });
+        moveTo({ k: goal.k, x: goal.x + (W - w) / 2 - x, y: goal.y + (H - h) / 2 - y });
     }
 
     // Дошку підсунув вибір імені — після скидання вона повертається, де була
@@ -914,7 +907,7 @@
         if (touched) moveTo(goal, true);
         else {
             home(true);
-            // Закріплений персонаж не ховається під табличкою; це ще не рух відвідувача
+            // Закріплений персонаж завжди в полі зору; це ще не рух відвідувача
             if (LOCK) {
                 reveal(LOCK);
                 touched = false;

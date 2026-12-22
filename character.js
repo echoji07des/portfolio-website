@@ -104,12 +104,16 @@
     // Ехо має дві подоби: «210 см / 3,5×15 м» — зріст і розмір у драконячій
     const heights = item => [height(item.height), item.dragonSize && item.dragonSize[lang()]].filter(Boolean).join(" / ");
 
-    // Вид через кому: дракони — лише рід («Морський», «Вітряний, Йокай»), невизнані — «Невизнаний, Вогняний»
+    // Вид: дракони — рід разом зі словом «дракон», рід з великої («Морський дракон», «Вітряний дракон, йокай»),
+    // решта через кому й з маленької: «невизнаний, вогняний», «людина», «йокай, мононоке»
     function species(value) {
         if (!value) return "";
         const parts = value[lang()].split(" • ");
-        if (/^(Дракон|Dragon)$/.test(parts[0]) && parts.length > 1) parts.shift();
-        return parts.join(", ");
+        if (/^(Дракон|Dragon)$/.test(parts[0]) && parts.length > 1) {
+            const [dragon, kin, ...rest] = parts;
+            return [kin + " " + dragon.toLowerCase(), ...rest.map(part => part.toLowerCase())].join(", ");
+        }
+        return parts.join(", ").toLowerCase();
     }
 
     // Стать: f, m або інтерсекс; якщо не вказана (маскот) — «??»
@@ -432,7 +436,7 @@
         }
         goToPage = step;
 
-        // Збережене: збоку, прилипає під час прокрутки
+        // Збережене: збоку, стоїть нерухомо біля тексту (на телефоні — над текстом, прилипає згори)
         const side = el("aside", "char-saved");
         side.setAttribute("aria-label", t("saved"));
 
