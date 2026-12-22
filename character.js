@@ -12,7 +12,7 @@
 
    Повні біографії й довгі описи — character-bios.js (формат описано на початку файлу).
 
-   Біографію можна читати у двох форматах: «Текст» або «Ілюстрація (комікс)» — перемикач над нею.
+   Біографію можна читати у двох форматах: «Текст» або «Ілюстрація» (комікс) — перемикач над нею.
    Сторінки коміксу — поле comic у character-bios.js; вибраний формат браузер пам'ятає.
 
    Біографія розбита на сторінки (~490 слів, PAGE_WORDS); браузер пам'ятає сторінку, де зупинився читач.
@@ -43,7 +43,7 @@
             bio: "Biography", gallery: "Gallery", relations: "Relationships", tabs: "Character sections",
             species: "Species", sex: "Sex", female: "Female", male: "Male", intersex: "Intersex", age: "Age", birthday: "Birthday", height: "Height", type: "Personality",
             noBio: "The biography is still in the works.",
-            format: "Biography format", text: "Text", comic: "Illustration (comic)",
+            format: "Biography format", text: "Text", comic: "Illustration",
             noComic: "The comic is still in the works.", comicPage: "Comic page {n}",
             remark: "Important note",
             gateTitle: "Difficult scene", gatePage: "Page {a} contains", gatePages: "Pages {a}–{b} contain",
@@ -60,7 +60,7 @@
             bio: "Біографія", gallery: "Галерея", relations: "Взаємини", tabs: "Розділи персонажа",
             species: "Вид", sex: "Стать", female: "Жіноча", male: "Чоловіча", intersex: "Інтерсекс", age: "Вік", birthday: "День народження", height: "Зріст", type: "Тип особистості",
             noBio: "Біографія ще в роботі.",
-            format: "Формат біографії", text: "Текст", comic: "Ілюстрація (комікс)",
+            format: "Формат біографії", text: "Текст", comic: "Ілюстрація",
             noComic: "Комікс ще в роботі.", comicPage: "Сторінка коміксу {n}",
             remark: "Важлива примітка",
             gateTitle: "Важка сцена", gatePage: "На сторінці {a} —", gatePages: "На сторінках {a}–{b} —",
@@ -353,6 +353,8 @@
         const gateBox = el("div", "char-gate");
         const gateLayer = el("div", "char-gate-layer");
         gateLayer.append(gateBox);
+        // Висота таблички потрібна CSS, щоб тримати її рівно посередині екрана
+        new ResizeObserver(() => gateBox.style.setProperty("--gate-h", gateBox.offsetHeight + "px")).observe(gateBox);
 
         function drawGate(gate) {
             const range = gate.from === gate.to

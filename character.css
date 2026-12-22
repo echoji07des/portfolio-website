@@ -163,6 +163,13 @@ html[data-theme="dark"] .character-page .char-portrait {
     margin: 64px 0 120px;
 }
 
+/* Біографія: від вкладок до таблеток «Текст / Ілюстрація» — 44px (на телефоні й планшеті 40px, як усюди) */
+@media (min-width: 901px) {
+    .character-page #panel-bio {
+        margin-top: 44px;
+    }
+}
+
 .character-page .char-empty {
     font-size: 16px;
     line-height: 22px;
@@ -280,18 +287,18 @@ html[data-theme="dark"] .character-page .char-portrait {
     user-select: none;
 }
 
-/* Табличка стоїть посередині тексту, а якщо він довший за екран — тримається в межах екрана */
+/* Табличка зафіксована посередині екрана, поки гортається текст; за межі самого тексту не виходить */
 .character-page .char-gate-layer {
     position: absolute;
     inset: 0;
     display: grid;
-    place-items: center;
+    justify-items: center;
+    align-items: start;
 }
 
 .character-page .char-gate {
     position: sticky;
-    top: 24px;
-    bottom: 24px;
+    top: max(24px, calc(50vh - var(--gate-h, 376px) / 2));
     display: grid;
     justify-items: center;
     gap: 14px;
@@ -342,8 +349,7 @@ html[data-theme="dark"] .character-page .char-portrait {
 /* На телефоні табличка не заходить під «Збережене» та кнопку меню */
 @media (max-width: 640px) {
     .character-page .char-gate {
-        top: 80px;
-        bottom: 96px;
+        top: max(80px, calc(50vh - var(--gate-h, 376px) / 2));
     }
 }
 
