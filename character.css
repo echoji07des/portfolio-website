@@ -287,18 +287,15 @@ html[data-theme="dark"] .character-page .char-portrait {
     user-select: none;
 }
 
-/* Табличка зафіксована посередині екрана, поки гортається текст; за межі самого тексту не виходить */
+/* Табличка нерухомо стоїть посередині тексту й гортається разом із ним, по екрану не їздить */
 .character-page .char-gate-layer {
     position: absolute;
     inset: 0;
     display: grid;
-    justify-items: center;
-    align-items: start;
+    place-items: center;
 }
 
 .character-page .char-gate {
-    position: sticky;
-    top: max(24px, calc(50vh - var(--gate-h, 376px) / 2));
     display: grid;
     justify-items: center;
     gap: 14px;
@@ -346,10 +343,11 @@ html[data-theme="dark"] .character-page .char-portrait {
     cursor: pointer;
 }
 
-/* На телефоні табличка не заходить під «Збережене» та кнопку меню */
+/* На телефоні текст значно довший за екран, тому табличка стоїть на його початку — її видно одразу */
 @media (max-width: 640px) {
-    .character-page .char-gate {
-        top: max(80px, calc(50vh - var(--gate-h, 376px) / 2));
+    .character-page .char-gate-layer {
+        align-items: start;
+        padding-top: 40px;
     }
 }
 

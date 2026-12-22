@@ -353,8 +353,6 @@
         const gateBox = el("div", "char-gate");
         const gateLayer = el("div", "char-gate-layer");
         gateLayer.append(gateBox);
-        // Висота таблички потрібна CSS, щоб тримати її рівно посередині екрана
-        new ResizeObserver(() => gateBox.style.setProperty("--gate-h", gateBox.offsetHeight + "px")).observe(gateBox);
 
         function drawGate(gate) {
             const range = gate.from === gate.to
