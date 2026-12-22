@@ -8,8 +8,6 @@
     --char-banner: clamp(260px, 28.65vw, 550px);
     --char-portrait: clamp(180px, 16.875vw, 324px);
     --char-facts: clamp(240px, 17.7vw, 340px);   /* на 1920 — як «Збережене» */
-<<<<<<< HEAD
-=======
 }
 
 /* Портрет такий, щоб довідка з шести рядків стояла між темною смугою і його низом */
@@ -17,7 +15,6 @@
     .character-page {
         --char-portrait: clamp(296px, 18.75vw, 360px);
     }
->>>>>>> 6c615cf2ee903302c652d64c904d98bda0f2bbe5
 }
 
 /* ---------- Шапка ---------- */
@@ -112,20 +109,10 @@ html[data-theme="dark"] .character-page .char-portrait {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
-<<<<<<< HEAD
-/* Вкладки під портретом, на всю його ширину: перша — по лівому краю, остання — по правому */
-.character-page .char-tabs {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 12px;
-    width: var(--char-portrait);
-    min-width: max-content;
-=======
 /* Вкладки під портретом, від його лівого краю */
 .character-page .char-tabs {
     flex-wrap: nowrap;
     gap: 32px;
->>>>>>> 6c615cf2ee903302c652d64c904d98bda0f2bbe5
     margin: 80px 0 0;
 }
 
