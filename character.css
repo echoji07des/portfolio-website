@@ -510,6 +510,12 @@ html[data-theme="dark"] .character-page .char-portrait {
     text-underline-offset: 6px;
 }
 
+/* «Завантажити PDF»: лінійна кнопка під гортанням, відступ 44px (32 проміжок колонки + 12) */
+.character-page .char-pdf {
+    justify-self: center;
+    margin-top: 12px;
+}
+
 /* Нерухомо стоїть біля початку тексту й гортається разом зі сторінкою, по екрану не їздить */
 .character-page .char-saved {
     display: grid;

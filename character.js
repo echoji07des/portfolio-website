@@ -54,6 +54,7 @@
             pages: "Biography pages", prev: "Previous", next: "Next", page: "Page {n}", pageShort: "Page {n}", remove: "Remove mark", go: "Go to the mark",
             ref: "Reference", noRef: "The reference sheet will appear here soon.",
             arts: "Art", noArts: "No art yet.", noMatch: "Nothing here yet. Try another year.", whose: "Whose art", mine: "By the author", all: "All", by: "Art by",
+            pdf: "Download PDF",
             noLinks: "No relationships on the board yet."
         },
         uk: {
@@ -71,6 +72,7 @@
             pages: "Сторінки біографії", prev: "Попередня", next: "Наступна", page: "Сторінка {n}", pageShort: "Стор. {n}", remove: "Прибрати помітку", go: "Перейти до помітки",
             ref: "Референс", noRef: "Тут незабаром з'явиться референс.",
             arts: "Арти", noArts: "Артів поки немає.", noMatch: "Тут поки порожньо. Спробуйте інший рік.", whose: "Чиї арти", mine: "Від автора", all: "Усі", by: "Автор арту",
+            pdf: "Завантажити PDF",
             noLinks: "Взаємин на дошці поки немає."
         }
     };
@@ -222,6 +224,20 @@
         const own = bios[person.id];
         if (own && own.title) return own.title[lang()];   // спільна біографія двох персонажів
         return lang() === "uk" ? "Біографія " + (GENITIVE[person.id] || mainName(person)) : mainName(person) + "’s biography";
+    }
+
+    // Повна біографія у PDF: files/bios/<id>-uk.pdf і <id>-en.pdf. Спільна біографія — один файл на двох.
+    // Змінився текст біографії — PDF треба зібрати заново й підняти PDF_VERSION
+    const PDF_VERSION = 1;
+    const PDF_SHARED = { fuyo: "wang-mo", tenshi: "toko", "kai-wen": "kai-wei" };
+
+    function pdfButton() {
+        const link = el("a", "pill pill--lg char-pdf");
+        link.href = "files/bios/" + (PDF_SHARED[person.id] || person.id) + "-" + lang() + ".pdf?v=" + PDF_VERSION;
+        link.download = bioTitle() + ".pdf";
+        link.append(el("span", "", t("pdf")));
+        link.insertAdjacentHTML("beforeend", '<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>');
+        return link;
     }
 
     const openGates = new Set();   // важкі сцени, які читач погодився прочитати (до перезавантаження сторінки)
@@ -542,6 +558,7 @@
         }
         if (notes.children.length) head.append(notes);
         main.append(box, pagers[0]);
+        if (own) main.append(pdfButton());   // короткий опис із дошки PDF не має
         layout.append(head, main, side);
         panel.replaceChildren(layout);
         showPage(page, false);
