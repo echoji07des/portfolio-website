@@ -167,7 +167,7 @@ window.CHARACTER_FACTS = {
             "She was born in the Snowy Mountains and still lives there.",
             "She lost her mother early and never knew her father.",
             "She had Fuyo at eighteen and raised her alone.",
-            "She took in twelve-year-old Gagan when he ran away to the Mountains, and later Lai Sheng, while the temple was being repaired. At her home Sheng finally became certain that Gagan was alive.",
+            "She took in twelve-year-old Gagan when he ran away to the Mountains, and later Lai Sheng during the temple repairs. There Sheng finally became certain that Gagan was alive.",
             "She had feelings for the mask maker Tenzin Yeshi, but drew away shortly before his death and later regretted it."
         ]
     },

@@ -308,12 +308,13 @@ body.universe-page .relations-text .relations-text-title {
 
 p:not(.relations-kind) + .relations-kind { margin-top: 12px; }   /* коментар зверху, вид взаємин під ним */
 
+/* Кружечок 10px вирізано з квадрата 12px: так він рівний за будь-якого масштабу екрана (125% тощо) */
 .relations-dot {
     flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 0.35);
+    width: 12px;
+    height: 12px;
+    margin: 0 -1px;
+    clip-path: circle(5px);
 }
 
 /* Картка: велика ліворуч, праворуч заголовок, опис і лінійна кнопка. Дошка темна в обох темах, тому кольори тут сталі */
@@ -507,8 +508,6 @@ body.universe-page .relations-side .relations-side-title {
     gap: 8px;
 }
 
-.relations-stats .relations-dot { box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.2); }
-
 .relations-count {
     margin-left: auto;
     padding-left: 6px;
@@ -561,14 +560,13 @@ body.universe-page .relations-side .relations-side-title {
     white-space: nowrap;
 }
 
-/* Квадратик кольору ниточки; тонкий контур — щоб світлі кольори не губилися на світлій сторінці */
+/* Квадратик кольору ниточки, 16px: вирізаний із 18px, як і кружечки, щоб бути рівним за будь-якого масштабу */
 .relations-swatch {
     flex: none;
-    width: 16px;
-    height: 16px;
-    margin-top: 3px;
-    border-radius: 4px;
-    box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / 0.2);
+    width: 18px;
+    height: 18px;
+    margin: 2px -1px -1px;
+    clip-path: inset(1px round 4px);
 }
 
 /* ---------- Панель масштабу: вигляд, як у лайтбоксі (lightbox.css), але стоїть посередині правого краю: +, повзунок, −, відсотки ---------- */
