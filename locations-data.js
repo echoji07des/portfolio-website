@@ -1,0 +1,173 @@
+/* ==========================================================
+   Карта континенту на сторінці About Universe (art.html → Locations).
+   Малює universe-map.js, стилі — universe-map.css.
+
+   Координати x, y — у клітинках карти; північ угорі, захід ліворуч. Карта — за скетчем, без точного масштабу.
+   Щоб посунути точку, достатньо змінити її x і y.
+
+   ATLAS.image   своя карта замість намальованої кодом: "images/locations/map.webp" (440×330 клітинок, 4:3)
+   ATLAS.view    що видно спочатку: x, y — центр, w — ширина
+   ATLAS.route   дорога Гагана: скільки днів, місце підпису й лінія
+   ATLAS.rail    залізниця
+   regions       зони, на які можна натиснути: zone — контур, label — де назва, view — що видно зблизька,
+                 lines — межі районів
+   marks         підписи без картки: племена, порт
+   places        точки. region — у якій зоні; people — чиї картки показати (id з characters-data.js), [] — лише опис;
+                 kind — чий це дім або що це; text — про місце; event — важлива подія (за бажанням);
+                 side — з якого боку точки назва: top, left, right (без нього — знизу);
+                 src — малюнок місця (за бажанням; без нього береться перший з arts);
+                 arts — арти саме з цього місця: назви файлів з images/gallery без .webp
+   ========================================================== */
+
+window.ATLAS = {
+    image: "",
+    name: { uk: "Континент", en: "The Continent" },
+    text: {
+        uk: "Тут розгортаються всі події історії. На сході, біля моря, стоїть місто Хейва, а далеко на заході здіймаються Засніжені Гори. Згодом місць на карті побільшає.",
+        en: "This is where the whole story unfolds. The city of Heiwa stands by the sea in the east, and the Snowy Mountains rise far to the west. More places will appear on the map in time."
+    },
+
+    view: { x: 222, y: 160, w: 500 },
+
+    route: { days: 15, label: { x: 160, y: 104 }, path: "M174.2 182.6 C169.7 180.9 156.6 178.7 147.4 172.5 C138.2 166.3 127.6 153.5 118.9 145.7 C110.2 137.9 103.3 131.2 95.5 125.6 C87.7 120 78.7 117.2 72 112.2 C65.3 107.2 59.5 101.5 55.3 95.5 C51.1 89.5 48.3 79.2 46.9 76" },
+    rail: "M279.7 116.6 C277.2 112.6 271.1 97.7 264.7 92.8 C258.3 87.9 249.3 86.9 241.2 87.1 C233.1 87.3 223.2 95.5 216.1 93.8 C209 92.1 204.3 83.5 198.7 77.1 C193.1 70.7 189.5 60.6 182.6 55.3 C175.7 50 165.9 45.5 157.5 45.2 C149.1 44.9 139.6 49.1 132.3 53.6 C125 58.1 119.5 67 113.9 72 C108.3 77 103.1 82 98.8 83.8 C94.5 85.6 89.9 82.9 88.1 82.7",
+
+    regions: [
+        {
+            id: "heiwa",
+            name: { uk: "Хейва", en: "Heiwa" },
+            text: {
+                uk: "Місто біля моря, поділене на чотири райони за сторонами світу: північний, східний, південний і західний. На південному заході бідно, там тісняться нетрі. Південний схід, ближче до портів, значно багатший.",
+                en: "A city by the sea, divided into four districts by the points of the compass: northern, eastern, southern and western. The southwest is poor and crowded with slums. The southeast, closer to the ports, is far wealthier."
+            },
+            zone: "M331.3 23.8 C324.6 26.5 305.2 32.5 289.8 39.9 C274.4 47.2 253.6 58 239.5 68.7 C225.5 79.4 215.4 91.5 206 105.5 C196.6 119.6 186.6 137.7 181.2 152.4 C175.9 167.2 173.9 182.6 172.5 196 C171.2 209.4 171.9 222.1 173.2 232.8 C174.5 243.5 178.6 256.3 179.9 261 L189.3 306.5 L440.5 306.5 L440.5 68.7 L336.7 68.7 Z",
+            label: { x: 438, y: 158 },
+            view: { x: 292, y: 172, w: 330 },
+            // Околиця | місто, далі північ | південь і захід | схід
+            lines: [
+                "M317.9 97.5 C311.2 100.8 289.1 108.2 276.4 117.6 C263.6 127 249.6 142.4 242.9 155.8 C236.2 169.2 237.5 183.2 236.8 199.3 C236.2 215.4 237.5 244.2 237.5 252.9",
+                "M238.9 184.6 L407.7 185.9",
+                "M333.3 94.1 L323.3 283.1"
+            ]
+        },
+        {
+            id: "snowy-mountains",
+            name: { uk: "Засніжені Гори", en: "Snowy Mountains" },
+            text: {
+                uk: "Закритий високогірний край, куди пускають лише за дозволом. Колись потяг доходив тільки до підніжжя, а далі йшли ще дві-три доби пішки. Гаган пройшов увесь шлях із Хейви сам, приблизно за п’ятнадцять днів.",
+                en: "A closed land high in the mountains, open only to those with a permit. The train once went no further than the foothills, with two or three more days on foot from there. Gagan walked the whole way from Heiwa alone, in about fifteen days."
+            },
+            zone: "M120.6 74.7 C118.8 78.8 116.4 92.7 110 99.3 C103.6 105.9 92.7 112 82.4 114.5 C72.1 117 58.5 117 48.2 114.5 C37.9 112 27 105.9 20.6 99.3 C14.2 92.7 10.1 82.9 10.1 74.7 C10.1 66.5 14.2 56.7 20.6 50.1 C27 43.5 37.9 37.4 48.2 34.9 C58.5 32.4 72.1 32.4 82.4 34.9 C92.7 37.4 103.6 43.5 110 50.1 C116.4 56.7 118.8 70.6 120.6 74.7 Z",
+            label: { x: 41, y: 142.4 },
+            view: { x: 65.3, y: 78.7, w: 190 }
+        }
+    ],
+
+    marks: [
+        { x: 122.3, y: 182.6, name: { uk: "Плем’я вітряних", en: "Wind tribe" } },
+        { x: 62, y: 210, name: { uk: "Плем’я морських", en: "Marine tribe" } },
+        { x: 46.9, y: 236.2, name: { uk: "Плем’я вогняних", en: "Flame tribe" } },
+        { x: 402.0, y: 252.9, name: { uk: "Порт", en: "Port" } }
+    ],
+
+    places: [
+        {
+            id: "south-shore", region: "heiwa", people: ["kashi", "ikari"], x: 183.2, y: 258.3,
+            name: { uk: "Південний берег", en: "South Shore" },
+            kind: { uk: "Домівка Каші, поруч Ікарі", en: "Kashi’s home, with Ikari nearby" },
+            text: { uk: "Дерев’яна хатинка біля самого моря. У ній немає ні дверей, ні скла у вікнах: так захотів сам Каші.", en: "A small wooden hut right by the sea. It has no doors and no glass in the windows, just as Kashi wanted." },
+            event: { uk: "Покинуту хатину два тижні лагодили Каші, Ехо та Ікарі.", en: "Kashi, Echo and Ikari spent two weeks repairing the abandoned hut." },
+            arts: []
+        },
+        {
+            id: "station", region: "heiwa", people: ["gagan"], x: 279.7, y: 116.9, side: "right",
+            name: { uk: "Станція", en: "Station" },
+            kind: { uk: "Вартівня Гагана", en: "Gagan’s guardhouse" },
+            text: { uk: "Гаган живе у вартівні біля перону, а натомість охороняє станцію й прибирає на ній.", en: "Gagan lives in the guardhouse by the platform. In return, he guards the station and keeps it clean." },
+            event: { uk: "Тут він знайшов старий акордеон і сам навчився грати.", en: "Here he found an old accordion and taught himself to play it." },
+            arts: []
+        },
+        {
+            id: "abandoned-temple", region: "heiwa", people: ["tenshi"], x: 210.7, y: 157.8, side: "left",
+            name: { uk: "Покинутий храм", en: "Abandoned Temple" },
+            kind: { uk: "Домівка Тенші", en: "Tenshi’s home" },
+            text: { uk: "Старий храм неподалік від міста. Кажуть, тут можна зустріти істоту, яка за плату виконає будь-яке бажання.", en: "An old temple just outside the city. They say a creature lives here that will grant any wish for a price." },
+            event: { uk: "Саме тут Гаган уклав угоду з демоном.", en: "This is where Gagan made his deal with the demon." },
+            arts: ["temple-2023"]
+        },
+        {
+            id: "hiroshi-home", region: "heiwa", people: ["hiroshi"], x: 178.6, y: 214.7, side: "left",
+            name: { uk: "Дім Хіроші", en: "Hiroshi’s Home" },
+            kind: { uk: "Домівка Хіроші Кої", en: "Home of Hiroshi Koi" },
+            text: { uk: "Маленька заміська хатина, де Хіроші сховався від людських очей.", en: "A small hut outside the city, where Hiroshi hid away from people." },
+            event: { uk: "Сюди Тома привела малу Ехо, і Хіроші став її вчителем.", en: "Toma brought little Echo here, and Hiroshi became her teacher." },
+            arts: []
+        },
+        {
+            id: "kai-home", region: "heiwa", people: ["kai-wen", "kai-wei"], x: 262.3, y: 163.1, side: "right",
+            name: { uk: "Дім Кай Вен і Кеджина", en: "Kai Wen and Kyojin’s Home" },
+            kind: { uk: "Домівка сестри й брата", en: "Home of a sister and brother" },
+            text: { uk: "Саморобна хатина в найбідніших нетрях міста.", en: "A makeshift hut in the poorest slums of the city." },
+            event: { uk: "Кеджин забрав сюди Кай Вен після пожежі, що знищила їхній дім.", en: "Kyojin brought Kai Wen here after a fire destroyed their home." },
+            arts: []
+        },
+        {
+            id: "outskirts", region: "heiwa", people: ["lai-sheng"], x: 233.5, y: 125.6, side: "left",
+            name: { uk: "Околиця", en: "Outskirts" },
+            kind: { uk: "Домівка Лай Шена", en: "Lai Sheng’s home" },
+            text: { uk: "Передмістя Хейви, де народився Лай Шен.", en: "The edge of Heiwa, where Lai Sheng was born." },
+            event: { uk: "Шукаючи зниклого Гагана, він обійшов передмістя, центр і всі чотири райони.", en: "Searching for the missing Gagan, he walked the outskirts, the centre and all four districts." },
+            arts: []
+        },
+        {
+            id: "miran-home", region: "heiwa", people: ["miran", "hokka"], x: 332.7, y: 228.8, side: "right",
+            name: { uk: "Дім Міран і Хокки", en: "Miran and Hokka’s Home" },
+            kind: { uk: "Домівка Міран і Хокки", en: "Home of Miran and Hokka" },
+            text: { uk: "Тут живуть Міран і Хокка, друг Каші та Кай Вен.", en: "Miran lives here with Hokka, a friend of Kashi and Kai Wen." },
+            arts: []
+        },
+        {
+            id: "school", region: "heiwa", people: [], x: 259.0, y: 125.0,
+            name: { uk: "Школа", en: "School" },
+            text: { uk: "Маленька школа за містом для дітей із бідних родин. Молодші класи тут навчає Токо.", en: "A small school outside the city for children from poor families. Toko teaches the younger classes." },
+            event: { uk: "Колись серед її учнів був Тенші.", en: "Tenshi was once one of her pupils." },
+            arts: []
+        },
+        {
+            id: "temple", region: "heiwa", people: [], x: 248.2, y: 26.5, side: "top",
+            name: { uk: "Храм", en: "Temple" },
+            text: { uk: "Храм на півночі, за межами міста.", en: "A temple to the north, beyond the city." },
+            arts: []
+        },
+        {
+            id: "capture-center", region: "heiwa", people: [], x: 302.5, y: 63.3, side: "left",
+            name: { uk: "Центр вилову", en: "Capture Center" },
+            text: { uk: "Офіційний центр вилову та знищення демонів. Колись тут працював легендарний мисливець Хіроші.", en: "The official Center for the Capture and Elimination of Demons. The legendary hunter Hiroshi once worked here." },
+            event: { uk: "Саме тут вирішили залишити Ехо живою заради досліджень.", en: "This is where they decided to keep Echo alive for research." },
+            arts: []
+        },
+        {
+            id: "shugo-home", region: "heiwa", people: ["shugo", "toko"], x: 250.2, y: 228.8,
+            name: { uk: "Дім Шуго й Токо", en: "Shugo and Toko’s Home" },
+            kind: { uk: "Домівка Шуго й Токо", en: "Home of Shugo and Toko" },
+            text: { uk: "Тісна хатина, де Шуго й Токо жили в бідності.", en: "A cramped hut where Shugo and Toko lived in poverty." },
+            event: { uk: "Вони разом працюють психологами й полюють на демонів.", en: "Together they work as psychologists and hunt demons." },
+            arts: []
+        },
+        {
+            id: "main-temple", region: "snowy-mountains", people: [], x: 46.9, y: 68.7,
+            name: { uk: "Головний храм", en: "Main Temple" },
+            text: { uk: "Чернечий храм високо в горах. Довгий час його ремонтували, тож ченці ночували в навколишніх домівках.", en: "A monks’ temple high in the mountains. It was under repair for a long time, so the monks slept in nearby homes." },
+            event: { uk: "Сюди Фуйо мала провести перших гостей із Хейви.", en: "Fuyo was asked to bring the first guests from Heiwa here." },
+            arts: []
+        },
+        {
+            id: "wang-mo-home", region: "snowy-mountains", people: ["wang-mo", "fuyo"], x: 88.1, y: 77.1, side: "right",
+            name: { uk: "Домівка Ван Мо", en: "Wang Mo’s Home" },
+            kind: { uk: "Домівка Ван Мо та Фуйо", en: "Home of Wang Mo and Fuyo" },
+            text: { uk: "Затишна хатина, де можна сховатися від гірського холоду.", en: "A cosy hut to shelter from the mountain cold." },
+            event: { uk: "Тут довго жив Гаган, а згодом знайшов прихисток і Лай Шен.", en: "Gagan lived here for a long time, and later Lai Sheng found shelter here too." },
+            arts: []
+        }
+    ]
+};
