@@ -1,0 +1,529 @@
+/* ==========================================================
+   Карта континенту (art.html → Locations). Малює universe-map.js, дані — locations-data.js
+   ========================================================== */
+
+.atlas {
+    --sea: #DCEAF1;
+    --shallow: #EAF3F6;
+    --ground: #E0EAD6;
+    --cliff: #CBDABD;
+    --zone: 255 252 249;
+    --night: 24 26 66;   /* темрява по краях карти */
+    display: grid;
+    /* Карта — майже на весь екран і впритул до лівого краю: --edge прибирає відступ сторінки, лишає 8px */
+    --edge: calc(8px - clamp(16px, 2.3vw, 44px));
+    --map-height: max(420px, 100dvh - 16px);
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 26cqi, 420px);
+    margin-left: var(--edge);
+    gap: 32px;
+    align-items: stretch;
+}
+
+html[data-theme="dark"] .atlas {
+    --sea: #1B2733;
+    --shallow: #223240;
+    --ground: #2C382D;
+    --cliff: #3A4A3B;
+    --zone: 255 255 255;
+}
+
+.atlas button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.atlas p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.atlas :is(button, a):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* ---------- Карта ---------- */
+
+.atlas-stage {
+    position: relative;
+    align-self: start;
+}
+
+.atlas-map {
+    position: relative;
+    height: var(--map-height);
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+}
+
+.atlas-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.atlas-sea { fill: var(--sea); }
+/* Мілина навколо берега: широка бліда смуга й вузька світліша */
+.atlas-shallow { fill: none; stroke: var(--shallow); stroke-width: 14; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.atlas-shallow.is-wide { stroke-width: 44; opacity: 0.45; }
+.atlas-ground { fill: var(--ground); stroke: rgb(var(--ink-rgb) / 0.6); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* Темніший край суходолу: берег виглядає як уступ */
+.atlas-cliff { fill: none; stroke: var(--cliff); stroke-width: 9; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+/* Зона міста: світліша пляма з пунктиром, при наведенні й виборі помітніша */
+.atlas-zone {
+    cursor: pointer;
+    fill: rgb(var(--zone) / 0.35);
+    stroke: rgb(var(--ink-rgb) / 0.4);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+    vector-effect: non-scaling-stroke;
+    transition: fill 0.25s;
+}
+
+.atlas-zone:hover,
+.atlas-zone.is-active { fill: rgb(var(--zone) / 0.7); }
+
+html[data-theme="dark"] .atlas-zone { fill: rgb(var(--zone) / 0.06); }
+html[data-theme="dark"] .atlas-zone:is(:hover, .is-active) { fill: rgb(var(--zone) / 0.14); }
+
+.atlas-frost { pointer-events: none; }
+#atlas-snowfall stop { stop-color: #F7FAFC; }
+html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
+
+.atlas-line {
+    fill: none;
+    pointer-events: none;
+    stroke: rgb(var(--ink-rgb) / 0.3);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Залізниця: рейка й шпали */
+.atlas-rail {
+    fill: none;
+    pointer-events: none;
+    stroke: rgb(var(--ink-rgb) / 0.55);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.atlas-sleepers { stroke-width: 7; stroke-dasharray: 1.5 7; }
+
+/* Темна віньєтка: один овал, зсунутий управо вниз, тому найтемніший кут — той, де компас.
+   multiply — кольори карти глибшають, а не сіріють */
+.atlas-fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    background: radial-gradient(farthest-corner at 58% 56%, rgb(var(--night) / 0.00) 42%, rgb(var(--night) / 0.02) 47%, rgb(var(--night) / 0.07) 52%, rgb(var(--night) / 0.14) 56%, rgb(var(--night) / 0.23) 61%, rgb(var(--night) / 0.34) 66%, rgb(var(--night) / 0.45) 71%, rgb(var(--night) / 0.56) 76%, rgb(var(--night) / 0.67) 81%, rgb(var(--night) / 0.76) 86%, rgb(var(--night) / 0.83) 90%, rgb(var(--night) / 0.88) 95%, rgb(var(--night) / 0.90) 100%);
+}
+
+.atlas-map { touch-action: pan-y; }
+.atlas-svg { cursor: grab; user-select: none; }
+.atlas-map.is-dragged :is(.atlas-svg, .atlas-zone) { cursor: grabbing; }
+
+.atlas-spots .atlas-mark {
+    font-size: 16px;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    color: rgb(var(--ink-rgb) / 0.7);
+}
+
+.atlas-route {
+    fill: none;
+    pointer-events: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 0.1 7;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.atlas-spots > * {
+    position: absolute;
+    translate: -50% -50%;
+}
+
+.atlas .atlas-region {
+    font-size: clamp(16px, 2.2cqi, 24px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink);
+}
+
+/* Зблизька назва зони вже є в заголовку */
+.atlas-map.is-near :is(.atlas-region, .atlas-days) { display: none; }
+
+.atlas-spots .atlas-days {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    color: rgb(var(--ink-rgb) / 0.75);
+}
+
+.atlas .atlas-pin {
+    width: 18px;
+    height: 18px;
+    border: 5px solid var(--paper);
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 1px var(--ink);
+    transition: scale 0.2s;
+}
+
+.atlas-pin::before {   /* зона натискання більша за саму точку */
+    content: "";
+    position: absolute;
+    inset: -14px;
+}
+
+.atlas-pin:hover,
+.atlas-pin[aria-current] { scale: 1.25; z-index: 2; }
+
+.atlas-pin-name {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    translate: -50% 0;
+    padding: 3px 10px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.atlas-pin.is-top .atlas-pin-name { top: auto; bottom: calc(100% + 8px); }
+.atlas-pin:is(.is-left, .is-right) .atlas-pin-name { top: 50%; translate: 0 -50%; }
+.atlas-pin.is-right .atlas-pin-name { left: calc(100% + 8px); }
+.atlas-pin.is-left .atlas-pin-name { left: auto; right: calc(100% + 8px); }
+
+.atlas-pin[aria-current] .atlas-pin-name { opacity: 0; }
+
+.atlas-compass {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 104px;
+    pointer-events: none;
+}
+
+.atlas-compass svg { display: block; }
+/* Компас стоїть у темряві, тому світлий */
+.atlas-compass circle { fill: none; stroke: #FFFCF9; }
+.atlas-compass path { fill: none; stroke: #FFFCF9; stroke-linejoin: round; }
+.atlas-compass .atlas-needle { fill: #FFFCF9; }
+.atlas-compass text { font-size: 14px; text-anchor: middle; fill: #FFFCF9; }
+
+/* Масштаб: +, −, відсотки */
+.atlas-tools {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    border: 1px solid var(--ink);
+    border-radius: 40px;
+    background: var(--paper);
+}
+
+.atlas .atlas-tool {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 40px;
+    color: var(--ink);
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.atlas .atlas-tool:hover { background: rgb(var(--ink-rgb) / 0.08); }
+.atlas .atlas-tool:disabled { opacity: 0.3; background: none; cursor: default; }
+
+.atlas .atlas-percent {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.atlas-tool svg {
+    width: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+/* ---------- Точка: картка персонажа й табличка, одне ціле ---------- */
+
+.atlas-popup {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: calc(12% + 20px);
+    translate: -50% 0;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    width: min(560px, calc(100% - 24px));
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: #FFFFFF;
+    animation: atlas-in 0.35s 0.25s both;
+}
+
+.atlas-popup[hidden] { display: none; }
+html[data-theme="dark"] .atlas-popup { background: var(--paper); }
+
+@keyframes atlas-in {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+/* Місце без персонажа: лише табличка */
+.atlas-popup.is-plain { grid-template-columns: minmax(0, 1fr); width: min(400px, calc(100% - 24px)); }
+
+.atlas-persons { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+.atlas .atlas-person-name {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+    border-bottom: 1px solid transparent;
+}
+
+.atlas .atlas-person-name[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+
+.atlas-person {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-right: 1px solid var(--ink);
+}
+
+.universe-page .atlas-person .character-card {
+    border: 0;
+    border-radius: 0;
+    scale: none;
+}
+
+.atlas-person .character-photo { flex: 1; }
+
+.atlas-note {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    color: rgb(var(--ink-rgb) / 0.7);
+}
+
+.atlas .atlas-note-title {
+    margin: 0;
+    padding-right: 32px;
+    font-size: 24px;
+    line-height: 26px;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.atlas .atlas-note-kind { margin-top: -4px; color: var(--ink); }
+
+.atlas-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.atlas-link {
+    padding: 8px 16px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+}
+
+.atlas-link:hover { background: var(--ink); color: var(--paper); }
+
+.atlas .atlas-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+}
+
+.atlas :is(.atlas-close, .atlas-next) svg {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Праворуч: назва, опис, мініатюри внизу ---------- */
+
+.atlas-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    min-width: 0;
+}
+
+.atlas .atlas-title {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 2.6cqi, 40px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.atlas .atlas-text { color: rgb(var(--ink-rgb) / 0.6); }
+
+.atlas .atlas-back {
+    margin-bottom: 12px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.atlas .atlas-back:hover { color: var(--ink); }
+
+.atlas-strip-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 36px;
+    margin-bottom: 8px;
+}
+
+.atlas .atlas-next {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+}
+
+.atlas .atlas-next:disabled { opacity: 0.3; cursor: default; }
+
+.atlas-arrows {
+    display: flex;
+    margin-right: -10px;   /* кінчик стрілки — врівень із краєм мініатюр */
+}
+
+.atlas-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+}
+
+.atlas-thumb {
+    display: block;
+    text-align: left;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.atlas-thumb-photo {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: #363636;
+}
+
+.atlas-thumb-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.35s;
+}
+
+.atlas-thumb:hover img { scale: 1.05; }
+
+.atlas-thumb-name {
+    display: block;
+    min-height: 44px;   /* два рядки, щоб ряд не стрибав */
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Вузька область: усе одне під одним ---------- */
+
+@container about (max-width: 960px) {
+    .atlas { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-left: 0; }
+    .atlas-stage { margin-inline: var(--edge); }
+    .atlas-map { height: min(var(--map-height), 72cqi); }
+    .atlas-thumbs { grid-template-columns: repeat(3, minmax(0, 180px)); }
+}
+
+@container about (max-width: 640px) {
+    .atlas-compass { width: 60px; top: 4px; left: 4px; }
+    .atlas-spots .atlas-mark { display: none; }
+    .atlas-pin:not(:hover) .atlas-pin-name { opacity: 0; }   /* назви не вміщаються: вони є в картках під картою */
+    .atlas-compass text { font-size: 16px; }
+    .atlas .atlas-region { font-size: 13px; }
+    .atlas-spots .atlas-days { display: none; }
+    .atlas .atlas-pin { width: 10px; height: 10px; border-width: 2px; }
+    .atlas-pin::before { inset: -4px; }
+    .atlas-tools { right: 6px; bottom: 6px; flex-direction: row; }
+    .atlas .atlas-tool { height: 32px; }
+
+    .atlas-map { height: 84cqi; }
+
+    /* Картка — під картою, а не на ній */
+    .atlas-popup {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        translate: none;
+        width: auto;
+        margin-top: 12px;
+    }
+}
+
+@container about (max-width: 460px) {
+    .atlas-popup { grid-template-columns: minmax(0, 1fr); }
+    .atlas-person { border-right: 0; border-bottom: 1px solid var(--ink); }
+    .universe-page .atlas-person .character-photo { aspect-ratio: 16 / 9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atlas-popup { animation: none; }
+}
