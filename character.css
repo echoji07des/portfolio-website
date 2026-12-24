@@ -943,3 +943,353 @@ html[data-theme="dark"] .character-page .char-portrait {
         width: var(--char-portrait);
     }
 }
+
+/* ---------- Сторінка побічної історії (story.html) ---------- */
+
+/* Вкладок немає, тому перемикач «Текст / Комікс» стоїть на їхньому місці */
+.story-page #panel-bio {
+    margin-top: 80px;
+}
+
+/* Назва з кількох слів — у два рядки на будь-якому екрані */
+.story-page .char-name {
+    max-width: 8em;
+    text-wrap: balance;
+}
+
+.story-page .char-portrait img {
+    object-position: 50% 30%;
+}
+
+.story-page .story-cast {
+    display: block;
+    text-wrap: balance;
+}
+
+.story-page .story-cast a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--ink-rgb) / 0.24);
+    text-underline-offset: 4px;
+}
+
+.story-page .story-cast a:hover {
+    text-decoration-color: currentColor;
+}
+
+@media (max-width: 900px) {
+    .story-page #panel-bio {
+        margin-top: 40px;
+    }
+}
+
+/* Частини історії: над назвою — «Частина 1 з 3 · сторінка 2 з 9» */
+.story-page .char-read-head.is-part {
+    gap: 24px;              /* «Розділ 1 з 3» → назва */
+    margin-bottom: -20px;   /* назва → текст 12px: проміжок сітки 32 - 20 */
+}
+
+@media (max-width: 900px) {
+    .story-page .char-read-head.is-part {
+        margin-bottom: -12px;   /* тут проміжок сітки 24 */
+    }
+}
+
+.story-page .char-part-label {
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Перерва між сценами */
+.story-page .char-bio .char-bio-break {
+    padding: 8px 0;
+    text-align: center;
+    text-align-last: center;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Виноски під сторінкою */
+.story-page .char-bio-foot {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Кнопка до наступної частини: на останній сторінці частини */
+.story-page .char-next-part {
+    justify-self: center;
+    margin-top: 12px;
+}
+
+.story-page .char-next-part[hidden] {
+    display: none;
+}
+
+/* «Зміст»: рядки як у меню сайту — темні лінії, назва капсом, поточний розділ залитий темно-синім,
+   наведення перевертає кольори. Вузька сторінка — згорнутий рядок над текстом, широка — ліворуч від тексту,
+   під обкладинкою. Стоїть нерухомо біля початку тексту, як і «Збережене» */
+.story-page .char-read {
+    position: relative;
+}
+
+.story-page .char-toc {
+    order: -1;
+    grid-column: 1 / 2;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+/* «ЗМІСТ» — кнопка: згортає і розгортає список розділів */
+.story-page .char-toc-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+}
+
+.story-page .char-toc-title {
+    flex: 1;
+    text-transform: uppercase;
+}
+
+.story-page .char-toc-now {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.story-page .char-toc-toggle .icon {
+    flex: none;
+    margin: -1px -6px -1px 0;   /* сама стрілочка — біля правого краю рядка */
+    transition: rotate 0.3s ease;
+}
+
+.story-page .is-open .char-toc-toggle .icon {
+    rotate: 180deg;
+}
+
+.story-page .char-toc-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.story-page .is-open .char-toc-fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.story-page .char-toc-list {
+    min-height: 0;
+    overflow: hidden;
+    list-style: none;
+}
+
+/* Прогрес під лінією: не згортається разом зі списком */
+.story-page .char-toc-foot {
+    display: grid;
+    gap: 10px;
+    padding: 24px 16px 16px;
+    border-top: 1px solid var(--ink);
+}
+
+.story-page .char-toc-foot-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;   /* на ноутбуці «Прочитано 100%» і «Почати спочатку» вміщаються в один рядок */
+    white-space: nowrap;
+}
+
+.story-page .char-toc-read {
+    margin: 0;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.story-page .char-toc-bar {
+    overflow: hidden;
+    height: 4px;
+    border-radius: 4px;
+    background: rgb(var(--ink-rgb) / 0.12);
+}
+
+.story-page .char-toc-bar::before {
+    content: "";
+    display: block;
+    width: var(--read, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ink);
+    transition: width 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-page :is(.char-toc-fold, .char-toc-toggle .icon) {
+        transition: none;
+    }
+
+    .story-page .char-toc-bar::before {
+        transition: none;
+    }
+}
+
+.story-page .char-toc-item + .char-toc-item {
+    border-top: 1px solid var(--ink);
+}
+
+.story-page .char-toc-go {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 16px;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.story-page .char-toc-text {
+    flex: 1;
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* !important — перебиває загальну типографіку сайту. Medium 500: на два щаблі жирніше за меню (300) */
+.character-page.story-page .char-toc .char-toc-name {
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+    text-transform: uppercase;
+}
+
+.story-page .char-toc-info {
+    display: flex;
+    justify-content: space-between;   /* сторінки ліворуч, час — по правому краю */
+    gap: 16px;
+    color: rgb(var(--ink-rgb) / 0.6);
+    transition: color 0.25s ease;
+}
+
+.story-page .char-toc-time {
+    display: inline-flex;
+    flex: none;
+    box-sizing: border-box;
+    white-space: nowrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.story-page .char-toc-time svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+}
+
+/* Поточний розділ: увесь рядок темно-синій, як при наведенні */
+.story-page .is-now .char-toc-go {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.story-page .is-now .char-toc-info {
+    color: inherit;
+}
+
+.story-page .is-now .char-toc-go:focus-visible {
+    outline-color: var(--paper);
+}
+
+@media (hover: hover) {
+    .story-page .char-toc-go:hover {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    .story-page .char-toc-go:hover .char-toc-info {
+        color: inherit;
+    }
+}
+
+.story-page :is(.char-toc-go, .char-toc-toggle):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px;
+}
+
+.story-page .char-toc-restart {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: rgb(var(--ink-rgb) / 0.6);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.story-page .char-toc-restart[hidden] {
+    display: none;
+}
+
+.story-page .char-toc-restart:hover {
+    color: var(--ink);
+}
+
+@container about (min-width: 1180px) {
+    .story-page .char-toc {
+        position: absolute;
+        grid-row: 2;
+        top: 0;                                           /* «Зміст» — на рівні першого рядка тексту */
+        left: calc(-1 * (var(--char-portrait) + 40px));   /* колонка під обкладинкою */
+        width: max(var(--char-portrait) - 44px, 284px);   /* до тексту 84px, на ноутбуці 52px */
+        border: 0;                                        /* як у меню: лише лінії, без рамки */
+        border-radius: 0;
+    }
+
+    .story-page .char-toc-toggle {
+        padding: 0 16px 14px;   /* від «Змісту» до першої назви 32px: 14 + 18 у рядку */
+    }
+
+    .story-page .char-toc-now {
+        display: none;
+    }
+}
+
+/* Телефон: згори прилипає «Зміст», а «Збережене» стоїть над текстом і гортається разом із ним */
+@media (max-width: 900px) {
+    .story-page .char-toc {
+        position: sticky;
+        top: 8px;
+        z-index: 3;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .story-page .char-saved {
+        position: static;
+    }
+}

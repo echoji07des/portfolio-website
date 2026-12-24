@@ -55,6 +55,63 @@
     fromHash();
 })();
 
+/* ---------- Побічні історії (дані — stories-data.js): обкладинка, назва, статус; картка веде на story.html ---------- */
+
+(function () {
+    "use strict";
+
+    const list = document.getElementById("story-cards");
+    const stories = window.STORIES;
+    if (!list || !stories) return;
+
+    const STATUS = {
+        en: { label: "Status", active: "Active", frozen: "Frozen", finished: "Finished" },
+        uk: { label: "Статус", active: "Активно", frozen: "Заморожено", finished: "Завершено" }
+    };
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function card(story, lang) {
+        const photo = el("div", "character-photo");
+        if (story.src) {
+            const img = el("img");
+            img.src = story.thumb || story.src;
+            img.alt = "";   // назва є поруч, у посиланні
+            img.loading = "lazy";
+            photo.append(img);
+        }
+
+        const link = el("a", "character-link", story.name[lang]);
+        link.href = "story.html?id=" + story.id;
+        const title = el("h2", "character-name");
+        title.append(link);
+
+        const status = el("p", "character-line");
+        const value = el("span", "story-status is-" + story.status, STATUS[lang][story.status]);
+        value.prepend(el("span", "visually-hidden", STATUS[lang].label + ": "));
+        status.append(value);
+
+        const info = el("div", "character-info story-info");
+        info.append(title, status);
+        const item = el("li", "character-card");
+        item.append(photo, info);
+        return item;
+    }
+
+    function render() {
+        const lang = window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
+        list.replaceChildren(...stories.map(story => card(story, lang)));
+    }
+
+    document.addEventListener("sitelanguagechange", render);
+    render();
+})();
+
 /* ---------- Картки персонажів (дані — characters-data.js) ---------- */
 
 (function () {

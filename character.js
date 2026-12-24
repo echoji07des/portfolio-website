@@ -21,19 +21,39 @@
    переносить до речення. Клік по вже вибраному реченню прибирає помітку, клік повз текст або Esc — знімає затемнення.
    Браузер пам'ятає помітки (localStorage, ключ echoji07-marks-2: { echo: [{ p: 4, s: 1 }] } — номер абзацу й речення).
    Дані лишаються на пристрої читача, на сервер нічого не йде.
+
+   Цей самий файл малює сторінку побічної історії (story.html?id=snowy-mountains, body.story-page):
+   дані — stories-data.js, замість анкети — статус і персонажі, з вкладок лишається тільки текст / комікс.
+   Текст історії поділений на частини (story-<id>.js): збоку «Зміст» — усі частини, де читач зараз і скільки прочитано;
+   сторінки нумеруються в межах частини. Сторінка прочитана, коли читач догортав до її кінця (localStorage, echoji07-read).
+   Адреса веде на точне місце: story.html?id=snowy-mountains#2-3 — частина 2, сторінка 3.
    ========================================================== */
 
 (function () {
     "use strict";
 
-    const people = window.CHARACTERS || [];
+    const isStory = document.body.classList.contains("story-page");
+    const cast = window.CHARACTERS || [];
+    const people = isStory ? window.STORIES || [] : cast;
     const rel = window.RELATIONS || { types: {}, links: [], about: {} };
     const gallery = window.GALLERY || { works: [], refs: [] };
-    const bios = window.CHARACTER_BIOS || {};
+    const bios = isStory ? Object.fromEntries(people.map(item => [item.id, item])) : window.CHARACTER_BIOS || {};
 
     const id = new URLSearchParams(location.search).get("id") || "echo";
-    const person = people.find(item => item.id === id) || people.find(item => item.id === "echo");
+    const person = people.find(item => item.id === id) || people.find(item => item.id === "echo") || people[0];
     if (!person) return;
+
+    // Частини історії: для читалки це один суцільний список абзаців, межі частин — у partStart
+    const parts = isStory && (window.STORY_PARTS || {})[person.id] || null;
+    const partStart = [];
+    if (parts) {
+        person.bio = { uk: [], en: [] };
+        parts.forEach(part => {
+            partStart.push(person.bio.uk.length);
+            person.bio.uk.push(...part.uk);
+            person.bio.en.push(...part.en);
+        });
+    }
 
     const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
 
@@ -78,7 +98,22 @@
             noLinks: "Взаємин на дошці поки немає."
         }
     };
-    const t = key => TEXT[lang()][key];
+    // Інші підписи на сторінці історії
+    const STORY_TEXT = {
+        en: {
+            noBio: "The story is still in the works.", format: "Story format", comic: "Comic", pages: "Story pages",
+            status: "Status", active: "Active", frozen: "Frozen", finished: "Finished", cast: "Characters",
+            contents: "Contents", part: "Chapter {n}", partOf: "Chapter {n} of {m}", pagesCount: { one: "{n} page", many: "{n} pages" },
+            minutes: "~{n} min", readAll: "{n}% read", nextPart: "Next: {t}", restart: "Start over"
+        },
+        uk: {
+            noBio: "Історія ще в роботі.", format: "Формат історії", comic: "Комікс", pages: "Сторінки історії",
+            status: "Статус", active: "Активно", frozen: "Заморожено", finished: "Завершено", cast: "Персонажі",
+            contents: "Зміст", part: "Розділ {n}", partOf: "Розділ {n} з {m}", pagesCount: { one: "{n} сторінка", few: "{n} сторінки", many: "{n} сторінок" },
+            minutes: "~{n} хв", readAll: "Прочитано {n}%", nextPart: "Далі: {t}", restart: "Почати спочатку"
+        }
+    };
+    const t = key => isStory && STORY_TEXT[lang()][key] || TEXT[lang()][key];
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -138,6 +173,19 @@
         return match ? match[0] : first;
     }
 
+    // Довідка історії: статус із кольоровою крапкою і персонажі — посилання на їхні сторінки
+    function storyFacts() {
+        const status = person.status && el("span", "story-status is-" + person.status, t(person.status));
+        const heroes = (person.chars || []).map(key => cast.find(item => item.id === key)).filter(Boolean);
+        const names = heroes.length && el("span", "story-cast");
+        heroes.forEach((item, i) => {
+            const link = el("a", "", mainName(item));
+            link.href = "character.html?id=" + item.id;
+            names.append(link, i < heroes.length - 1 ? ", " : "");
+        });
+        return [["status", status], ["cast", names]];
+    }
+
     function renderHead() {
         const [main, alias] = nameOf(person);
         const title = document.getElementById("char-name");
@@ -159,16 +207,18 @@
 
         const facts = document.getElementById("char-facts");
         facts.replaceChildren();
-        [["species", species(person.species)], ["sex", sex(person)], ["age", age(person.age)],
-         ["birthday", birthday(person.birthday)], ["height", heights(person)], ["type", person.type]]
+        (isStory ? storyFacts() : [["species", species(person.species)], ["sex", sex(person)], ["age", age(person.age)],
+         ["birthday", birthday(person.birthday)], ["height", heights(person)], ["type", person.type]])
             .filter(([, value]) => value)
             .forEach(([key, value]) => {
                 const row = el("div", "char-fact");
-                row.append(el("dt", "", t(key)), el("dd", "", value));
+                row.append(el("dt", "", t(key)), el("dd"));
+                row.lastChild.append(value);
                 facts.append(row);
             });
 
         const tabs = document.getElementById("char-tabs");
+        if (!tabs) return;   // історія: вкладок немає
         tabs.setAttribute("aria-label", t("tabs"));
         tabs.querySelectorAll(".tab").forEach(tab => { tab.textContent = t(tab.dataset.tab); });
     }
@@ -218,6 +268,28 @@
         } catch (e) { /* приватний режим */ }
     }
 
+    // Прочитані сторінки історії: { "snowy-mountains": [0, 1, 2] }
+    const READ_KEY = "echoji07-read";
+    // «Зміст» біля тексту спершу розгорнутий, і браузер пам'ятає вибір; рядок над текстом (телефон) спершу згорнутий
+    const TOC_KEY = "echoji07-toc";
+    let tocOpen = false, tocClosed = false;
+    try { tocClosed = localStorage.getItem(TOC_KEY) === "closed"; } catch (e) { /* приватний режим */ }
+    let useHash = true;      // місце з адреси важливіше за закладку, але лише під час відкриття сторінки
+
+    function readSet() {
+        try { return new Set((JSON.parse(localStorage.getItem(READ_KEY)) || {})[person.id]); } catch (e) { return new Set(); }
+    }
+
+    function saveRead(set) {
+        try {
+            const all = JSON.parse(localStorage.getItem(READ_KEY)) || {};
+            all[person.id] = [...set];
+            localStorage.setItem(READ_KEY, JSON.stringify(all));
+        } catch (e) { /* приватний режим */ }
+    }
+
+    let pageEnd = null;      // стежить, чи дочитали сторінку до кінця
+    let readTimer = 0;
     let activeMark = null;
     let savedOpen = false;   // телефон: розгорнутий список «Збережене»   // «абзац:речення», яке зараз виділене (решта тексту напівпрозора)
 
@@ -226,6 +298,7 @@
 
     function bioTitle() {
         const own = bios[person.id];
+        if (isStory) return mainName(person);
         if (own && own.title) return own.title[lang()];   // спільна біографія двох персонажів
         return lang() === "uk" ? "Біографія " + (GENITIVE[person.id] || mainName(person)) : mainName(person) + "’s biography";
     }
@@ -246,8 +319,8 @@
 
     const openGates = new Set();   // важкі сцени, які читач погодився прочитати (до перезавантаження сторінки)
 
-    /* Формат біографії: text — текст, comic — ілюстрація (комікс). Вибір спільний для всіх персонажів */
-    const FORMAT_KEY = "echoji07-bio-format";
+    /* Формат біографії: text — текст, comic — ілюстрація (комікс). Вибір спільний для всіх персонажів, в історій — окремий */
+    const FORMAT_KEY = isStory ? "echoji07-story-format" : "echoji07-bio-format";
     let bioFormat = "text";
     try { if (localStorage.getItem(FORMAT_KEY) === "comic") bioFormat = "comic"; } catch (e) { /* приватний режим */ }
 
@@ -301,6 +374,8 @@
         const panel = el("div");   // вміст під перемикачем формату
         document.getElementById("panel-bio").replaceChildren(formatSwitch(), panel);
         goToPage = null;
+        if (pageEnd) pageEnd.disconnect();
+        clearTimeout(readTimer);
         if (bioFormat === "comic") {
             renderComic(panel);
             return;
@@ -324,18 +399,27 @@
         const base = own && own.uk && own.uk.length === list.length ? own.uk : list;
         // Сторінки рівні: скільки їх виходить по PAGE_WORDS — і текст ділиться між ними порівну
         const sizes = base.map(text => text.split(/\s+/).length);
-        const total = sizes.reduce((sum, size) => sum + size, 0);
-        const wanted = Math.max(1, Math.round(total / PAGE_WORDS));
-        const target = total / wanted;
         const pageOf = [];
-        let pageCount = 0, words = 0;
-        sizes.forEach((size, p) => {
-            // Абзац іде на нову сторінку, якщо більша його половина вже не влазить у цю
-            if (p > 0 && words + size / 2 > target && pageCount < wanted - 1) { pageCount++; words = 0; }
-            words += size;
-            pageOf[p] = pageCount;
+        let pageCount = 0;
+        // Кожна частина історії починається з нової сторінки; біографія — одна суцільна частина
+        const sections = (parts ? partStart : [0]).map((start, i, all) => {
+            const end = i + 1 < all.length ? all[i + 1] : sizes.length;
+            const total = sizes.slice(start, end).reduce((sum, size) => sum + size, 0);
+            const wanted = Math.max(1, Math.round(total / PAGE_WORDS));
+            const target = total / wanted;
+            const first = pageCount;
+            let words = 0;
+            for (let p = start; p < end; p++) {
+                // Абзац іде на нову сторінку, якщо більша його половина вже не влазить у цю
+                if (p > start && words + sizes[p] / 2 > target && pageCount < first + wanted - 1) { pageCount++; words = 0; }
+                words += sizes[p];
+                pageOf[p] = pageCount;
+            }
+            pageCount++;
+            return { first, last: pageCount - 1, count: pageCount - first, minutes: Math.max(1, Math.round(total / 180)) };
         });
-        pageCount++;
+        const sectionOf = i => Math.max(0, sections.findIndex(item => i >= item.first && i <= item.last));
+        const partTitle = i => t("part").replace("{n}", i + 1) + ". " + parts[i].title[lang()];
         const pages = Array.from({ length: pageCount }, (_, i) => {
             const node = el("div", "char-bio-page");
             node.dataset.page = i;
@@ -352,8 +436,18 @@
             pageCount++;
         }
         let page = Math.min(readPage(), pageCount - 1);
+        const place = parts && useHash && location.hash.match(/^#(\d+)(?:-(\d+))?$/);
+        if (place && sections[place[1] - 1]) {
+            const target = sections[place[1] - 1];
+            page = Math.min(target.last, target.first + Math.max(0, (place[2] || 1) - 1));
+        }
+        useHash = false;
 
         list.forEach((text, p) => {
+            if (text === "***") {   // перерва між сценами
+                pages[pageOf[p]].append(el("p", "char-bio-break", "* * *"));
+                return;
+            }
             const para = el("p");
             sentences(text).forEach((part, s) => {
                 // Пробіл після речення — поза підкресленням
@@ -364,6 +458,15 @@
             });
             pages[pageOf[p]].append(para);
         });
+
+        // Виноски історії — під тією сторінкою, де стоїть слово із зірочкою
+        (parts || []).forEach((part, i) => (part.notes || []).forEach(note => {
+            const at = part.uk.findIndex(text => text.startsWith(note.at));
+            if (at < 0) { console.warn("Виноска: не знайдено абзац", note.at); return; }
+            const foot = el("div", "char-bio-foot");
+            foot.append(...note[lang()].map(text => el("p", "", text)));
+            pages[pageOf[partStart[i] + at]].append(foot);
+        }));
 
         // Важкі сцени (gates у character-bios.js): замість тексту — попередження, короткий зміст і вибір.
         // Межі задані початком абзацу, тому не зсуваються, якщо змінити кількість сторінок
@@ -398,6 +501,7 @@
 
         // Стрілка на закритій сцені переходить через неї всю
         function step(way) {
+            if (parts && way > 0) saveRead(readSet().add(page));
             const gate = closedGate(page);
             showPage(gate ? (way > 0 ? gate.to + 1 : gate.from - 1) : page + way, true);
         }
@@ -405,7 +509,128 @@
         // Гортання: ← · 1 2 3 · →, під текстом
         const pagers = [el("nav", "char-pager")];
 
-        function showPage(next, scrollUp) {
+        /* Зміст історії: частини, поточне місце і прогрес */
+        const toc = parts && el("nav", "char-toc");
+        const partLabel = parts && el("p", "char-part-label");   // «Розділ 1 з 3» над назвою; номер сторінки — лише внизу, у гортанні
+        const titleNode = el("h2", "char-bio-title", bioTitle());
+        const nextPart = parts && el("button", "pill pill--lg char-next-part");
+        if (parts) {
+            toc.setAttribute("aria-label", t("contents"));
+            nextPart.type = "button";
+            nextPart.addEventListener("click", () => step(1));
+        }
+
+        const placeText = () => t("partOf").replace("{n}", sectionOf(page) + 1).replace("{m}", parts.length);
+
+        function pagesText(n) {
+            const forms = t("pagesCount");
+            return (forms[new Intl.PluralRules(lang()).select(n)] || forms.many).replace("{n}", n);
+        }
+
+        // Каркас сталий: кнопка «Зміст», список, що згортається, і прогрес під ним. Оновлюється лише вміст,
+        // тому індикатор наповнюється плавно
+        const tocToggle = el("button", "char-toc-toggle");
+        const tocNow = el("span", "char-toc-now");
+        const tocList = el("ol", "char-toc-list");
+        const tocRead = el("p", "char-toc-read");
+        const tocBar = el("div", "char-toc-bar");
+        const tocRestart = el("button", "char-toc-restart", t("restart"));
+        const beside = () => getComputedStyle(toc).position === "absolute";   // широка сторінка: «Зміст» збоку від тексту
+
+        function foldToc() {
+            const open = beside() ? !tocClosed : tocOpen;
+            toc.classList.toggle("is-open", open);
+            tocToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            tocList.inert = !open;
+        }
+
+        if (parts) {
+            tocToggle.type = tocRestart.type = "button";
+            tocToggle.append(el("span", "char-toc-title", t("contents")), tocNow);
+            tocToggle.insertAdjacentHTML("beforeend", '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+            tocToggle.addEventListener("click", () => {
+                if (beside()) {
+                    tocClosed = !tocClosed;
+                    try { localStorage.setItem(TOC_KEY, tocClosed ? "closed" : "open"); } catch (e) { /* приватний режим */ }
+                } else tocOpen = !tocOpen;
+                foldToc();
+            });
+            tocRestart.addEventListener("click", () => {
+                saveRead(new Set());
+                tocOpen = false;
+                showPage(0, true, true);
+            });
+            tocBar.setAttribute("role", "progressbar");
+            tocBar.setAttribute("aria-label", t("contents"));
+            const fold = el("div", "char-toc-fold");
+            fold.append(tocList);
+            const row = el("div", "char-toc-foot-row");
+            row.append(tocRead, tocRestart);
+            const foot = el("div", "char-toc-foot");
+            foot.append(row, tocBar);
+            toc.append(tocToggle, fold, foot);
+            new ResizeObserver(foldToc).observe(toc);
+        }
+
+        function drawToc() {
+            const read = readSet();
+            const now = sectionOf(page);
+            const done = Array.from({ length: pageCount }, (_, i) => i).filter(i => read.has(i)).length;
+            const percent = Math.round(done / pageCount * 100);
+
+            tocNow.textContent = placeText();
+            tocRead.textContent = t("readAll").replace("{n}", percent);
+            tocBar.style.setProperty("--read", percent + "%");
+            tocBar.setAttribute("aria-valuenow", percent);
+            tocRestart.hidden = !done;
+
+            tocList.replaceChildren(...sections.map((item, i) => {
+                const li = el("li", "char-toc-item");
+                const go = el("button", "char-toc-go");
+                go.type = "button";
+                if (i === now) { li.classList.add("is-now"); go.setAttribute("aria-current", "true"); }
+                // Під назвою: сторінки, а через відступ — годинник і час читання
+                const info = el("span", "char-toc-info");
+                info.append(el("span", "", pagesText(item.count)));
+                const time = el("span", "char-toc-time", t("minutes").replace("{n}", item.minutes));
+                time.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM6 3v3l2 1.25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                info.append(time);
+                const text = el("span", "char-toc-text");
+                text.append(el("span", "char-toc-name", partTitle(i)), info);
+                go.append(text);
+                go.addEventListener("click", () => {
+                    tocOpen = false;
+                    showPage(item.first, true, true);
+                });
+                li.append(go);
+                return li;
+            }));
+            foldToc();
+        }
+
+        // Сторінка прочитана, коли на екрані з'явилося гортання під нею
+        function watchEnd() {
+            if (pageEnd) pageEnd.disconnect();
+            clearTimeout(readTimer);
+            const current = page;
+            pageEnd = new IntersectionObserver(entries => {
+                clearTimeout(readTimer);
+                if (!entries[entries.length - 1].isIntersecting) return;
+                // Секунда — щоб не рахувати сторінку, повз яку лише прокрутили
+                readTimer = setTimeout(() => {
+                    pageEnd.disconnect();
+                    const read = readSet();
+                    if (current !== page || read.has(page)) return;
+                    read.add(page);
+                    saveRead(read);
+                    drawToc();
+                }, 1000);
+            });
+            pageEnd.observe(pagers[0]);
+        }
+
+        // toStart — і догори, і донизу: перехід зі змісту завжди показує початок сторінки
+        function showPage(next, scrollUp, toStart) {
             page = Math.max(0, Math.min(pageCount - 1, next));
             savePage(page);
             const gate = closedGate(page);
@@ -420,6 +645,19 @@
             if (gate) {
                 drawGate(gate);
                 pages[page].append(gateLayer);
+            }
+            const now = sectionOf(page);
+            const shown = parts ? sections[now] : { first: 0, last: pageCount - 1 };   // номери — лише поточної частини
+            if (parts) {
+                partLabel.textContent = placeText();
+                titleNode.textContent = parts[now].title[lang()];
+                nextPart.hidden = page !== shown.last || now === parts.length - 1;
+                if (!nextPart.hidden) {
+                    nextPart.replaceChildren(el("span", "", t("nextPart").replace("{t}", partTitle(now + 1))));
+                    nextPart.insertAdjacentHTML("beforeend", '<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>');
+                }
+                if (scrollUp) history.replaceState(null, "", location.search + "#" + (now + 1) + "-" + (page - shown.first + 1));
+                drawToc();
             }
             pagers.forEach(nav => {
                 nav.setAttribute("aria-label", t("pages"));
@@ -437,11 +675,11 @@
                 nextBtn.addEventListener("click", () => step(1));
                 // Номери сторінок
                 const nums = el("div", "char-pager-nums");
-                for (let i = 0; i < pageCount; i++) {
+                for (let i = shown.first; i <= shown.last; i++) {
                     const isRemark = remark && i === pageCount - 1;
-                    const num = el("button", "char-pager-num", isRemark ? "*" : String(i + 1));
+                    const num = el("button", "char-pager-num", isRemark ? "*" : String(i - shown.first + 1));
                     num.type = "button";
-                    num.setAttribute("aria-label", isRemark ? t("remark") : t("page").replace("{n}", i + 1));
+                    num.setAttribute("aria-label", isRemark ? t("remark") : t("page").replace("{n}", i - shown.first + 1));
                     if (i === page) num.setAttribute("aria-current", "page");
                     num.addEventListener("click", () => showPage(i, true));
                     nums.append(num);
@@ -451,14 +689,22 @@
             if (scrollUp) {
                 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                 const top = head.getBoundingClientRect().top + window.scrollY - 24;
-                if (window.scrollY > top) window.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
+                if (toStart || window.scrollY > top) window.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
             }
+            if (parts) watchEnd();
         }
         goToPage = step;
 
         // Збережене: збоку, стоїть нерухомо біля тексту (на телефоні — над текстом, прилипає згори)
         const side = el("aside", "char-saved");
         side.setAttribute("aria-label", t("saved"));
+
+        // «Стор. 3 · абзац 12», а в історії — «Частина 2 · Стор. 3»
+        function whereIs(p) {
+            const k = sectionOf(pageOf[p]);
+            const number = t("pageShort").replace("{n}", pageOf[p] - (parts ? sections[k].first : 0) + 1);
+            return parts ? t("part").replace("{n}", k + 1) + " · " + number.toLowerCase() : number + " · " + t("para").replace("{n}", p + 1);
+        }
 
         // Помітка з іншої мови може вказувати на речення, якого тут немає, — беремо останнє в абзаці
         function spanOf(mark) {
@@ -513,7 +759,7 @@
                 const go = el("button", "char-saved-go");
                 go.type = "button";
                 go.setAttribute("aria-label", t("go") + ": " + span.textContent.trim());
-                go.append(el("span", "char-saved-para", t("pageShort").replace("{n}", pageOf[mark.p] + 1) + " · " + t("para").replace("{n}", mark.p + 1)), el("span", "char-saved-text", span.textContent.trim()));
+                go.append(el("span", "char-saved-para", whereIs(mark.p)), el("span", "char-saved-text", span.textContent.trim()));
                 go.addEventListener("click", () => focusOn(span.dataset.key, true));
                 const del = el("button", "char-saved-del");
                 del.type = "button";
@@ -548,7 +794,8 @@
             }
         });
 
-        head.append(el("h2", "char-bio-title", bioTitle()));
+        if (parts) head.classList.add("is-part");
+        head.append(...(parts ? [partLabel, titleNode] : [titleNode]));
         // Попередження про важкі сцени й позначка, що біографія спільна
         const notes = el("div", "char-bio-notes");
         const pair = own && people.find(item => item.id === bios[person.id].pair);
@@ -562,8 +809,10 @@
         }
         if (notes.children.length) head.append(notes);
         main.append(box, pagers[0]);
-        if (own) main.append(pdfButton());   // короткий опис із дошки PDF не має
+        if (own && !isStory) main.append(pdfButton());   // короткий опис із дошки PDF не має
+        if (parts) main.append(nextPart);
         layout.append(head, main, side);
+        if (parts) layout.append(toc);
         panel.replaceChildren(layout);
         showPage(page, false);
         update();
@@ -828,7 +1077,7 @@
     /* ---------- 3. Взаємини: дошка з About Universe, закріплена на цьому персонажі (малює relations.js) ---------- */
 
     const board = document.getElementById("relations-board");
-    const onBoard = !!(rel.layout && rel.layout.wide[person.id]) && rel.links.some(([a, b]) => a === person.id || b === person.id);
+    const onBoard = !!board && !!(rel.layout && rel.layout.wide[person.id]) && rel.links.some(([a, b]) => a === person.id || b === person.id);
     if (onBoard) board.dataset.person = person.id;
 
     function renderRelations() {
@@ -873,11 +1122,13 @@
     function render() {
         renderHead();
         renderBio();
+        if (isStory) return;
         renderGallery();
         renderRelations();
     }
 
     window.addEventListener("hashchange", fromHash);
+    if (parts) window.addEventListener("hashchange", () => { useHash = true; renderBio(); });
     document.addEventListener("sitelanguagechange", render);
     render();
     fromHash();

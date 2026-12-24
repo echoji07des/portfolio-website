@@ -583,7 +583,7 @@
             "artmenu.characters": "Персонажі",
             "artmenu.species": "Види",
             "artmenu.locations": "Локації",
-            "artmenu.stories": "Побічні історії",
+            "artmenu.stories": "Додаткові історії",
             "artmenu.shop": "Магазин",
             "artmenu.gallery": "Галерея",
             "artmenu.about": "Про мене",

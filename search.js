@@ -35,6 +35,7 @@ const SUGGESTIONS = [
     { title: "Disclaimer", titleUk: "Застереження", side: "design", url: "legal.html#disclaimer", keywords: "disclaimer availability liability results" },
     { title: "Copyright / DMCA", titleUk: "Авторські права / DMCA", side: "design", url: "legal.html#copyright-dmca-policy-title", keywords: "copyright dmca takedown intellectual property" },
     { title: "Artist Side", titleUk: "Арт-сторона", side: "art", url: "art.html", keywords: "artist art illustration illustration art side" },
+    { title: "Snowy Mountains (story)", titleUk: "Засніжені Гори (історія)", side: "art", url: "story.html?id=snowy-mountains", keywords: "snowy mountains side story comic kashi echo додаткова історія комікс каші ехо засніжені гори" },
     { title: "Gallery", titleUk: "Галерея", side: "art", url: "gallery.html", keywords: "gallery art sketches references refs audience fanart characters галерея арти скетчі рефи персонажі" }
 ];
 
