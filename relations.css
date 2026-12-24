@@ -329,7 +329,7 @@ p:not(.relations-kind) + .relations-kind { margin-top: 12px; }   /* комент
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    max-width: min(740px, 100cqw - var(--w) - 136px);   /* на великій дошці кожен абзац — до трьох рядків */
+    max-width: min(640px, 100cqw - var(--w) - 136px);   /* на великій дошці кожен абзац — до чотирьох рядків */
     color: #FFFCF9;
     user-select: text;
     -webkit-user-select: text;
@@ -719,6 +719,15 @@ body.universe-page .relations-side .relations-side-title {
 
 @keyframes relations-found {
     0%, 60% { box-shadow: 0 0 0 4px var(--ink); }
+}
+
+/* Висока дошка: імена внизу, врівень із її нижнім краєм, а табличка з'являється над ними, під легендою.
+   На нижчих екранах табличка там не вміщається й зсувала б імена, тому вони лишаються під легендою */
+@media (min-height: 800px) {
+    @container about (min-width: 1220px) {
+        .relations-filter { order: 1; margin-top: auto; }
+        .relations-filter ~ .relations-stats { margin-top: 0; }   /* на сторінці персонажа імен немає, там табличка лишається внизу */
+    }
 }
 
 /* Невеликий ноут: рядки легенди щільніші, щоб усе збоку вмістилося поруч із дошкою */

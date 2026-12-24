@@ -4351,6 +4351,29 @@ body.design-page.universe-page .universe-story {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
+/* Побічні історії: картки ті самі, під назвою — статус із крапкою (active, frozen, finished) */
+.universe-page .story-info {
+    gap: 8px;
+}
+
+.universe-page .story-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.universe-page .story-status::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #55B78B;
+}
+
+.universe-page .story-status.is-frozen::before { background: #4CC9F0; }
+.universe-page .story-status.is-finished::before { background: rgb(var(--ink-rgb) / 0.4); }
+
 /* Картки персонажів (макет Figma 521:420): 4 у ряд, рамка, фото впритул до країв, знизу плашка з підписом.
    Поки немає малюнка — сірий фон */
 .universe-page .character-cards {
