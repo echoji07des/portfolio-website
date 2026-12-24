@@ -109,7 +109,9 @@
     const heights = item => [height(item.height), item.dragonSize && item.dragonSize[lang()]].filter(Boolean).join(" / ");
 
     // Вид: дракони — рід разом зі словом «дракон», рід з великої («Морський дракон», «Вітряний дракон, йокай»),
-    // решта через кому й з маленької: «невизнаний, вогняний», «людина», «йокай, мононоке»
+    // решта через кому й з маленької: «невизнаний, вогняний», «людина», «йокай, мононоке».
+    // Виняток — Правітряний: завжди з великої («невизнаний, Правітряний»)
+    const KEEP_CASE = /^(Правітрян|Ancient Wind)/;
     function species(value) {
         if (!value) return "";
         const parts = value[lang()].split(" • ");
@@ -117,7 +119,7 @@
             const [dragon, kin, ...rest] = parts;
             return [kin + " " + dragon.toLowerCase(), ...rest.map(part => part.toLowerCase())].join(", ");
         }
-        return parts.join(", ").toLowerCase();
+        return parts.map(part => KEEP_CASE.test(part) ? part : part.toLowerCase()).join(", ");
     }
 
     // Стать: f, m або інтерсекс; якщо не вказана (маскот) — «??»
