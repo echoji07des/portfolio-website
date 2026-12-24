@@ -7,14 +7,19 @@
 
    ATLAS.image   своя карта замість намальованої кодом: "images/locations/map.webp" (440×330 клітинок, 4:3)
    ATLAS.view    що видно спочатку: x, y — центр, w — ширина
-   ATLAS.route   дорога Гагана: скільки днів, місце підпису й лінія
-   ATLAS.rail    залізниця
-   regions       зони, на які можна натиснути: zone — контур, label — де назва, view — що видно зблизька,
-                 lines — межі районів
+   ATLAS.km      скільки кілометрів в одній клітинці — для лінійки масштабу внизу ліворуч.
+                 Приблизно: дорога Гагана за 15 днів, десь по 20 км на день, — це 300 км
+   ATLAS.route   дорога Гагана: скільки днів, місце підпису й лінія; show: true — показати її на карті
+   ATLAS.rail    залізниця (лінія)
+   ATLAS.railway картка, що відкривається після натискання на рейки. times — скільки триває дорога;
+                 рядок без value не показується
+   regions       зони, на які можна натиснути: zone — контур, view — що видно зблизька, lines — межі районів,
+                 districts — частини міста з власним описом. Контури й межі видно лише після натискання;
+                 label — де стоїть невидима кнопка для клавіатури
    marks         підписи без картки: племена, порт
    places        точки. region — у якій зоні; people — чиї картки показати (id з characters-data.js), [] — лише опис;
                  kind — чий це дім або що це; text — про місце; event — важлива подія (за бажанням);
-                 side — з якого боку точки назва: top, left, right (без нього — знизу);
+                 side — з якого боку точки назва (зараз назв на карті немає, тож не діє);
                  src — малюнок місця (за бажанням; без нього береться перший з arts);
                  arts — арти саме з цього місця: назви файлів з images/gallery без .webp
    ========================================================== */
@@ -27,22 +32,83 @@ window.ATLAS = {
         en: "This is where the whole story unfolds. The city of Heiwa stands by the sea in the east, and the Snowy Mountains rise far to the west. More places will appear on the map in time."
     },
 
-    view: { x: 222, y: 160, w: 500 },
+    view: { x: 175, y: 150, w: 570 },
+    km: 1,
 
-    route: { days: 15, label: { x: 160, y: 104 }, path: "M174.2 182.6 C169.7 180.9 156.6 178.7 147.4 172.5 C138.2 166.3 127.6 153.5 118.9 145.7 C110.2 137.9 103.3 131.2 95.5 125.6 C87.7 120 78.7 117.2 72 112.2 C65.3 107.2 59.5 101.5 55.3 95.5 C51.1 89.5 48.3 79.2 46.9 76" },
-    rail: "M279.7 116.6 C277.2 112.6 271.1 97.7 264.7 92.8 C258.3 87.9 249.3 86.9 241.2 87.1 C233.1 87.3 223.2 95.5 216.1 93.8 C209 92.1 204.3 83.5 198.7 77.1 C193.1 70.7 189.5 60.6 182.6 55.3 C175.7 50 165.9 45.5 157.5 45.2 C149.1 44.9 139.6 49.1 132.3 53.6 C125 58.1 119.5 67 113.9 72 C108.3 77 103.1 82 98.8 83.8 C94.5 85.6 89.9 82.9 88.1 82.7",
+    route: { show: false, days: 15, label: { x: 95, y: 104 }, path: "M174.2 182.6 C166 179.7 142.1 174 125.3 165.3 C108.5 156.7 89.2 141.1 73.3 130.9 C57.4 120.8 44.8 112.3 30.6 104.6 C16.4 96.9 -0.1 91.7 -12.3 84.9 C-24.5 78.1 -35.1 70.9 -42.8 63.7 C-50.4 56.6 -55.5 45.6 -58.1 42" },
+    rail: "M279.7 116.6 C275.8 112.2 266.4 96.2 256.5 90.1 C246.6 84.1 232.6 81.5 220.1 80.3 C207.6 79 192.2 85.5 181.2 82.5 C170.3 79.6 163 70.1 154.3 62.7 C145.6 55.3 140.1 44.6 129.4 38.1 C118.7 31.5 103.5 25.3 90.5 23.5 C77.5 21.7 62.8 24.2 51.5 27.4 C40.2 30.6 31.7 38.6 23 42.6 C14.4 46.6 6.3 50.7 -0.3 51.7 C-7 52.7 -14.1 49.2 -16.9 48.7",
+
+    railway: {
+        id: "railway", people: ["gagan"], arts: [],
+        view: { x: 131, y: 70, w: 380 }, label: { x: 155, y: 63 },
+        name: { uk: "Залізниця", en: "Railway" },
+        kind: { uk: "Маршрут Гагана «Хейва — Засніжені Гори»", en: "Gagan’s route, Heiwa — Snowy Mountains" },
+        text: {
+            uk: "Єдиний потяг у Гори, і водить його лише Гаган. Інші машиністи не взялися за цей рейс через суворі зими, постійні замети й важкий догляд за паровою машиною на морозі.",
+            en: "The only train to the Mountains, and Gagan is the only one who drives it. No other driver would take the route because of the harsh winters, constant snowdrifts and hard upkeep of the steam engine in the frost."
+        },
+        times: [
+            { name: { uk: "Потягом", en: "By train" }, value: null },   // впишіть час: { uk: "…", en: "…" }
+            { name: { uk: "Пішки", en: "On foot" }, value: { uk: "≈ 15 днів", en: "≈ 15 days" } }
+        ]
+    },
 
     regions: [
         {
             id: "heiwa",
             name: { uk: "Хейва", en: "Heiwa" },
             text: {
-                uk: "Місто біля моря, поділене на чотири райони за сторонами світу: північний, східний, південний і західний. На південному заході бідно, там тісняться нетрі. Південний схід, ближче до портів, значно багатший.",
-                en: "A city by the sea, divided into four districts by the points of the compass: northern, eastern, southern and western. The southwest is poor and crowded with slums. The southeast, closer to the ports, is far wealthier."
+                uk: "Місто біля моря, поділене на чотири райони: північно-західний, північно-східний, південно-західний і південно-східний. На південному заході бідно, там тісняться нетрі. Південний схід, ближче до портів, значно багатший.",
+                en: "A city by the sea, divided into four districts: northwestern, northeastern, southwestern and southeastern. The southwest is poor and crowded with slums. The southeast, closer to the ports, is far wealthier."
             },
             zone: "M331.3 23.8 C324.6 26.5 305.2 32.5 289.8 39.9 C274.4 47.2 253.6 58 239.5 68.7 C225.5 79.4 215.4 91.5 206 105.5 C196.6 119.6 186.6 137.7 181.2 152.4 C175.9 167.2 173.9 182.6 172.5 196 C171.2 209.4 171.9 222.1 173.2 232.8 C174.5 243.5 178.6 256.3 179.9 261 L189.3 306.5 L440.5 306.5 L440.5 68.7 L336.7 68.7 Z",
-            label: { x: 438, y: 158 },
+            label: { x: 292, y: 172 },
             view: { x: 292, y: 172, w: 330 },
+            // Частини міста: на них можна натиснути, коли Хейва відкрита. shape — фігура (обрізається берегом і контуром city),
+            // без shape — усе, що за межами міста; label — куди стає фокус із клавіатури
+            city: "M317.9 97.5 C311.2 100.8 289.1 108.2 276.4 117.6 C263.6 127 249.6 142.4 242.9 155.8 C236.2 169.2 237.5 183.2 236.8 199.3 C236.2 215.4 237.5 244.2 237.5 252.9 L237.5 306.5 L440.5 306.5 L440.5 80 L330 84 Z",
+            districts: [
+                {
+                    id: "outskirts", label: { x: 205, y: 190 },
+                    name: { uk: "Околиця", en: "Outskirts" },
+                    text: {
+                        uk: "Передмістя, що огортає місто з півночі й заходу. Тут народився й досі живе Лай Шен, бо гамір міста йому не до смаку. Є тут і безкоштовна школа, де навчаються Каші та Кай Вен.",
+                        en: "The suburbs that wrap around the city from the north and west. Lai Sheng was born here and still lives here, as the noise of the city is not to his taste. There is also a free school, attended by Kashi and Kai Wen."
+                    }
+                },
+                {
+                    id: "north-west", label: { x: 290, y: 150 }, shape: "M200 60 L335.1 60 L328.5 185.2 L200 184.4 Z",
+                    name: { uk: "Північно-західний район", en: "Northwestern district" },
+                    text: {
+                        uk: "Бідна західна частина міста. Тут, серед нетрів, стоїть саморобна хатина Кеджина й Кай Вен, у якій вони оселилися після пожежі.",
+                        en: "The poor western side of the city. Here, among the slums, stands the makeshift hut where Kyojin and Kai Wen settled after the fire."
+                    }
+                },
+                {
+                    id: "north-east", label: { x: 370, y: 145 }, shape: "M335.1 60 L450 60 L450 186.2 L328.5 185.2 Z",
+                    name: { uk: "Північно-східний район", en: "Northeastern district" },
+                    text: {
+                        uk: "Північно-східна частина міста, що виходить до самого моря.",
+                        en: "The northeastern part of the city, reaching right down to the sea."
+                    }
+                },
+                {
+                    id: "south-west", label: { x: 280, y: 215 }, shape: "M200 184.4 L328.5 185.2 L322 310 L200 310 Z",
+                    name: { uk: "Південно-західний район", en: "Southwestern district" },
+                    text: {
+                        uk: "Найбідніша й найнебезпечніша частина Хейви. Тут тісняться нетрі, а безхатьки виживають у покинутих будівлях. Поруч блошиний ринок, де невизнані можуть не ховати своїх драконячих ознак.",
+                        en: "The poorest and most dangerous part of Heiwa. Slums crowd together here, and the homeless survive in abandoned buildings. Nearby is the flea market, where outcasts need not hide their dragon features."
+                    }
+                },
+                {
+                    id: "south-east", label: { x: 365, y: 215 }, shape: "M328.5 185.2 L450 186.2 L450 310 L322 310 Z",
+                    name: { uk: "Південно-східний район", en: "Southeastern district" },
+                    text: {
+                        uk: "Район ближче до портів, значно багатший за західну частину міста. Колись у порту підробляв вантажником юний Кеджин.",
+                        en: "The district closer to the ports, far wealthier than the western side of the city. Kyojin worked at the port as a loader when he was young."
+                    }
+                }
+            ],
             // Околиця | місто, далі північ | південь і захід | схід
             lines: [
                 "M317.9 97.5 C311.2 100.8 289.1 108.2 276.4 117.6 C263.6 127 249.6 142.4 242.9 155.8 C236.2 169.2 237.5 183.2 236.8 199.3 C236.2 215.4 237.5 244.2 237.5 252.9",
@@ -57,16 +123,16 @@ window.ATLAS = {
                 uk: "Закритий високогірний край, куди пускають лише за дозволом. Колись потяг доходив тільки до підніжжя, а далі йшли ще дві-три доби пішки. Гаган пройшов увесь шлях із Хейви сам, приблизно за п’ятнадцять днів.",
                 en: "A closed land high in the mountains, open only to those with a permit. The train once went no further than the foothills, with two or three more days on foot from there. Gagan walked the whole way from Heiwa alone, in about fifteen days."
             },
-            zone: "M120.6 74.7 C118.8 78.8 116.4 92.7 110 99.3 C103.6 105.9 92.7 112 82.4 114.5 C72.1 117 58.5 117 48.2 114.5 C37.9 112 27 105.9 20.6 99.3 C14.2 92.7 10.1 82.9 10.1 74.7 C10.1 66.5 14.2 56.7 20.6 50.1 C27 43.5 37.9 37.4 48.2 34.9 C58.5 32.4 72.1 32.4 82.4 34.9 C92.7 37.4 103.6 43.5 110 50.1 C116.4 56.7 118.8 70.6 120.6 74.7 Z",
-            label: { x: 41, y: 142.4 },
-            view: { x: 65.3, y: 78.7, w: 190 }
+            zone: "M15.6 40.7 C13.8 44.8 11.4 58.7 5 65.3 C-1.4 71.9 -12.3 78 -22.6 80.5 C-32.9 83 -46.5 83 -56.8 80.5 C-67.1 78 -78 71.9 -84.4 65.3 C-90.8 58.7 -94.9 48.9 -94.9 40.7 C-94.9 32.5 -90.8 22.7 -84.4 16.1 C-78 9.5 -67.1 3.4 -56.8 0.9 C-46.5 -1.6 -32.9 -1.6 -22.6 0.9 C-12.3 3.4 -1.4 9.5 5 16.1 C11.4 22.7 13.8 36.6 15.6 40.7 Z",
+            label: { x: -40, y: 70 },
+            view: { x: -39.7, y: 44.7, w: 190 }
         }
     ],
 
     marks: [
         { x: 122.3, y: 182.6, name: { uk: "Плем’я вітряних", en: "Wind tribe" } },
-        { x: 62, y: 210, name: { uk: "Плем’я морських", en: "Marine tribe" } },
-        { x: 46.9, y: 236.2, name: { uk: "Плем’я вогняних", en: "Flame tribe" } },
+        { x: 45, y: 240, name: { uk: "Плем’я морських", en: "Marine tribe" } },
+        { x: -40, y: 210, name: { uk: "Плем’я вогняних", en: "Flame tribe" } },
         { x: 402.0, y: 252.9, name: { uk: "Порт", en: "Port" } }
     ],
 
@@ -155,14 +221,14 @@ window.ATLAS = {
             arts: []
         },
         {
-            id: "main-temple", region: "snowy-mountains", people: [], x: 46.9, y: 68.7,
+            id: "main-temple", region: "snowy-mountains", people: [], x: -58.1, y: 34.7,
             name: { uk: "Головний храм", en: "Main Temple" },
             text: { uk: "Чернечий храм високо в горах. Довгий час його ремонтували, тож ченці ночували в навколишніх домівках.", en: "A monks’ temple high in the mountains. It was under repair for a long time, so the monks slept in nearby homes." },
             event: { uk: "Сюди Фуйо мала провести перших гостей із Хейви.", en: "Fuyo was asked to bring the first guests from Heiwa here." },
             arts: []
         },
         {
-            id: "wang-mo-home", region: "snowy-mountains", people: ["wang-mo", "fuyo"], x: 88.1, y: 77.1, side: "right",
+            id: "wang-mo-home", region: "snowy-mountains", people: ["wang-mo", "fuyo"], x: -16.9, y: 43.1, side: "right",
             name: { uk: "Домівка Ван Мо", en: "Wang Mo’s Home" },
             kind: { uk: "Домівка Ван Мо та Фуйо", en: "Home of Wang Mo and Fuyo" },
             text: { uk: "Затишна хатина, де можна сховатися від гірського холоду.", en: "A cosy hut to shelter from the mountain cold." },

@@ -3,8 +3,10 @@
 
    Три стани:
      континент — уся карта, праворуч опис і довільні локації;
-     зона      — клік по вільному місцю Хейви чи Гір: карта наближається, праворуч опис зони;
-     точка     — клік по точці: над нею картка персонажа з табличкою, праворуч унизу арти цього місця.
+     зона      — клік по вільному місцю Хейви чи Гір: карта наближається, з'являються межі, праворуч опис зони;
+     район     — ще один клік усередині Хейви: район підсвічується, праворуч короткий опис саме про нього;
+     точка     — клік по точці: над нею картка персонажа з табличкою, праворуч унизу арти цього місця;
+     рейки     — клік по залізниці: видно весь маршрут, під ним картка Гагана з описом рейсу.
    Назад: кнопка над заголовком, клік повз зони або Escape.
    Масштаб: кнопки + і −, Ctrl + коліщатко, щипок; просто коліщатко — після кліку по карті, інакше гортається сторінка.
    ========================================================== */
@@ -16,12 +18,12 @@
     const data = window.ATLAS;
     if (!root || !data) return;
 
-    const W = 440, H = 330, PER_PAGE = 3;
+    const W = 440, H = 330, PER_PAGE = 4;
     const PIN_Y = 0.88;   // вибрана точка стоїть унизу карти, щоб над нею вмістилася картка
     const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
     const TEXT = {
-        uk: { places: "Локації", arts: "Арти", noArts: "Артів із цього місця ще немає.", prev: "Попередні", next: "Наступні", gallery: "Галерея", bio: "Біографія", close: "Закрити", zoomIn: "Наблизити", zoomOut: "Віддалити", zoomFit: "Повернути 100%", map: "Карта континенту", days: "днів пішки", n: "Пн", e: "Сх", s: "Пд", w: "Зх" },
-        en: { places: "Locations", arts: "Artworks", noArts: "No artworks of this place yet.", prev: "Previous", next: "Next", gallery: "Gallery", bio: "Biography", close: "Close", zoomIn: "Zoom in", zoomOut: "Zoom out", zoomFit: "Back to 100%", map: "Map of the continent", days: "days on foot", n: "N", e: "E", s: "S", w: "W" }
+        uk: { places: "Запропоновані локації", arts: "Арти", noArts: "Артів із цього місця ще немає.", prev: "Попередні", next: "Наступні", gallery: "Галерея", bio: "Біографія", close: "Закрити", km: "км", zoom: "Масштаб", zoomIn: "Наблизити", zoomOut: "Віддалити", zoomFit: "Повернути 100%", map: "Карта континенту", days: "днів пішки", n: "Пн", e: "Сх", s: "Пд", w: "Зх" },
+        en: { places: "Suggested locations", arts: "Artworks", noArts: "No artworks of this place yet.", prev: "Previous", next: "Next", gallery: "Gallery", bio: "Biography", close: "Close", km: "km", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", zoomFit: "Back to 100%", map: "Map of the continent", days: "days on foot", n: "N", e: "E", s: "S", w: "W" }
     };
     const t = key => TEXT[lang()][key];
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,7 +50,7 @@
 
     /* ---------- Стан ---------- */
 
-    const state = { region: null, place: null, person: 0, page: 0 };
+    const state = { region: null, district: null, place: null, person: 0, page: 0 };
 
     // Порядок локацій на континенті щоразу інший
     const shuffled = data.places.slice();
@@ -59,6 +61,7 @@
 
     function go(region, place) {
         state.region = region;
+        state.district = null;
         state.place = place;
         state.person = 0;
         state.page = 0;
@@ -72,8 +75,16 @@
         go(region, null);
         if (near) moveTo(stay);   // уже ближче — лише показуємо опис, карта стоїть
     }
-    const goPlace = place => go(data.regions.find(item => item.id === place.region), place);
-    const back = () => go(state.place ? state.region : null, null);
+    // Район усередині відкритої зони: карта стоїть, міняється лише опис
+    function goDistrict(part) {
+        const stay = state.place ? state.region.view : goal;
+        go(state.region, null);
+        state.district = part;
+        render();
+        moveTo(stay);
+    }
+    const goPlace = place => go(data.regions.find(item => item.id === place.region) || null, place);
+    const back = () => go(state.place || state.district ? state.region : null, null);
 
     /* ---------- Карта ---------- */
 
@@ -126,20 +137,25 @@
     map.innerHTML =
         '<svg class="atlas-svg" viewBox="0 0 440 330" aria-hidden="true">' +
             '<defs><clipPath id="atlas-land"><path d="' + LAND + '"/></clipPath>' +
-                // За Хейвою на захід земля поступово вкривається снігом
-                '<linearGradient id="atlas-snowfall" gradientUnits="userSpaceOnUse" x1="95.5" y1="112.2" x2="155.8" y2="139.0"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient></defs>' +
+                data.regions.filter(region => region.city).map(region => '<clipPath id="atlas-city-' + region.id + '"><path d="' + region.city + '"/></clipPath>').join("") +
+                // Зима — великий овал із центром на північному заході, тому її межа заокруглена; на південь, до моря, снігу немає
+                '<radialGradient id="atlas-snowfall" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-40 -200) scale(392 370)"><stop offset="0.76"/><stop offset="0.84" stop-opacity="0.8"/><stop offset="0.92" stop-opacity="0.25"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>' +
             '<rect class="atlas-sea" x="-600" y="-600" width="1700" height="1700"/>' +
             '<g class="atlas-drawn">' +
                 '<path class="atlas-shallow is-wide" d="' + LAND + '"/><path class="atlas-shallow" d="' + LAND + '"/>' +
                 '<path class="atlas-ground" d="' + LAND + '"/>' +
                 '<path class="atlas-cliff" clip-path="url(#atlas-land)" d="' + LAND + '"/>' +
-                '<rect class="atlas-frost" clip-path="url(#atlas-land)" x="-600" y="-600" width="850" height="1700" fill="url(#atlas-snowfall)"/>' +
+                '<rect class="atlas-frost" clip-path="url(#atlas-land)" x="-600" y="-600" width="1700" height="1700" fill="url(#atlas-snowfall)"/>' +
             '</g>' +
             '<g clip-path="url(#atlas-land)">' + data.regions.map(region =>
                 '<path class="atlas-zone" data-region="' + region.id + '" d="' + region.zone + '"/>' +
-                (region.lines || []).map(line => '<path class="atlas-line" d="' + line + '"/>').join("")).join("") + '</g>' +
+                (region.districts || []).map(part => '<path class="atlas-district" data-region="' + region.id + '" data-district="' + part.id + '"' +
+                    (part.shape ? ' clip-path="url(#atlas-city-' + region.id + ')" d="' + part.shape : ' fill-rule="evenodd" d="' + region.zone + region.city) + '"/>').join("") +
+                (region.lines || []).map(line => '<path class="atlas-line" data-region="' + region.id + '" d="' + line + '"/>').join("")).join("") + '</g>' +
+            // Широка прозора лінія під рейками: по ній легко влучити
+            '<path class="atlas-rail-hit" d="' + data.rail + '"/>' +
             '<path class="atlas-rail" d="' + data.rail + '"/><path class="atlas-rail atlas-sleepers" d="' + data.rail + '"/>' +
-            '<path class="atlas-route" d="' + data.route.path + '"/>' +
+            (data.route.show ? '<path class="atlas-route" d="' + data.route.path + '"/>' : "") +
         '</svg>';
 
     const svg = map.querySelector("svg");
@@ -153,8 +169,9 @@
     const spots = el("div", "atlas-spots");
     const compass = el("div", "atlas-compass");
     const popup = el("article", "atlas-popup");
-    map.append(el("div", "atlas-fade"), spots, compass);
-    const tools = el("div", "atlas-tools");
+    const ruler = el("div", "atlas-ruler");   // лінійка масштабу внизу ліворуч
+    map.append(el("div", "atlas-fade"), spots, compass, ruler);
+    const tools = el("div", "relations-tools atlas-tools");
     map.append(tools);
 
     // Карту можна тягнути: далеко на захід видно ще трохи гір
@@ -207,12 +224,14 @@
     }));
     let skipClick = false;   // після перетягування клік не спрацьовує
 
-    // Клік по зоні — зона, повз зони — весь континент
+    // Клік по зоні — зона, далі по її частині — район, повз зони — весь континент
     svg.addEventListener("click", event => {
         if (skipClick) return;
-        const zone = event.target.closest(".atlas-zone");
-        if (zone) goRegion(zone.dataset.region);
-        else if (state.region) go(null, null);
+        const zone = event.target.closest(".atlas-zone, .atlas-district");
+        if (event.target.closest(".atlas-rail-hit")) goPlace(data.railway);
+        else if (zone && zone.dataset.district) goDistrict(state.region.districts.find(part => part.id === zone.dataset.district));
+        else if (zone) goRegion(zone.dataset.region);
+        else if (state.region || state.place) go(null, null);
     });
 
     const stage = el("div", "atlas-stage");
@@ -235,10 +254,15 @@
     }
 
     function target() {
+        const over = getComputedStyle(popup).position === "absolute";   // картка на карті, а не під нею
+        if (state.place && state.place.view) {   // рейки: весь маршрут угорі, картка під ним
+            const wide = state.place.view;
+            return { x: wide.x, y: wide.y + (over ? size(wide.w).h * 0.25 : 0), w: wide.w };
+        }
         if (state.place) {
             const w = Math.min(goal.w, state.region.view.w * 0.8), h = size(w).h;
             // На вузькому екрані картка стоїть під картою, тож точка — посередині
-            const y = getComputedStyle(popup).position === "absolute" ? PIN_Y : 0.5;
+            const y = over ? PIN_Y : 0.5;
             return { x: state.place.x, y: state.place.y + h * (0.5 - y), w };
         }
         return state.region ? state.region.view : data.view;
@@ -253,7 +277,16 @@
             node.style.top = y + "%";
             node.style.visibility = x < 0 || x > 100 || y < 0 || y > 100 ? "hidden" : "";
         });
+        // Лінійка: найбільше кругле число кілометрів, що вміщається у 120px
+        const kmWidth = map.offsetWidth / w / data.km;
+        const km = [200, 100, 50, 20, 10, 5].find(value => value * kmWidth <= 120) || 5;
+        ruler.textContent = km + " " + t("km");
+        ruler.style.width = (km * kmWidth).toFixed(1) + "px";
         percent.textContent = Math.round(data.view.w / view.w * 100) + "%";
+        const part = Math.max(0, Math.min(100, Math.log(data.view.w / view.w) / Math.log(data.view.w / CLOSEST) * 100));
+        slider.setAttribute("aria-valuetext", percent.textContent);
+        if (Math.abs(slider.value - part) > 0.6) slider.value = part;   // поки тягнуть повзунок, не смикаємо його
+        slider.style.setProperty("--part", part.toFixed(1) + "%");
         zoomIn.disabled = goal.w <= CLOSEST * 1.005;
         zoomOut.disabled = goal.w >= data.view.w * 0.995;
     }
@@ -296,15 +329,28 @@
     }, { passive: false });
     map.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") active = false; });
 
-    // Кнопки: наблизити, віддалити, повернути 100%
-    const zoomIn = button("atlas-tool", undefined, () => zoomAt(0.5, 0.5, STEP));
-    const zoomOut = button("atlas-tool", undefined, () => zoomAt(0.5, 0.5, 1 / STEP));
-    const percent = button("atlas-tool atlas-percent", undefined, () => go(null, null));
+    // Панель масштабу, як на дошці взаємин (стилі — relations.css): +, повзунок, −, відсотки (повертають 100%)
+    const zoomIn = button("", undefined, () => zoomAt(0.5, 0.5, STEP));
+    const zoomOut = button("", undefined, () => zoomAt(0.5, 0.5, 1 / STEP));
+    const percent = button("relations-percent", undefined, () => go(null, null));
+    const slider = el("input", "relations-slider");
+    slider.type = "range";
+    slider.min = 0;
+    slider.max = 100;
+    slider.step = 0.5;
+    slider.value = 0;
+    slider.addEventListener("input", () => {
+        const part = slider.value / 100;
+        if (!part) return go(null, null);
+        zoomAt(0.5, 0.5, goal.w / (data.view.w * (CLOSEST / data.view.w) ** part), true);
+    });
     zoomIn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg>';
     zoomOut.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg>';
-    tools.append(zoomIn, zoomOut, percent);
+    tools.append(zoomIn, slider, zoomOut, percent);
 
     function renderTools() {
+        tools.setAttribute("role", "group");
+        [tools, slider].forEach(node => node.setAttribute("aria-label", t("zoom")));
         [[zoomIn, "zoomIn"], [zoomOut, "zoomOut"], [percent, "zoomFit"]].forEach(([node, key]) => {
             node.setAttribute("aria-label", t(key));
             node.title = t(key);
@@ -337,24 +383,32 @@
     }
 
     function renderMap() {
-        map.classList.toggle("is-near", !!state.region);
-        svg.querySelectorAll(".atlas-zone").forEach(zone =>
-            zone.classList.toggle("is-active", !!state.region && zone.dataset.region === state.region.id));
+        // Контури, межі й райони з'являються лише у вибраній зоні
+        svg.querySelectorAll(".atlas-zone, .atlas-district, .atlas-line").forEach(node =>
+            node.classList.toggle("is-open", !!state.region && node.dataset.region === state.region.id));
+        svg.querySelectorAll(".atlas-district").forEach(node =>
+            node.classList.toggle("is-active", !!state.district && node.dataset.district === state.district.id));
 
-        const labels = data.regions.map(region => spot(
-            button("atlas-region" + (region === state.region ? " is-active" : ""), region.name[lang()], () => goRegion(region.id)),
-            region.label.x, region.label.y));
+        svg.querySelector(".atlas-rail-hit").classList.toggle("is-open", state.place === data.railway);
+
+        // Назв на карті немає: ці кнопки видно лише тоді, коли на них стає фокус із клавіатури
+        const labels = data.regions.filter(region => region !== state.region).map(region => spot(
+            button("atlas-region", region.name[lang()], () => goRegion(region.id)), region.label.x, region.label.y));
+        (state.region && state.region.districts || []).forEach(part => labels.push(spot(
+            button("atlas-region", part.name[lang()], () => goDistrict(part)), part.label.x, part.label.y)));
+
+        labels.push(spot(button("atlas-region", data.railway.name[lang()], () => goPlace(data.railway)), data.railway.label.x, data.railway.label.y));
 
         const pins = data.places.map(place => {
-            const pin = button("atlas-pin" + (place.side ? " is-" + place.side : ""), undefined, () => goPlace(place));
-            pin.append(el("span", "atlas-pin-name", place.name[lang()]));
+            const pin = button("atlas-pin", undefined, () => goPlace(place));
+            pin.setAttribute("aria-label", place.name[lang()]);
             if (place === state.place) pin.setAttribute("aria-current", "true");
             return spot(pin, place.x, place.y);
         });
 
-        const days = spot(el("span", "atlas-days", "≈ " + data.route.days + " " + t("days")), data.route.label.x, data.route.label.y);
+        const days = data.route.show ? [spot(el("span", "atlas-days", "≈ " + data.route.days + " " + t("days")), data.route.label.x, data.route.label.y)] : [];
         const marks = data.marks.map(mark => spot(el("span", "atlas-mark", mark.name[lang()]), mark.x, mark.y));
-        spots.replaceChildren(...marks, ...labels, days, ...pins);
+        spots.replaceChildren(...marks, ...labels, ...days, ...pins);
 
         compass.innerHTML = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="27"/><path class="atlas-needle" d="M0-23 5 0H-5Z"/><path d="M0 23 5 0H-5Z M-23 0 0-5V5Z M23 0 0-5V5Z"/>' +
             '<text y="-34">' + t("n") + '</text><text y="44">' + t("s") + '</text><text x="-39" y="4">' + t("w") + '</text><text x="39" y="4">' + t("e") + "</text></svg>";
@@ -382,6 +436,15 @@
         if (place.kind) body.append(el("p", "atlas-note-kind", place.kind[lang()]));
         body.append(el("p", "", place.text[lang()]));
         if (place.event) body.append(el("p", "", place.event[lang()]));
+        if (place.times) {
+            const times = el("dl", "atlas-times");
+            place.times.filter(item => item.value).forEach(item => {
+                const row = el("div");
+                row.append(el("dt", "", item.name[lang()]), el("dd", "", item.value[lang()]));
+                times.append(row);
+            });
+            body.append(times);
+        }
 
         // Живуть удвох — картку перемикають імена
         if (persons.length > 1) {
@@ -444,10 +507,12 @@
     }
 
     function renderSide() {
-        const region = state.region, about = region || data;
+        const region = state.region, part = state.district, about = region || data;
         const text = el("div", "atlas-about");
-        if (region) text.append(button("atlas-back", "← " + (state.place ? region : data).name[lang()], back));
-        text.append(el("h2", "atlas-title", about.name[lang()]), el("p", "atlas-text", about.text[lang()]));
+        if (region || state.place) text.append(button("atlas-back", "← " + (region && (state.place || part) ? region : data).name[lang()], back));
+        text.append(el("h2", "atlas-title", about.name[lang()]));
+        if (part) text.append(el("h3", "atlas-part", part.name[lang()]));
+        text.append(el("p", "atlas-text", (part || about).text[lang()]));
 
         const items = state.place ? artsOf(state.place).map(artThumb)
             : (region ? data.places.filter(place => place.region === region.id) : shuffled).map(placeThumb);
@@ -456,9 +521,9 @@
         const strip = el("div", "atlas-strip");
         const head = el("div", "atlas-strip-head");
         head.append(el("p", "", state.place ? t("arts") + ": " + state.place.name[lang()] : t("places")));
+        const arrows = el("div", "atlas-arrows");
         if (pages > 1) {
-            // Стрілки назад і вперед; на краю ряду відповідна блідне
-            const arrows = el("div", "atlas-arrows");
+            // Стрілки назад і вперед, поруч під мініатюрами; на краю ряду відповідна блідне
             [["prev", -1, "M20 12H4m6-6-6 6 6 6"], ["next", 1, "M4 12h16m-6-6 6 6-6 6"]].forEach(([key, step, path]) => {
                 const arrow = button("atlas-next", undefined, () => {
                     state.page += step;
@@ -470,11 +535,18 @@
                 arrow.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
                 arrows.append(arrow);
             });
-            head.append(arrows);
         }
         const row = el("div", "atlas-thumbs");
-        row.append(...items.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE));
+        const shown = items.slice(state.page * PER_PAGE, (state.page + 1) * PER_PAGE);
+        row.append(...shown);
+        // На останній сторінці порожні місця лишаються, щоб блок не стрибав під час гортання
+        for (let i = shown.length; pages > 1 && i < PER_PAGE; i++) {
+            const empty = thumb(el("span", "atlas-thumb is-empty"), null, state.place ? undefined : "\u00A0");
+            empty.setAttribute("aria-hidden", "true");
+            row.append(empty);
+        }
         strip.append(head, items.length ? row : el("p", "atlas-text", t("noArts")));
+        if (pages > 1) strip.append(arrows);
 
         side.replaceChildren(text, strip);
     }
@@ -488,7 +560,7 @@
     }
 
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && state.region && root.offsetWidth) back();
+        if (event.key === "Escape" && (state.region || state.place) && root.offsetWidth) back();
     });
     document.addEventListener("sitelanguagechange", render);
     // Вкладку відкрили або змінився розмір вікна: рамка інша, перемальовуємо
