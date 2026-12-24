@@ -55,7 +55,7 @@
     fromHash();
 })();
 
-/* ---------- Побічні історії (дані — stories-data.js): обкладинка, назва, статус; картка веде на story.html ---------- */
+/* ---------- Побічні історії (дані — stories-data.js): обкладинка, назва й рейтинг, опис, порада, статус і частини, дата; картка веде на story.html ---------- */
 
 (function () {
     "use strict";
@@ -68,6 +68,16 @@
         en: { label: "Status", active: "Active", frozen: "Frozen", finished: "Finished" },
         uk: { label: "Статус", active: "Активно", frozen: "Заморожено", finished: "Завершено" }
     };
+
+    const TEXT = {
+        en: { rating: "Age rating", updated: "Updated", parts: { one: "part", other: "parts" } },
+        uk: { rating: "Віковий рейтинг", updated: "Оновлено", parts: { one: "частина", few: "частини", many: "частин" } }
+    };
+
+    // 3 → «3 частини» / "3 parts"
+    function parts(count, lang) {
+        return count + " " + TEXT[lang].parts[new Intl.PluralRules(lang).select(count)];
+    }
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -91,13 +101,31 @@
         const title = el("h2", "character-name");
         title.append(link);
 
-        const status = el("p", "character-line");
+        const status = el("p", "character-line story-state");
         const value = el("span", "story-status is-" + story.status, STATUS[lang][story.status]);
         value.prepend(el("span", "visually-hidden", STATUS[lang].label + ": "));
         status.append(value);
+        if (story.parts) status.append(el("span", "", parts(story.parts, lang)));
+
+        // Назва і рейтинг в одному рядку, як ім'я і вік у персонажів
+        const head = el("div", "character-line character-head");
+        head.append(title);
+        if (story.rating) {
+            const rating = el("span", "character-age", story.rating);
+            rating.prepend(el("span", "visually-hidden", TEXT[lang].rating + ": "));
+            head.append(rating);
+        }
 
         const info = el("div", "character-info story-info");
-        info.append(title, status);
+        info.append(head);
+        if (story.tagline) info.append(el("p", "story-tagline", story.tagline[lang]));
+        if (story.hint) info.append(el("p", "story-hint", story.hint[lang]));
+        info.append(status);
+        if (story.updated) {
+            const updated = el("p", "character-line");
+            updated.append(el("span", "", TEXT[lang].updated), el("span", "", story.updated.split("-").reverse().join(".")));
+            info.append(updated);
+        }
         const item = el("li", "character-card");
         item.append(photo, info);
         return item;

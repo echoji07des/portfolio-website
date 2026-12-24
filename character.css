@@ -948,7 +948,7 @@ html[data-theme="dark"] .character-page .char-portrait {
 
 /* Вкладок немає, тому перемикач «Текст / Комікс» стоїть на їхньому місці */
 .story-page #panel-bio {
-    margin-top: 80px;
+    margin-top: 180px;
 }
 
 /* Назва з кількох слів — у два рядки на будь-якому екрані */

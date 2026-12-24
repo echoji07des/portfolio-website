@@ -103,12 +103,14 @@
         en: {
             noBio: "The story is still in the works.", format: "Story format", comic: "Comic", pages: "Story pages",
             status: "Status", active: "Active", frozen: "Frozen", finished: "Finished", cast: "Characters",
+            rating: "Age rating", readTime: "Reading time", hours: "~{h} h {n} min",
             contents: "Contents", part: "Chapter {n}", partOf: "Chapter {n} of {m}", pagesCount: { one: "{n} page", many: "{n} pages" },
             minutes: "~{n} min", readAll: "{n}% read", nextPart: "Next: {t}", restart: "Start over"
         },
         uk: {
             noBio: "Історія ще в роботі.", format: "Формат історії", comic: "Комікс", pages: "Сторінки історії",
             status: "Статус", active: "Активно", frozen: "Заморожено", finished: "Завершено", cast: "Персонажі",
+            rating: "Рейтинг", readTime: "Час читання", hours: "~{h} год {n} хв",
             contents: "Зміст", part: "Розділ {n}", partOf: "Розділ {n} з {m}", pagesCount: { one: "{n} сторінка", few: "{n} сторінки", many: "{n} сторінок" },
             minutes: "~{n} хв", readAll: "Прочитано {n}%", nextPart: "Далі: {t}", restart: "Почати спочатку"
         }
@@ -173,7 +175,18 @@
         return match ? match[0] : first;
     }
 
-    // Довідка історії: статус із кольоровою крапкою і персонажі — посилання на їхні сторінки
+    // Хвилини читання: 180 слів за хвилину
+    const readMinutes = words => Math.max(1, Math.round(words / 180));
+
+    // Час на всі частини, що вже вийшли (сума хвилин зі Змісту). Нова частина додається сама
+    function readTime() {
+        if (!parts) return "";
+        const total = parts.reduce((sum, part) => sum + readMinutes(part[lang()].join(" ").split(/\s+/).length), 0);
+        const hours = Math.floor(total / 60);
+        return t(hours ? "hours" : "minutes").replace("{h}", hours).replace("{n}", total % 60);
+    }
+
+    // Довідка історії: статус із кольоровою крапкою, рейтинг, час читання і персонажі — посилання на їхні сторінки
     function storyFacts() {
         const status = person.status && el("span", "story-status is-" + person.status, t(person.status));
         const heroes = (person.chars || []).map(key => cast.find(item => item.id === key)).filter(Boolean);
@@ -183,7 +196,7 @@
             link.href = "character.html?id=" + item.id;
             names.append(link, i < heroes.length - 1 ? ", " : "");
         });
-        return [["status", status], ["cast", names]];
+        return [["status", status], ["rating", person.rating], ["readTime", readTime()], ["cast", names]];
     }
 
     function renderHead() {
@@ -416,7 +429,7 @@
                 pageOf[p] = pageCount;
             }
             pageCount++;
-            return { first, last: pageCount - 1, count: pageCount - first, minutes: Math.max(1, Math.round(total / 180)) };
+            return { first, last: pageCount - 1, count: pageCount - first, minutes: readMinutes(total) };
         });
         const sectionOf = i => Math.max(0, sections.findIndex(item => i >= item.first && i <= item.last));
         const partTitle = i => t("part").replace("{n}", i + 1) + ". " + parts[i].title[lang()];

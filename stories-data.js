@@ -7,7 +7,11 @@
    status   "active" (активно) | "frozen" (заморожено) | "finished" (завершено)
    src      обкладинка на сторінці історії, thumb — менша копія для картки
    chars    персонажі історії, id з characters-data.js: у довідці стануть посиланнями
-   tagline  { uk, en } — короткий опис під назвою
+   tagline  { uk, en } — короткий опис під назвою, на картці й на сторінці історії
+   rating   віковий рейтинг на картці й у довідці історії: "16+"
+   parts    скільки частин уже вийшло (число на картці)
+   updated  коли текст востаннє доповнено, "2026-12-24"
+   hint     { uk, en } — порада на картці, що прочитати спершу
    Текст    окремий файл story-<id>.js з частинами (див. story-snowy-mountains.js), підключений у story.html.
             Зміст, сторінки (~490 слів), прогрес, помітки й закладка працюють самі
    comic    { uk: [...], en: [...] } — сторінки коміксу по порядку:
@@ -23,11 +27,16 @@ window.STORIES = [
         id: "snowy-mountains",
         name: { uk: "Засніжені Гори", en: "Snowy Mountains" },
         status: "active",
+        // Нова частина в story-snowy-mountains.js — оновити тут parts і updated
+        rating: "16+",
+        parts: 3,
+        updated: "2026-12-24",
+        hint: { uk: "Спершу варто прочитати біографії персонажів", en: "Best read after the character biographies" },
         // Обкладинка ще малюється. Коли буде — додати src і thumb (без них стоїть порожня рамка)
         chars: ["kashi", "echo", "lai-sheng", "fuyo", "gagan", "wang-mo"],
         tagline: {
-            uk: "Дванадцятирічний хлопець вирушає з двома друзями в закриту для більшості людей місцевість, щоб знайти своїх батьків.",
-            en: "A 12-year-old boy sets out on a journey with two friends to search for his parents in a region closed to most people."
+            uk: "Тринадцятирічний хлопчик вирушає в недоступну для багатьох місцевість, щоб знайти батьків, яких не бачив 10 років. Його супроводжують двоє наставників, які терпіти не можуть одне одного.",
+            en: "A 13-year-old boy sets out for a region few can enter to find the parents he hasn’t seen in 10 years. With him are two mentors who can’t stand each other."
         }
     }
 ];
