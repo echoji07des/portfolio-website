@@ -8,6 +8,7 @@
      точка     — клік по точці: над нею картка персонажа з табличкою, праворуч унизу арти цього місця;
      рейки     — клік по залізниці: видно весь маршрут, під ним картка Гагана з описом рейсу.
    Назад: кнопка над заголовком, клік повз зони або Escape.
+   Вимірювання: кнопка з лінійкою в панелі масштабу, далі два натискання на карту; ще раз кнопка або Escape — вийти.
    Масштаб: кнопки + і −, Ctrl + коліщатко, щипок; просто коліщатко — після кліку по карті, інакше гортається сторінка.
    ========================================================== */
 
@@ -19,11 +20,11 @@
     if (!root || !data) return;
 
     const W = 440, H = 330, PER_PAGE = 4;
-    const PIN_Y = 0.88;   // вибрана точка стоїть унизу карти, щоб над нею вмістилася картка
+    const CARD_Y = 0.42, PIN_LOW = 0.88;   // центр картки — на рівні очей, трохи вище середини карти; нижче PIN_LOW точка під нею не опускається
     const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
     const TEXT = {
-        uk: { places: "Запропоновані локації", arts: "Арти", noArts: "Артів із цього місця ще немає.", prev: "Попередні", next: "Наступні", gallery: "Галерея", bio: "Біографія", close: "Закрити", km: "км", zoom: "Масштаб", zoomIn: "Наблизити", zoomOut: "Віддалити", zoomFit: "Повернути 100%", map: "Карта континенту", days: "днів пішки", n: "Пн", e: "Сх", s: "Пд", w: "Зх" },
-        en: { places: "Suggested locations", arts: "Artworks", noArts: "No artworks of this place yet.", prev: "Previous", next: "Next", gallery: "Gallery", bio: "Biography", close: "Close", km: "km", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", zoomFit: "Back to 100%", map: "Map of the continent", days: "days on foot", n: "N", e: "E", s: "S", w: "W" }
+        uk: { places: "Запропоновані локації", arts: "Арти", noArts: "Артів із цього місця ще немає.", prev: "Попередні", next: "Наступні", gallery: "Галерея", bio: "Біографія", close: "Закрити", km: "км", zoom: "Масштаб", zoomIn: "Наблизити", zoomOut: "Віддалити", zoomFit: "Повернути 100%", map: "Карта континенту", days: "днів пішки", scale: "Масштаб", measure: "Виміряти відстань", steps: ["Натисніть першу точку", "Тепер натисніть другу", "Натисніть ще раз, щоб виміряти знову"], walk: { one: "день пішки", few: "дні пішки", many: "днів пішки", other: "дня пішки" }, hours: "год пішки", minutes: "хв пішки", n: "Пн", e: "Сх", s: "Пд", w: "Зх" },
+        en: { places: "Suggested locations", arts: "Artworks", noArts: "No artworks of this place yet.", prev: "Previous", next: "Next", gallery: "Gallery", bio: "Biography", close: "Close", km: "km", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", zoomFit: "Back to 100%", map: "Map of the continent", days: "days on foot", scale: "Scale", measure: "Measure distance", steps: ["Click the first point", "Now click the second one", "Click again to measure anew"], walk: { one: "day on foot", other: "days on foot" }, hours: "h on foot", minutes: "min on foot", n: "N", e: "E", s: "S", w: "W" }
     };
     const t = key => TEXT[lang()][key];
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,6 +61,7 @@
     }
 
     function go(region, place) {
+        if (place) stopMeasure();
         state.region = region;
         state.district = null;
         state.place = place;
@@ -152,10 +154,13 @@
                 (region.districts || []).map(part => '<path class="atlas-district" data-region="' + region.id + '" data-district="' + part.id + '"' +
                     (part.shape ? ' clip-path="url(#atlas-city-' + region.id + ')" d="' + part.shape : ' fill-rule="evenodd" d="' + region.zone + region.city) + '"/>').join("") +
                 (region.lines || []).map(line => '<path class="atlas-line" data-region="' + region.id + '" d="' + line + '"/>').join("")).join("") + '</g>' +
+            // Інші колії: стоять до рейок Гагана, тому не темнішають разом із ними
+            data.rails.map(line => '<path class="atlas-rail" d="' + line + '"/><path class="atlas-rail atlas-sleepers" d="' + line + '"/>').join("") +
             // Широка прозора лінія під рейками: по ній легко влучити
             '<path class="atlas-rail-hit" d="' + data.rail + '"/>' +
             '<path class="atlas-rail" d="' + data.rail + '"/><path class="atlas-rail atlas-sleepers" d="' + data.rail + '"/>' +
             (data.route.show ? '<path class="atlas-route" d="' + data.route.path + '"/>' : "") +
+            '<path class="atlas-measure-line"/>' +
         '</svg>';
 
     const svg = map.querySelector("svg");
@@ -169,8 +174,12 @@
     const spots = el("div", "atlas-spots");
     const compass = el("div", "atlas-compass");
     const popup = el("article", "atlas-popup");
-    const ruler = el("div", "atlas-ruler");   // лінійка масштабу внизу ліворуч
-    map.append(el("div", "atlas-fade"), spots, compass, ruler);
+    // Ліворуч унизу: масштаб, а під час вимірювання — ще й підказка, що натиснути
+    const ruler = el("div", "atlas-ruler"), rulerScale = el("p"), rulerHint = el("p");
+    rulerHint.setAttribute("role", "status");
+    ruler.append(rulerScale, rulerHint);
+    const measured = el("div", "atlas-spots atlas-measured");   // кінці виміряної лінії та підпис
+    map.append(el("div", "atlas-fade"), spots, measured, compass, ruler);
     const tools = el("div", "relations-tools atlas-tools");
     map.append(tools);
 
@@ -253,16 +262,24 @@
         return { w, h: w * ratio };
     }
 
+    // Де стоїть точка (частка висоти карти), щоб картка над нею була на рівні очей і не вилазила за верхній край
+    function pinY() {
+        const card = popup.offsetHeight / (map.offsetHeight || 1), gap = 20 / (map.offsetHeight || 1);
+        return Math.min(PIN_LOW, Math.max(CARD_Y + card / 2 + gap, card + gap * 1.6));
+    }
+
     function target() {
         const over = getComputedStyle(popup).position === "absolute";   // картка на карті, а не під нею
         if (state.place && state.place.view) {   // рейки: весь маршрут угорі, картка під ним
             const wide = state.place.view;
+            popup.style.removeProperty("--pin");
             return { x: wide.x, y: wide.y + (over ? size(wide.w).h * 0.25 : 0), w: wide.w };
         }
         if (state.place) {
             const w = Math.min(goal.w, state.region.view.w * 0.8), h = size(w).h;
             // На вузькому екрані картка стоїть під картою, тож точка — посередині
-            const y = over ? PIN_Y : 0.5;
+            const y = over ? pinY() : 0.5;
+            popup.style.setProperty("--pin", ((1 - y) * 100).toFixed(2) + "%");
             return { x: state.place.x, y: state.place.y + h * (0.5 - y), w };
         }
         return state.region ? state.region.view : data.view;
@@ -271,17 +288,15 @@
     function draw() {
         const { w, h } = size(view.w), left = view.x - w / 2, top = view.y - h / 2;
         svg.setAttribute("viewBox", [left, top, w, h].join(" "));
-        spots.childNodes.forEach(node => {
+        [...spots.childNodes, ...measured.childNodes].forEach(node => {
             const x = (node.dataset.x - left) / w * 100, y = (node.dataset.y - top) / h * 100;
             node.style.left = x + "%";
             node.style.top = y + "%";
             node.style.visibility = x < 0 || x > 100 || y < 0 || y > 100 ? "hidden" : "";
         });
-        // Лінійка: найбільше кругле число кілометрів, що вміщається у 120px
-        const kmWidth = map.offsetWidth / w / data.km;
-        const km = [200, 100, 50, 20, 10, 5].find(value => value * kmWidth <= 120) || 5;
-        ruler.textContent = km + " " + t("km");
-        ruler.style.width = (km * kmWidth).toFixed(1) + "px";
+        // Масштаб: у скільки разів карта на екрані менша за справжню відстань (96px — це 2,54 см), дві значущі цифри
+        const ratio = w * data.km * 100000 / (map.offsetWidth * 2.54 / 96) || 1;
+        rulerScale.textContent = t("scale") + " 1 : " + Number(ratio.toPrecision(2)).toLocaleString(lang() === "uk" ? "uk-UA" : "en-US");
         percent.textContent = Math.round(data.view.w / view.w * 100) + "%";
         const part = Math.max(0, Math.min(100, Math.log(data.view.w / view.w) / Math.log(data.view.w / CLOSEST) * 100));
         slider.setAttribute("aria-valuetext", percent.textContent);
@@ -346,16 +361,68 @@
     });
     zoomIn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg>';
     zoomOut.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg>';
-    tools.append(zoomIn, slider, zoomOut, percent);
+    const measure = button("atlas-measure", undefined, () => {
+        if (measuring) stopMeasure();
+        else startMeasure();
+    });
+    measure.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 11 11 1l4 4L5 15ZM4 8l1.5 1.5M6.5 5.5 9 8M9 3l1.5 1.5"/></svg>';
+    tools.append(zoomIn, slider, zoomOut, percent, measure);
 
     function renderTools() {
         tools.setAttribute("role", "group");
         [tools, slider].forEach(node => node.setAttribute("aria-label", t("zoom")));
-        [[zoomIn, "zoomIn"], [zoomOut, "zoomOut"], [percent, "zoomFit"]].forEach(([node, key]) => {
+        [[zoomIn, "zoomIn"], [zoomOut, "zoomOut"], [percent, "zoomFit"], [measure, "measure"]].forEach(([node, key]) => {
             node.setAttribute("aria-label", t(key));
             node.title = t(key);
         });
     }
+
+    /* ---------- Вимірювання: два натискання на карту — відстань по прямій і дні дороги ---------- */
+
+    let measuring = false, ends = [];
+
+    function startMeasure() {
+        measuring = true;
+        if (state.place) {   // картка закрила б карту
+            state.place = null;
+            state.page = 0;
+            render();
+        } else renderMeasure();
+    }
+
+    function stopMeasure() {
+        measuring = false;
+        ends = [];
+        renderMeasure();
+    }
+
+    function renderMeasure() {
+        const [a, b] = ends;
+        map.classList.toggle("is-measuring", measuring);
+        measure.setAttribute("aria-pressed", measuring ? "true" : "false");
+        svg.querySelector(".atlas-measure-line").setAttribute("d", b ? "M" + a.x + " " + a.y + "L" + b.x + " " + b.y : "");
+        measured.replaceChildren(...ends.map(end => spot(el("span", "atlas-measure-end"), end.x, end.y)));
+        if (b) {
+            const km = Math.hypot(a.x - b.x, a.y - b.y) * data.km, hours = km / data.pace, days = Math.round(km / data.walk);
+            const number = value => value.toLocaleString(lang() === "uk" ? "uk-UA" : "en-US", { maximumFractionDigits: hours < 8 ? 1 : 0 });
+            const walk = "≈ " + (hours < 0.99 ? Math.round(hours * 60) + " " + t("minutes") : hours < 8 ? number(hours) + " " + t("hours") : days + " " + t("walk")[new Intl.PluralRules(lang()).select(days)]);
+            measured.append(spot(el("span", "atlas-measure-label", number(km) + " " + t("km") + ", " + walk), (a.x + b.x) / 2, (a.y + b.y) / 2));
+        }
+        rulerHint.textContent = measuring ? t("steps")[ends.length] : "";
+        draw();
+    }
+
+    // Під час вимірювання натискання ставить кінець лінії й не відкриває ні точок, ні зон. По точці карти — рівно в неї
+    map.addEventListener("click", event => {
+        if (!measuring || event.target.closest(".atlas-tools")) return;
+        event.stopPropagation();
+        if (skipClick) return;
+        const touched = event.target.closest(".atlas-spots button"), pin = touched && nearest(touched, event);
+        const [px, py] = local(event.clientX, event.clientY), box = size(view.w);
+        const end = pin ? { x: +pin.dataset.x, y: +pin.dataset.y } : { x: view.x + (px - 0.5) * box.w, y: view.y + (py - 0.5) * box.h };
+        ends = ends.length === 2 ? [end] : [...ends, end];
+        renderMeasure();
+    }, true);
 
     function moveTo(next, time = 650) {
         cancelAnimationFrame(frame);
@@ -382,6 +449,16 @@
         return node;
     }
 
+    // Точки в місті стоять тісно, їхні зони натискання перекриваються: беремо ту, що найближча до курсора
+    function nearest(pin, event) {
+        if (!event.detail || !pin.matches(".atlas-pin")) return pin;   // з клавіатури — саме вибрана
+        const far = node => {
+            const box = node.getBoundingClientRect();
+            return Math.hypot(box.left + box.width / 2 - event.clientX, box.top + box.height / 2 - event.clientY);
+        };
+        return [...spots.querySelectorAll(".atlas-pin")].reduce((best, node) => far(node) < far(best) ? node : best, pin);
+    }
+
     function renderMap() {
         // Контури, межі й райони з'являються лише у вибраній зоні
         svg.querySelectorAll(".atlas-zone, .atlas-district, .atlas-line").forEach(node =>
@@ -400,7 +477,7 @@
         labels.push(spot(button("atlas-region", data.railway.name[lang()], () => goPlace(data.railway)), data.railway.label.x, data.railway.label.y));
 
         const pins = data.places.map(place => {
-            const pin = button("atlas-pin", undefined, () => goPlace(place));
+            const pin = button("atlas-pin", undefined, event => goPlace(data.places[pins.indexOf(nearest(pin, event))]));
             pin.setAttribute("aria-label", place.name[lang()]);
             if (place === state.place) pin.setAttribute("aria-current", "true");
             return spot(pin, place.x, place.y);
@@ -487,6 +564,8 @@
             img.src = src;
             img.alt = "";
             img.loading = "lazy";
+            const closer = data.zoom[src.split("/").pop().replace(/(-thumb)?\.webp$/, "")];
+            if (closer) img.style.setProperty("--zoom", closer);
             photo.append(img);
         }
         node.append(photo);
@@ -556,11 +635,12 @@
         renderMap();
         renderPopup();
         renderSide();
-        draw();
+        renderMeasure();
     }
 
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && (state.region || state.place) && root.offsetWidth) back();
+        if (event.key === "Escape" && measuring && root.offsetWidth) stopMeasure();
+        else if (event.key === "Escape" && (state.region || state.place) && root.offsetWidth) back();
     });
     document.addEventListener("sitelanguagechange", render);
     // Вкладку відкрили або змінився розмір вікна: рамка інша, перемальовуємо

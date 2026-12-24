@@ -7,10 +7,14 @@
 
    ATLAS.image   своя карта замість намальованої кодом: "images/locations/map.webp" (440×330 клітинок, 4:3)
    ATLAS.view    що видно спочатку: x, y — центр, w — ширина
-   ATLAS.km      скільки кілометрів в одній клітинці — для лінійки масштабу внизу ліворуч.
+   ATLAS.km      скільки кілометрів в одній клітинці — для масштабу на карті ліворуч унизу.
                  Приблизно: дорога Гагана за 15 днів, десь по 20 км на день, — це 300 км
+   ATLAS.walk    скільки кілометрів проходять пішки за день — для вимірювання відстані
+   ATLAS.pace    скільки кілометрів проходять пішки за годину: відстані, коротші за 8 годин, рахуються в годинах, а менші за годину — у хвилинах
+   ATLAS.zoom    наскільки наблизити арт у віконці, щоб сховати чорні смуги по краях: назва файлу й число
    ATLAS.route   дорога Гагана: скільки днів, місце підпису й лінія; show: true — показати її на карті
    ATLAS.rail    залізниця (лінія)
+   ATLAS.rails   інші колії від Станції: дві на північ, одна на захід повз сніг; кінець видно, до рамки не доходять: лише малюнок, без картки
    ATLAS.railway картка, що відкривається після натискання на рейки. times — скільки триває дорога;
                  рядок без value не показується
    regions       зони, на які можна натиснути: zone — контур, view — що видно зблизька, lines — межі районів,
@@ -34,9 +38,17 @@ window.ATLAS = {
 
     view: { x: 175, y: 150, w: 570 },
     km: 1,
+    walk: 20,
+    pace: 5,
+    zoom: { "temple-2023": 1.13 },
 
     route: { show: false, days: 15, label: { x: 95, y: 104 }, path: "M174.2 182.6 C166 179.7 142.1 174 125.3 165.3 C108.5 156.7 89.2 141.1 73.3 130.9 C57.4 120.8 44.8 112.3 30.6 104.6 C16.4 96.9 -0.1 91.7 -12.3 84.9 C-24.5 78.1 -35.1 70.9 -42.8 63.7 C-50.4 56.6 -55.5 45.6 -58.1 42" },
     rail: "M279.7 116.6 C275.8 112.2 266.4 96.2 256.5 90.1 C246.6 84.1 232.6 81.5 220.1 80.3 C207.6 79 192.2 85.5 181.2 82.5 C170.3 79.6 163 70.1 154.3 62.7 C145.6 55.3 140.1 44.6 129.4 38.1 C118.7 31.5 103.5 25.3 90.5 23.5 C77.5 21.7 62.8 24.2 51.5 27.4 C40.2 30.6 31.7 38.6 23 42.6 C14.4 46.6 6.3 50.7 -0.3 51.7 C-7 52.7 -14.1 49.2 -16.9 48.7",
+    rails: [
+        "M279.7 116.6 C279.1 112.8 277.9 102.1 276 94 C274.1 85.9 269.5 76.7 268 68 C266.5 59.3 268.7 51.3 267 42 C265.3 32.7 261.7 22.7 258 12 C254.3 1.3 248.5 -10 245 -22 C241.5 -34 241.2 -47 237 -60",
+        "M279.7 116.6 C280.9 113.5 285.1 104.8 287 98 C288.9 91.2 290.5 83.3 291 76 C291.5 68.7 288 61.7 290 54 C292 46.3 297 38 303 30 C309 22 318.8 15 326 6 C333.2 -3 339.3 -13.7 346 -24 C352.7 -34.3 358.3 -45 366 -56",
+        "M279.7 116.6 C277.6 115.2 271.9 110.3 267 108.5 C262.1 106.7 256.3 106.8 250 106 C243.7 105.2 236.2 103.1 229 103.5 C221.8 103.9 214.8 106.6 207 108.5 C199.2 110.4 190.5 112 182 115 C173.5 118 164.8 123.3 156 126.5 C147.2 129.7 138.2 130.9 129 134 C119.8 137.1 110.3 142.1 101 145 C91.7 147.9 82.3 148.8 73 151.5 C63.7 154.2 54.8 158.3 45 161 C35.2 163.7 24.5 165.9 14 167.5 C3.5 169.1 -7.2 170.2 -18 170.5 C-28.8 170.8 -40 168.7 -51 169 C-62 169.3 -78.5 171.9 -84 172.5 C-89.5 173.1 -94.5 173.3 -99 173.3 C-102.5 173.3 -105.5 173.1 -109 172.9"
+    ],
 
     railway: {
         id: "railway", people: ["gagan"], arts: [],
@@ -149,8 +161,7 @@ window.ATLAS = {
             id: "station", region: "heiwa", people: ["gagan"], x: 279.7, y: 116.9, side: "right",
             name: { uk: "Станція", en: "Station" },
             kind: { uk: "Вартівня Гагана", en: "Gagan’s guardhouse" },
-            text: { uk: "Гаган живе у вартівні біля перону, а натомість охороняє станцію й прибирає на ній.", en: "Gagan lives in the guardhouse by the platform. In return, he guards the station and keeps it clean." },
-            event: { uk: "Тут він знайшов старий акордеон і сам навчився грати.", en: "Here he found an old accordion and taught himself to play it." },
+            text: { uk: "Гаган живе у вартівні біля перону, а натомість охороняє станцію й прибирає на ній. Він єдиний машиніст, що курсує в Засніжені Гори: виріс там і має досвід, та й ніхто інший не зголосився через складні умови й ризики.", en: "Gagan lives in the guardhouse by the platform. In return, he guards the station and keeps it clean. He is the only driver on the Snowy Mountains route: he grew up there and has the experience, and no one else volunteered because of the harsh conditions and risks." },
             arts: []
         },
         {
@@ -170,7 +181,7 @@ window.ATLAS = {
             arts: []
         },
         {
-            id: "kai-home", region: "heiwa", people: ["kai-wen", "kai-wei"], x: 262.3, y: 163.1, side: "right",
+            id: "kai-home", region: "heiwa", people: ["kai-wen", "kai-wei"], x: 271.8, y: 122.8, side: "right",
             name: { uk: "Дім Кай Вен і Кеджина", en: "Kai Wen and Kyojin’s Home" },
             kind: { uk: "Домівка сестри й брата", en: "Home of a sister and brother" },
             text: { uk: "Саморобна хатина в найбідніших нетрях міста.", en: "A makeshift hut in the poorest slums of the city." },
@@ -186,14 +197,14 @@ window.ATLAS = {
             arts: []
         },
         {
-            id: "miran-home", region: "heiwa", people: ["miran", "hokka"], x: 332.7, y: 228.8, side: "right",
-            name: { uk: "Дім Міран і Хокки", en: "Miran and Hokka’s Home" },
+            id: "miran-home", region: "heiwa", people: ["miran", "hokka"], x: 289.7, y: 109.4, side: "right",
+            name: { uk: "Публічний дім Міран", en: "Miran’s Brothel" },
             kind: { uk: "Домівка Міран і Хокки", en: "Home of Miran and Hokka" },
             text: { uk: "Тут живуть Міран і Хокка, друг Каші та Кай Вен.", en: "Miran lives here with Hokka, a friend of Kashi and Kai Wen." },
             arts: []
         },
         {
-            id: "school", region: "heiwa", people: [], x: 259.0, y: 125.0,
+            id: "school", region: "heiwa", people: [], x: 268.5, y: 122.3,
             name: { uk: "Школа", en: "School" },
             text: { uk: "Маленька школа за містом для дітей із бідних родин. Молодші класи тут навчає Токо.", en: "A small school outside the city for children from poor families. Toko teaches the younger classes." },
             event: { uk: "Колись серед її учнів був Тенші.", en: "Tenshi was once one of her pupils." },

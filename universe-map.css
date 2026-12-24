@@ -218,7 +218,7 @@ html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
 .atlas-pin::before {   /* зона натискання більша за саму точку */
     content: "";
     position: absolute;
-    inset: -14px;
+    inset: -8px;
 }
 
 .atlas-pin:hover,
@@ -239,29 +239,39 @@ html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
 .atlas-compass .atlas-needle { fill: #FFFCF9; }
 .atlas-compass text { font-size: 14px; text-anchor: middle; fill: #FFFCF9; }
 
-/* Лінійка масштабу: число над рискою із засічками. Стоїть правіше від плаваючої кнопки меню */
+/* Масштаб у лівому нижньому кутку; під час вимірювання під ним ще й підказка */
 .atlas-ruler {
     position: absolute;
-    left: 84px;
-    bottom: 20px;
-    padding-bottom: 8px;
-    font-size: 16px;
-    line-height: 22px;
-    letter-spacing: -0.02em;
-    text-align: center;
+    left: 16px;
+    bottom: 10px;
     white-space: nowrap;
+    text-shadow: 0 0 3px rgb(19 16 50 / 0.8), 0 0 8px rgb(19 16 50 / 0.6);   /* щоб читалось і на світлому морі */
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;   /* цифри не стрибають під час наближення */
     color: #FFFCF9;
     pointer-events: none;
 }
 
-.atlas-ruler::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 6px;
-    border: solid #FFFCF9;
-    border-width: 0 1px 1px;
+/* Вимірювання: лінія між двома точками й підпис посередині */
+.atlas-map.is-measuring :is(.atlas-svg, .atlas-zone, .atlas-district, .atlas-rail-hit, .atlas-pin) { cursor: crosshair; }
+.atlas-measure-line { fill: none; pointer-events: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.atlas-measured { pointer-events: none; }
+.atlas-measure-end { width: 12px; height: 12px; border: 2px solid var(--paper); border-radius: 50%; background: var(--ink); }
+
+.atlas-measure-label {
+    translate: -50% calc(-50% - 28px);   /* над лінією, щоб не закривати близькі точки */
+    padding: 3px 10px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--ink);
 }
+
+.atlas .atlas-tools .atlas-measure[aria-pressed="true"] { background: #FFFCF9; color: #131032; }
 
 /* Панель масштабу: увесь вигляд — .relations-tools у relations.css; картка точки лежить над нею */
 .atlas-tools { z-index: 2; }
@@ -272,11 +282,11 @@ html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
     position: absolute;
     z-index: 3;
     left: 50%;
-    bottom: calc(12% + 20px);
+    bottom: calc(var(--pin, 12%) + 20px);   /* --pin — де стоїть точка, рахує universe-map.js */
     translate: -50% 0;
     display: grid;
-    grid-template-columns: 190px minmax(0, 1fr);
-    width: min(560px, calc(100% - 24px));
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);   /* велике фото ліворуч, текст праворуч */
+    width: min(600px, calc(100% - 24px));
     overflow: hidden;
     border: 1px solid var(--ink);
     border-radius: 12px;
@@ -320,7 +330,12 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     scale: none;
 }
 
-.atlas-person .character-photo { flex: 1; }
+.universe-page .atlas-person .character-photo { flex: 1; aspect-ratio: 4 / 5; }
+
+/* Під фото лише ім'я та вік, відділені рискою; решта анкети — на сторінці біографії */
+.atlas-person .character-info { border-top: 1px solid var(--ink); }
+.atlas-person .character-info > .character-line:not(.character-head) { display: none; }
+.universe-page .atlas-person .character-head { margin-bottom: 0; }
 
 .atlas-note {
     display: flex;
@@ -333,22 +348,23 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
 .atlas .atlas-note-title {
     margin: 0;
     padding-right: 32px;
-    font-size: 24px;
-    line-height: 26px;
+    font-size: 48px;
+    line-height: 1;
     text-transform: uppercase;
     color: var(--ink);
 }
 
-.atlas .atlas-note-kind { margin-top: -4px; color: var(--ink); }
+.atlas .atlas-note-kind { color: rgb(var(--ink-rgb) / 0.5); }
 
 /* Скільки триває дорога: назва ліворуч, час праворуч */
 .atlas-times { margin: 0; font-size: 16px; line-height: 22px; letter-spacing: -0.02em; }
 .atlas-times div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid rgb(var(--ink-rgb) / 0.2); }
 .atlas-times dd { margin: 0; color: var(--ink); }
 
+/* Кнопки одна під одною, однакової ширини */
 .atlas-links {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    width: min(180px, 100%);
     gap: 8px;
     margin-top: auto;
     padding-top: 8px;
@@ -361,6 +377,7 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     font-size: 16px;
     line-height: 22px;
     letter-spacing: -0.02em;
+    text-align: center;
     text-decoration: none;
     color: var(--ink);
     transition: background 0.2s, color 0.2s;
@@ -472,11 +489,12 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     width: 100%;
     height: 100%;
     object-fit: cover;
+    scale: var(--zoom, 1);
     transition: scale 0.35s;
 }
 
 .atlas-thumb.is-empty { visibility: hidden; }
-.atlas-thumb:hover img { scale: 1.05; }
+.atlas-thumb:hover img { scale: calc(var(--zoom, 1) * 1.05); }
 
 .atlas-thumb-name {
     display: block;
@@ -502,7 +520,7 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     .atlas-spots .atlas-days { display: none; }
     .atlas .atlas-pin { width: 8px; height: 8px; }
     .atlas-pin::before { inset: -4px; }
-    .atlas-ruler { left: 14px; bottom: 12px; }
+    .atlas-ruler { left: 12px; bottom: 52px; }   /* над панеллю масштабу */
     /* Карта низька: панель унизу в один ряд, без повзунка */
     .atlas-tools { top: auto; right: 6px; bottom: 6px; transform: none; flex-direction: row; }
     .atlas-tools .relations-slider { display: none; }
@@ -510,6 +528,8 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
 
     .atlas-map { height: 84cqi; }
     .atlas-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .atlas .atlas-note-title { font-size: 36px; }
 
     /* Картка — під картою, а не на ній */
     .atlas-popup {
