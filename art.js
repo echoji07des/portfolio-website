@@ -20,6 +20,8 @@
         });
         // Фільтр і сортування стосуються лише персонажів
         document.getElementById("character-filters").hidden = tab.dataset.tab !== "characters";
+        // Теги «Повноцінні історії» і «Начерки» — лише історій
+        document.getElementById("story-filters").hidden = tab.dataset.tab !== "stories";
     }
 
     function select(tab) {
@@ -63,6 +65,10 @@
     const list = document.getElementById("story-cards");
     const stories = window.STORIES;
     if (!list || !stories) return;
+
+    const filters = document.getElementById("story-filters");
+    const empty = document.getElementById("story-empty");
+    let kind = "";   // "" — усі, "full" або "draft"
 
     const STATUS = {
         en: { label: "Status", active: "Active", frozen: "Frozen", finished: "Finished" },
@@ -133,8 +139,19 @@
 
     function render() {
         const lang = window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
-        list.replaceChildren(...stories.map(story => card(story, lang)));
+        const shown = stories.filter(story => !kind || (story.kind || "full") === kind);
+        list.replaceChildren(...shown.map(story => card(story, lang)));
+        empty.hidden = shown.length > 0;
+        filters.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.kind === kind ? "true" : "false"));
     }
+
+    // Теги: повноцінні історії або начерки; повторний клік — знову всі
+    filters.addEventListener("click", event => {
+        const btn = event.target.closest("button");
+        if (!btn) return;
+        kind = kind === btn.dataset.kind ? "" : btn.dataset.kind;
+        render();
+    });
 
     document.addEventListener("sitelanguagechange", render);
     render();

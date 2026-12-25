@@ -17,6 +17,14 @@ body.art-page.gallery-page {
     margin-top: auto;
 }
 
+/* Кнопка довша за текст над нею: біля правого краю, а ширину блока задає текст, тож він стоїть як у Portfolio */
+@container about (min-width: 760.02px) {
+    .gallery-page .portfolio-meta .pill {
+        align-self: flex-end;
+        margin-left: -80px;
+    }
+}
+
 /* ---------- Фільтри ---------- */
 
 .gallery-page .gallery-controls {

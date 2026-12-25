@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Universe — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=universe35">
+    <link rel="stylesheet" href="style.css?v=universe36">
     <link rel="stylesheet" href="relations.css?v=72">
     <link rel="stylesheet" href="universe-map.css?v=41">
     <script src="prefs.js"></script>
@@ -185,6 +185,12 @@
                         <button type="button" class="tab" role="tab" id="tab-stories" data-tab="stories" aria-controls="panel-stories" aria-selected="false" tabindex="-1" data-i18n="artmenu.stories">Side stories</button>
                     </div>
 
+                    <!-- Теги історій (art.js), видно лише у вкладці Side stories. Повторний клік знімає вибір -->
+                    <div class="portfolio-industry-filters story-filters" id="story-filters" role="group" aria-label="Filter stories" data-i18n-aria="stories.filter" hidden>
+                        <button type="button" class="portfolio-industry-filter" data-kind="full" aria-pressed="false" data-i18n="stories.full">Full stories</button>
+                        <button type="button" class="portfolio-industry-filter" data-kind="draft" aria-pressed="false" data-i18n="stories.drafts">Drafts</button>
+                    </div>
+
                     <!-- Сортування і стать персонажів в одному меню (art.js), видно лише у вкладці Characters.
                          Повторний клік по Female / Male знімає вибір -->
                     <div class="portfolio-filter-row" id="character-filters">
@@ -224,16 +230,17 @@
             <section class="tab-panel" role="tabpanel" id="panel-stories" aria-labelledby="tab-stories" tabindex="0" hidden>
                 <!-- Картки історій: малює art.js, дані — stories-data.js -->
                 <ul class="character-cards" id="story-cards"></ul>
+                <p class="universe-empty" id="story-empty" role="status" data-i18n="stories.empty" hidden>Nothing here yet.</p>
             </section>
         </main>
     </div>
 
-    <script src="site.js?v=universe11"></script>
+    <script src="site.js?v=universe12"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="characters-data.js?v=21"></script>
-    <script src="stories-data.js?v=4"></script>
-    <script src="art.js?v=cards19"></script>
+    <script src="stories-data.js?v=5"></script>
+    <script src="art.js?v=cards20"></script>
     <script src="gallery-data.js"></script>
     <script src="locations-data.js?v=30"></script>
     <script src="universe-map.js?v=31"></script>

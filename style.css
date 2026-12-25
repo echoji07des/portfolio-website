@@ -4293,6 +4293,21 @@ body.design-page.universe-page .universe-story {
     margin-top: 0;
 }
 
+/* Теги історій навпроти категорій: вигляд як у тегів Gallery */
+.universe-page .story-filters {
+    flex: none;
+    margin-top: -4px;   /* текст тегів на одній лінії з вкладками */
+}
+
+.universe-page .story-filters .portfolio-industry-filter[aria-pressed="false"] {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.universe-page .story-filters .portfolio-industry-filter[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
 /* Меню сортування і статі — як у Gallery */
 .universe-page .portfolio-filter-row {
     flex: none;
@@ -4332,6 +4347,15 @@ body.design-page.universe-page .universe-story {
 
     .universe-page .universe-controls {
         margin-top: 8px;
+    }
+
+    /* Теги історій не вміщаються поруч із вкладками — стають під ними */
+    .universe-page .universe-controls:has(.story-filters:not([hidden])) {
+        flex-direction: column;
+    }
+
+    .universe-page .story-filters {
+        margin-top: 0;
     }
 }
 

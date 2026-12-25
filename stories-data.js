@@ -5,6 +5,7 @@
    id       ім'я в адресі: story.html?id=snowy-mountains
    name     { uk, en } — назва
    status   "active" (активно) | "frozen" (заморожено) | "finished" (завершено)
+   kind     "full" (повноцінна історія) | "draft" (начерк): за цим працюють теги над картками. Без поля — повноцінна
    src      обкладинка на сторінці історії, thumb — менша копія для картки
    chars    персонажі історії, id з characters-data.js: у довідці стануть посиланнями
    tagline  { uk, en } — короткий опис під назвою, на картці й на сторінці історії
@@ -26,6 +27,7 @@ window.STORIES = [
     {
         id: "snowy-mountains",
         name: { uk: "Засніжені Гори", en: "Snowy Mountains" },
+        kind: "full",
         status: "active",
         // Нова частина в story-snowy-mountains.js — оновити тут parts і updated
         rating: "16+",
