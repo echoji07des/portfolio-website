@@ -30,11 +30,16 @@ body.art-page.gallery-page {
     }
 }
 
-/* Магазин: соцмережі в рядок, по центру висоти кнопки «Переглянути галерею» ліворуч (54px — висота кнопки) */
+/* Магазин: соцмережі в рядок, їхній верх — на лінії верху кнопки «Переглянути галерею» (54px — висота кнопки) */
 .design-page .shop-socials {
-    align-items: center;
-    height: 54px;
+    align-items: flex-start;
     margin-top: auto;
+}
+
+@container about (min-width: 760.02px) {
+    .design-page .shop-socials {
+        height: 54px;
+    }
 }
 
 /* ---------- Фільтри ---------- */
