@@ -52,7 +52,7 @@ body.art-page.gallery-page {
     justify-content: center;
 }
 
-/* Магазин: прайс на комішени. Ліворуч ціни, праворуч доплата за фон, нижче кнопка й часті запитання.
+/* Магазин: прайс на комішени. Ціни, під ними доплата за фон, нижче часті запитання.
    На телефоні таблиця лишається таблицею: рядки й колонки видно разом */
 .shop-page .shop-price[hidden] {
     display: none;
@@ -60,9 +60,10 @@ body.art-page.gallery-page {
 
 .shop-page .shop-price-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: 56px 80px;
-    margin: 56px 0 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    max-width: 860px;
+    margin-top: 56px;
 }
 
 .shop-page .shop-table {
@@ -124,7 +125,6 @@ body.art-page.gallery-page {
 
 @container about (max-width: 900px) {
     .shop-page .shop-price-grid {
-        grid-template-columns: minmax(0, 1fr);
         margin-top: 40px;
     }
 }
