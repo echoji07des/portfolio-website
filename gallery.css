@@ -42,6 +42,16 @@ body.art-page.gallery-page {
     }
 }
 
+/* Магазин: теги-категорії по центру сторінки */
+.shop-page .gallery-tags {
+    justify-content: center;
+}
+
+.shop-page .shop-tags {
+    flex: 1 1 100%;
+    justify-content: center;
+}
+
 /* ---------- Фільтри ---------- */
 
 .gallery-page .gallery-controls {
