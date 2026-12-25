@@ -6,10 +6,10 @@
     <title>Shop — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=universe1">
-    <link rel="stylesheet" href="gallery.css?v=18">
+    <link rel="stylesheet" href="gallery.css?v=19">
     <script src="prefs.js"></script>
 </head>
-<!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Товарів поки немає -->
+<!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
 <body class="design-page art-page gallery-page shop-page menu-open">
 
     <!-- ===== SVG-спрайт іконок (колір береться з currentColor) ===== -->
@@ -47,6 +47,9 @@
             <path d="M4 13.8636L8 18L20 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
         <!-- Соцмережі (ті самі, що в index.html) -->
+        <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v18M4.5 13.5 12 21l7.5-7.5" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+        </symbol>
         <symbol id="i-telegram" viewBox="0 0 24 24" fill="none">
             <path d="M11.944 3.26458e-05C8.77113 0.0148349 5.73325 1.28565 3.4949 3.53448C1.25656 5.78331 -3.4527e-05 8.8271 7.11527e-10 12C7.11529e-10 15.1826 1.26428 18.2349 3.51472 20.4853C5.76515 22.7357 8.8174 24 12 24C15.1826 24 18.2348 22.7357 20.4853 20.4853C22.7357 18.2349 24 15.1826 24 12C24 8.81742 22.7357 5.76518 20.4853 3.51475C18.2348 1.26431 15.1826 3.26458e-05 12 3.26458e-05C11.9813 -1.08819e-05 11.9627 -1.08819e-05 11.944 3.26458e-05ZM16.906 7.22402C17.006 7.22201 17.227 7.24703 17.371 7.36403C17.4667 7.44714 17.5277 7.56311 17.542 7.68902C17.558 7.78202 17.578 7.99502 17.562 8.16101C17.382 10.059 16.6 14.663 16.202 16.788C16.034 17.688 15.703 17.989 15.382 18.018C14.686 18.083 14.157 17.558 13.482 17.116C12.426 16.423 11.829 15.992 10.804 15.316C9.61899 14.536 10.387 14.106 11.062 13.406C11.239 13.222 14.309 10.429 14.369 10.176C14.376 10.144 14.383 10.026 14.313 9.96401C14.243 9.902 14.139 9.92303 14.064 9.94001C13.958 9.96401 12.271 11.08 9.003 13.285C8.523 13.615 8.09001 13.775 7.701 13.765C7.27299 13.757 6.44901 13.524 5.83599 13.325C5.08401 13.08 4.48701 12.951 4.539 12.536C4.566 12.32 4.86399 12.099 5.43201 11.873C8.93001 10.349 11.262 9.34403 12.43 8.85902C15.762 7.47302 16.455 7.23203 16.906 7.22402Z" fill="currentColor"/>
         </symbol>
@@ -194,7 +197,7 @@
                 </div>
                 <div class="gallery-tags">
                     <div class="portfolio-industry-filters gallery-characters shop-tags" data-shop="digital" role="group" aria-label="Categories" data-i18n-aria="shop.categories">
-                        <button type="button" class="portfolio-industry-filter" aria-pressed="true" data-i18n="shop.commissions">Commissions</button>
+                        <button type="button" class="portfolio-industry-filter" aria-pressed="true" data-cat="commissions" data-i18n="shop.commissions">Commissions</button>
                         <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.adopts">Adopts</button>
                     </div>
                     <!-- Категорії фізичного магазину приховані, доки немає товарів. Щоб повернути, прибрати цей коментар
@@ -207,17 +210,91 @@
                 </div>
             </div>
 
-            <!-- Сюди стануть картки товарів -->
+            <!-- Прайс на комішени; далі сюди стануть картки товарів -->
             <section class="gallery-feed" id="shop-panel" role="tabpanel" aria-labelledby="tab-digital" tabindex="0">
-                <p class="gallery-empty" data-i18n="shop.empty">Nothing here yet. The goods are still in the works.</p>
+                <!-- Прайс на комішени: видно у вкладці «Цифровий магазин», категорія «Комішени» (shop.js) -->
+                <div class="shop-price" id="shop-price">
+                    <div class="shop-price-grid">
+                        <section aria-labelledby="shop-price-title">
+                            <h2 class="order-block-title" id="shop-price-title" data-i18n="shop.price.title">Commission prices</h2>
+                            <table class="shop-table shop-table--main" aria-labelledby="shop-price-title">
+                                <thead><tr><th scope="col" data-i18n="shop.price.frame">Framing</th><th scope="col" data-i18n="shop.price.sketch">Sketch</th><th scope="col" data-i18n="shop.price.color">Color sketch</th><th scope="col" data-i18n="shop.price.render">Render</th></tr></thead>
+                                <tbody>
+                            <tr><th scope="row" data-i18n="shop.price.bust">Bust</th><td>$30</td><td>$40</td><td>$75</td></tr>
+                            <tr><th scope="row" data-i18n="shop.price.half">Half body</th><td>$45</td><td>$55</td><td>$125</td></tr>
+                            <tr><th scope="row" data-i18n="shop.price.full">Full body</th><td>$60</td><td>$75</td><td>$200</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section aria-labelledby="shop-bg-title">
+                            <h2 class="order-block-title" id="shop-bg-title" data-i18n="shop.price.bg">Background</h2>
+                            <table class="shop-table shop-table--bg" aria-labelledby="shop-bg-title">
+                                <thead><tr><th scope="col" data-i18n="shop.price.type">Type</th><th scope="col" data-i18n="shop.price.extra">Added to the price</th></tr></thead>
+                                <tbody>
+                            <tr><th scope="row" data-i18n="shop.bg.none">Solid color or none</th><td>$0</td></tr>
+                            <tr><th scope="row" data-i18n="shop.bg.simple">Simple</th><td>+$10</td></tr>
+                            <tr><th scope="row" data-i18n="shop.bg.medium">Medium</th><td>+$50</td></tr>
+                            <tr><th scope="row" data-i18n="shop.bg.complex">Complex</th><td>+$150</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+
+                    <a class="pill pill--lg pill--primary" href="order.html#order-form-title">
+                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        <span data-i18n="gallery.order">Order commission</span>
+                    </a>
+
+                    <section class="shop-faq" aria-labelledby="shop-faq-title">
+                        <h2 class="order-block-title" id="shop-faq-title" data-i18n="faq.title">FAQ</h2>
+                        <div class="acc order-acc">
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="shop-faq-1-head" aria-expanded="false" aria-controls="shop-faq-1">
+                                        <span class="acc-title" data-i18n="shop.faq.q1">How is the final price calculated?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="shop-faq-1" role="region" aria-labelledby="shop-faq-1-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.faq.a1">Take the price for the framing and type of work, then add the background. For example, a half-body render with a medium background is $125 + $50 = $175.</p></div></div>
+                                </div>
+                            </div>
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="shop-faq-2-head" aria-expanded="false" aria-controls="shop-faq-2">
+                                        <span class="acc-title" data-i18n="shop.faq.q2">How do I order?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="shop-faq-2" role="region" aria-labelledby="shop-faq-2-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.faq.a2">Fill out the order form or message me directly. I reply within 1–2 business days, we discuss the details, and then I prepare a sketch for your approval.</p></div></div>
+                                </div>
+                            </div>
+                            <div class="acc-item">
+                                <h3 class="acc-heading">
+                                    <button type="button" class="acc-head" id="shop-faq-3-head" aria-expanded="false" aria-controls="shop-faq-3">
+                                        <span class="acc-title" data-i18n="shop.faq.q3">How do I pay?</span>
+                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                    </button>
+                                </h3>
+                                <div class="acc-panel" id="shop-faq-3" role="region" aria-labelledby="shop-faq-3-head">
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="pay.p1">After you approve the sketch or layout, 100% upfront payment is due within 48 hours so I can jump straight into the final piece. If the payment takes a bit longer, no worries — the main stage will just be put on hold until it comes through.</p><p data-i18n="pay.p2">I accept payment in US dollars, euros, and Ukrainian hryvnias, based on the current official NBU exchange rate. If a project remains unpaid for an extended period, it will simply be cancelled.</p></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <p class="gallery-empty" id="shop-empty" data-i18n="shop.empty" hidden>Nothing here yet. The goods are still in the works.</p>
             </section>
         </main>
     </div>
 
-    <script src="site.js?v=shop3"></script>
+    <script src="site.js?v=shop4"></script>
     <script src="search.js?v=shop1"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
-    <script src="shop.js?v=2"></script>
+    <script src="shop.js?v=3"></script>
 </body>
 </html>

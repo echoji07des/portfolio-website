@@ -52,6 +52,79 @@ body.art-page.gallery-page {
     justify-content: center;
 }
 
+/* Магазин: прайс на комішени. Ліворуч ціни, праворуч доплата за фон, нижче кнопка й часті запитання.
+   На телефоні таблиця лишається таблицею: рядки й колонки видно разом */
+.shop-page .shop-price[hidden] {
+    display: none;
+}
+
+.shop-page .shop-price-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 56px 80px;
+    margin: 56px 0 40px;
+}
+
+.shop-page .shop-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.shop-page .shop-table :is(th, td) {
+    padding: 18px 16px 18px 0;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.shop-page .shop-table thead th {
+    padding-top: 0;
+    font-weight: 400;
+    vertical-align: bottom;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.shop-page .shop-table tbody th {
+    font-weight: 400;
+}
+
+.shop-page .shop-table td {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--ink);
+}
+
+.shop-page .shop-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.shop-page .shop-table tbody tr:hover {
+    background: rgb(var(--ink-rgb) / 0.04);
+}
+
+.shop-page .shop-faq {
+    max-width: 860px;
+    margin-top: 80px;
+}
+
+@container about (max-width: 900px) {
+    .shop-page .shop-price-grid {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 40px;
+    }
+}
+
+@container about (max-width: 560px) {
+    .shop-page .shop-table :is(th, td) {
+        padding-right: 8px;
+    }
+}
+
 /* ---------- Фільтри ---------- */
 
 .gallery-page .gallery-controls {

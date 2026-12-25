@@ -1,8 +1,9 @@
 /* ==========================================================
-   Сторінка Shop (shop.html), поки заготовка без товарів.
+   Сторінка Shop (shop.html), прайс на комішени; товарів поки немає.
    Дві вкладки: цифровий і фізичний магазин, у кожної свої теги-категорії.
    Вкладка зберігається в адресі: shop.html#digital, #physical.
 
+   Ціни — у таблицях shop.html, назви рядків і колонок — у site.js (shop.price.*, shop.bg.*).
    Нова категорія — ще одна кнопка в потрібній групі shop-tags у shop.html і її назва в site.js.
    ========================================================== */
 
@@ -12,7 +13,18 @@
     const tabs = Array.from(document.querySelectorAll(".shop-page .tab"));
     const groups = Array.from(document.querySelectorAll(".shop-tags"));
     const panel = document.getElementById("shop-panel");
+    const price = document.getElementById("shop-price");
+    const empty = document.getElementById("shop-empty");
     if (!tabs.length) return;
+
+    // Прайс — лише для категорії «Комішени» в цифровому магазині, решта розділів поки порожні
+    function render() {
+        const group = groups.find(item => !item.hidden);
+        const active = group && group.querySelector('[aria-pressed="true"]');
+        const priced = !!active && active.dataset.cat === "commissions";
+        price.hidden = !priced;
+        empty.hidden = priced;
+    }
 
     function show(tab) {
         tabs.forEach(item => {
@@ -22,6 +34,7 @@
         });
         groups.forEach(group => { group.hidden = group.dataset.shop !== tab.dataset.tab; });
         panel.setAttribute("aria-labelledby", tab.id);
+        render();
     }
 
     function select(tab) {
@@ -58,6 +71,7 @@
         const btn = event.target.closest("button");
         if (!btn) return;
         group.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", item === btn ? "true" : "false"));
+        render();
     }));
 
     window.addEventListener("hashchange", fromHash);
