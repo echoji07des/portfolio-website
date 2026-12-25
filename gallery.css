@@ -8,6 +8,11 @@ body.art-page.gallery-page {
     --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
 }
 
+/* Від опису до «Замовити комішен» */
+.gallery-page .portfolio-intro .pill {
+    margin-top: 32px;
+}
+
 /* Кнопка «Про всесвіт» стоїть на рівні «Замовити комішен»: їхні нижні краї збігаються */
 .gallery-page .portfolio-meta {
     align-self: stretch;
