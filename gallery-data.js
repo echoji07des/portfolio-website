@@ -33,8 +33,8 @@ window.GALLERY = {
         { id: "gagan",   uk: "Гаган",       en: "Gagan" },
         { id: "echo",    uk: "Ехо",         en: "Echo" },
         { id: "ikari",   uk: "Ікарі",       en: "Ikari" },
-        // Кай Вей і Кеджин — одна людина (ім'я \ кличка); Кай Вен — його сестра
-        { id: "kai-wei", uk: "Кай Вей \\ Кеджин", en: "Kai Wei \\ Kyojin" },
+        // Кеджин — кличка Кай Вея (одна людина), у Галереї лише вона; Кай Вен — його сестра
+        { id: "kai-wei", uk: "Кеджин",      en: "Kyojin" },
         { id: "kai-wen", uk: "Кай Вен",     en: "Kai Wen" },
         { id: "kashi",   uk: "Каші",        en: "Kashi" },
         { id: "lai-sheng", uk: "Лай Шен",   en: "Lai Sheng" },
