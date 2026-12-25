@@ -19,7 +19,7 @@
    ========================================================== */
 
 window.CHARACTERS = [
-    { id: "fear", name: { uk: '"Fear" \\ Маскот', en: '"Fear" \\ Mascot' }, first: true, age: "??", height: { uk: "?? см", en: "?? cm" }, birthday: "??", type: "ENTP",
+    { id: "fear", name: { uk: '"Страх" \\ Маскот', en: '"Fear" \\ Mascot' }, first: true, age: "??", height: { uk: "?? см", en: "?? cm" }, birthday: "??", type: "ENTP",
       species: { uk: "??", en: "??" } },
     { id: "echo", name: { uk: "Ехо", en: "Echo" }, sex: "f", age: 32, height: 210, dragonSize: { uk: "3,5×15 м", en: "3.5×15 m" }, birthday: "12-30", type: "ISFJ",
       species: { uk: "Дракон • Вітряний • Йокай", en: "Dragon • Wind • Yokai" } },

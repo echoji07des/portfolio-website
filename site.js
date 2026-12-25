@@ -621,7 +621,7 @@
             "gallery.youtube": "Цікаво, як я малюю? Спідпейнти чекають на",
             "gallery.order": "Замовити комішен",
             "gallery.tabs": "Розділи галереї",
-            "gallery.tab.mine": "OC Art",
+            "gallery.tab.mine": "Арти з ОС",
             "gallery.tab.refs": "Референси",
             "gallery.tab.commissions": "Комішени",
             "gallery.tags": "Фільтр за кадром і фоном",
