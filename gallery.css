@@ -107,6 +107,16 @@ body.art-page.gallery-page {
     background: rgb(var(--ink-rgb) / 0.04);
 }
 
+.shop-page .shop-price-note {
+    max-width: 560px;
+    margin: 16px 0 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
 .shop-page .shop-faq {
     max-width: 860px;
     margin-top: 80px;
@@ -122,6 +132,19 @@ body.art-page.gallery-page {
 @container about (max-width: 560px) {
     .shop-page .shop-table :is(th, td) {
         padding-right: 8px;
+    }
+
+    /* Ширина колонок — за довжиною назв, щоб «Кольоровий скетч» не торкався сусідньої */
+    .shop-page .shop-table--main {
+        table-layout: auto;
+    }
+
+    .shop-page .shop-table--main tbody th {
+        white-space: nowrap;
+    }
+
+    .shop-page .shop-table :is(th, td):last-child {
+        padding-right: 0;
     }
 }
 
