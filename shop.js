@@ -53,12 +53,11 @@
         });
     });
 
-    // Категорії: вибрана одна, повторний клік знімає вибір
+    // Категорії: завжди вибрана одна; початкова (Комішени) задана в shop.html через aria-pressed="true"
     groups.forEach(group => group.addEventListener("click", event => {
         const btn = event.target.closest("button");
         if (!btn) return;
-        const on = btn.getAttribute("aria-pressed") !== "true";
-        group.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", item === btn && on ? "true" : "false"));
+        group.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", item === btn ? "true" : "false"));
     }));
 
     window.addEventListener("hashchange", fromHash);
