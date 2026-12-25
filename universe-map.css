@@ -8,7 +8,7 @@
     --ground: #E0EAD6;
     --cliff: #CBDABD;
     --zone: 255 252 249;
-    --night: 24 26 66;   /* темрява по краях карти */
+    --night: 16 16 16;   /* темрява по краях карти */
     display: grid;
     /* Карта — майже на весь екран і впритул до лівого краю: --edge прибирає відступ сторінки, лишає 8px */
     --edge: calc(8px - clamp(16px, 2.3vw, 44px));
@@ -212,7 +212,7 @@ html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
     border-radius: 50%;
     background: #FFFCF9;
     box-shadow: 0 0 0 1px #131032;
-    transition: scale 0.2s;
+    transition: box-shadow 0.2s;
 }
 
 .atlas-pin::before {   /* зона натискання більша за саму точку */
@@ -221,8 +221,10 @@ html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
     inset: -8px;
 }
 
+/* Точка не росте: під курсором навколо неї світле кільце, а вибрана просто лишається над завісою */
+.atlas .atlas-pin:hover { box-shadow: 0 0 0 1px #131032, 0 0 0 6px rgb(255 252 249 / 0.6); }
 .atlas-pin:hover,
-.atlas-pin[aria-current] { scale: 1.5; z-index: 2; }
+.atlas-pin[aria-current] { z-index: 2; }
 
 .atlas-compass {
     position: absolute;
@@ -245,7 +247,7 @@ html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
     left: 16px;
     bottom: 10px;
     white-space: nowrap;
-    text-shadow: 0 0 3px rgb(19 16 50 / 0.8), 0 0 8px rgb(19 16 50 / 0.6);   /* щоб читалось і на світлому морі */
+    text-shadow: 0 0 3px rgb(0 0 0 / 0.7), 0 0 8px rgb(0 0 0 / 0.5);   /* щоб читалось і на світлому морі */
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;   /* цифри не стрибають під час наближення */
     color: #FFFCF9;
@@ -286,15 +288,31 @@ html[data-theme="dark"] #atlas-snowfall stop { stop-color: #59677A; }
     translate: -50% 0;
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);   /* велике фото ліворуч, текст праворуч */
-    width: min(600px, calc(100% - 24px));
+    width: min(840px, calc(100% - 24px));   /* опис має вміщатися у 3–4 рядки */
     overflow: hidden;
     border: 1px solid var(--ink);
     border-radius: 12px;
     background: #FFFFFF;
-    animation: atlas-in 0.35s 0.25s both;
+    animation: atlas-in 0.4s 0.7s both;   /* спершу карта підлітає до точки, потім картка */
 }
 
 .atlas-popup[hidden] { display: none; }
+
+/* Завіса: карта темнішає й трохи розмивається, щоб виділити картку; вибрана точка лишається чіткою */
+.atlas-veil {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: rgb(0 0 0 / 0.5);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition: opacity 0.35s;
+}
+
+.atlas-map.has-card .atlas-veil { opacity: 1; pointer-events: auto; transition-delay: 0.55s; }
+.atlas-map.has-card .atlas-tools { z-index: 0; }
 html[data-theme="dark"] .atlas-popup { background: var(--paper); }
 
 @keyframes atlas-in {
@@ -302,7 +320,8 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
 }
 
 /* Місце без персонажа: лише табличка */
-.atlas-popup.is-plain { grid-template-columns: minmax(0, 1fr); width: min(400px, calc(100% - 24px)); }
+.atlas-popup.is-plain { grid-template-columns: minmax(0, 1fr); width: min(520px, calc(100% - 24px)); }
+.atlas-popup.is-route { width: min(600px, calc(100% - 24px)); }   /* менша, щоб не закривати маршрут */
 
 .atlas-persons { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 
@@ -341,7 +360,7 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 16px;
+    padding: 24px;
     color: rgb(var(--ink-rgb) / 0.7);
 }
 
@@ -354,36 +373,36 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     color: var(--ink);
 }
 
-.atlas .atlas-note-kind { color: rgb(var(--ink-rgb) / 0.5); }
+/* З урахуванням gap 8px: заголовок → підпис 2px, до опису 16px */
+.atlas .atlas-note-kind { margin-top: -6px; color: rgb(var(--ink-rgb) / 0.5); }
+.atlas .atlas-note > :is(.atlas-note-title, .atlas-note-kind) + p:not(.atlas-note-kind) { margin-top: 8px; }
 
 /* Скільки триває дорога: назва ліворуч, час праворуч */
 .atlas-times { margin: 0; font-size: 16px; line-height: 22px; letter-spacing: -0.02em; }
 .atlas-times div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid rgb(var(--ink-rgb) / 0.2); }
 .atlas-times dd { margin: 0; color: var(--ink); }
 
-/* Кнопки одна під одною, однакової ширини */
+/* Низ картки: адреса в лівому кутку, кнопки в правому */
+.atlas-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 24px;   /* не липне до опису */
+}
+
+.atlas .atlas-where { color: rgb(var(--ink-rgb) / 0.5); }
+
+/* Кнопки одна під одною; вигляд — .pill зі style.css */
 .atlas-links {
     display: grid;
-    width: min(180px, 100%);
+    width: max-content;   /* обидві завдовжки як довша */
     gap: 8px;
-    margin-top: auto;
-    padding-top: 8px;
+    margin-left: auto;
 }
 
-.atlas-link {
-    padding: 8px 16px;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    font-size: 16px;
-    line-height: 22px;
-    letter-spacing: -0.02em;
-    text-align: center;
-    text-decoration: none;
-    color: var(--ink);
-    transition: background 0.2s, color 0.2s;
-}
-
-.atlas-link:hover { background: var(--ink); color: var(--paper); }
+.universe-page .atlas-links .pill { justify-content: flex-start; }   /* стрілки й написи стоять рівно одна під одною */
 
 .atlas .atlas-close {
     position: absolute;
@@ -530,6 +549,9 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     .atlas-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .atlas .atlas-note-title { font-size: 36px; }
+    .atlas-note { padding: 16px; }
+    .atlas-veil { display: none; }   /* картка під картою, затемнювати нема чого */
+    .atlas-map.has-card .atlas-tools { z-index: 2; }
 
     /* Картка — під картою, а не на ній */
     .atlas-popup {
@@ -550,4 +572,5 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
 
 @media (prefers-reduced-motion: reduce) {
     .atlas-popup { animation: none; }
+    .atlas-veil { transition: none; }
 }

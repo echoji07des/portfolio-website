@@ -68,7 +68,7 @@
         state.person = 0;
         state.page = 0;
         render();
-        moveTo(target());
+        moveTo(target(), place ? 1000 : 650);   // до точки карта підлітає повільніше, картка з'являється наприкінці
     }
 
     function goRegion(id) {
@@ -180,6 +180,9 @@
     ruler.append(rulerScale, rulerHint);
     const measured = el("div", "atlas-spots atlas-measured");   // кінці виміряної лінії та підпис
     map.append(el("div", "atlas-fade"), spots, measured, compass, ruler);
+    const veil = el("div", "atlas-veil");   // темна розмита завіса за карткою точки; клік по ній закриває картку
+    veil.addEventListener("click", () => back());
+    map.append(veil);
     const tools = el("div", "relations-tools atlas-tools");
     map.append(tools);
 
@@ -252,6 +255,7 @@
 
     let view = data.view;   // центр і ширина видимої частини
     let goal = data.view;   // куди карта рухається
+    const PLACE_W = 165;   // як близько карта підлітає до вибраної точки (ширина видимої части): менше число — ближче
     const CLOSEST = 90, STEP = 1.5;   // найменша ширина видимої частини; крок кнопок
     let frame = 0;
 
@@ -276,7 +280,7 @@
             return { x: wide.x, y: wide.y + (over ? size(wide.w).h * 0.25 : 0), w: wide.w };
         }
         if (state.place) {
-            const w = Math.min(goal.w, state.region.view.w * 0.8), h = size(w).h;
+            const w = Math.min(goal.w, PLACE_W), h = size(w).h;
             // На вузькому екрані картка стоїть під картою, тож точка — посередині
             const y = over ? pinY() : 0.5;
             popup.style.setProperty("--pin", ((1 - y) * 100).toFixed(2) + "%");
@@ -434,8 +438,13 @@
         }
         const from = view, start = performance.now();
         (function step(now) {
-            const p = Math.min(1, Math.max(0, (now - start) / time)), k = 1 - Math.pow(1 - p, 3);
-            view = { x: from.x + (next.x - from.x) * k, y: from.y + (next.y - from.y) * k, w: from.w + (next.w - from.w) * k };
+            const p = Math.min(1, Math.max(0, (now - start) / time));
+            // Довгий політ м'яко розганяється й гальмує, короткі рухи одразу швидкі
+            const k = time < 1000 ? 1 - Math.pow(1 - p, 3) : p < 0.5 ? 4 * p ** 3 : 1 - Math.pow(2 - 2 * p, 3) / 2;
+            // Масштаб міняється рівномірно на око, а центр іде за ним: карта наближається саме до точки
+            const w = from.w * Math.pow(next.w / from.w, k), zooms = Math.abs(next.w / from.w - 1) > 0.05;
+            const s = zooms ? (from.w - w) / (from.w - next.w) : k;
+            view = { x: from.x + (next.x - from.x) * s, y: from.y + (next.y - from.y) * s, w };
             draw();
             if (p < 1) frame = requestAnimationFrame(step);
         })(start);
@@ -496,6 +505,9 @@
     function renderPopup() {
         const place = state.place;
         popup.hidden = !place;
+        // Для рейок завіси немає: над карткою має бути видно весь маршрут
+        map.classList.toggle("has-card", !!place && !place.view);
+        popup.classList.toggle("is-route", !!place && !!place.view);
         popup.replaceChildren();
         if (!place) return;
 
@@ -538,17 +550,29 @@
             body.append(names);
         }
 
+        // Низ картки: адреса ліворуч, кнопки праворуч
+        const foot = el("div", "atlas-foot"), home = place.where || (state.region && state.region.where);
+        if (home) foot.append(el("p", "atlas-where", home[lang()]));
         if (person) {
             const links = el("div", "atlas-links");
-            const gallery = el("a", "atlas-link", t("gallery"));
+            // Така сама кнопка, як «← Галерея» вгорі сторінки: стрілка ліворуч і напис
+            const pill = text => {
+                const link = el("a", "pill");
+                link.innerHTML = '<svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
+                link.append(el("span", "", text));
+                return link;
+            };
+            const gallery = pill(t("gallery"));
             // Є арти з типом «Локація» — одразу вони, немає — усі арти персонажа
             const hasLocation = works.some(work => work.type === "location" && work.chars.includes(person.id));
             gallery.href = "gallery.html?" + (hasLocation ? "type=location&" : "") + "char=" + person.id;
-            const bio = el("a", "atlas-link", t("bio"));
+            const bio = pill(t("bio"));
             bio.href = person.page;
             links.append(gallery, bio);
-            body.append(links);
+            foot.append(links);
         }
+
+        if (foot.childNodes.length) body.append(foot);
 
         const close = button("atlas-close", undefined, back);
         close.setAttribute("aria-label", t("close"));

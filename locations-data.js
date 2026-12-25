@@ -22,7 +22,7 @@
                  label — де стоїть невидима кнопка для клавіатури
    marks         підписи без картки: племена, порт
    places        точки. region — у якій зоні; people — чиї картки показати (id з characters-data.js), [] — лише опис;
-                 kind — чий це дім або що це; text — про місце; event — важлива подія (за бажанням);
+                 kind — чий це дім або що це; where — адреса внизу картки (без неї береться where зони); text — про місце; event — важлива подія (за бажанням);
                  side — з якого боку точки назва (зараз назв на карті немає, тож не діє);
                  src — малюнок місця (за бажанням; без нього береться перший з arts);
                  arts — арти саме з цього місця: назви файлів з images/gallery без .webp
@@ -69,6 +69,7 @@ window.ATLAS = {
         {
             id: "heiwa",
             name: { uk: "Хейва", en: "Heiwa" },
+            where: { uk: "м. Хейва", en: "Heiwa" },
             text: {
                 uk: "Місто біля моря, поділене на чотири райони: північно-західний, північно-східний, південно-західний і південно-східний. На південному заході бідно, там тісняться нетрі. Південний схід, ближче до портів, значно багатший.",
                 en: "A city by the sea, divided into four districts: northwestern, northeastern, southwestern and southeastern. The southwest is poor and crowded with slums. The southeast, closer to the ports, is far wealthier."
@@ -131,6 +132,7 @@ window.ATLAS = {
         {
             id: "snowy-mountains",
             name: { uk: "Засніжені Гори", en: "Snowy Mountains" },
+            where: { uk: "Засніжені Гори", en: "Snowy Mountains" },
             text: {
                 uk: "Закритий високогірний край, куди пускають лише за дозволом. Колись потяг доходив тільки до підніжжя, а далі йшли ще дві-три доби пішки. Гаган пройшов увесь шлях із Хейви сам, приблизно за п’ятнадцять днів.",
                 en: "A closed land high in the mountains, open only to those with a permit. The train once went no further than the foothills, with two or three more days on foot from there. Gagan walked the whole way from Heiwa alone, in about fifteen days."
@@ -160,13 +162,15 @@ window.ATLAS = {
         {
             id: "station", region: "heiwa", people: ["gagan"], x: 279.7, y: 116.9, side: "right",
             name: { uk: "Станція", en: "Station" },
+            where: { uk: "м. Хейва, околиця", en: "Heiwa, outskirts" },
             kind: { uk: "Вартівня Гагана", en: "Gagan’s guardhouse" },
-            text: { uk: "Гаган живе у вартівні біля перону, а натомість охороняє станцію й прибирає на ній. Він єдиний машиніст, що курсує в Засніжені Гори: виріс там і має досвід, та й ніхто інший не зголосився через складні умови й ризики.", en: "Gagan lives in the guardhouse by the platform. In return, he guards the station and keeps it clean. He is the only driver on the Snowy Mountains route: he grew up there and has the experience, and no one else volunteered because of the harsh conditions and risks." },
+            text: { uk: "Гаган живе у вартівні біля перону, охороняє станцію й прибирає на ній. Він виріс у Засніжених Горах, має досвід і єдиний погодився курсувати туди попри складні умови й ризики. Таємно від брата в нього підпрацьовує Кай Вен.", en: "Gagan lives in the guardhouse by the platform, guarding and cleaning the station. He grew up in the Snowy Mountains, has the experience and is the only one who agreed to drive there despite the risks. Kai Wen works for him in secret from her brother." },
             arts: []
         },
         {
             id: "abandoned-temple", region: "heiwa", people: ["tenshi"], x: 210.7, y: 157.8, side: "left",
             name: { uk: "Покинутий храм", en: "Abandoned Temple" },
+            where: { uk: "м. Хейва, околиця", en: "Heiwa, outskirts" },
             kind: { uk: "Домівка Тенші", en: "Tenshi’s home" },
             text: { uk: "Старий храм неподалік від міста. Кажуть, тут можна зустріти істоту, яка за плату виконає будь-яке бажання.", en: "An old temple just outside the city. They say a creature lives here that will grant any wish for a price." },
             event: { uk: "Саме тут Гаган уклав угоду з демоном.", en: "This is where Gagan made his deal with the demon." },
@@ -175,6 +179,7 @@ window.ATLAS = {
         {
             id: "hiroshi-home", region: "heiwa", people: ["hiroshi"], x: 178.6, y: 214.7, side: "left",
             name: { uk: "Дім Хіроші", en: "Hiroshi’s Home" },
+            where: { uk: "м. Хейва, околиця", en: "Heiwa, outskirts" },
             kind: { uk: "Домівка Хіроші Кої", en: "Home of Hiroshi Koi" },
             text: { uk: "Маленька заміська хатина, де Хіроші сховався від людських очей.", en: "A small hut outside the city, where Hiroshi hid away from people." },
             event: { uk: "Сюди Тома привела малу Ехо, і Хіроші став її вчителем.", en: "Toma brought little Echo here, and Hiroshi became her teacher." },
@@ -183,6 +188,7 @@ window.ATLAS = {
         {
             id: "kai-home", region: "heiwa", people: ["kai-wen", "kai-wei"], x: 271.8, y: 122.8, side: "right",
             name: { uk: "Дім Кай Вен і Кеджина", en: "Kai Wen and Kyojin’s Home" },
+            where: { uk: "м. Хейва, північно-західний район", en: "Heiwa, northwestern district" },
             kind: { uk: "Домівка сестри й брата", en: "Home of a sister and brother" },
             text: { uk: "Саморобна хатина в найбідніших нетрях міста.", en: "A makeshift hut in the poorest slums of the city." },
             event: { uk: "Кеджин забрав сюди Кай Вен після пожежі, що знищила їхній дім.", en: "Kyojin brought Kai Wen here after a fire destroyed their home." },
@@ -191,6 +197,7 @@ window.ATLAS = {
         {
             id: "outskirts", region: "heiwa", people: ["lai-sheng"], x: 233.5, y: 125.6, side: "left",
             name: { uk: "Околиця", en: "Outskirts" },
+            where: { uk: "м. Хейва, околиця", en: "Heiwa, outskirts" },
             kind: { uk: "Домівка Лай Шена", en: "Lai Sheng’s home" },
             text: { uk: "Передмістя Хейви, де народився Лай Шен.", en: "The edge of Heiwa, where Lai Sheng was born." },
             event: { uk: "Шукаючи зниклого Гагана, він обійшов передмістя, центр і всі чотири райони.", en: "Searching for the missing Gagan, he walked the outskirts, the centre and all four districts." },
@@ -206,6 +213,7 @@ window.ATLAS = {
         {
             id: "school", region: "heiwa", people: [], x: 268.5, y: 122.3,
             name: { uk: "Школа", en: "School" },
+            where: { uk: "м. Хейва, околиця", en: "Heiwa, outskirts" },
             text: { uk: "Маленька школа за містом для дітей із бідних родин. Молодші класи тут навчає Токо.", en: "A small school outside the city for children from poor families. Toko teaches the younger classes." },
             event: { uk: "Колись серед її учнів був Тенші.", en: "Tenshi was once one of her pupils." },
             arts: []
@@ -213,6 +221,7 @@ window.ATLAS = {
         {
             id: "temple", region: "heiwa", people: [], x: 248.2, y: 26.5, side: "top",
             name: { uk: "Храм", en: "Temple" },
+            where: { uk: "м. Хейва, околиця", en: "Heiwa, outskirts" },
             text: { uk: "Храм на півночі, за межами міста.", en: "A temple to the north, beyond the city." },
             arts: []
         },
