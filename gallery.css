@@ -33,7 +33,7 @@ body.art-page.gallery-page {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    margin-top: 80px;
+    margin-top: 180px;   /* від кнопок до категорій */
 }
 
 .gallery-page .gallery-top {
