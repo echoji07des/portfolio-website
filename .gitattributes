@@ -1,0 +1,3 @@
+# Файли публікації: publish.sh має лишатися з LF навіть на Windows
+publish.sh text eol=lf
+*.bat text eol=crlf
