@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop — echoji07</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="style.css?v=universe1">
+    <link rel="stylesheet" href="gallery.css?v=15">
+    <script src="prefs.js"></script>
+</head>
+<!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Товарів поки немає -->
+<body class="design-page art-page gallery-page shop-page menu-open">
+
+    <!-- ===== SVG-спрайт іконок (колір береться з currentColor) ===== -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <!-- Бургер (Figma: andrsrxn:menu-burger) -->
+        <symbol id="i-burger" viewBox="0 0 24 24" fill="none">
+            <path d="M2.71997 5.19H21.28M2.71997 11.94H21.28M2.71997 18.81H21.28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Хрестик (Icon / Close / 24) -->
+        <symbol id="i-close" viewBox="-4 -4 32 32" fill="none">
+            <path d="M20 20 4 4m16 0L4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Стрілка вправо (Icon / Arrow right / 24): стрілка 16×16 у блоці 24×24 -->
+        <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
+            <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Діагональна стрілка для кнопки Design Side (Icon / Arrow right / 27) -->
+        <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
+            <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
+        </symbol>
+        <!-- Settings: cookie і напівколо (тема) -->
+        <symbol id="i-cookie" viewBox="-3 -3 30 30" fill="none">
+            <path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 3.8 3.8 0 0 1-4.75-4.75A3.8 3.8 0 0 1 12 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-contrast" viewBox="-3 -3 30 30" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </symbol>
+        <!-- Лупа (akar-icons:search) -->
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none">
+            <path d="M21 20L16.7501 15.7425M19.1053 10.0526C19.1053 12.1883 18.2569 14.2365 16.7467 15.7467C15.2365 17.2569 13.1883 18.1053 11.0526 18.1053C8.91694 18.1053 6.86872 17.2569 5.35856 15.7467C3.8484 14.2365 3 12.1883 3 10.0526C3 7.91694 3.8484 5.86872 5.35856 4.35856C6.86872 2.8484 8.91694 2 11.0526 2C13.1883 2 15.2365 2.8484 16.7467 4.35856C18.2569 5.86872 19.1053 7.91694 19.1053 10.0526Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-select-tick" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13.8636L8 18L20 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+    </svg>
+
+    <!-- Кнопка меню: у відкритому меню це хрестик, у закритому — бургер -->
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-menu" aria-expanded="true" aria-label="Close menu">
+        <svg class="icon icon-burger" aria-hidden="true"><use href="#i-burger"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <!-- ===== Бічне меню (макет Figma: Menu 149:325) ===== -->
+    <aside class="menu" id="site-menu" aria-label="Site menu">
+
+        <form class="search" role="search" onsubmit="return false;">
+            <div class="search-field">
+                <input class="search-input" type="text" placeholder="Search by keywords..." data-i18n-placeholder="search.placeholder" aria-label="Search by keywords" data-i18n-aria="search.placeholder" autocomplete="off">
+                <button class="search-clear" type="button" aria-label="Clear" hidden>
+                    <svg class="search-clear-icon" aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
+                <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            </div>
+            <div class="search-results"></div>
+        </form>
+
+        <nav class="menu-nav" aria-label="Art sections">
+            <a href="art.html" class="menu-link">
+                <span data-i18n="artmenu.universe">About Universe</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="shop.html" class="menu-link is-active" aria-current="page">
+                <span data-i18n="artmenu.shop">Shop</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="gallery.html" class="menu-link">
+                <span data-i18n="artmenu.gallery">Gallery</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="#" class="menu-link">
+                <span data-i18n="artmenu.about">About me</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="legal.html" class="menu-link">
+                <span data-i18n="artmenu.legal">Legal</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+        </nav>
+
+        <p class="menu-handle">echoji07</p>
+
+        <!-- Перехід на Design Side -->
+        <a href="design.html" class="pill menu-art">
+            <span data-i18n="nav.design">Design Side</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+        </a>
+    </aside>
+
+    <!-- ===== Сторінка ===== -->
+    <div class="page">
+
+        <header class="topbar">
+            <a href="index.html" class="pill">
+                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span data-i18n="nav.home">Home Page</span>
+            </a>
+
+            <div class="settings" id="settings">
+                <button type="button" class="settings-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-menu" data-i18n="settings.title">Settings</button>
+                <div class="settings-menu" id="settings-menu">
+                    <div class="settings-panel">
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-cookie"/></svg>
+                            <span class="settings-label" data-i18n="settings.cookies">Cookies</span>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
+                            <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-contrast"/></svg>
+                            <span class="settings-label" id="label-theme" data-i18n="settings.theme">Light / Dark theme</span>
+                            <button type="button" class="switch" id="switch-theme" role="switch" aria-checked="false" aria-labelledby="label-theme"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lang" role="group" aria-label="Language">
+                <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UA</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="portfolio-head">
+                <section class="portfolio-intro" aria-labelledby="shop">
+                    <p class="status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="about.open">Open to work</span>
+                    </p>
+                    <h1 class="section-title" id="shop" data-i18n="artmenu.shop">Shop</h1>
+                    <div class="section-text">
+                        <p data-i18n="shop.description">Everything you can order or buy from me: commissions and adopts in the digital shop, merch, keychains, postcards and other prints in the physical one.</p>
+                    </div>
+                    <!-- Веде одразу до форми замовлення на сторінці Order Service -->
+                    <a class="pill pill--lg pill--primary" href="order.html#order-form-title">
+                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        <span data-i18n="gallery.order">Order commission</span>
+                    </a>
+                </section>
+
+                <div class="portfolio-meta">
+                    <p class="availability" data-i18n="about.available">Available: Mon-fri (10AM - 6PM)</p>
+                    <p class="local-time">
+                        <span data-i18n="time.label">Local time (Kyiv):</span>
+                        <span id="kyiv-time">--:--</span>
+                    </p>
+                    <a class="pill pill--lg" href="gallery.html">
+                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        <span data-i18n="artmenu.gallery">Gallery</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-controls">
+                <div class="tabs" role="tablist" aria-label="Shop sections" data-i18n-aria="shop.tabs">
+                    <button type="button" class="tab" role="tab" id="tab-digital" data-tab="digital" aria-controls="shop-panel" aria-selected="true" data-i18n="shop.digital">Digital shop</button>
+                    <button type="button" class="tab" role="tab" id="tab-physical" data-tab="physical" aria-controls="shop-panel" aria-selected="false" tabindex="-1" data-i18n="shop.physical">Physical shop</button>
+                </div>
+                <div class="gallery-tags">
+                    <div class="portfolio-industry-filters gallery-characters shop-tags" data-shop="digital" role="group" aria-label="Categories" data-i18n-aria="shop.categories">
+                        <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.commissions">Commissions</button>
+                        <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.adopts">Adopts</button>
+                    </div>
+                    <div class="portfolio-industry-filters gallery-characters shop-tags" data-shop="physical" role="group" aria-label="Categories" data-i18n-aria="shop.categories" hidden>
+                        <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.merch">Merch</button>
+                        <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.keychains">Keychains</button>
+                        <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.postcards">Postcards</button>
+                        <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.print">Other prints</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сюди стануть картки товарів -->
+            <section class="gallery-feed" id="shop-panel" role="tabpanel" aria-labelledby="tab-digital" tabindex="0">
+                <p class="gallery-empty" data-i18n="shop.empty">Nothing here yet. The goods are still in the works.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="site.js?v=shop1"></script>
+    <script src="search.js?v=shop1"></script>
+    <script src="settings.js"></script>
+    <script src="design.js"></script>
+    <script src="shop.js?v=1"></script>
+</body>
+</html>
