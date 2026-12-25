@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=universe1">
     <link rel="stylesheet" href="lightbox.css?v=plain1">
-    <link rel="stylesheet" href="gallery.css?v=11">
+    <link rel="stylesheet" href="gallery.css?v=12">
     <script src="prefs.js"></script>
 </head>
 <!-- Галерея Art Side: каркас як у art.html, фільтри й стрічка — gallery.js, список артів — gallery-data.js -->
@@ -150,9 +150,13 @@
                     </p>
                     <h1 class="section-title" id="gallery" data-i18n="artmenu.gallery">Gallery</h1>
                     <div class="section-text">
-                        <p data-i18n="gallery.description">Here are my art and sketches from all the years, along with art from my audience, credited to the artists.</p>
-                        <p class="gallery-youtube"><span data-i18n="gallery.youtube">Curious how I draw? Speedpaints are waiting on</span> <a href="https://www.youtube.com/@echoji07" target="_blank" rel="noopener noreferrer">YouTube</a></p>
+                        <p class="gallery-youtube"><span data-i18n="gallery.description">Here are my art and sketches from all the years, along with art from my audience, credited to the artists.</span> <span data-i18n="gallery.youtube">Curious how I draw? Speedpaints are waiting on</span> <a href="https://www.youtube.com/@echoji07" target="_blank" rel="noopener noreferrer">YouTube</a></p>
                     </div>
+                    <!-- Веде одразу до форми замовлення на сторінці Order Service -->
+                    <a class="pill pill--lg pill--primary" href="order.html#order-form-title">
+                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        <span data-i18n="gallery.order">Order commission</span>
+                    </a>
                 </section>
 
                 <div class="portfolio-meta">
@@ -161,10 +165,9 @@
                         <span data-i18n="time.label">Local time (Kyiv):</span>
                         <span id="kyiv-time">--:--</span>
                     </p>
-                    <!-- Веде одразу до форми замовлення на сторінці Order Service -->
-                    <a class="pill pill--lg pill--primary" href="order.html#order-form-title">
+                    <a class="pill pill--lg" href="art.html">
                         <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                        <span data-i18n="gallery.order">Order commission</span>
+                        <span data-i18n="artmenu.universe">About Universe</span>
                     </a>
                 </div>
             </div>

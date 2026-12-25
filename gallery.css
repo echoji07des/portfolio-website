@@ -8,7 +8,7 @@ body.art-page.gallery-page {
     --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
 }
 
-/* Кнопка «Замовити комішен» стоїть на рівні опису: її низ збігається з низом тексту */
+/* Кнопка «Про всесвіт» стоїть на рівні «Замовити комішен»: їхні нижні краї збігаються */
 .gallery-page .portfolio-meta {
     align-self: stretch;
 }
@@ -17,7 +17,7 @@ body.art-page.gallery-page {
     margin-top: auto;
 }
 
-/* Кнопка довша за текст над нею: біля правого краю, а ширину блока задає текст, тож він стоїть як у Portfolio */
+/* Кнопка — біля правого краю; ширину блока задає текст, навіть коли кнопка довша, тож він стоїть як у Portfolio */
 @container about (min-width: 760.02px) {
     .gallery-page .portfolio-meta .pill {
         align-self: flex-end;
@@ -78,7 +78,7 @@ body.art-page.gallery-page {
     display: none;
 }
 
-/* Рядок під описом: запрошення на YouTube */
+/* Посилання на YouTube в кінці опису */
 .gallery-page .gallery-youtube a {
     color: inherit;
     text-decoration: underline;
