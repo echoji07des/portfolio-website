@@ -162,7 +162,7 @@ window.GALLERY = {
         { type: "location", chars: ["tenshi"],                  date: "2023-01", w: 2560, h: 1402, src: "images/gallery/temple-2023.webp", thumb: "images/gallery/temple-2023-thumb.webp" },
 
         // Від аудиторії: дати — за публікаціями в t.me/echoji07
-        { type: "audience", chars: ["gagan"], date: "2026-12-25", w: 1609, h: 2352, src: "images/gallery/aud-gagan-het-2026-12.webp", thumb: "images/gallery/aud-gagan-het-2026-12-thumb.webp", by: { name: "гет", url: "https://www.tiktok.com/@uso106s" } },
+        { type: "audience", chars: ["gagan"], date: "2026-12-25", w: 1609, h: 2352, src: "images/gallery/aud-gagan-het-2026-12.webp", thumb: "images/gallery/aud-gagan-het-2026-12-thumb.webp", by: { name: "гета", url: "https://www.tiktok.com/@uso106s" } },
         { type: "audience", chars: ["tenshi"], date: "2026-07-28", w: 560, h: 770, src: "images/gallery/aud-tenshi-dtiys-2026-07.webp", by: { name: "k dtiys", url: "https://t.me/uso106s" } },
         { type: "audience", chars: ["tenshi"], date: "2026-07-24", w: 524, h: 800, src: "images/gallery/aud-tenshi-iffel-2026-07.webp", by: { name: "Персиковий сад", url: "https://t.me/iffels_garden" } },
         { type: "audience", chars: ["kai-wen"], date: "2026-07-23", w: 600, h: 800, src: "images/gallery/aud-kai-wen-idiot-2026-07.webp", by: { name: "idiot _with _painted_ face", url: "https://t.me/idiot_with_painted_face" } },
