@@ -147,6 +147,18 @@ html[lang="en"] .shop-page .shop-price {
     line-height: 44px;
 }
 
+/* Рівно 68px і за масштабу Windows 125–150%, де лінія 1px насправді тонша */
+.shop-page .shop-faq .acc-item {
+    box-sizing: border-box;
+    min-height: 68px;
+}
+
+.shop-page .shop-faq .order-acc .acc-head {
+    align-items: center;
+    min-height: 67px;
+    padding: 12px 24px;
+}
+
 @container about (min-width: 560.02px) {
     .shop-page .shop-table :is(th, td) {
         height: 68px;
