@@ -64,6 +64,10 @@ body.art-page.gallery-page {
     max-width: 100%;
 }
 
+html[lang="en"] .shop-page .shop-price {
+    width: max(560px, calc(50% + 17px));   /* «Commissions» довша */
+}
+
 .shop-page .shop-price-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
