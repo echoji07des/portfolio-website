@@ -61,6 +61,7 @@ body.art-page.gallery-page {
 /* Прайс: від кінця слова «Цифровий» у вкладці до правого краю кнопки «Адопти».
    --start — де закінчується це слово, --end — наскільки кнопка заходить за середину сторінки (в англійській інші слова) */
 .shop-page .shop-price {
+    --title-gap: -2px;   /* від заголовка таблиці до рядка підписів */
     --start: 78px;
     --end: 99px;
 }
@@ -141,7 +142,7 @@ html[lang="en"] .shop-page .shop-price {
 }
 
 /* Таблиці в тому самому ритмі, що й часті запитання (.order-faq у style.css): рядок 68px разом із лінією,
-   текст по центру, 12px під заголовком — лінії обох колонок збігаються.
+   текст по центру — лінії обох колонок збігаються.
    Бокові відступи — як на Design Side: запитання 24px (беруться з .order-faq, тут не перебивати), таблиці 16px */
 .shop-page .shop-price .order-block-title {
     margin-bottom: 12px;
@@ -163,6 +164,11 @@ html[lang="en"] .shop-page .shop-price {
 
     .shop-page .shop-table thead th {
         vertical-align: middle;
+    }
+
+    /* Між літерами заголовка й підписів таблиці — 32px (решту відстані дає рядок підписів 68px) */
+    .shop-page .shop-price-grid .order-block-title {
+        margin-bottom: var(--title-gap);
     }
 
     .shop-page .shop-table :is(th, td):first-child,
@@ -187,7 +193,7 @@ html[lang="en"] .shop-page .shop-price {
     .shop-page .shop-faq {
         flex: none;
         width: calc(25% - var(--end) / 2 + 103px);
-        margin: 95.2px 0 0;   /* 48 + заголовок цін 35.2 + відступ 12 */
+        margin: calc(83.2px + var(--title-gap)) 0 0;   /* 48 + заголовок цін 35.2 + відступ до підписів */
     }
 
     /* Заголовок займає рядок підписів таблиці (68px), перше питання — навпроти «Бюст» */
@@ -227,7 +233,8 @@ html[lang="en"] .shop-page .shop-price {
     }
 }
 
-/* Ціни на комішени: підписи й ціни по центру своїх колонок, «Кадр» лишається ліворуч */
+/* Ціни на комішени: підписи по центру своїх колонок, «Кадр» лишається ліворуч.
+   Ціна починається там, де перша літера підпису: --word рахує shop.js (без нього ціни просто по центру) */
 .shop-page .shop-table--main :is(th, td):not(:first-child) {
     padding-left: 8px;
     padding-right: 8px;
@@ -239,6 +246,17 @@ html[lang="en"] .shop-page .shop-price {
         padding-left: 4px;
         padding-right: 4px;
     }
+}
+
+.shop-page .shop-table--main thead th > span {
+    display: inline-block;
+    text-align: left;
+}
+
+.shop-page .shop-table--main.is-aligned td:not(:first-child) {
+    padding-left: var(--word);
+    padding-right: 0;
+    text-align: left;
 }
 
 /* ---------- Фільтри ---------- */
