@@ -233,6 +233,20 @@ html[lang="en"] .shop-page .shop-price {
     }
 }
 
+/* Ціни на комішени: підписи й ціни по центру своїх колонок, «Кадр» лишається ліворуч */
+.shop-page .shop-table--main :is(th, td):not(:first-child) {
+    padding-left: 8px;
+    padding-right: 8px;
+    text-align: center;
+}
+
+@container about (max-width: 560px) {
+    .shop-page .shop-table--main :is(th, td):not(:first-child) {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+}
+
 /* ---------- Фільтри ---------- */
 
 .gallery-page .gallery-controls {
