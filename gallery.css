@@ -58,12 +58,17 @@ body.art-page.gallery-page {
     display: none;
 }
 
+/* Ширина прайсу: до правого краю кнопки «Комішени» (вона трохи правіше середини сторінки) */
+.shop-page .shop-price {
+    width: max(560px, calc(50% + 6px));
+    max-width: 100%;
+}
+
 .shop-page .shop-price-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
-    max-width: 860px;
-    margin-top: 56px;
+    gap: 48px;
+    margin-top: 48px;
 }
 
 .shop-page .shop-table {
@@ -76,7 +81,7 @@ body.art-page.gallery-page {
 }
 
 .shop-page .shop-table :is(th, td) {
-    padding: 18px 16px 18px 0;
+    padding: 14px 16px 14px 0;
     border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     text-align: left;
     vertical-align: middle;
@@ -119,8 +124,7 @@ body.art-page.gallery-page {
 }
 
 .shop-page .shop-faq {
-    max-width: 860px;
-    margin-top: 80px;
+    margin-top: 64px;
 }
 
 @container about (max-width: 900px) {
