@@ -52,7 +52,7 @@ body.art-page.gallery-page {
     justify-content: center;
 }
 
-/* Магазин: прайс на комішени. Ціни, під ними доплата за фон, нижче часті запитання.
+/* Магазин: прайс на комішени. Ціни, під ними доплата за фон; часті запитання праворуч, на вужчих екранах — нижче.
    На телефоні таблиця лишається таблицею: рядки й колонки видно разом */
 .shop-page .shop-price[hidden] {
     display: none;
@@ -63,14 +63,18 @@ body.art-page.gallery-page {
 .shop-page .shop-price {
     --start: 146px;
     --end: 99px;
-    width: max(592px, calc(50% + var(--end) - var(--start)));
-    max-width: 100%;
-    margin-left: var(--start);
 }
 
 html[lang="en"] .shop-page .shop-price {
     --start: 89px;
     --end: 107px;
+}
+
+.shop-page .shop-price-grid,
+.shop-page .shop-faq {
+    width: max(592px, calc(50% + var(--end) - var(--start)));
+    max-width: 100%;
+    margin-left: var(--start);
 }
 
 .shop-page .shop-price-grid {
@@ -136,8 +140,29 @@ html[lang="en"] .shop-page .shop-price {
     margin-top: 64px;
 }
 
+/* Широкий екран: часті запитання праворуч, починаються посередині між кнопкою «Адопти» й соцмережами
+   (206px — ширина блока з часом і соцмережами), верх — на рівні заголовка цін */
+@container about (min-width: 1100px) {
+    .shop-page .shop-price:not([hidden]) {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .shop-page .shop-price-grid {
+        flex: none;
+    }
+
+    .shop-page .shop-faq {
+        flex: none;
+        width: calc(25% - var(--end) / 2 + 103px);
+        margin: 48px 0 0;
+    }
+}
+
 @container about (max-width: 900px) {
-    .shop-page .shop-price {
+    .shop-page .shop-price-grid,
+    .shop-page .shop-faq {
         margin-left: 0;
     }
 
