@@ -58,14 +58,19 @@ body.art-page.gallery-page {
     display: none;
 }
 
-/* Ширина прайсу: до правого краю кнопки «Комішени» (вона трохи правіше середини сторінки) */
+/* Прайс: від кінця вкладки «Цифровий магазин» до правого краю кнопки «Комішени».
+   --start — ширина вкладки, --end — наскільки кнопка заходить за середину сторінки (в англійській інші слова) */
 .shop-page .shop-price {
-    width: max(560px, calc(50% + 6px));
+    --start: 146px;
+    --end: 6px;
+    width: max(592px, calc(50% + var(--end) - var(--start)));
     max-width: 100%;
+    margin-left: var(--start);
 }
 
 html[lang="en"] .shop-page .shop-price {
-    width: max(560px, calc(50% + 17px));   /* «Commissions» довша */
+    --start: 89px;
+    --end: 17px;
 }
 
 .shop-page .shop-price-grid {
@@ -132,6 +137,10 @@ html[lang="en"] .shop-page .shop-price {
 }
 
 @container about (max-width: 900px) {
+    .shop-page .shop-price {
+        margin-left: 0;
+    }
+
     .shop-page .shop-price-grid {
         margin-top: 40px;
     }
