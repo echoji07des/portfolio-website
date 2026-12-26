@@ -141,7 +141,8 @@ html[lang="en"] .shop-page .shop-price {
 }
 
 /* Таблиці в тому самому ритмі, що й часті запитання (.order-faq у style.css): рядок 68px разом із лінією,
-   текст по центру, бокові відступи 24px, 12px під заголовком — лінії обох колонок збігаються */
+   текст по центру, 12px під заголовком — лінії обох колонок збігаються.
+   Бокових відступів немає: заголовок, текст і лінії починаються з однієї вертикалі */
 .shop-page .shop-price .order-block-title {
     margin-bottom: 12px;
     line-height: 44px;
@@ -156,7 +157,12 @@ html[lang="en"] .shop-page .shop-price {
 .shop-page .shop-faq .order-acc .acc-head {
     align-items: center;
     min-height: 67px;
-    padding: 12px 24px;
+    padding: 12px 0;
+}
+
+.shop-page .shop-faq .order-acc .acc-body {
+    padding-left: 0;
+    padding-right: 0;
 }
 
 @container about (min-width: 560.02px) {
@@ -168,11 +174,6 @@ html[lang="en"] .shop-page .shop-price {
 
     .shop-page .shop-table thead th {
         vertical-align: middle;
-    }
-
-    .shop-page .shop-table :is(th, td):first-child,
-    .shop-page .shop-price-note {
-        padding-left: 24px;
     }
 }
 
