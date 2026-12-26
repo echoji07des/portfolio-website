@@ -74,25 +74,6 @@
         render();
     }));
 
-    // Ціни починаються під першою літерою підпису колонки. Перераховуємо, коли змінюється мова, шрифт або ширина
-    const table = document.querySelector(".shop-table--main");
-    const words = table ? Array.from(table.querySelectorAll("thead th > span")) : [];
-
-    function alignPrices() {
-        if (!table.offsetWidth) return;   // таблицю сховано
-        table.classList.remove("is-aligned");   // міряємо без зсуву, щоб він не впливав на ширину колонок
-        const shifts = words.map(word => word.getBoundingClientRect().left - word.parentElement.getBoundingClientRect().left);
-        table.querySelectorAll("tbody tr").forEach(row => {
-            row.querySelectorAll("td").forEach((cell, i) => cell.style.setProperty("--word", shifts[i] + "px"));
-        });
-        table.classList.add("is-aligned");
-    }
-
-    if (words.length && "ResizeObserver" in window) {
-        const observer = new ResizeObserver(alignPrices);
-        [table, ...words].forEach(item => observer.observe(item));
-    }
-
     window.addEventListener("hashchange", fromHash);
     fromHash();
 })();

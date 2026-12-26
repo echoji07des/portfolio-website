@@ -233,8 +233,7 @@ html[lang="en"] .shop-page .shop-price {
     }
 }
 
-/* Ціни на комішени: підписи по центру своїх колонок, «Кадр» лишається ліворуч.
-   Ціна починається там, де перша літера підпису: --word рахує shop.js (без нього ціни просто по центру) */
+/* Ціни на комішени: підписи й ціни по центру своїх колонок, «Кадр» лишається ліворуч */
 .shop-page .shop-table--main :is(th, td):not(:first-child) {
     padding-left: 8px;
     padding-right: 8px;
@@ -246,17 +245,6 @@ html[lang="en"] .shop-page .shop-price {
         padding-left: 4px;
         padding-right: 4px;
     }
-}
-
-.shop-page .shop-table--main thead th > span {
-    display: inline-block;
-    text-align: left;
-}
-
-.shop-page .shop-table--main.is-aligned td:not(:first-child) {
-    padding-left: var(--word);
-    padding-right: 0;
-    text-align: left;
 }
 
 /* ---------- Фільтри ---------- */
