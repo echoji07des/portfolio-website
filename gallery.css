@@ -160,8 +160,8 @@ html[lang="en"] .shop-page .shop-price {
     color: var(--ink);
 }
 
-/* Список «Додатки», приклад розрахунку під ним і текст «Правок» */
-.shop-page :is(.shop-extras, .shop-example, .shop-rev) {
+/* Список «Додатки» й тексти «Правок» і «Терміновості» */
+.shop-page :is(.shop-extras, .shop-rev) {
     max-width: 592px;
     font-size: 16px;
     line-height: 22px;
@@ -194,11 +194,7 @@ html[lang="en"] .shop-page .shop-price {
     white-space: nowrap;
 }
 
-.shop-page .shop-example {
-    margin-top: 24px;
-}
-
-body.shop-page .shop-price :is(.shop-example, .shop-rev) h3 {
+body.shop-page .shop-price .shop-rev h3 {
     margin: 0 0 8px;
     font-size: 16px;
     font-weight: 500;
@@ -206,12 +202,12 @@ body.shop-page .shop-price :is(.shop-example, .shop-rev) h3 {
     color: var(--ink);
 }
 
-.shop-page :is(.shop-extras, .shop-example, .shop-rev) p {
+.shop-page :is(.shop-extras, .shop-rev) p {
     margin: 0;
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
-.shop-page :is(.shop-extras, .shop-example, .shop-rev) p + p {
+.shop-page :is(.shop-extras, .shop-rev) p + p {
     margin-top: 12px;
 }
 
@@ -219,7 +215,8 @@ body.shop-page .shop-price .shop-rev p + h3 {
     margin-top: 20px;
 }
 
-.shop-page .shop-example .shop-example-sum {
+/* Сума прикладу у відповіді «Як рахується підсумкова ціна?» */
+body.shop-page .shop-faq .acc-body .shop-example-sum {
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
@@ -257,7 +254,7 @@ body.shop-page .shop-price .shop-rev p + h3 {
 
     .shop-page .shop-table :is(th, td):first-child,
     .shop-page .shop-price-note,
-    .shop-page :is(.shop-extras, .shop-example, .shop-rev) {
+    .shop-page :is(.shop-extras, .shop-rev) {
         padding-left: 16px;
     }
 
