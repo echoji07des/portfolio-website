@@ -148,6 +148,7 @@ html[lang="en"] .shop-page .shop-price {
     font-size: 16px;
     line-height: 22px;
     letter-spacing: -0.02em;
+    text-align: right;   /* під стрілками запитань */
 }
 
 .shop-page .shop-terms-more a {
