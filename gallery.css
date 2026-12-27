@@ -190,8 +190,7 @@ html[lang="en"] .shop-page .shop-price {
     margin-top: 8px;
 }
 
-.shop-page .shop-extras strong {
-    font-weight: 500;
+.shop-page .shop-extras li > span:last-child {
     white-space: nowrap;
 }
 
