@@ -141,7 +141,7 @@ html[lang="en"] .shop-page .shop-price {
     margin-top: 64px;
 }
 
-/* Умови використання: на широкому екрані праворуч від «Правок», на вузькому — під ними */
+/* Умови використання: на широкому екрані праворуч від «Правок», на вузькому — під «Терміновістю і NDA» */
 .shop-page .shop-price-grid .shop-terms {
     margin-top: 0;
 }
@@ -203,7 +203,7 @@ html[lang="en"] .shop-page .shop-price {
     margin-top: 24px;
 }
 
-.shop-page .shop-example h3 {
+body.shop-page .shop-price :is(.shop-example, .shop-rev) h3 {
     margin: 0 0 8px;
     font-size: 16px;
     font-weight: 500;
@@ -218,6 +218,10 @@ html[lang="en"] .shop-page .shop-price {
 
 .shop-page :is(.shop-extras, .shop-example, .shop-rev) p + p {
     margin-top: 12px;
+}
+
+body.shop-page .shop-price .shop-rev p + h3 {
+    margin-top: 20px;
 }
 
 .shop-page .shop-example .shop-example-sum {
@@ -270,7 +274,7 @@ html[lang="en"] .shop-page .shop-price {
 /* Широкий екран: часті запитання праворуч, починаються посередині між кнопкою «Адопти» й соцмережами
    (206px — ширина блока з часом і соцмережами), заголовок — на рівні підписів таблиці («Скетч», «Фул рендер») */
 @container about (min-width: 1100px) {
-    /* Ліворуч ціни, фон, додатки, правки; праворуч угорі запитання, внизу умови — на рівні «Правок» */
+    /* Ліворуч ціни, фон, додатки, правки, терміновість; праворуч угорі запитання, внизу умови — на рівні «Правок» */
     .shop-page .shop-price:not([hidden]) {
         display: grid;
         grid-template-columns: calc(var(--start) + max(592px, 50% + var(--end) - var(--start))) calc(25% - var(--end) / 2 + 103px);
@@ -299,7 +303,7 @@ html[lang="en"] .shop-page .shop-price {
     }
 
     .shop-page .shop-price-grid > .shop-terms {
-        grid-area: 4 / 2;   /* заголовок — врівень із заголовком «Правки» */
+        grid-area: 4 / 2 / span 2;   /* поруч із «Правками» й «Терміновістю»; заголовок — врівень із заголовком «Правки» */
         margin-left: 0;
     }
 
