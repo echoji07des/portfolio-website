@@ -215,6 +215,17 @@ body.shop-page .shop-price .shop-rev p + h3 {
     margin-top: 20px;
 }
 
+/* Умови оплати: способи оплати одразу під своїм підписом, посилання на VGen */
+.shop-page .shop-pay p {
+    margin: 0 0 8px;
+}
+
+.shop-page .shop-faq .acc-body p a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 /* Сума прикладу у відповіді «Як рахується підсумкова ціна?» */
 body.shop-page .shop-faq .acc-body .shop-example-sum {
     font-weight: 500;
