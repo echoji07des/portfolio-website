@@ -721,13 +721,29 @@ body.universe-page .relations-side .relations-side-title {
     0%, 60% { box-shadow: 0 0 0 4px var(--ink); }
 }
 
-/* Висока дошка: імена внизу, врівень із її нижнім краєм, а табличка з'являється над ними, під легендою.
-   На нижчих екранах табличка там не вміщається й зсувала б імена, тому вони лишаються під легендою */
-@media (min-height: 800px) {
-    @container about (min-width: 1220px) {
-        .relations-filter { order: 1; margin-top: auto; }
-        .relations-filter ~ .relations-stats { margin-top: 0; }   /* на сторінці персонажа імен немає, там табличка лишається внизу */
+/* Поруч із дошкою імена завжди внизу, врівень із її нижнім краєм, за будь-якої висоти вікна.
+   Табличка з'являється над ними, під легендою. На сторінці персонажа імен немає, там табличка лишається внизу */
+@container about (min-width: 940.02px) {
+    .relations-filter { order: 1; margin-top: auto; }
+    .relations-filter ~ .relations-stats { margin-top: 0; }
+}
+
+/* Нижче вікно: табличка щільніше до сусідів, щоб не зсувала імена */
+@media (max-height: 799.98px) {
+    @container about (min-width: 940.02px) {
+        .relations-filter ~ .relations-stats { margin: -12px 0; }
     }
+}
+
+/* Де місця ще менше, табличка стає на місце пояснення про два кольори */
+@media (max-height: 759.98px) {
+    @container about (min-width: 940.02px) {
+        .relations-aside:has(.relations-filter ~ .is-shown) .relations-two { display: none; }
+    }
+}
+
+@container about (min-width: 940.02px) and (max-width: 1219.98px) {
+    .relations-aside:has(.relations-filter ~ .is-shown) .relations-two { display: none; }
 }
 
 /* Невеликий ноут: рядки легенди щільніші, щоб усе збоку вмістилося поруч із дошкою */
@@ -737,6 +753,13 @@ body.universe-page .relations-side .relations-side-title {
     /* Щільніше, щоб два стовпчики таблички вміщалися й тут */
     .relations-stats li { gap: 6px; }
     .relations-count { padding-left: 2px; }
+}
+
+/* Найвужча колонка збоку: ще щільніше, щоб імена не виходили за нижній край дошки */
+@container about (min-width: 940.02px) and (max-width: 1020px) {
+    .relations-legend button { padding: 3px 0; }
+    .relations-filter { row-gap: 8px; }
+    .relations-names button { padding: 2px 0; }
 }
 
 /* ---------- Вужчі екрани: легенда над дошкою ---------- */
