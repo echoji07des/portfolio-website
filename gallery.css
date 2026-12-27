@@ -160,8 +160,8 @@ html[lang="en"] .shop-page .shop-price {
     color: var(--ink);
 }
 
-/* Список «Додатки» й текст «Терміновості і NDA» */
-.shop-page :is(.shop-extras, .shop-rev) {
+/* Список «Додатки» */
+.shop-page .shop-extras {
     max-width: 592px;
     font-size: 16px;
     line-height: 22px;
@@ -194,27 +194,6 @@ html[lang="en"] .shop-page .shop-price {
     white-space: nowrap;
 }
 
-body.shop-page .shop-price .shop-rev h3 {
-    margin: 0 0 8px;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 22px !important;   /* загальне правило заголовків ставить 1.1 */
-    color: var(--ink);
-}
-
-.shop-page :is(.shop-extras, .shop-rev) p {
-    margin: 0;
-    color: rgb(var(--ink-rgb) / 0.6);
-}
-
-.shop-page :is(.shop-extras, .shop-rev) p + p {
-    margin-top: 12px;
-}
-
-body.shop-page .shop-price .shop-rev p + h3 {
-    margin-top: 20px;
-}
-
 /* Умови оплати: способи оплати одразу під своїм підписом, посилання на VGen */
 .shop-page .shop-pay p {
     margin: 0 0 8px;
@@ -226,14 +205,14 @@ body.shop-page .shop-price .shop-rev p + h3 {
     text-underline-offset: 4px;
 }
 
-/* «Ціна й правки»: сума прикладу й підпис «Правки» */
+/* Сума прикладу й підписи всередині відповідей: «Правки», терміновість, NDA */
 body.shop-page .shop-faq .acc-body :is(.shop-example-sum, .shop-acc-lead) {
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
 }
 
-/* Підпис «Правки» — ближче до свого тексту (між абзацами 24px) */
+/* Підпис — ближче до свого тексту (між абзацами 24px) */
 body.shop-page .shop-faq .acc-body .shop-acc-lead {
     margin-bottom: -16px;
 }
@@ -270,11 +249,11 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
     .shop-page .shop-table :is(th, td):first-child,
     .shop-page .shop-price-note,
-    .shop-page :is(.shop-extras, .shop-rev) {
+    .shop-page .shop-extras {
         padding-left: 16px;
     }
 
-    .shop-page :is(.shop-extras, .shop-rev) {
+    .shop-page .shop-extras {
         margin-top: 20px;   /* під цими заголовками немає рядка підписів, тож відступ свій */
     }
 }
@@ -282,13 +261,14 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 /* Широкий екран: часті запитання праворуч, починаються посередині між кнопкою «Адопти» й соцмережами
    (206px — ширина блока з часом і соцмережами), заголовок — на рівні підписів таблиці («Скетч», «Фул рендер») */
 @container about (min-width: 1100px) {
-    /* Ліворуч ціни, фон, додатки, терміновість; праворуч запитання разом з умовами */
+    /* Ліворуч ціни, фон, додатки; праворуч запитання разом з умовами */
     .shop-page .shop-price:not([hidden]) {
         display: grid;
         grid-template-columns: calc(var(--start) + max(592px, 50% + var(--end) - var(--start))) calc(25% - var(--end) / 2 + 103px);
         justify-content: space-between;
         align-items: start;
         row-gap: 48px;
+        grid-template-rows: auto auto auto 1fr;   /* останній рядок порожній: у нього ростуть розгорнуті запитання */
     }
 
     .shop-page .shop-price-grid {
