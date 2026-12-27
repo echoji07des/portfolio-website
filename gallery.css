@@ -212,9 +212,14 @@ body.shop-page .shop-faq .acc-body :is(.shop-example-sum, .shop-acc-lead) {
     color: var(--ink);
 }
 
-/* Підпис — ближче до свого тексту (між абзацами 24px) */
+/* Між абзацами 12px, як у «Правках» і About на Design Side.
+   Перед підписом — 24px, після нього — 8px */
+.design-page.shop-page .shop-faq .acc-body {
+    gap: 12px;
+}
+
 body.shop-page .shop-faq .acc-body .shop-acc-lead {
-    margin-bottom: -16px;
+    margin: 12px 0 -4px;
 }
 
 /* Таблиці в тому самому ритмі, що й часті запитання (.order-faq у style.css): рядок 68px разом із лінією,
