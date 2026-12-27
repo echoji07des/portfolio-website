@@ -160,12 +160,38 @@ html[lang="en"] .shop-page .shop-price {
     color: var(--ink);
 }
 
-/* Приклад розрахунку під «Додатками» й текст «Правок» */
-.shop-page :is(.shop-example, .shop-rev) {
+/* Список «Додатки», приклад розрахунку під ним і текст «Правок» */
+.shop-page :is(.shop-extras, .shop-example, .shop-rev) {
     max-width: 592px;
     font-size: 16px;
     line-height: 22px;
     letter-spacing: -0.02em;
+}
+
+.shop-page .shop-extras {
+    margin: 0;
+    list-style: none;
+    color: var(--ink);
+}
+
+.shop-page .shop-extras li {
+    position: relative;
+    padding-left: 20px;
+}
+
+.shop-page .shop-extras li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+}
+
+.shop-page .shop-extras li + li {
+    margin-top: 8px;
+}
+
+.shop-page .shop-extras strong {
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 .shop-page .shop-example {
@@ -180,12 +206,12 @@ html[lang="en"] .shop-page .shop-price {
     color: var(--ink);
 }
 
-.shop-page :is(.shop-example, .shop-rev) p {
+.shop-page :is(.shop-extras, .shop-example, .shop-rev) p {
     margin: 0;
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
-.shop-page :is(.shop-example, .shop-rev) p + p {
+.shop-page :is(.shop-extras, .shop-example, .shop-rev) p + p {
     margin-top: 12px;
 }
 
@@ -227,12 +253,12 @@ html[lang="en"] .shop-page .shop-price {
 
     .shop-page .shop-table :is(th, td):first-child,
     .shop-page .shop-price-note,
-    .shop-page :is(.shop-example, .shop-rev) {
+    .shop-page :is(.shop-extras, .shop-example, .shop-rev) {
         padding-left: 16px;
     }
 
-    .shop-page .shop-rev {
-        margin-top: 20px;   /* під цим заголовком немає рядка підписів, тож відступ свій */
+    .shop-page :is(.shop-extras, .shop-rev) {
+        margin-top: 20px;   /* під цими заголовками немає рядка підписів, тож відступ свій */
     }
 }
 
@@ -342,15 +368,6 @@ html[lang="en"] .shop-page .shop-price {
     padding-left: 0;
     padding-right: 15%;
     text-align: center;
-}
-
-/* Додатки: назви довші, тому колонка назв 50%, а середина ціни та сама — 62,5% */
-.shop-page .shop-table--extras th:first-child {
-    width: 50%;
-}
-
-.shop-page .shop-table--extras :is(th, td):last-child {
-    padding-right: 25%;
 }
 
 /* Телефон: колонки цін там за довжиною назв, тож середина «Кольорового скетчу» трохи лівіше */
