@@ -207,7 +207,7 @@ body.shop-page .shop-price :is(.shop-example, .shop-rev) h3 {
     margin: 0 0 8px;
     font-size: 16px;
     font-weight: 500;
-    line-height: 22px;
+    line-height: 22px !important;   /* загальне правило заголовків ставить 1.1 */
     color: var(--ink);
 }
 
