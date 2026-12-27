@@ -32,6 +32,7 @@ const SUGGESTIONS = [
     { title: "Legal", titleUk: "Правова інформація", side: "design", url: "legal.html", keywords: "legal privacy policy terms cookies disclaimer copyright dmca" },
     { title: "Privacy Policy", titleUk: "Політика конфіденційності", side: "design", url: "legal.html#privacy-policy", keywords: "privacy personal data cookies gdpr" },
     { title: "Terms of Service", titleUk: "Умови користування", side: "design", url: "legal.html#terms-of-service", keywords: "terms service agreement timelines revisions nda disputes" },
+    { title: "Commission Terms", titleUk: "Умови для артів", side: "art", url: "legal.html#commission-terms", keywords: "commission terms art payment refund revisions nda license комішени умови оплата правки повернення" },
     { title: "Disclaimer", titleUk: "Застереження", side: "design", url: "legal.html#disclaimer", keywords: "disclaimer availability liability results" },
     { title: "Copyright / DMCA", titleUk: "Авторські права / DMCA", side: "design", url: "legal.html#copyright-dmca-policy-title", keywords: "copyright dmca takedown intellectual property" },
     { title: "Artist Side", titleUk: "Арт-сторона", side: "art", url: "art.html", keywords: "artist art illustration illustration art side" },
