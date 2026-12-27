@@ -6,7 +6,7 @@
     <title>Shop — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=shop1">
-    <link rel="stylesheet" href="gallery.css?v=40">
+    <link rel="stylesheet" href="gallery.css?v=41">
     <script src="prefs.js"></script>
 </head>
 <!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
@@ -240,6 +240,32 @@
                                 </tbody>
                             </table>
                         </section>
+
+                        <section aria-labelledby="shop-extras-title">
+                            <h2 class="order-block-title" id="shop-extras-title" data-i18n="shop.extras.title">Extras</h2>
+                            <table class="shop-table shop-table--bg shop-table--extras" aria-labelledby="shop-extras-title">
+                                <thead><tr><th scope="col" data-i18n="shop.price.type">Type</th><th scope="col" data-i18n="shop.price.extra">Added to the price</th></tr></thead>
+                                <tbody>
+                            <tr><th scope="row" data-i18n="shop.extras.person">Additional character</th><td>+100%</td></tr>
+                            <tr><th scope="row" data-i18n="shop.extras.design">Complex design, extra items, weapons, animals</th><td data-i18n="shop.extras.from">from $10</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="shop-example">
+                                <h3 data-i18n="shop.example.lead">Example</h3>
+                                <p data-i18n="shop.example.text">I’d like to order 2 characters: a half-body full render with a complex background. Vertical frame, low camera angle looking up. One character has a complex, detailed design, the other a simple one.</p>
+                                <p class="shop-example-sum">$125 + $125 + $15 + $150 = $415</p>
+                            </div>
+                        </section>
+
+                        <!-- Правки: ті самі умови, що на order.html (price.rev.*), словами під арт -->
+                        <section aria-labelledby="shop-rev-title">
+                            <h2 class="order-block-title" id="shop-rev-title" data-i18n="price.rev.title">Revisions</h2>
+                            <div class="shop-rev">
+                                <p data-i18n="shop.rev.p1">The base price includes 3 rounds of minor revisions (changing small details, adjustments within the approved style).</p>
+                                <p data-i18n="shop.rev.p2">Changes to the overall concept, color scheme or composition, as well as any substantial reworking of the concept after a stage has been approved, cost an additional 20% of the total order value for each new round of revisions.</p>
+                                <p class="shop-rev-footnote" data-i18n="shop.rev.footnote">*One round is a single, consolidated list of all comments on the current version of the art, not multiple consecutive messages.</p>
+                            </div>
+                        </section>
                     </div>
 
                     <section class="shop-faq order-faq" aria-labelledby="shop-faq-title">
@@ -253,7 +279,7 @@
                                     </button>
                                 </h3>
                                 <div class="acc-panel" id="shop-faq-1" role="region" aria-labelledby="shop-faq-1-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.faq.a1">Take the price for the framing and type of work, then add the background. For example, a half-body full render with a medium background is $125 + $50 = $175.</p></div></div>
+                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.faq.a1">Take the price for the framing and type of work, then add the background and extras. For example, a half-body full render with a medium background is $125 + $50 = $175.</p></div></div>
                                 </div>
                             </div>
                             <div class="acc-item">
@@ -339,7 +365,7 @@
         </main>
     </div>
 
-    <script src="site.js?v=shop6"></script>
+    <script src="site.js?v=shop7"></script>
     <script src="search.js?v=shop1"></script>
     <script src="settings.js"></script>
     <script src="design.js"></script>
