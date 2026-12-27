@@ -247,6 +247,29 @@ html[lang="en"] .shop-page .shop-price {
     }
 }
 
+/* Фон: доплата по центру й рівно під колонкою «Кольоровий скетч» (її середина — 62,5% ширини таблиці).
+   Колонка займає 40–100%, відступ праворуч 15% зсуває її середину саме туди */
+.shop-page .shop-table--bg th:first-child {
+    width: 40%;
+}
+
+.shop-page .shop-table--bg :is(th, td):last-child {
+    padding-left: 0;
+    padding-right: 15%;
+    text-align: center;
+}
+
+/* Телефон: колонки цін там за довжиною назв, тож середина «Кольорового скетчу» трохи лівіше */
+@container about (max-width: 560px) {
+    .shop-page .shop-table--bg th:first-child {
+        width: 37%;
+    }
+
+    .shop-page .shop-table--bg :is(th, td):last-child {
+        padding-right: 20%;
+    }
+}
+
 /* ---------- Фільтри ---------- */
 
 .gallery-page .gallery-controls {
