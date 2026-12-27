@@ -6,7 +6,7 @@
     <title>Shop — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=shop1">
-    <link rel="stylesheet" href="gallery.css?v=42">
+    <link rel="stylesheet" href="gallery.css?v=43">
     <script src="prefs.js"></script>
 </head>
 <!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
@@ -263,6 +263,58 @@
                                 <p class="shop-rev-footnote" data-i18n="shop.rev.footnote">*One round is a single, consolidated list of all comments on the current version of the art, not multiple consecutive messages.</p>
                             </div>
                         </section>
+
+                        <!-- Умови використання: коротко про головне з legal.html#terms-of-service. Зміните там — змініть і тут -->
+                        <section class="shop-terms order-faq" aria-labelledby="shop-terms-title">
+                            <h2 class="order-block-title" id="shop-terms-title" data-i18n="shop.terms.title">Terms of Use</h2>
+                            <div class="acc order-acc">
+                                <div class="acc-item">
+                                    <h3 class="acc-heading">
+                                        <button type="button" class="acc-head" id="shop-terms-1-head" aria-expanded="false" aria-controls="shop-terms-1">
+                                            <span class="acc-title" data-i18n="shop.terms.q1">How can I use the art?</span>
+                                            <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                        </button>
+                                    </h3>
+                                    <div class="acc-panel" id="shop-terms-1" role="region" aria-labelledby="shop-terms-1-head">
+                                        <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a1">After full payment, you can use the finished art for your own project, product or business.</p><p data-i18n="shop.terms.a1b">Without my written consent, you can’t resell it, hand it to others or use it to train AI models.</p></div></div>
+                                    </div>
+                                </div>
+                                <div class="acc-item">
+                                    <h3 class="acc-heading">
+                                        <button type="button" class="acc-head" id="shop-terms-2-head" aria-expanded="false" aria-controls="shop-terms-2">
+                                            <span class="acc-title" data-i18n="shop.terms.q2">Who is the author?</span>
+                                            <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                        </button>
+                                    </h3>
+                                    <div class="acc-panel" id="shop-terms-2" role="region" aria-labelledby="shop-terms-2-head">
+                                        <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a2">I always remain the author, and I may show the finished art in my portfolio. If you need confidentiality, tell me before we start.</p></div></div>
+                                    </div>
+                                </div>
+                                <div class="acc-item">
+                                    <h3 class="acc-heading">
+                                        <button type="button" class="acc-head" id="shop-terms-3-head" aria-expanded="false" aria-controls="shop-terms-3">
+                                            <span class="acc-title" data-i18n="shop.terms.q3">Are revisions included?</span>
+                                            <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                        </button>
+                                    </h3>
+                                    <div class="acc-panel" id="shop-terms-3" role="region" aria-labelledby="shop-terms-3-head">
+                                        <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a3">Yes, 3 rounds of minor revisions. Changing the concept or colors after a stage is approved costs +20% of the order for each new round.</p></div></div>
+                                    </div>
+                                </div>
+                                <div class="acc-item">
+                                    <h3 class="acc-heading">
+                                        <button type="button" class="acc-head" id="shop-terms-4-head" aria-expanded="false" aria-controls="shop-terms-4">
+                                            <span class="acc-title" data-i18n="shop.terms.q4">Can I cancel an order?</span>
+                                            <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                                        </button>
+                                    </h3>
+                                    <div class="acc-panel" id="shop-terms-4" role="region" aria-labelledby="shop-terms-4-head">
+                                        <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a4">Yes, at any time: just write to me. The prepayment you make after approving the sketch is non-refundable.</p></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="shop-terms-more"><a href="legal.html#terms-of-service" data-i18n="shop.terms.more">Full Terms of Service</a></p>
+                        </section>
                     </div>
 
                     <section class="shop-faq order-faq" aria-labelledby="shop-faq-title">
@@ -302,58 +354,6 @@
                                 </div>
                             </div>
                         </div>
-                    </section>
-
-                    <!-- Умови використання: коротко про головне з legal.html#terms-of-service. Зміните там — змініть і тут -->
-                    <section class="shop-faq shop-terms order-faq" aria-labelledby="shop-terms-title">
-                        <h2 class="order-block-title" id="shop-terms-title" data-i18n="shop.terms.title">Terms of Use</h2>
-                        <div class="acc order-acc">
-                            <div class="acc-item">
-                                <h3 class="acc-heading">
-                                    <button type="button" class="acc-head" id="shop-terms-1-head" aria-expanded="false" aria-controls="shop-terms-1">
-                                        <span class="acc-title" data-i18n="shop.terms.q1">How can I use the art?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
-                                    </button>
-                                </h3>
-                                <div class="acc-panel" id="shop-terms-1" role="region" aria-labelledby="shop-terms-1-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a1">After full payment, you can use the finished art for your own project, product or business.</p><p data-i18n="shop.terms.a1b">Without my written consent, you can’t resell it, hand it to others or use it to train AI models.</p></div></div>
-                                </div>
-                            </div>
-                            <div class="acc-item">
-                                <h3 class="acc-heading">
-                                    <button type="button" class="acc-head" id="shop-terms-2-head" aria-expanded="false" aria-controls="shop-terms-2">
-                                        <span class="acc-title" data-i18n="shop.terms.q2">Who is the author?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
-                                    </button>
-                                </h3>
-                                <div class="acc-panel" id="shop-terms-2" role="region" aria-labelledby="shop-terms-2-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a2">I always remain the author, and I may show the finished art in my portfolio. If you need confidentiality, tell me before we start.</p></div></div>
-                                </div>
-                            </div>
-                            <div class="acc-item">
-                                <h3 class="acc-heading">
-                                    <button type="button" class="acc-head" id="shop-terms-3-head" aria-expanded="false" aria-controls="shop-terms-3">
-                                        <span class="acc-title" data-i18n="shop.terms.q3">Are revisions included?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
-                                    </button>
-                                </h3>
-                                <div class="acc-panel" id="shop-terms-3" role="region" aria-labelledby="shop-terms-3-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a3">Yes, 3 rounds of minor revisions. Changing the concept or colors after a stage is approved costs +20% of the order for each new round.</p></div></div>
-                                </div>
-                            </div>
-                            <div class="acc-item">
-                                <h3 class="acc-heading">
-                                    <button type="button" class="acc-head" id="shop-terms-4-head" aria-expanded="false" aria-controls="shop-terms-4">
-                                        <span class="acc-title" data-i18n="shop.terms.q4">Can I cancel an order?</span>
-                                        <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
-                                    </button>
-                                </h3>
-                                <div class="acc-panel" id="shop-terms-4" role="region" aria-labelledby="shop-terms-4-head">
-                                    <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.terms.a4">Yes, at any time: just write to me. The prepayment you make after approving the sketch is non-refundable.</p></div></div>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="shop-terms-more"><a href="legal.html#terms-of-service" data-i18n="shop.terms.more">Full Terms of Service</a></p>
                     </section>
                 </div>
 
