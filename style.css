@@ -4286,7 +4286,7 @@ body.design-page.universe-page .universe-story {
     justify-content: space-between;
     align-items: flex-start;
     gap: 16px 40px;
-    margin-top: 48px;
+    margin-top: 80px;
 }
 
 .universe-page .universe-controls .tabs {
