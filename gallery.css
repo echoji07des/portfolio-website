@@ -81,7 +81,7 @@ html[lang="en"] .shop-page .shop-price {
 .shop-page .shop-price-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+    gap: 60px;   /* між розділами: ціни, фон, додатки */
     margin-top: 48px;
 }
 
@@ -267,7 +267,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
         grid-template-columns: calc(var(--start) + max(592px, 50% + var(--end) - var(--start))) calc(25% - var(--end) / 2 + 103px);
         justify-content: space-between;
         align-items: start;
-        row-gap: 48px;
+        row-gap: 60px;
         grid-template-rows: auto auto auto 1fr;   /* останній рядок порожній: у нього ростуть розгорнуті запитання */
     }
 
@@ -295,6 +295,11 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     .shop-page .shop-faq .order-block-title {
         margin-bottom: var(--title-gap);
     }
+
+    /* Посилання — врівень із другим, останнім рядком примітки про скетч: 16 + рядок 22 */
+    .shop-page .shop-terms-more {
+        margin-top: 38px;
+    }
 }
 
 @container about (max-width: 900px) {
@@ -309,6 +314,10 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 }
 
 @container about (max-width: 560px) {
+    .shop-page .shop-price-grid {
+        gap: 48px;
+    }
+
     .shop-page .shop-table :is(th, td) {
         padding-right: 8px;
     }
