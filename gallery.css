@@ -72,7 +72,7 @@ html[lang="en"] .shop-page .shop-price {
 }
 
 .shop-page .shop-price-grid,
-.shop-page .shop-faq {
+.shop-page .shop-side {
     width: max(592px, calc(50% + var(--end) - var(--start)));
     max-width: 100%;
     margin-left: var(--start);
@@ -141,6 +141,11 @@ html[lang="en"] .shop-page .shop-price {
     margin-top: 64px;
 }
 
+/* «Я не малюю»: під запитаннями, відступ — як між розділами прайсу */
+.shop-page .shop-no {
+    margin-top: 60px;
+}
+
 /* Посилання на повні умови під списком */
 .shop-page .shop-terms-more {
     margin: 16px 0 0;
@@ -161,7 +166,7 @@ html[lang="en"] .shop-page .shop-price {
     color: var(--ink);
 }
 
-/* Список «Додатки» */
+/* Списки «Додатки» і «Я не малюю» */
 .shop-page .shop-extras {
     max-width: 592px;
     font-size: 16px;
@@ -289,10 +294,15 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
         margin-top: 48px;
     }
 
-    .shop-page .shop-faq {
-        grid-area: 1 / 2 / span 4;   /* на всю висоту лівої колонки: розгорнуті запитання її не розсувають */
+    /* Права колонка: запитання й «Я не малюю». На всю висоту лівої, тож розгорнуті запитання її не розсувають */
+    .shop-page .shop-side {
+        grid-area: 1 / 2 / span 4;
         width: auto;
         margin: 48px 0 0;   /* заголовок — врівень із «Ціни на комішени» */
+    }
+
+    .shop-page .shop-faq {
+        margin-top: 0;
     }
 
     /* Той самий відступ, що під заголовком цін: перший пункт — навпроти підписів таблиці,
@@ -309,7 +319,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
 @container about (max-width: 900px) {
     .shop-page .shop-price-grid,
-    .shop-page .shop-faq {
+    .shop-page .shop-side {
         margin-left: 0;
     }
 
@@ -321,6 +331,10 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 @container about (max-width: 560px) {
     .shop-page .shop-price-grid {
         gap: 48px;
+    }
+
+    .shop-page .shop-no {
+        margin-top: 48px;
     }
 
     .shop-page .shop-table :is(th, td) {
