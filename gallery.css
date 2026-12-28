@@ -210,6 +210,23 @@ html[lang="en"] .shop-page .shop-price {
     text-underline-offset: 4px;
 }
 
+/* «Я не малюю»: крапки списку — врівень із лівим краєм заголовка */
+.shop-page .shop-no .shop-extras {
+    padding-left: 0;
+}
+
+.shop-page .shop-no .shop-extras li {
+    padding-left: 16px;
+}
+
+.shop-page .shop-no .shop-extras li::before {
+    left: 1px;
+}
+
+html[lang="uk"] .shop-page .shop-no .shop-extras li::before {
+    left: -1px;   /* «Я» починається лівіше, ніж «I» */
+}
+
 /* Сума прикладу й підписи всередині відповідей: «Правки», терміновість, NDA */
 body.shop-page .shop-faq .acc-body :is(.shop-example-sum, .shop-acc-lead) {
     font-weight: 500;
