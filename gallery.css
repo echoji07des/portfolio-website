@@ -227,7 +227,8 @@ html[lang="uk"] .shop-page .shop-no .shop-extras li::before {
     left: -1px;   /* «Я» починається лівіше, ніж «I» */
 }
 
-.shop-page .shop-no-note {
+/* Опис під списком: дедлайн у «Додатках», примітка в «Я не малюю» */
+.shop-page .shop-list-note {
     max-width: 592px;
     margin: 16px 0 0;
     font-size: 16px;
@@ -287,6 +288,10 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     .shop-page .shop-price-note,
     .shop-page .shop-extras {
         padding-left: 16px;
+    }
+
+    .shop-page .shop-price-grid .shop-list-note {
+        padding-left: 16px;   /* врівень зі списком і таблицями */
     }
 
     .shop-page .shop-extras {
