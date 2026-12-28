@@ -210,6 +210,15 @@ html[lang="en"] .shop-page .shop-price {
     text-underline-offset: 4px;
 }
 
+/* «Додатки»: 14px між пунктами, 32px до опису */
+.shop-page .shop-price-grid .shop-extras li + li {
+    margin-top: 14px;
+}
+
+.shop-page .shop-price-grid .shop-list-note {
+    margin-top: 32px;
+}
+
 /* «Я не малюю»: крапки списку — врівень із лівим краєм заголовка */
 .shop-page .shop-no .shop-extras {
     padding-left: 0;
@@ -288,6 +297,10 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     .shop-page .shop-price-note,
     .shop-page .shop-extras {
         padding-left: 16px;
+    }
+
+    .shop-page .shop-price-grid .shop-extras {
+        margin-top: 13px;   /* 24px між літерами заголовка «Додатки» й списком */
     }
 
     .shop-page .shop-price-grid .shop-list-note {
