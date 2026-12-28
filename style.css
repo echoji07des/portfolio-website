@@ -1724,8 +1724,17 @@ html[lang="uk"] .design-page .skills {
         padding-left: var(--toggle-space);
     }
 
-    .design-page .menu {
-        box-shadow: 8px 0 24px rgba(46, 9, 8, 0.12);
+    /* Поки меню відкрите, сторінка під ним не гортається: інакше адресний рядок браузера
+       ховається, екран стає вищим, а меню лишається коротшим, і знизу визирає сторінка */
+    html:has(body.design-page.menu-open) {
+        overflow: hidden;
+    }
+
+    /* Друга тінь — суцільне продовження меню вниз, на випадок зміни висоти екрана */
+    .design-page .menu,
+    .design-page.menu-overlay .menu {
+        overscroll-behavior: contain;
+        box-shadow: 0 50vh 0 0 var(--paper), 8px 0 24px rgba(46, 9, 8, 0.12);
     }
 
     .design-page .topbar {
