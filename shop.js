@@ -91,7 +91,7 @@
         "bust.render":  { usd: 80,  eur: 75,  uah: 1000 },
         "half.sketch":  { usd: 45,  eur: 45,  uah: 700 },
         "half.color":   { usd: 55,  eur: 50,  uah: 950 },
-        "half.render":  { usd: 95,  eur: 80,  uah: 1200 },
+        "half.render":  { usd: 95,  eur: 90,  uah: 1200 },
         "full.sketch":  { usd: 60,  eur: 55,  uah: 900 },
         "full.color":   { usd: 75,  eur: 70,  uah: 1150 },
         "full.render":  { usd: 110, eur: 105, uah: 1400 },
