@@ -592,10 +592,8 @@
             tocBar.setAttribute("aria-label", t("contents"));
             const fold = el("div", "char-toc-fold");
             fold.append(tocList);
-            const row = el("div", "char-toc-foot-row");
-            row.append(tocRead, tocRestart);
             const foot = el("div", "char-toc-foot");
-            foot.append(row, tocBar);
+            foot.append(tocRead, tocBar, tocRestart);
             toc.append(tocToggle, fold, foot);
             new ResizeObserver(foldToc).observe(toc);
         }

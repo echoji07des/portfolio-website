@@ -1111,14 +1111,6 @@ html[data-theme="dark"] .character-page .char-portrait {
     border-top: 1px solid var(--ink);
 }
 
-.story-page .char-toc-foot-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 4px;   /* на ноутбуці «Прочитано 100%» і «Почати спочатку» вміщаються в один рядок */
-    white-space: nowrap;
-}
-
 .story-page .char-toc-read {
     margin: 0;
     color: rgb(var(--ink-rgb) / 0.6);
@@ -1240,6 +1232,8 @@ html[data-theme="dark"] .character-page .char-portrait {
 }
 
 .story-page .char-toc-restart {
+    justify-self: start;   /* під смужкою прогресу, ліворуч */
+    margin-top: 2px;
     padding: 0;
     border: 0;
     background: none;
