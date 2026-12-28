@@ -33,7 +33,15 @@ body.art-page.gallery-page {
 /* Магазин: соцмережі в рядок, їхній верх — на лінії верху кнопки «Переглянути галерею» (54px — висота кнопки) */
 .design-page .shop-socials {
     align-items: flex-start;
-    margin-top: auto;
+}
+
+/* Підпис над соцмережами притиснутий донизу разом із ними, 18px до іконок (gap блока) */
+.shop-page .shop-contact {
+    margin: auto 0 0;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 @container about (min-width: 760.02px) {
