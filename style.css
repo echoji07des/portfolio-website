@@ -2914,8 +2914,12 @@ body.design-page .order-intro .section-text {
         margin-left: 0;
     }
 
+    /* Контакти переносяться на новий рядок, щоб сторінка не була ширша за екран */
     .design-page .legal-page-contact {
+        width: auto;
         margin-left: 0;
+        flex-wrap: wrap;
+        white-space: normal;
     }
 
     .design-page #copyright-dmca-policy {
