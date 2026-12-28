@@ -137,9 +137,6 @@
         dock.gear.addEventListener("click", () => {
             setOpen(!body.classList.contains("dock-settings"), true);
         });
-        if (dock.settingsBtn) dock.settingsBtn.addEventListener("click", () => {
-            if (mobile.matches) setOpen(true, !body.classList.contains("dock-settings"));
-        });
         dock.fold.addEventListener("click", () => {
             setOpen(false);
             dock.setFolded(!body.classList.contains("dock-folded"));
@@ -153,13 +150,13 @@
 
     /* ---------- 1а. Телефон: таблетка внизу замість шапки ----------
        Зліва направо: на головну (стрілка в кружечку), налаштування, меню; поруч — згорнути.
-       Бургер, Settings, EN/UA і тумблери — ті самі елементи, що й на комп'ютері:
+       Бургер, EN/UA і тумблери — ті самі елементи, що й на комп'ютері:
        на вузькому екрані вони переїжджають у таблетку й картку меню, на широкому — повертаються в шапку. */
 
     function initDock(toggle, menu) {
         const FOLD_KEY = "echoji07-dock"; // "folded" | "full"
         const home = document.querySelector(".topbar .pill");
-        const settingsBtn = document.getElementById("settings-btn");
+        const nav = menu.querySelector(".menu-nav");
 
         const el = document.createElement("div");
         el.className = "dock";
@@ -175,14 +172,29 @@
         const homeLink = el.querySelector(".dock-home");
         homeLink.href = home ? home.getAttribute("href") : "index.html";
 
-        // Верхній рядок картки: Settings ліворуч, мова праворуч
+        // Картка налаштувань, верхній рядок: Settings ліворуч, мова праворуч
         const head = document.createElement("div");
         head.className = "dock-head";
+        head.innerHTML = '<span class="dock-title" data-i18n="settings.title"></span>';
+
+        // Картка меню, нижній рядок: нік ліворуч, Art Side / Design Side праворуч
+        const foot = document.createElement("div");
+        foot.className = "dock-foot";
+
+        // Порядок розділів на телефоні: що потрібніше замовнику, то нижче, ближче до пальця.
+        // На комп'ютері порядок лишається як у розмітці.
+        const THUMB_ORDER = ["legal.html", "design.html", "products.html", "portfolio.html", "order.html"];
+        const THUMB_ORDER_ART = ["legal.html", "", "art.html", "gallery.html", "shop.html"];   // "" — «Про мене», поки без адреси (#)
+        const links = nav ? Array.from(nav.children) : [];
+        const order = body.classList.contains("art-page") ? THUMB_ORDER_ART : THUMB_ORDER;
+        const rank = link => order.indexOf((link.getAttribute("href") || "").split(/[?#]/)[0]);
+        const thumbLinks = links.slice().sort((a, b) => rank(a) - rank(b));
 
         // Що переїжджає і куди; комент-мітка тримає старе місце в розмітці
         const moves = [
             [toggle, () => bar.append(toggle)],
-            [settingsBtn, () => head.append(settingsBtn)],
+            [menu.querySelector(".menu-handle"), node => foot.append(node)],
+            [menu.querySelector(".menu-art"), node => foot.append(node)],
             [document.querySelector(".topbar .lang"), node => head.append(node)],
             [document.querySelector(".settings-panel"), node => head.after(node)]
         ].filter(m => m[0]).map(([node, go]) => {
@@ -195,11 +207,15 @@
             const on = mobile.matches;
             if (on) {
                 menu.prepend(head);
+                menu.append(foot);
+                if (nav) nav.append(...thumbLinks);
                 menu.after(el);
                 moves.forEach(m => m.go(m.node));
             } else {
                 moves.forEach(m => m.mark.after(m.node));
+                if (nav) nav.append(...links);
                 head.remove();
+                foot.remove();
                 el.remove();
             }
             body.classList.toggle("has-dock", on);
@@ -209,6 +225,7 @@
             const folded = body.classList.contains("dock-folded");
             homeLink.setAttribute("aria-label", t("nav.home", "Home Page"));
             gear.setAttribute("aria-label", t("settings.title", "Settings"));
+            head.firstChild.textContent = t("settings.title", "Settings");
             fold.setAttribute("aria-label", folded ? t("dock.show", "Show bar") : t("dock.hide", "Hide bar"));
             fold.setAttribute("aria-expanded", folded ? "false" : "true");
         }
@@ -230,7 +247,7 @@
         place();
         setFolded(saved === "folded", true);
 
-        return { el, gear, fold, settingsBtn, place, label, setFolded, setSettings };
+        return { el, gear, fold, place, label, setFolded, setSettings };
     }
 
     /* ---------- 3. Списки, що розкриваються ---------- */

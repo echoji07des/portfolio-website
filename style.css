@@ -4998,7 +4998,10 @@ html[data-theme="dark"] .search-result img {
         transition: transform var(--ease), opacity 0.25s ease, visibility 0s;
     }
 
-    .dock-head {
+    /* Settings і мова — лише в картці налаштувань (шестерня), у меню їх немає */
+    .dock-head { display: none; }
+
+    .dock-settings .dock-head {
         display: flex;
         flex: none;
         align-items: center;
@@ -5006,7 +5009,14 @@ html[data-theme="dark"] .search-result img {
         padding: 13px 24px;   /* разом із висотою кнопок (44) дає 24px від тексту до ліній */
     }
 
-    .dock-head .settings-btn,
+    .dock-title {
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 22px;
+        letter-spacing: -0.02em;
+    }
+
     .dock-head .lang-btn {
         min-height: 44px;
         padding: 0;
@@ -5026,13 +5036,23 @@ html[data-theme="dark"] .search-result img {
 
     body.design-page .menu .search {
         width: auto;
-        margin: 0 24px 16px;
+        margin: 24px;
     }
 
     body.design-page .menu-nav { margin-top: 0; }
     body.design-page .menu-link { padding: 18px 24px; }
-    body.design-page .menu-handle { display: none; }
-    body.design-page .menu-art { margin: 16px 24px; }
+
+    .dock-foot {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 24px;
+    }
+
+    body.design-page .menu-handle,
+    body.design-page .menu-art { margin: 0; }
 
     /* Налаштування: ті самі рядки з тумблерами, на місці пошуку й розділів */
     body.design-page .menu .settings-panel {
@@ -5054,5 +5074,5 @@ html[data-theme="dark"] .search-result img {
     }
 
     body.design-page.dock-settings .menu .settings-panel { display: flex; }
-    body.design-page.dock-settings .menu > :is(.search, .menu-nav, .menu-art) { display: none; }
+    body.design-page.dock-settings .menu > :is(.search, .menu-nav, .dock-foot) { display: none; }
 }
