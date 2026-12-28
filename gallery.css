@@ -214,10 +214,6 @@ html[lang="en"] .shop-page .shop-price {
     left: 4px;
 }
 
-.shop-page .shop-extras li + li {
-    margin-top: 8px;
-}
-
 .shop-page .shop-extras li > span:last-child {
     white-space: nowrap;
 }
@@ -238,12 +234,12 @@ html[lang="en"] .shop-page .shop-price {
     max-width: none;
 }
 
-/* «Додатки»: 4px між пунктами, 28px до опису */
-.shop-page .shop-price-grid .shop-extras li + li {
+/* «Додатки» і «Я не малюю»: 4px між пунктами, 28px до опису */
+.shop-page .shop-extras li + li {
     margin-top: 4px;
 }
 
-.shop-page .shop-price-grid .shop-list-note {
+.shop-page .shop-extras + .shop-list-note {
     margin-top: 28px;
 }
 
@@ -327,16 +323,12 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
         padding-left: 16px;
     }
 
-    .shop-page .shop-price-grid .shop-extras {
-        margin-top: 17px;   /* 28px між літерами заголовка «Додатки» й списком */
+    .shop-page .shop-extras {
+        margin-top: 17px;   /* 28px між літерами заголовка й списком: «Додатки» і «Я не малюю» */
     }
 
     .shop-page .shop-price-grid .shop-list-note {
         padding-left: 16px;   /* врівень зі списком і таблицями */
-    }
-
-    .shop-page .shop-extras {
-        margin-top: 33px;   /* під заголовком «Додатки» немає рядка підписів, тож відступ свій — ті самі 44px між літерами */
     }
 }
 
@@ -383,8 +375,8 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
         margin-bottom: var(--title-gap);
     }
 
-    /* «Я не малюю»: заголовок — у рядку підписів таблиці («Тип», «Додається до ціни»), список — від першого
-       рядка цін, примітка внизу — біля нижньої лінії. Зверху 60,5 + заголовок «Фон» 35,2 + відступ до підписів */
+    /* «Я не малюю»: заголовок — у рядку підписів таблиці («Тип», «Додається до ціни»), відступи списку
+       й примітки — як у «Додатках». Зверху 60,5 + заголовок «Фон» 35,2 + відступ до підписів */
     .shop-page .shop-no {
         display: flex;
         flex-direction: column;
@@ -401,16 +393,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     }
 
     .shop-page .shop-no .shop-extras {
-        margin-top: 23px;   /* перший пункт — навпроти «Заливка або без фону» */
-    }
-
-    .shop-page .shop-no .shop-extras li + li {
-        margin-top: 4px;
-    }
-
-    .shop-page .shop-no .shop-list-note {
-        margin-top: auto;
-        padding-top: 12px;
+        margin-top: 0.6px;   /* ті самі 17px, що в «Додатках»: 16,4 з них уже дає рядок заголовка 68px */
     }
 
     /* Посилання — врівень із другим, останнім рядком примітки про скетч: 16 + рядок 22 */
