@@ -160,7 +160,7 @@ html[lang="en"] .shop-page .shop-price {
 
 /* «Я не малюю»: під запитаннями, відступ — як між розділами прайсу */
 .shop-page .shop-no {
-    margin-top: 60px;
+    margin-top: 60.5px;   /* 0,5px — половина лінії таблиці ліворуч, щоб заголовок став рівно на рівень «Фону» */
 }
 
 /* Посилання на повні умови під списком */
@@ -382,7 +382,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     .shop-page .shop-no {
         display: flex;
         flex-direction: column;
-        min-height: calc(35.2px + var(--title-gap) + 341px);
+        min-height: calc(35.2px + var(--title-gap) + 340.5px);
     }
 
     .shop-page .shop-no .shop-extras {
