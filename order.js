@@ -73,7 +73,7 @@
 
     function paintMirror() {
         const v = phoneEl.value;
-        const i = v.indexOf("_");
+        const i = localDigits(v) ? v.indexOf("_") : 0;   // жодної цифри — увесь шаблон блідий
         const filled = document.createElement("span");
         const free = document.createElement("span");
         free.className = "is-free";

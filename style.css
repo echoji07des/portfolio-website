@@ -3122,15 +3122,11 @@ body.design-page:not(.menu-open) .order-layout {
     transition: color 0.2s ease;
 }
 
-/* Активне поле (тільки воно, не вся форма): текст 100%, лінія 32% */
+/* Активне поле: підпис лишається блідим, щоб не здавався введеним текстом; активність показує темна лінія */
 .design-page .order-field:focus,
 .design-page .order-field:focus-visible {
     outline: 0;
-    border-bottom-color: rgb(var(--ink-rgb) / 0.32);
-}
-
-.design-page .order-field:focus::placeholder {
-    color: var(--ink);
+    border-bottom-color: var(--ink);
 }
 
 /* Телефон: текст поля прозорий, а поверх нього — дзеркало (order.js), де введені цифри 100%,
@@ -3180,15 +3176,13 @@ body.design-page:not(.menu-open) .order-layout {
     transition: color 0.2s ease;
 }
 
-/* Обрано пункт або список активний — текст 100% */
-.design-page .order-select-toggle.has-value .order-select-label,
-.design-page .order-select-toggle:focus .order-select-label,
-.design-page .order-select-toggle[aria-expanded="true"] .order-select-label {
+/* Обрано пункт — текст 100% */
+.design-page .order-select-toggle.has-value .order-select-label {
     color: var(--ink);
 }
 
 .design-page .order-select-toggle[aria-expanded="true"] {
-    border-bottom-color: rgb(var(--ink-rgb) / 0.32);
+    border-bottom-color: var(--ink);
 }
 
 .design-page .order-select-toggle .portfolio-chevron {
@@ -3200,7 +3194,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 .design-page .order-select .order-select-menu {
-    top: calc(100% - 1px);   /* верх списку лежить точно на лінії поля */
+    top: calc(100% + 8px);   /* список трохи нижче лінії поля */
     left: 0;
     right: auto;
     width: 100%;
