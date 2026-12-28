@@ -850,6 +850,38 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     .shop-page .shop-calendar { margin-left: 0; }
 }
 
+/* ---------- Магазин: форма замовлення під календарем (shop-form.js; вигляд полів — style.css) ---------- */
+
+.shop-page .shop-form {
+    width: max(592px, calc(50% + var(--end) - var(--start)));
+    max-width: 100%;
+    margin: 60px 0 0 var(--start);
+}
+
+/* Пояснення над кнопкою: ліворуч, напівпрозоре */
+.shop-page .shop-form-note {
+    max-width: 592px;
+    margin: 4px 0 0;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.shop-page .order-consent + .shop-form-note { margin-top: 12px; }
+
+@container about (min-width: 1100px) {
+    .shop-page .shop-form {
+        grid-area: 5 / 1;
+        width: auto;
+        margin-top: 0;
+    }
+}
+
+@container about (max-width: 900px) {
+    .shop-page .shop-form { margin-left: 0; }
+}
+
 @container about (max-width: 560px) {
-    .shop-page .shop-calendar { margin-top: 48px; }   /* як між розділами прайсу */
+    .shop-page :is(.shop-calendar, .shop-form) { margin-top: 48px; }   /* як між розділами прайсу */
 }

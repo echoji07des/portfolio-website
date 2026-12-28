@@ -68,7 +68,9 @@
     // value: "pending" (чекаємо на відповідь про IP), "ua", "euro" або "world"
     window.SiteRegion = { value: isUaZone() || isEuropeZone() ? "pending" : "world" };
 
+    // country — код країни за IP ("" — невідомо); його бере й форма замовлення в магазині (shop-form.js)
     function setRegion(country) {
+        window.SiteRegion.country = country;
         var next = country === "UA" && isUaZone() ? "ua"
             : EURO_COUNTRIES.indexOf(country) !== -1 ? "euro" : "world";
         if (window.SiteRegion.value === next) return;
