@@ -3,7 +3,7 @@
    Дві вкладки: цифровий і фізичний магазин, у кожної свої теги-категорії.
    Вкладка зберігається в адресі: shop.html#digital, #physical.
 
-   Ціни — у таблицях shop.html, назви рядків і колонок — у site.js (shop.price.*, shop.bg.*).
+   Ціни — нижче в PRICES (у shop.html ті самі доларові для старту), назви рядків і колонок — у site.js (shop.price.*, shop.bg.*).
    Нова категорія — ще одна кнопка в потрібній групі shop-tags у shop.html і її назва в site.js.
    ========================================================== */
 
@@ -76,4 +76,69 @@
 
     window.addEventListener("hashchange", fromHash);
     fromHash();
+})();
+
+/* ---------- Ціни на комішени: usd — для всіх країн, uah — для України ----------
+   Кому що показати, вирішує prefs.js (SiteRegion). Міняєте ціну — лише тут;
+   доларову ще й у shop.html, щоб не блимала стара. */
+
+(function () {
+    "use strict";
+
+    const PRICES = {
+        "bust.sketch":  { usd: 30,  uah: 500 },
+        "bust.color":   { usd: 40,  uah: 750 },
+        "bust.render":  { usd: 80,  uah: 1000 },
+        "half.sketch":  { usd: 45,  uah: 700 },
+        "half.color":   { usd: 55,  uah: 950 },
+        "half.render":  { usd: 95, uah: 1200 },
+        "full.sketch":  { usd: 60,  uah: 900 },
+        "full.color":   { usd: 75,  uah: 1150 },
+        "full.render":  { usd: 110, uah: 1400 },
+        "bg.none":      { usd: 0,   uah: 0 },
+        "bg.simple":    { usd: 15,  uah: 550 },
+        "bg.medium":    { usd: 45,  uah: 1050 },
+        "bg.complex":   { usd: 135, uah: 1600 },
+        "extra.design": { usd: 10,  uah: 200 },   // «від»
+        "extra.chibi":  { usd: 20,  uah: 450 }
+    };
+
+    // Приклад у FAQ: два халф боді з фул рендером, складний дизайн одного з них, складний фон
+    const EXAMPLE_DESIGN = { usd: 15, uah: 350 };
+
+    const box = document.getElementById("shop-price");
+    const sum = document.getElementById("shop-example-sum");
+    if (!box) return;
+
+    const region = () => window.SiteRegion ? window.SiteRegion.value : "world";
+    const isUk = () => !!window.SiteI18n && window.SiteI18n.getLang() === "uk";
+
+    // 1350 → «1 350 грн» / "1,350 UAH"; долари — "$30"
+    function money(price) {
+        if (region() !== "ua") return "$" + price.usd;
+        const digits = String(price.uah).replace(/\B(?=(\d{3})+$)/g, isUk() ? "\u00a0" : ",");
+        return digits + "\u00a0" + (isUk() ? "грн" : "UAH");
+    }
+
+    function render() {
+        // Поки країна невідома, місце під ціни є, але цифр не видно — щоб долари не блимали
+        box.classList.toggle("is-region-pending", region() === "pending");
+
+        box.querySelectorAll("[data-price]").forEach(node => {
+            const key = node.dataset.price;
+            const text = money(PRICES[key]);
+            if (key === "extra.design") node.textContent = (isUk() ? "від " : "from ") + text;
+            else node.textContent = (key.startsWith("bg.") && key !== "bg.none" ? "+" : "") + text;
+        });
+
+        const half = PRICES["half.render"];
+        const parts = [half, half, EXAMPLE_DESIGN, PRICES["bg.complex"]];
+        const total = { usd: 0, uah: 0 };
+        parts.forEach(part => { total.usd += part.usd; total.uah += part.uah; });
+        sum.textContent = parts.map(money).join(" + ") + " = " + money(total);
+    }
+
+    document.addEventListener("siteregionchange", render);
+    document.addEventListener("sitelanguagechange", render);
+    render();
 })();

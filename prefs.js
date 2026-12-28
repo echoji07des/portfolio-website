@@ -43,6 +43,30 @@
         replaceBody();
     }
 
+    /* ---------- Регіон цін (shop.js) ----------
+       "ua" лише коли збігаються дві ознаки: IP з України і український часовий пояс пристрою.
+       VPN змінює тільки IP, тому сам по собі українських цін не відкриває. В усіх інших випадках — "world". */
+    var UA_ZONES = ["Europe/Kyiv", "Europe/Kiev", "Europe/Uzhgorod", "Europe/Zaporozhye", "Europe/Simferopol"];
+
+    function isUaZone() {
+        try { return UA_ZONES.indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone) !== -1; } catch (e) { return false; }
+    }
+
+    // value: "pending" (чекаємо на відповідь про IP), "ua" або "world"
+    window.SiteRegion = { value: isUaZone() ? "pending" : "world" };
+
+    function setRegion(country) {
+        var next = country === "UA" && isUaZone() ? "ua" : "world";
+        if (window.SiteRegion.value === next) return;
+        window.SiteRegion.value = next;
+        document.dispatchEvent(new CustomEvent("siteregionchange"));
+    }
+
+    // Відповіді немає довше 3 с — показуємо долари; якщо вона прийде пізніше, ціни оновляться
+    window.setTimeout(function () {
+        if (window.SiteRegion.value === "pending") setRegion("");
+    }, 3000);
+
     function checkCountry() {
         var controller = typeof AbortController === "function" ? new AbortController() : null;
         var timeout = null;
@@ -60,11 +84,14 @@
             if (!response.ok) throw new Error("Geolocation lookup failed");
             return response.json();
         }).then(function (data) {
-            if (BLOCKED_COUNTRIES.indexOf(String(data.country || "").toUpperCase()) !== -1) {
+            var country = String(data.country || "").toUpperCase();
+            setRegion(country);
+            if (BLOCKED_COUNTRIES.indexOf(country) !== -1) {
                 blockCountry();
             }
         }).catch(function () {
             // Fail open if the geolocation service is unavailable.
+            setRegion("");
         }).finally(function () {
             if (timeout) window.clearTimeout(timeout);
         });

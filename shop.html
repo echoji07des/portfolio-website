@@ -6,8 +6,8 @@
     <title>Shop — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=1228b">
-    <link rel="stylesheet" href="gallery.css?v=71">
-    <script src="prefs.js"></script>
+    <link rel="stylesheet" href="gallery.css?v=region1">
+    <script src="prefs.js?v=region1"></script>
 </head>
 <!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
 <body class="design-page art-page gallery-page shop-page menu-open">
@@ -221,9 +221,9 @@
                             <table class="shop-table shop-table--main" aria-labelledby="shop-price-title">
                                 <thead><tr><th scope="col" data-i18n="shop.price.frame">Framing</th><th scope="col" data-i18n="shop.price.sketch">Sketch*</th><th scope="col" data-i18n="shop.price.color">Color sketch</th><th scope="col" data-i18n="shop.price.render">Full render</th></tr></thead>
                                 <tbody>
-                            <tr><th scope="row" data-i18n="shop.price.bust">Bust</th><td>$30</td><td>$40</td><td>$75</td></tr>
-                            <tr><th scope="row" data-i18n="shop.price.half">Half body</th><td>$45</td><td>$55</td><td>$125</td></tr>
-                            <tr><th scope="row" data-i18n="shop.price.full">Full body</th><td>$60</td><td>$75</td><td>$200</td></tr>
+                            <tr><th scope="row" data-i18n="shop.price.bust">Bust</th><td data-price="bust.sketch">$30</td><td data-price="bust.color">$40</td><td data-price="bust.render">$80</td></tr>
+                            <tr><th scope="row" data-i18n="shop.price.half">Half body</th><td data-price="half.sketch">$45</td><td data-price="half.color">$55</td><td data-price="half.render">$95</td></tr>
+                            <tr><th scope="row" data-i18n="shop.price.full">Full body</th><td data-price="full.sketch">$60</td><td data-price="full.color">$75</td><td data-price="full.render">$110</td></tr>
                                 </tbody>
                             </table>
                             <p class="shop-price-note" data-i18n="shop.price.note">*A regular sketch can be plain line art or black-and-white shading. Check with me which one before you order.</p>
@@ -234,10 +234,10 @@
                             <table class="shop-table shop-table--bg" aria-labelledby="shop-bg-title">
                                 <thead><tr><th scope="col" data-i18n="shop.price.type">Type</th><th scope="col" data-i18n="shop.price.extra">Added to the price</th></tr></thead>
                                 <tbody>
-                            <tr><th scope="row" data-i18n="shop.bg.none">Solid color or none</th><td>$0</td></tr>
-                            <tr><th scope="row" data-i18n="shop.bg.simple">Simple</th><td>+$10</td></tr>
-                            <tr><th scope="row" data-i18n="shop.bg.medium">Medium</th><td>+$50</td></tr>
-                            <tr><th scope="row" data-i18n="shop.bg.complex">Complex</th><td>+$150</td></tr>
+                            <tr><th scope="row" data-i18n="shop.bg.none">Solid color or none</th><td data-price="bg.none">$0</td></tr>
+                            <tr><th scope="row" data-i18n="shop.bg.simple">Simple</th><td data-price="bg.simple">+$15</td></tr>
+                            <tr><th scope="row" data-i18n="shop.bg.medium">Medium</th><td data-price="bg.medium">+$45</td></tr>
+                            <tr><th scope="row" data-i18n="shop.bg.complex">Complex</th><td data-price="bg.complex">+$135</td></tr>
                                 </tbody>
                             </table>
                         </section>
@@ -246,8 +246,8 @@
                             <h2 class="order-block-title" id="shop-extras-title" data-i18n="shop.extras.title">Extras</h2>
                             <ul class="shop-extras">
                                 <li><span data-i18n="shop.extras.person">Additional character</span> — <span>+100%</span></li>
-                                <li><span data-i18n="shop.extras.design">Complex design, extra items, weapons, animals</span> — <span data-i18n="shop.extras.from">from $10</span></li>
-                                <li><span data-i18n="shop.extras.chibi">Chibi art: full render only, on plain white, a solid color or gradient</span> — <span>$20</span></li>
+                                <li><span data-i18n="shop.extras.design">Complex design, extra items, weapons, animals</span> — <span data-i18n="shop.extras.from" data-price="extra.design">from $10</span></li>
+                                <li><span data-i18n="shop.extras.chibi">Chibi art: full render only, on plain white, a solid color or gradient</span> — <span data-price="extra.chibi">$20</span></li>
                             </ul>
                             <p class="shop-list-note" data-i18n="shop.extras.deadline">The deadline depends on two things only: my workload and the type of your order, so it’s always individual. The longest I may take is 3 months, for example for a piece with a complex background, several characters and complex framing.</p>
                         </section>
@@ -265,7 +265,7 @@
                                         </button>
                                     </h3>
                                     <div class="acc-panel" id="shop-faq-1" role="region" aria-labelledby="shop-faq-1-head">
-                                        <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.faq.a1">Take the price for the framing and type of work, then add the background and extras.</p><p data-i18n="shop.example.text">Example: I’d like to order 2 characters: a half-body full render with a complex background. Vertical frame, low camera angle looking up. One character has a complex, detailed design, the other a simple one.</p><p class="shop-example-sum">$125 + $125 + $15 + $150 = $415</p><p class="shop-acc-lead" data-i18n="price.rev.title">Revisions</p><p data-i18n="shop.rev.p1">The base price includes 3 rounds of minor revisions (changing small details, adjustments within the approved style).</p><p data-i18n="shop.rev.p2">Changes to the overall concept, color scheme or composition, as well as any substantial reworking of the concept after a stage has been approved, cost an additional 20% of the total order value for each new round of revisions.</p><p data-i18n="shop.rev.p3">My own mistakes are fixed free of charge.</p><p data-i18n="shop.rev.footnote">*One round is a single, consolidated list of all comments on the current version of the art, not multiple consecutive messages.</p></div></div>
+                                        <div class="acc-inner"><div class="acc-body"><p data-i18n="shop.faq.a1">Take the price for the framing and type of work, then add the background and extras.</p><p data-i18n="shop.example.text">Example: I’d like to order 2 characters: a half-body full render with a complex background. Vertical frame, low camera angle looking up. One character has a complex, detailed design, the other a simple one.</p><p class="shop-example-sum" id="shop-example-sum">$95 + $95 + $15 + $135 = $340</p><p class="shop-acc-lead" data-i18n="price.rev.title">Revisions</p><p data-i18n="shop.rev.p1">The base price includes 3 rounds of minor revisions (changing small details, adjustments within the approved style).</p><p data-i18n="shop.rev.p2">Changes to the overall concept, color scheme or composition, as well as any substantial reworking of the concept after a stage has been approved, cost an additional 20% of the total order value for each new round of revisions.</p><p data-i18n="shop.rev.p3">My own mistakes are fixed free of charge.</p><p data-i18n="shop.rev.footnote">*One round is a single, consolidated list of all comments on the current version of the art, not multiple consecutive messages.</p></div></div>
                                     </div>
                                 </div>
                                 <div class="acc-item">
@@ -331,6 +331,6 @@
     <script src="search.js?v=shop2"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1228a"></script>
-    <script src="shop.js?v=5"></script>
+    <script src="shop.js?v=region1"></script>
 </body>
 </html>
