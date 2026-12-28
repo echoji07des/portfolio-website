@@ -210,9 +210,9 @@ html[lang="en"] .shop-page .shop-price {
     text-underline-offset: 4px;
 }
 
-/* «Додатки»: 14px між пунктами, 32px до опису */
+/* «Додатки»: 4px між пунктами, 32px до опису */
 .shop-page .shop-price-grid .shop-extras li + li {
-    margin-top: 14px;
+    margin-top: 4px;
 }
 
 .shop-page .shop-price-grid .shop-list-note {
