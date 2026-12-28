@@ -5003,7 +5003,7 @@ html[data-theme="dark"] .search-result img {
         flex: none;
         align-items: center;
         justify-content: space-between;
-        padding: 6px 24px;
+        padding: 13px 24px;   /* разом із висотою кнопок (44) дає 24px від тексту до ліній */
     }
 
     .dock-head .settings-btn,
