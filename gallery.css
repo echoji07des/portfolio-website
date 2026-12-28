@@ -363,7 +363,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
         justify-content: space-between;
         align-items: start;
         row-gap: 60px;
-        grid-template-rows: auto auto auto 1fr;   /* останній рядок порожній: у нього ростуть розгорнуті запитання */
+        grid-template-rows: auto auto 1fr;   /* росте рядок «Додатків», коли запитання розгорнуті; нижче — календар */
     }
 
     .shop-page .shop-price-grid {
@@ -381,7 +381,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
     /* Права колонка: запитання й «Я не малюю». На всю висоту лівої, тож розгорнуті запитання її не розсувають */
     .shop-page .shop-side {
-        grid-area: 1 / 2 / span 4;
+        grid-area: 1 / 2 / span 3;
         width: auto;
         margin: 48px 0 0;   /* заголовок — врівень із «Ціни на комішени» */
     }
@@ -835,7 +835,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 /* Широкий екран: календар — у колонці прайсу, пояснення — у колонці запитань */
 @container about (min-width: 1100px) {
     .shop-page .shop-calendar {
-        grid-area: 5 / 1 / auto / span 2;
+        grid-area: 4 / 1 / auto / span 2;
         grid-template-columns: subgrid;
         gap: normal;   /* проміжок між колонками — як у прайсі */
         width: auto;
@@ -848,4 +848,8 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
 @container about (max-width: 900px) {
     .shop-page .shop-calendar { margin-left: 0; }
+}
+
+@container about (max-width: 560px) {
+    .shop-page .shop-calendar { margin-top: 48px; }   /* як між розділами прайсу */
 }
