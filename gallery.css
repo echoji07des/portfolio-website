@@ -227,6 +227,15 @@ html[lang="uk"] .shop-page .shop-no .shop-extras li::before {
     left: -1px;   /* «Я» починається лівіше, ніж «I» */
 }
 
+.shop-page .shop-no-note {
+    max-width: 592px;
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
 /* Сума прикладу й підписи всередині відповідей: «Правки», терміновість, NDA */
 body.shop-page .shop-faq .acc-body :is(.shop-example-sum, .shop-acc-lead) {
     font-weight: 500;
