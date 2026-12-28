@@ -100,7 +100,7 @@
         "bg.medium":    { usd: 45,  eur: 45,  uah: 1050 },
         "bg.complex":   { usd: 135, eur: 130, uah: 1600 },
         "extra.design": { usd: 10,  eur: 10,  uah: 200 },   // «від»
-        "extra.chibi":  { usd: 20,  eur: 20,  uah: 450 }
+        "extra.chibi":  { usd: 20,  eur: 20,  uah: 550 }
     };
 
     // Приклад у FAQ: два халф боді з фул рендером, складний дизайн одного з них, складний фон
