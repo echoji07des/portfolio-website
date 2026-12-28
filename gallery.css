@@ -147,17 +147,21 @@ html[lang="en"] .shop-page .shop-price {
     transition: background 0.2s ease;
 }
 
-.shop-page .shop-table tbody tr:hover {
-    background: rgb(var(--ink-rgb) / 0.04);
-}
-
-/* Наведений рядок: лінія під ним темно-синя, як у запитаннях */
 .shop-page .shop-table tbody :is(th, td) {
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.shop-page .shop-table tbody tr:hover :is(th, td) {
-    border-bottom-color: var(--ink);
+/* Наведений рядок — як пункт меню: синій фон і світлий текст.
+   Лише для миші: на телефоні після дотику рядок лишався б зафарбованим */
+@media (hover: hover) {
+    .shop-page .shop-table tbody tr:hover {
+        background: var(--ink);
+    }
+
+    .shop-page .shop-table tbody tr:hover :is(th, td) {
+        border-bottom-color: var(--ink);
+        color: var(--paper);
+    }
 }
 
 .shop-page .shop-price-note {
