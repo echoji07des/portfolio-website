@@ -51,6 +51,13 @@ body.art-page.gallery-page {
     }
 }
 
+/* Магазин: від кнопки «Переглянути галерею» до вкладок — 80px */
+@container about (min-width: 760.02px) {
+    .design-page.gallery-page.shop-page .gallery-controls {
+        margin-top: 80px;
+    }
+}
+
 /* Магазин: теги-категорії по центру сторінки */
 .shop-page .gallery-tags {
     justify-content: center;
