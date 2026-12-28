@@ -5080,3 +5080,40 @@ html[data-theme="dark"] .search-result img {
     body.design-page.dock-settings .menu .settings-panel { display: flex; }
     body.design-page.dock-settings .menu > :is(.search, .menu-nav, .dock-foot) { display: none; }
 }
+
+/* ---------- About me: над фото час (ліворуч) і Open to work (праворуч) ----------
+   На комп'ютері все як було: час під фото, Open to work над заголовком. */
+
+.design-page .status--top { display: none; }
+
+@media (max-width: 900px) {
+    .design-page main:has(> .photo) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .design-page main > .meta-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 8px 16px;
+        order: -1;
+        margin: 0 0 16px;
+    }
+
+    .design-page .status--top {
+        display: flex;
+        grid-area: 1 / 2;
+        margin: 0;
+    }
+
+    .design-page .meta-row .availability { grid-column: 1 / -1; }
+
+    /* Час не розривається посередині: якщо рядок задовгий (українською), переноситься цілим */
+    .design-page .meta-row #kyiv-time { display: inline-block; }
+
+    /* Від фото до ABOUT ME — 32px */
+    .design-page main > .photo { flex: none; }
+    .design-page main > .photo ~ .row:has(#about) { margin-top: 32px; }
+    .design-page .row-main[aria-labelledby="about"] .status { display: none; }
+}
