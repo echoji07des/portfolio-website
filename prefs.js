@@ -45,18 +45,32 @@
 
     /* ---------- Регіон цін (shop.js) ----------
        "ua" лише коли збігаються дві ознаки: IP з України і український часовий пояс пристрою.
-       VPN змінює тільки IP, тому сам по собі українських цін не відкриває. В усіх інших випадках — "world". */
+       VPN змінює тільки IP, тому сам по собі українських цін не відкриває.
+       "euro" — країна за IP платить у євро. В усіх інших випадках — "world" (долари). */
     var UA_ZONES = ["Europe/Kyiv", "Europe/Kiev", "Europe/Uzhgorod", "Europe/Zaporozhye", "Europe/Simferopol"];
 
     function isUaZone() {
         try { return UA_ZONES.indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone) !== -1; } catch (e) { return false; }
     }
 
-    // value: "pending" (чекаємо на відповідь про IP), "ua" або "world"
-    window.SiteRegion = { value: isUaZone() ? "pending" : "world" };
+    // Єврозона (21 країна ЄС) та інші європейські країни, де платять у євро
+    var EURO_COUNTRIES = ("AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK " +
+        "AD MC ME SM VA XK").split(" ");
+
+    // Чи може відвідувач бути в Україні або єврозоні: лише тоді ціни чекають на відповідь про IP
+    function isEuropeZone() {
+        try {
+            return /^(Europe\/|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta))/
+                .test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+        } catch (e) { return false; }
+    }
+
+    // value: "pending" (чекаємо на відповідь про IP), "ua", "euro" або "world"
+    window.SiteRegion = { value: isUaZone() || isEuropeZone() ? "pending" : "world" };
 
     function setRegion(country) {
-        var next = country === "UA" && isUaZone() ? "ua" : "world";
+        var next = country === "UA" && isUaZone() ? "ua"
+            : EURO_COUNTRIES.indexOf(country) !== -1 ? "euro" : "world";
         if (window.SiteRegion.value === next) return;
         window.SiteRegion.value = next;
         document.dispatchEvent(new CustomEvent("siteregionchange"));
