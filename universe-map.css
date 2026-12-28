@@ -2,11 +2,23 @@
    Карта континенту (art.html → Locations). Малює universe-map.js, дані — locations-data.js
    ========================================================== */
 
-.atlas {
+/* Кольори малюнка: велика карта й карта під сторінкою історії (story-map.js) */
+.atlas,
+.story-map {
     --sea: #DCEAF1;
     --shallow: #EAF3F6;
     --ground: #E0EAD6;
     --cliff: #CBDABD;
+}
+
+html[data-theme="dark"] :is(.atlas, .story-map) {
+    --sea: #1B2733;
+    --shallow: #223240;
+    --ground: #2C382D;
+    --cliff: #3A4A3B;
+}
+
+.atlas {
     --zone: 255 252 249;
     --night: 16 16 16;   /* темрява по краях карти */
     display: grid;
@@ -20,10 +32,6 @@
 }
 
 html[data-theme="dark"] .atlas {
-    --sea: #1B2733;
-    --shallow: #223240;
-    --ground: #2C382D;
-    --cliff: #3A4A3B;
     --zone: 255 255 255;
 }
 
@@ -573,4 +581,114 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
 @media (prefers-reduced-motion: reduce) {
     .atlas-popup { animation: none; }
     .atlas-veil { transition: none; }
+}
+
+/* ---------- Карта під сторінкою історії (story-map.js) ---------- */
+
+.story-map {
+    display: grid;
+    gap: 12px;
+    margin: 12px 0 0;   /* 32px проміжок колонки + 12 */
+}
+
+.story-map[hidden] { display: none; }
+
+.story-map-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+}
+
+.story-map .atlas-svg { position: absolute; inset: 0; cursor: default; }
+.story-map .atlas-spots { position: absolute; inset: 0; pointer-events: none; }
+
+.story-map-way {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-dasharray: 0.1 9;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.story-map-pin {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #FFFCF9;
+    box-shadow: 0 0 0 1px #131032;
+}
+
+/* Де сторінка закінчується: більша синя точка, від неї розходиться кільце */
+.story-map-pin.is-now {
+    width: 14px;
+    height: 14px;
+    background: #131032;
+    box-shadow: 0 0 0 3px #FFFCF9, 0 0 0 4px #131032;
+}
+
+.story-map-pin.is-now::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    animation: story-map-pulse 2.4s ease-out infinite;
+}
+
+@keyframes story-map-pulse {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(3); opacity: 0; }
+}
+
+.story-map-name,
+.story-map-region {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.story-map-region { color: rgb(var(--ink-rgb) / 0.6); }
+
+.story-map .story-map-name {
+    translate: -50% calc(-100% - 14px);
+    padding: 3px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.story-map .story-map-name.is-under { translate: -50% 14px; }
+
+.story-map-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 24px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.story-map-caption p { margin: 0; }
+.story-map-title { color: rgb(var(--ink-rgb) / 0.6); }
+
+.story-map-caption a {
+    flex: none;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+    .story-map-frame { aspect-ratio: 4 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-map-pin.is-now::before { animation: none; }
 }

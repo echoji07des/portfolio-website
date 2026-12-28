@@ -383,6 +383,8 @@
         panel.append(layout);
     }
 
+    let storyMap = null;   // одна на всю сторінку: після перемальовування лишається там, де була
+
     function renderBio() {
         const panel = el("div");   // вміст під перемикачем формату
         document.getElementById("panel-bio").replaceChildren(formatSwitch(), panel);
@@ -480,6 +482,19 @@
             foot.append(...note[lang()].map(text => el("p", "", text)));
             pages[pageOf[partStart[i] + at]].append(foot);
         }));
+
+        // Карта під сторінкою історії: місця, де герої були на її початку й куди перейшли до кінця
+        const scenes = (parts || []).flatMap((part, i) => (part.scenes || []).map(scene => {
+            const at = part.uk.findIndex(text => text.startsWith(scene.at));
+            if (at < 0) console.warn("Місце дії: не знайдено абзац", scene.at);
+            return { p: partStart[i] + at, place: scene.place, ok: at >= 0 };
+        })).filter(scene => scene.ok);
+        if (scenes.length && window.StoryMap && !storyMap) storyMap = window.StoryMap();
+        function placesOf(i) {
+            const first = pageOf.indexOf(i), last = pageOf.lastIndexOf(i);
+            const before = scenes.filter(scene => scene.p <= first).slice(-1);
+            return before.concat(scenes.filter(scene => scene.p > first && scene.p <= last)).map(scene => scene.place);
+        }
 
         // Важкі сцени (gates у character-bios.js): замість тексту — попередження, короткий зміст і вибір.
         // Межі задані початком абзацу, тому не зсуваються, якщо змінити кількість сторінок
@@ -704,6 +719,7 @@
                 const top = head.getBoundingClientRect().top + window.scrollY - 24;
                 if (toStart || window.scrollY > top) window.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
             }
+            if (storyMap) storyMap.show(placesOf(page));
             if (parts) watchEnd();
         }
         goToPage = step;
@@ -824,6 +840,7 @@
         main.append(box, pagers[0]);
         if (own && !isStory) main.append(pdfButton());   // короткий опис із дошки PDF не має
         if (parts) main.append(nextPart);
+        if (storyMap) main.append(storyMap.node);
         layout.append(head, main, side);
         if (parts) layout.append(toc);
         panel.replaceChildren(layout);
