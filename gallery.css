@@ -814,3 +814,38 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
         flex: none;
     }
 }
+
+/* ---------- Магазин: публічний календар під прайсом (calendar.js; основний вигляд — style.css) ---------- */
+
+.shop-page .shop-calendar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    width: max(592px, calc(50% + var(--end) - var(--start)));
+    max-width: 100%;
+    margin: 60px 0 0 var(--start);
+}
+
+.shop-page .shop-calendar .cal-side { padding-top: 0; }
+.shop-page .shop-calendar .cal-legend { margin: 0 0 40px; }
+
+/* Завантаженість — синім кольором Art Side */
+.shop-page .cal-badge--design { background: linear-gradient(180deg, #131032 0%, rgb(19 16 50 / 0.4) 100%) border-box; }
+
+/* Широкий екран: календар — у колонці прайсу, пояснення — у колонці запитань */
+@container about (min-width: 1100px) {
+    .shop-page .shop-calendar {
+        grid-area: 5 / 1 / auto / span 2;
+        grid-template-columns: subgrid;
+        gap: normal;   /* проміжок між колонками — як у прайсі */
+        width: auto;
+        margin: 0;
+    }
+
+    .shop-page .shop-calendar .cal-main { margin-left: var(--start); }
+    .shop-page .shop-calendar .cal-side { padding-top: 56px; }   /* пояснення — на рівні тексту під заголовком */
+}
+
+@container about (max-width: 900px) {
+    .shop-page .shop-calendar { margin-left: 0; }
+}

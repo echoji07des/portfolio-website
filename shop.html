@@ -6,7 +6,7 @@
     <title>Shop — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=1228b">
-    <link rel="stylesheet" href="gallery.css?v=region6">
+    <link rel="stylesheet" href="gallery.css?v=region7">
     <script src="prefs.js?v=region2"></script>
 </head>
 <!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
@@ -47,6 +47,9 @@
             <path d="M4 13.8636L8 18L20 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
         <!-- Соцмережі (ті самі, що в index.html) -->
+        <symbol id="i-chevron-down" viewBox="-4 -4 24 24" fill="none">
+            <path fill="currentColor" fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+        </symbol>
         <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none">
             <path d="M12 3v18M4.5 13.5 12 21l7.5-7.5" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
         </symbol>
@@ -320,6 +323,36 @@
                             <p class="shop-list-note" data-i18n="shop.no.note">For anything else, check with me first. If your idea seems odd to me or doesn’t fit my terms, I’ll decline the order.</p>
                         </section>
                     </div>
+
+                    <!-- Публічний календар: той самий, що на Order Service (малює calendar.js), вигляд — style.css і gallery.css.
+                         Зайнятість поки не заповнюється: кожен день має data-date="YYYY-MM-DD" -->
+                    <div class="shop-calendar" id="calendar">
+                        <section class="cal-main" aria-labelledby="cal-title">
+                            <h2 class="order-block-title" id="cal-title" data-i18n="cal.title">Public calendar</h2>
+                            <p class="price-note"><span class="price-note-lead" data-i18n="cal.note.lead">*Important note: Even if my calendar looks fully booked, feel free to message me directly.</span></p>
+                            <div class="cal" id="cal">
+                                <button type="button" class="cal-nav cal-nav--prev" id="cal-prev" aria-label="Previous month" data-i18n-aria="cal.prev">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                                </button>
+                                <button type="button" class="cal-nav cal-nav--next" id="cal-next" aria-label="Next month" data-i18n-aria="cal.next">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                                </button>
+                                <div class="cal-months" id="cal-months" role="group" aria-label="Public calendar" data-i18n-aria="cal.title"></div>
+                            </div>
+                        </section>
+
+                        <div class="cal-side">
+                            <ul class="cal-legend">
+                                <li><span class="cal-badge cal-badge--design" aria-hidden="true">30</span><span data-i18n="cal.legend.design">The color intensity indicates the level of workload: the brighter it is, the more tasks there are.</span></li>
+                                <li><span class="cal-badge cal-badge--off" aria-hidden="true">30</span><span data-i18n="shop.cal.off">Weekend or vacation. Work on orders may continue, but not in an active mode. No new requests are accepted during this period.</span></li>
+                            </ul>
+                            <ul class="cal-notes">
+                                <li data-i18n="shop.cal.note1">The order is added to the calendar after payment, as work begins.</li>
+                                <li data-i18n="cal.note2">Reservation is open for discussion.</li>
+                                <li data-i18n="cal.note3">I respond within 1–2 business days.</li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
 
                 <p class="gallery-empty" id="shop-empty" data-i18n="shop.empty" hidden>Nothing here yet. The goods are still in the works.</p>
@@ -327,10 +360,11 @@
         </main>
     </div>
 
-    <script src="site.js?v=1228c"></script>
+    <script src="site.js?v=1229a"></script>
     <script src="search.js?v=shop2"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1228a"></script>
     <script src="shop.js?v=region6"></script>
+    <script src="calendar.js?v=cal1"></script>
 </body>
 </html>
