@@ -113,12 +113,12 @@
     const region = () => window.SiteRegion ? window.SiteRegion.value : "world";
     const isUk = () => !!window.SiteI18n && window.SiteI18n.getLang() === "uk";
 
-    // 1350 → «1 350 грн» / "1,350 UAH"; долари — "$30", євро — "€30"
+    // 1350 → «1 350 ₴» / "1,350 ₴"; долари — "$30", євро — "€30"
     function money(price) {
         if (region() === "euro") return "€" + price.eur;
         if (region() !== "ua") return "$" + price.usd;
         const digits = String(price.uah).replace(/\B(?=(\d{3})+$)/g, isUk() ? "\u00a0" : ",");
-        return digits + "\u00a0" + (isUk() ? "грн" : "UAH");
+        return digits + "\u00a0₴";
     }
 
     function render() {
