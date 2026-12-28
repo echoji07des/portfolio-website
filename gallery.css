@@ -33,7 +33,15 @@ body.art-page.gallery-page {
 /* Магазин: соцмережі в рядок, їхній верх — на лінії верху кнопки «Переглянути галерею» (54px — висота кнопки) */
 .design-page .shop-socials {
     align-items: flex-start;
-    margin-top: auto;
+}
+
+/* Підпис над соцмережами притиснутий донизу разом із ними, 18px до іконок (gap блока) */
+.shop-page .shop-contact {
+    margin: auto 0 0;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 @container about (min-width: 760.02px) {
@@ -127,6 +135,15 @@ html[lang="en"] .shop-page .shop-price {
     background: rgb(var(--ink-rgb) / 0.04);
 }
 
+/* Наведений рядок: лінія під ним темно-синя, як у запитаннях */
+.shop-page .shop-table tbody :is(th, td) {
+    transition: border-color 0.2s ease;
+}
+
+.shop-page .shop-table tbody tr:hover :is(th, td) {
+    border-bottom-color: var(--ink);
+}
+
 .shop-page .shop-price-note {
     max-width: 560px;
     margin: 16px 0 0;
@@ -208,6 +225,11 @@ html[lang="en"] .shop-page .shop-price {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+
+/* «Додатки»: список і опис — на всю ширину таблиці */
+.shop-page .shop-price-grid :is(.shop-extras, .shop-list-note) {
+    max-width: none;
 }
 
 /* «Додатки»: 4px між пунктами, 28px до опису */
@@ -353,6 +375,23 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
        тож чотири лінії запитань збігаються з чотирма лініями таблиці */
     .shop-page .shop-faq .order-block-title {
         margin-bottom: var(--title-gap);
+    }
+
+    /* «Я не малюю» заввишки як «Фон» (заголовок + п'ять рядків по 68): перший пункт — навпроти «Тип»,
+       примітка внизу — біля нижньої лінії таблиці */
+    .shop-page .shop-no {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(35.2px + var(--title-gap) + 341px);
+    }
+
+    .shop-page .shop-no .shop-extras {
+        margin-top: 21px;   /* у flex відступи не зливаються: 12 під заголовком + 21 = 33 */
+    }
+
+    .shop-page .shop-no .shop-list-note {
+        margin-top: auto;
+        padding-top: 16px;
     }
 
     /* Посилання — врівень із другим, останнім рядком примітки про скетч: 16 + рядок 22 */
