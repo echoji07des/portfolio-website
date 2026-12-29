@@ -5113,6 +5113,7 @@ html[data-theme="dark"] .search-result img {
 /* Телефон: кнопка резюме на всю ширину, Columns під нею рядком по центру (щоб блок не був високим) */
 @media (max-width: 640px) {
     .design-page .row-side--split { row-gap: 60px; }   /* від кнопки до Columns */
+    .design-page .cta:has(> .caption + [href="order.html"]) { gap: 12px; }   /* від напису до Order Service */
 
     .design-page #cv {
         flex: 1 0 100%;
