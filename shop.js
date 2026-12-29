@@ -1,7 +1,8 @@
 /* ==========================================================
    Сторінка Shop (shop.html): прайс на комішени й картки адоптів (дані — adopts-data.js).
    Дві вкладки: цифровий і фізичний магазин, у кожної свої теги-категорії.
-   Вкладка зберігається в адресі: shop.html#digital, #physical.
+   Вкладка й розділ зберігаються в адресі, тож після оновлення сторінки лишаються на місці:
+   shop.html#digital (комішени), #adopts, #physical.
 
    Ціни — нижче в PRICES (у shop.html ті самі доларові для старту), назви рядків і колонок — у site.js (shop.price.*, shop.bg.*).
    Нова категорія — ще одна кнопка в потрібній групі shop-tags у shop.html і її назва в site.js.
@@ -42,11 +43,29 @@
 
     function select(tab) {
         show(tab);
-        history.replaceState(null, "", "#" + tab.dataset.tab);
+        saveHash();
+    }
+
+    function pick(btn) {
+        btn.parentElement.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", item === btn ? "true" : "false"));
+        render();
+    }
+
+    // Комішени — початковий розділ, для них в адресі лишається сама вкладка
+    function saveHash() {
+        const tab = tabs.find(item => item.getAttribute("aria-selected") === "true").dataset.tab;
+        const group = groups.find(item => item.dataset.shop === tab);
+        const active = group && group.querySelector('[aria-pressed="true"]');
+        const cat = active && active.dataset.cat;
+        history.replaceState(null, "", "#" + (cat && cat !== "commissions" ? cat : tab));
     }
 
     function fromHash() {
-        const tab = tabs.find(item => item.dataset.tab === location.hash.slice(1));
+        const name = location.hash.slice(1);
+        const btn = groups.flatMap(group => Array.from(group.querySelectorAll("button")))
+            .find(item => item.dataset.cat === (name === "digital" ? "commissions" : name));
+        const tab = tabs.find(item => item.dataset.tab === (btn ? btn.parentElement.dataset.shop : name));
+        if (btn) pick(btn);
         if (tab) show(tab);
     }
 
@@ -73,8 +92,8 @@
     groups.forEach(group => group.addEventListener("click", event => {
         const btn = event.target.closest("button");
         if (!btn) return;
-        group.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", item === btn ? "true" : "false"));
-        render();
+        pick(btn);
+        saveHash();
     }));
 
     window.addEventListener("hashchange", fromHash);
