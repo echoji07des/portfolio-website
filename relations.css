@@ -898,34 +898,34 @@ body.universe-page .relations-side .relations-side-title {
 }
 
 /* ---------- Хрестик на телефоні: унизу, під великим пальцем ----------
-   Картка — ліворуч від кнопки до анкети; зв'язок двох — посередині під картками */
+   Картка — праворуч від кнопки до анкети; зв'язок двох — унизу білого віконця, посередині */
 
-.relations-actions .relations-close { display: none; }
+:is(.relations-actions, .relations-text) .relations-close { display: none; }
 
 @container stage (max-width: 600px) {
-    .relations-stage[data-kind="person"] > .relations-close { display: none; }
+    .relations-stage > .relations-close { display: none; }
 
-    .relations-close {
-        top: auto;
-        right: auto;
-        bottom: 8px;
-        left: calc(50% - 22px);
+    .relations-text .relations-close {
+        position: static;
+        display: grid;
+        margin: 4px auto 0;
+        color: var(--ink);
     }
 
-    .is-full .relations-stage > .relations-close {
-        top: auto;
-        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-    }
+    .is-link .relations-text { padding-bottom: 4px; }
 
     .relations-actions {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        margin-top: 28px;
-        position: sticky;      /* на низькій дошці кнопки завжди видно, решта гортається під ними */
+        width: 100%;
+        margin-top: 4px;
+        padding: 24px 0 12px;
+        position: sticky;      /* довгий опис гортається, а кнопки завжди видно */
         z-index: 1;
-        bottom: 12px;
+        bottom: 0;
+        background: linear-gradient(transparent, #0B0B0F 24px);
     }
 
     .design-page .relations-side .relations-actions .pill:not(:hover, :focus-visible) { background: #0B0B0F; }
@@ -940,11 +940,9 @@ body.universe-page .relations-side .relations-side-title {
 
     .design-page .relations-side .relations-actions .pill { margin-top: 0; }
 
-    /* Зверху хрестика вже немає: картка трохи вище середини */
     .relations-scene.is-person {
         --w: min(230px, 62cqw, max(160px, (100cqh - 396px) / 1.125));
-        top: calc(-1 * clamp(0px, (100cqh - 600px) * 0.25, 40px));
-        padding: 16px 0;
+        padding: 16px 0 0;
     }
 
     /* Зв'язок двох: картки рівно поруч на рівні очей, ниточка між ними, під ними — текст */
@@ -955,7 +953,7 @@ body.universe-page .relations-side .relations-side-title {
         height: auto;
         margin-top: auto;
         margin-bottom: auto;
-        padding: 16px 0 60px;   /* унизу місце для хрестика */
+        padding: 16px 0;
     }
 
     .is-link .relations-figure,
@@ -978,7 +976,16 @@ body:has(.relations-board.is-lite.is-open:not(.is-away)) .dock {
 @container stage (max-width: 600px) and (max-height: 560px) {
     .universe-page .is-person .relations-figure .character-line:not(.character-head) { display: none; }
     .universe-page .is-person .relations-figure .character-head { margin-bottom: 0; }
-    .relations-scene.is-person { gap: 16px; padding: 12px 0; }
-    .relations-actions { margin-top: 20px; }
+    .relations-scene.is-person { gap: 16px; padding: 12px 0 0; }
+    .relations-actions { margin-top: 0; padding-top: 20px; }
     .relations-scene.is-link { --w: min(116px, 34cqw); row-gap: 16px; padding-top: 12px; }
+}
+
+/* Телефон: сцена трохи вище середини. Вільне місце ділять два порожні блоки, тому довгий опис
+   не обрізається зверху, а просто гортається */
+@container about (max-width: 640px) {
+    .relations-stage { flex-direction: column; }
+    .relations-stage::before { content: ""; flex: 1 0 0; }
+    .relations-stage::after { content: ""; flex: 1.6 0 0; }
+    .relations-stage > .relations-scene { margin: 0 auto; }
 }

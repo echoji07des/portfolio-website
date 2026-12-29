@@ -526,10 +526,10 @@
         const icon = svg("svg", { class: "icon", "aria-hidden": "true" });
         icon.append(svg("use", { href: "#i-arrow-out" }));
         go.append(el("span", "", t("page")), icon);
-        // На телефоні хрестик стоїть унизу, ліворуч від кнопки (relations.css); на комп'ютері — у кутку
+        // На телефоні хрестик стоїть унизу, праворуч від кнопки (relations.css); на комп'ютері — у кутку
         const actions = el("div", "relations-actions");
-        actions.append(closeButton());
         if (id !== LOCK) actions.append(go);   // ми вже на його сторінці
+        actions.append(closeButton());
         side.append(actions);
         focus.replaceChildren();
         open("person", mainName(person), [id], [side], still);
@@ -553,6 +553,7 @@
                 : name);
             text.append(kind);
         });
+        text.append(closeButton());   // телефон: хрестик унизу білого віконця (relations.css)
         // Хто на дошці лівіше, той і тут ліворуч
         const ids = [link.a, link.b].sort((a, b) => places[a][0] - places[b][0]);
         open("link", mainName(people.get(link.a)) + " — " + mainName(people.get(link.b)), ids, [text], still);
