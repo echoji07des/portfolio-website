@@ -649,7 +649,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     white-space: nowrap;
 }
 
-/* Тумблер «Ховати сенсітів» — як у Settings */
+/* Тумблер «Ховати делікатне» — як у Settings */
 .shop-page .adopt-hide {
     --s-ink: var(--ink);
     --s-bg: var(--paper);
@@ -696,11 +696,15 @@ body.shop-page .adopt-hide span {
     .shop-page .adopt-filters {
         position: static;
         justify-content: flex-start;
-        gap: 16px;
+        gap: 8px 12px;
     }
 
     .shop-page .adopt-hide .switch {
         margin-left: 8px;
+    }
+
+    .shop-page .adopt-filters .portfolio-type-toggle {
+        gap: 4px;
     }
 
     .shop-page .adopt-hidden-note {
