@@ -124,18 +124,33 @@
         return digits + "\u00a0₴";
     }
 
-    /* Ціна адопту з доларової: { usd } → { usd, eur, uah } за тим самим принципом, що в комішенах.
-       Опори — чотири рядки прайсу вище; між ними рахується рівномірно, євро округлюється до 5, гривні — до 50.
-       Змінили ціни на комішени — адопти перерахуються самі. Готові eur або uah в adopts-data.js важливіші за розрахунок */
+    /* Ціна адопту з доларової: { usd } → { usd, eur, uah }. Готові eur або uah в adopts-data.js важливіші за розрахунок.
+       Євро — як у комішенах: опори — рядки прайсу вище, між ними рівномірно, округлення до 5.
+       Гривні — окремо від комішенів: до $30 за курсом (до 10 ₴), дорожчі ростуть повільніше за курс (до 50 ₴) */
     const STEPS = ["bg.none", "extra.design", "bust.sketch", "full.sketch", "full.render"].map(key => PRICES[key]);
+    const UAH = {
+        rate: 45.12,    // курс: гривень за долар
+        until: 30,      // до скількох доларів тримаємося курсу
+        step: 25,       // скільки гривень додає кожен долар понад until
+        min: 1300       // нижче цієї ціни адопти, дорожчі за until, не опускаються
+    };
+
+    const round = (value, step) => Math.round(value / step) * step;
+
+    function toEur(usd) {
+        let i = 1;
+        while (i < STEPS.length - 1 && usd > STEPS[i].usd) i++;
+        const low = STEPS[i - 1], high = STEPS[i];
+        return round(low.eur + (high.eur - low.eur) * (usd - low.usd) / (high.usd - low.usd), 5);
+    }
+
+    function toUah(usd) {
+        if (usd <= UAH.until) return round(usd * UAH.rate, 10);
+        return Math.max(UAH.min, round(UAH.until * UAH.rate + (usd - UAH.until) * UAH.step, 50));
+    }
 
     function fromUsd(price) {
-        let i = 1;
-        while (i < STEPS.length - 1 && price.usd > STEPS[i].usd) i++;
-        const low = STEPS[i - 1], high = STEPS[i];
-        const part = (price.usd - low.usd) / (high.usd - low.usd);
-        const count = (name, step) => Math.round((low[name] + (high[name] - low[name]) * part) / step) * step;
-        return { usd: price.usd, eur: price.eur || count("eur", 5), uah: price.uah || count("uah", 50) };
+        return { usd: price.usd, eur: price.eur || toEur(price.usd), uah: price.uah || toUah(price.usd) };
     }
 
     window.ShopPrices = { money: money, fromUsd: fromUsd, region: region };
