@@ -4234,7 +4234,7 @@ body.art-page .settings {
 
 /* ---------- About Universe: шапка й категорії (вкладки перемикає art.js) ---------- */
 
-body.art-page.universe-page {
+body.art-page:is(.universe-page, .about-page) {
     --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
 }
 

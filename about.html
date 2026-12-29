@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About me — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=1229adopt">
-    <link rel="stylesheet" href="gallery.css?v=1229adopt11">
+    <link rel="stylesheet" href="style.css?v=1229about">
     <script src="prefs.js?v=region3"></script>
 </head>
-<!-- «Про мене» на Art Side: шапка — як у gallery.html і shop.html (gallery.css). Вміст поки готується: текст — у .section-text -->
-<body class="design-page art-page gallery-page about-page menu-open">
+<!-- «Про мене» на Art Side: шапка — як у design.html (style.css), без резюме й розділів. Вміст поки готується: текст — у .section-text -->
+<body class="design-page art-page about-page menu-open">
 
     <!-- ===== SVG-спрайт іконок (колір береться з currentColor) ===== -->
     <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -161,8 +160,19 @@
         </header>
 
         <main>
-            <div class="portfolio-head">
-                <section class="portfolio-intro" aria-labelledby="about">
+            <!-- Фото: сюди потім буде вставлено зображення (замінити div на <img class="photo" src="..." alt="...">) -->
+            <div class="photo" role="img" aria-label="Photo placeholder"></div>
+
+            <div class="meta-row">
+                <p class="local-time">
+                    <span data-i18n="time.label">Local time (Kyiv):</span>
+                    <span id="kyiv-time">--:--</span>
+                </p>
+                <p class="availability" data-i18n="about.available">Available: Mon-fri (10AM - 6PM)</p>
+            </div>
+
+            <div class="row">
+                <section class="row-main" aria-labelledby="about">
                     <p class="status">
                         <span class="status-dot" aria-hidden="true"></span>
                         <span data-i18n="about.open">Open to work</span>
@@ -172,14 +182,6 @@
                         <p data-i18n="universe.empty">This section is still in the works.</p>
                     </div>
                 </section>
-
-                <div class="portfolio-meta">
-                    <p class="availability" data-i18n="about.available">Available: Mon-fri (10AM - 6PM)</p>
-                    <p class="local-time">
-                        <span data-i18n="time.label">Local time (Kyiv):</span>
-                        <span id="kyiv-time">--:--</span>
-                    </p>
-                </div>
             </div>
         </main>
     </div>
