@@ -5098,7 +5098,7 @@ html[data-theme="dark"] .search-result img {
 
     .design-page main > .photo ~ .row:has(#about) {
         grid-template-columns: minmax(0, 1fr);
-        row-gap: 80px;
+        row-gap: 60px;
         margin-top: 44px;   /* від фото до резюме */
     }
 
@@ -5112,7 +5112,7 @@ html[data-theme="dark"] .search-result img {
 
 /* Телефон: кнопка резюме на всю ширину, Columns під нею рядком по центру (щоб блок не був високим) */
 @media (max-width: 640px) {
-    .design-page .row-side--split { row-gap: 80px; }   /* від кнопки до Columns */
+    .design-page .row-side--split { row-gap: 60px; }   /* від кнопки до Columns */
 
     .design-page #cv {
         flex: 1 0 100%;
