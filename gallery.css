@@ -906,7 +906,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 }
 
 .design-page.shop-page .shop-log .acc-body {
-    gap: 12px;
+    gap: 0;   /* рядки помітки — щільно, відступ лише перед «Прибрати помітку» */
     overflow-wrap: anywhere;
 }
 
@@ -916,7 +916,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 .shop-page .shop-log-until {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 12px;
+    gap: 12px;
 }
 
 .shop-page .shop-log-until button {
