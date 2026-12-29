@@ -4240,7 +4240,7 @@ body.art-page:is(.universe-page, .about-page) {
 
 /* «Про мене»: підкреслене посилання в тексті */
 .about-page .about-link {
-    color: var(--ink);
+    color: inherit;   /* напівпрозоре, як увесь текст */
     text-decoration: underline;
     text-underline-offset: 4px;
 }
