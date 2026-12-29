@@ -942,7 +942,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     .shop-page .shop-log {
         grid-area: 5 / 2;
         width: auto;
-        margin: 0;
+        margin: 74px 0 0;   /* заголовок — на рівні поля «Як до вас звертатись?» */
     }
 }
 
