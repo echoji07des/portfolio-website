@@ -81,7 +81,7 @@
     fromHash();
 })();
 
-/* ---------- Картки адоптів (дані — adopts-data.js): номер, назва, ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
+/* ---------- Картки адоптів (дані — adopts-data.js): «[ADOPT] назва - #номер», ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
 
 (function () {
     "use strict";
@@ -100,7 +100,7 @@
     }
 
     function card(adopt) {
-        const number = "ADOPT #" + adopt.number;
+        const name = "[ADOPT] " + adopt.name + " - #" + adopt.number;
 
         const photo = el("div", "character-photo");
         const img = el("img");
@@ -109,12 +109,10 @@
         img.loading = "lazy";
         photo.append(img);
 
-        const link = el("a", "character-link", adopt.name);
+        const link = el("a", "character-link", name);
         link.href = adopt.src;
-        const title = el("h2", "character-name");
+        const title = el("h2", "adopt-title");
         title.append(link);
-        const head = el("div", "character-line character-head");
-        head.append(title);
 
         const price = el("span", "adopt-price", adopt.price);
         price.prepend(el("span", "visually-hidden", t("shop.adopt.price") + ": "));
@@ -124,12 +122,12 @@
         line.append(price, status);
 
         const info = el("div", "character-info");
-        info.append(el("p", "adopt-number", number), head, line);
+        info.append(title, line);
 
         const item = el("li", "character-card");
         item.dataset.lb = "adopts";
         item.dataset.src = adopt.src;
-        item.dataset.alt = number + " — " + adopt.name;
+        item.dataset.alt = name;
         item.append(photo, info);
         return item;
     }

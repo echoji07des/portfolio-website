@@ -628,11 +628,12 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     display: none;
 }
 
-/* Номер адопту над назвою */
-.shop-page .adopt-number {
+/* «[ADOPT] Blind Bat - #2» */
+body.shop-page .adopt-title {
     margin: 0;
     font-size: 16px;
-    line-height: 22px;
+    line-height: 22px !important;   /* !important — перебиває загальну типографіку сайту */
+    letter-spacing: -0.02em !important;
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
@@ -641,8 +642,20 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     align-items: center;
 }
 
-.shop-page .adopt-price {
-    color: var(--ink);
+/* Ціна: велика, жирна, з фіолетовим градієнтом */
+body.shop-page .adopt-cards .adopt-price {
+    font-size: 24px;
+    line-height: 28px;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: transparent;
+    background: linear-gradient(90deg, #7440F0, #B63FDB);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+html[data-theme="dark"] body.shop-page .adopt-cards .adopt-price {
+    background-image: linear-gradient(90deg, #B98CFF, #EE9BFF);
 }
 
 .gallery-page .gallery-grid {
