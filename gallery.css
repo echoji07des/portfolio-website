@@ -870,6 +870,21 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
 .shop-page .order-consent + .shop-form-note { margin-top: 12px; }
 
+/* Підказка під кнопкою: скільки триває надсилання */
+.shop-page .shop-form-hint {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.shop-page .order-status + .shop-form-hint { margin-top: 4px; }
+.shop-page .order-status:empty + .shop-form-hint { margin-top: 12px; }
+.shop-page .order-submit:disabled { opacity: 0.4; cursor: default; }
+
 /* Помітки людини про надіслані заявки (shop-log.js) */
 .shop-page .shop-log {
     width: max(592px, calc(50% + var(--end) - var(--start)));

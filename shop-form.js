@@ -4,6 +4,9 @@
    Разом із заявкою надсилаються країна відвідувача й валюта цін, які він бачив (prefs.js → SiteRegion);
    про це сказано рядком над кнопкою і в політиці конфіденційності.
 
+   Під кнопкою видно, скільки секунд триває надсилання; результат з'являється сам, без оновлення сторінки.
+   Час останнього вдалого надсилання лишається в браузері (localStorage, TIME_KEY) і стає підказкою наступного разу.
+
    Куди надсилати — data-endpoint у <form>. Поки він порожній, форми на сторінці не видно.
    ========================================================== */
 
@@ -20,7 +23,48 @@
     const options = Array.from(menu.querySelectorAll("[data-channel]"));
     const submit = form.querySelector("[type=submit]");
     const status = form.querySelector(".order-status");
-    const t = key => window.SiteI18n ? window.SiteI18n.t(key) : key;
+    const hint = form.querySelector(".shop-form-hint");
+    const t = (key, n) => (window.SiteI18n ? window.SiteI18n.t(key) : key).replace("{n}", n);
+
+    const TIME_KEY = "echoji07-send-time";
+    const SLOW = 10;      // с: після цього просимо зачекати ще
+    const TIMEOUT = 70;   // с: далі не чекаємо
+    let startedAt = 0, ticking = 0, took = 0;
+
+    const elapsed = () => Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+
+    function lastTime() {
+        try { return Number(localStorage.getItem(TIME_KEY)) || 0; } catch (e) { return 0; }
+    }
+
+    // Рядок під кнопкою: лічильник під час надсилання, потім — скільки воно тривало
+    function paintHint() {
+        const last = lastTime();
+        if (startedAt) hint.textContent = t("shop.form.sec", elapsed()) + (elapsed() >= SLOW ? " · " + t("shop.form.slow") : "");
+        else if (took) hint.textContent = t("shop.form.took", took);
+        else hint.textContent = t("shop.form.wait") + (last ? " " + t("shop.form.last", last) : "");
+    }
+
+    // Випадкове закриття вкладки під час надсилання: браузер перепитає
+    const keepOpen = event => { event.preventDefault(); event.returnValue = ""; };
+
+    function startTimer() {
+        startedAt = Date.now();
+        took = 0;
+        ticking = setInterval(paintHint, 500);
+        window.addEventListener("beforeunload", keepOpen);
+        setStatus("shop.form.sending");
+        paintHint();
+    }
+
+    function stopTimer(sent) {
+        took = sent ? elapsed() : 0;
+        startedAt = 0;
+        clearInterval(ticking);
+        window.removeEventListener("beforeunload", keepOpen);
+        if (sent) try { localStorage.setItem(TIME_KEY, String(took)); } catch (e) { /* приватний режим */ }
+        paintHint();
+    }
     let channel = "", statusKey = "";
 
     function setInvalid(node, bad) {
@@ -80,8 +124,9 @@
     }
     task.addEventListener("input", autosize);
     window.addEventListener("resize", autosize);
-    document.addEventListener("sitelanguagechange", () => { setStatus(statusKey); pick(channel); });
+    document.addEventListener("sitelanguagechange", () => { setStatus(statusKey); pick(channel); paintHint(); });
     pick("");
+    paintHint();
 
     // «Німеччина (DE)»: лист читає авторка, тому завжди українською
     function countryName(code) {
@@ -111,10 +156,14 @@
             _template: "table"
         });
         submit.disabled = true;
+        startTimer();
+        const stop = new AbortController();
+        const limit = setTimeout(() => stop.abort(), TIMEOUT * 1000);
         try {
-            const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data });
+            const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: stop.signal });
             const result = await res.json();
             if (!res.ok || String(result.success) === "false") throw new Error(result.message || res.status);
+            stopTimer(true);
             // Помітка для самої людини праворуч від форми (shop-log.js)
             if (window.ShopLog) window.ShopLog.add({ channel, handle: handle.value.trim(), task: task.value.trim() });
             form.reset();
@@ -123,8 +172,10 @@
             setStatus("shop.form.sent");
         } catch (error) {
             console.warn(error);
-            setStatus("order.status.failed");
+            stopTimer(false);
+            setStatus(stop.signal.aborted ? "shop.form.timeout" : "order.status.failed");
         } finally {
+            clearTimeout(limit);
             submit.disabled = false;
         }
     });
