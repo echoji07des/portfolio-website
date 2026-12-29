@@ -5099,7 +5099,7 @@ html[data-theme="dark"] .search-result img {
     .design-page main > .photo ~ .row:has(#about) {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 80px;
-        margin-top: 80px;
+        margin-top: 44px;   /* від фото до резюме */
     }
 
     .design-page .row:has(#about) > .row-side {
