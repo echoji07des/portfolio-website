@@ -5115,6 +5115,8 @@ html[data-theme="dark"] .search-result img {
     .design-page #cv {
         flex: 1 0 100%;
         gap: 12px;   /* від напису до кнопки */
+        align-items: center;
+        text-align: center;
         width: 100%;
         max-width: none;
     }
