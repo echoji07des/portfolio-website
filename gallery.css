@@ -623,6 +623,28 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
+/* Магазин: картки адоптів — ті самі, що в персонажів (style.css, .character-cards) */
+.shop-page .adopt-cards[hidden] {
+    display: none;
+}
+
+/* Номер адопту над назвою */
+.shop-page .adopt-number {
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Ціна й статус — на одній лінії */
+.shop-page .adopt-cards .character-line {
+    align-items: center;
+}
+
+.shop-page .adopt-price {
+    color: var(--ink);
+}
+
 .gallery-page .gallery-grid {
     position: relative;
     list-style: none;

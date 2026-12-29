@@ -1,5 +1,5 @@
 /* ==========================================================
-   Сторінка Shop (shop.html), прайс на комішени; товарів поки немає.
+   Сторінка Shop (shop.html): прайс на комішени й картки адоптів (дані — adopts-data.js).
    Дві вкладки: цифровий і фізичний магазин, у кожної свої теги-категорії.
    Вкладка зберігається в адресі: shop.html#digital, #physical.
 
@@ -14,16 +14,19 @@
     const groups = Array.from(document.querySelectorAll(".shop-tags"));
     const panel = document.getElementById("shop-panel");
     const price = document.getElementById("shop-price");
+    const adopts = document.getElementById("adopt-cards");
     const empty = document.getElementById("shop-empty");
     if (!tabs.length) return;
 
-    // Прайс — лише для категорії «Комішени» в цифровому магазині, решта розділів поки порожні
+    // У цифровому магазині: «Комішени» — прайс, «Адопти» — картки; фізичний поки порожній
     function render() {
         const group = groups.find(item => !item.hidden);
         const active = group && group.querySelector('[aria-pressed="true"]');
-        const priced = !!active && active.dataset.cat === "commissions";
-        price.hidden = !priced;
-        empty.hidden = priced;
+        const cat = active ? active.dataset.cat : "";
+        const hasAdopts = cat === "adopts" && (window.ADOPTS || []).length > 0;
+        price.hidden = cat !== "commissions";
+        adopts.hidden = !hasAdopts;
+        empty.hidden = cat === "commissions" || hasAdopts;
     }
 
     function show(tab) {
@@ -76,6 +79,67 @@
 
     window.addEventListener("hashchange", fromHash);
     fromHash();
+})();
+
+/* ---------- Картки адоптів (дані — adopts-data.js): номер, назва, ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
+
+(function () {
+    "use strict";
+
+    const list = document.getElementById("adopt-cards");
+    const adopts = window.ADOPTS;
+    if (!list || !adopts) return;
+
+    const t = key => window.SiteI18n ? window.SiteI18n.t(key) : key;
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function card(adopt) {
+        const number = "ADOPT #" + adopt.number;
+
+        const photo = el("div", "character-photo");
+        const img = el("img");
+        img.src = adopt.thumb || adopt.src;
+        img.alt = "";   // назва є поруч, у посиланні
+        img.loading = "lazy";
+        photo.append(img);
+
+        const link = el("a", "character-link", adopt.name);
+        link.href = adopt.src;
+        const title = el("h2", "character-name");
+        title.append(link);
+        const head = el("div", "character-line character-head");
+        head.append(title);
+
+        const price = el("span", "adopt-price", adopt.price);
+        price.prepend(el("span", "visually-hidden", t("shop.adopt.price") + ": "));
+        const status = el("span", "story-status " + (adopt.sold ? "is-finished" : "is-active"), t(adopt.sold ? "shop.adopt.sold" : "shop.adopt.open"));
+        status.prepend(el("span", "visually-hidden", t("shop.adopt.status") + ": "));
+        const line = el("p", "character-line");
+        line.append(price, status);
+
+        const info = el("div", "character-info");
+        info.append(el("p", "adopt-number", number), head, line);
+
+        const item = el("li", "character-card");
+        item.dataset.lb = "adopts";
+        item.dataset.src = adopt.src;
+        item.dataset.alt = number + " — " + adopt.name;
+        item.append(photo, info);
+        return item;
+    }
+
+    function render() {
+        list.replaceChildren(...adopts.map(card));
+    }
+
+    document.addEventListener("sitelanguagechange", render);
+    render();
 })();
 
 /* ---------- Ціни на комішени: uah — для України, eur — для країн із євро, usd — для решти ----------
