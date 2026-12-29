@@ -81,66 +81,6 @@
     fromHash();
 })();
 
-/* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
-
-(function () {
-    "use strict";
-
-    const list = document.getElementById("adopt-cards");
-    const adopts = window.ADOPTS;
-    if (!list || !adopts) return;
-
-    const t = key => window.SiteI18n ? window.SiteI18n.t(key) : key;
-
-    function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined) node.textContent = text;
-        return node;
-    }
-
-    function card(adopt) {
-        const name = "ADOPT #" + adopt.number + " - " + adopt.name;
-
-        const photo = el("div", "character-photo");
-        const img = el("img");
-        img.src = adopt.thumb || adopt.src;
-        img.alt = "";   // назва є поруч, у посиланні
-        img.loading = "lazy";
-        photo.append(img);
-
-        const link = el("a", "character-link", name);
-        link.href = adopt.src;
-        const title = el("h2", "adopt-title");
-        title.append(link);
-
-        const price = el("span", "adopt-price", adopt.price);
-        price.prepend(el("span", "visually-hidden", t("shop.adopt.price") + ": "));
-        // Зелена крапка — лише у відкритих
-        const status = el("span", adopt.sold ? "" : "story-status is-active", t(adopt.sold ? "shop.adopt.sold" : "shop.adopt.open"));
-        status.prepend(el("span", "visually-hidden", t("shop.adopt.status") + ": "));
-        const line = el("p", "character-line");
-        line.append(price, status);
-
-        const info = el("div", "character-info");
-        info.append(title, line);
-
-        const item = el("li", "character-card");
-        item.dataset.lb = "adopts";
-        item.dataset.src = adopt.src;
-        item.dataset.alt = name;
-        item.append(photo, info);
-        return item;
-    }
-
-    function render() {
-        list.replaceChildren(...adopts.map(card));
-    }
-
-    document.addEventListener("sitelanguagechange", render);
-    render();
-})();
-
 /* ---------- Ціни на комішени: uah — для України, eur — для країн із євро, usd — для решти ----------
    Кому що показати, вирішує prefs.js (SiteRegion). Міняєте ціну — лише тут;
    доларову ще й у shop.html, щоб не блимала стара. */
@@ -184,6 +124,22 @@
         return digits + "\u00a0₴";
     }
 
+    /* Ціна адопту з доларової: { usd } → { usd, eur, uah } за тим самим принципом, що в комішенах.
+       Опори — чотири рядки прайсу вище; між ними рахується рівномірно, євро округлюється до 5, гривні — до 50.
+       Змінили ціни на комішени — адопти перерахуються самі. Готові eur або uah в adopts-data.js важливіші за розрахунок */
+    const STEPS = ["bg.none", "extra.design", "bust.sketch", "full.sketch", "full.render"].map(key => PRICES[key]);
+
+    function fromUsd(price) {
+        let i = 1;
+        while (i < STEPS.length - 1 && price.usd > STEPS[i].usd) i++;
+        const low = STEPS[i - 1], high = STEPS[i];
+        const part = (price.usd - low.usd) / (high.usd - low.usd);
+        const count = (name, step) => Math.round((low[name] + (high[name] - low[name]) * part) / step) * step;
+        return { usd: price.usd, eur: price.eur || count("eur", 5), uah: price.uah || count("uah", 50) };
+    }
+
+    window.ShopPrices = { money: money, fromUsd: fromUsd, region: region };
+
     function render() {
         // Поки країна невідома, місце під ціни є, але цифр не видно — щоб долари не блимали
         box.classList.toggle("is-region-pending", region() === "pending");
@@ -203,6 +159,70 @@
     }
 
     document.addEventListener("siteregionchange", render);
+    document.addEventListener("sitelanguagechange", render);
+    render();
+})();
+
+/* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
+
+(function () {
+    "use strict";
+
+    const list = document.getElementById("adopt-cards");
+    const adopts = window.ADOPTS;
+    const prices = window.ShopPrices;
+    if (!list || !adopts || !prices) return;
+
+    const t = key => window.SiteI18n ? window.SiteI18n.t(key) : key;
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function card(adopt) {
+        const name = "ADOPT #" + adopt.number + " - " + adopt.name;
+
+        const photo = el("div", "character-photo");
+        const img = el("img");
+        img.src = adopt.thumb || adopt.src;
+        img.alt = "";   // назва є поруч, у посиланні
+        img.loading = "lazy";
+        photo.append(img);
+
+        const link = el("a", "character-link", name);
+        link.href = adopt.src;
+        const title = el("h2", "adopt-title");
+        title.append(link);
+
+        const price = el("span", "adopt-price", prices.money(prices.fromUsd(adopt.price)));
+        price.prepend(el("span", "visually-hidden", t("shop.adopt.price") + ": "));
+        // Зелена крапка — лише у відкритих
+        const status = el("span", adopt.sold ? "" : "story-status is-active", t(adopt.sold ? "shop.adopt.sold" : "shop.adopt.open"));
+        status.prepend(el("span", "visually-hidden", t("shop.adopt.status") + ": "));
+        const line = el("p", "character-line");
+        line.append(price, status);
+
+        const info = el("div", "character-info");
+        info.append(title, line);
+
+        const item = el("li", "character-card");
+        item.dataset.lb = "adopts";
+        item.dataset.src = adopt.src;
+        item.dataset.alt = name;
+        item.append(photo, info);
+        return item;
+    }
+
+    function render() {
+        list.classList.toggle("is-region-pending", prices.region() === "pending");
+        list.replaceChildren(...adopts.map(card));
+    }
+
+    document.addEventListener("siteregionchange", render);
+
     document.addEventListener("sitelanguagechange", render);
     render();
 })();

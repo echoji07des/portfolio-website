@@ -85,7 +85,7 @@ body.art-page.gallery-page {
 }
 
 /* Країна ще визначається (shop.js): місце під ціни є, цифр не видно */
-.shop-page .is-region-pending :is([data-price], .shop-example-sum) {
+.shop-page .is-region-pending :is([data-price], .shop-example-sum, .adopt-price) {
     visibility: hidden;
 }
 
@@ -646,11 +646,11 @@ body.shop-page .adopt-title {
     align-items: center;
 }
 
-/* Ціна: велика й жирна */
+/* Ціна: велика */
 body.shop-page .adopt-cards .adopt-price {
     font-size: 24px;
     line-height: 28px;
-    font-weight: 700 !important;
+    font-weight: 500 !important;
     letter-spacing: -0.02em !important;
     color: var(--ink);
 }
