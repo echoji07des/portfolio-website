@@ -860,7 +860,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
 /* Пояснення над кнопкою: ліворуч, напівпрозоре */
 .shop-page .shop-form-note {
-    max-width: 592px;
+    text-wrap: pretty;   /* на всю ширину форми; якщо не вміщується — без самотнього слова в кінці */
     margin: 4px 0 0;
     font-size: 16px;
     line-height: 22px;
@@ -884,6 +884,11 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 .shop-page .order-status + .shop-form-hint { margin-top: 4px; white-space: pre-line; text-wrap: balance; }
 .shop-page .order-status:empty + .shop-form-hint { margin-top: 12px; }
 .shop-page .order-submit:disabled { opacity: 0.4; cursor: default; }
+
+/* Є місце праворуч від форми — пояснення лишається в один рядок, навіть якщо воно трохи ширше за поля */
+@container about (min-width: 800px) {
+    .shop-page .shop-form .shop-form-note { white-space: nowrap; }
+}
 
 /* Помітки людини про надіслані заявки (shop-log.js) */
 .shop-page .shop-log {
