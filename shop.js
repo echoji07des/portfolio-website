@@ -16,6 +16,7 @@
     const panel = document.getElementById("shop-panel");
     const price = document.getElementById("shop-price");
     const adopts = document.getElementById("adopt-cards");
+    const adoptFilters = document.getElementById("adopt-filters");
     const empty = document.getElementById("shop-empty");
     if (!tabs.length) return;
 
@@ -27,6 +28,7 @@
         const hasAdopts = cat === "adopts" && (window.ADOPTS || []).length > 0;
         price.hidden = cat !== "commissions";
         adopts.hidden = !hasAdopts;
+        adoptFilters.hidden = !hasAdopts;
         empty.hidden = cat === "commissions" || hasAdopts;
     }
 
@@ -197,7 +199,8 @@
     render();
 })();
 
-/* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
+/* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус; клік відкриває весь аркуш (lightbox.js).
+   Фільтр за типом і сортування за ціною; знята галочка — усі адопти в порядку з adopts-data.js ---------- */
 
 (function () {
     "use strict";
@@ -252,8 +255,59 @@
 
     function render() {
         list.classList.toggle("is-region-pending", prices.region() === "pending");
-        list.replaceChildren(...adopts.map(card));
+        const shown = adopts.filter(adopt => !state.type || (adopt.types || []).includes(state.type));
+        if (state.sort) shown.sort((a, b) => (a.price.usd - b.price.usd) * (state.sort === "desc" ? -1 : 1));
+        list.replaceChildren(...shown.map(card));
+
+        label.textContent = t("shop.adopt." + (state.type || "all"));
+        typeMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.type === state.type ? "true" : "false"));
+        sortMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.sort === state.sort ? "true" : "false"));
     }
+
+    // Повторний клік по вибраному пункту знімає галочку
+    const state = { type: "", sort: "" };
+    const label = document.getElementById("adopt-type-label");
+    const typeMenu = document.getElementById("adopt-type-menu");
+    const sortMenu = document.getElementById("adopt-sort-menu");
+    const menus = [
+        [document.getElementById("adopt-type-toggle"), typeMenu, "type"],
+        [document.getElementById("adopt-sort"), sortMenu, "sort"]
+    ];
+
+    function setMenu(toggle, menu, open) {
+        menu.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    menus.forEach(([toggle, menu, key]) => {
+        toggle.addEventListener("click", () => {
+            const open = menu.hidden;
+            menus.forEach(item => setMenu(item[0], item[1], false));
+            setMenu(toggle, menu, open);
+        });
+
+        menu.addEventListener("click", event => {
+            const btn = event.target.closest("button");
+            if (!btn) return;
+            state[key] = state[key] === btn.dataset[key] ? "" : btn.dataset[key];
+            render();
+            setMenu(toggle, menu, false);
+            toggle.focus();
+        });
+    });
+
+    document.addEventListener("click", event => {
+        menus.forEach(([toggle, menu]) => { if (!toggle.parentElement.contains(event.target)) setMenu(toggle, menu, false); });
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        menus.forEach(([toggle, menu]) => {
+            if (menu.hidden) return;
+            setMenu(toggle, menu, false);
+            toggle.focus();
+        });
+    });
 
     document.addEventListener("siteregionchange", render);
 

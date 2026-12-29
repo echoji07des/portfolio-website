@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=1229adopt">
     <link rel="stylesheet" href="lightbox.css?v=plain1">
-    <link rel="stylesheet" href="gallery.css?v=1229adopt6">
+    <link rel="stylesheet" href="gallery.css?v=1229adopt7">
     <script src="prefs.js?v=region3"></script>
 </head>
 <!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
@@ -213,6 +213,31 @@
                         <button type="button" class="portfolio-industry-filter" aria-pressed="false" data-i18n="shop.print">Other prints</button>
                     </div> -->
                 </div>
+
+                <!-- Фільтр і сортування адоптів: видно лише в «Адоптах» (shop.js), тип кожного — у adopts-data.js -->
+                <div class="portfolio-filter-row adopt-filters" id="adopt-filters" hidden>
+                    <div class="portfolio-type-filter">
+                        <button type="button" class="portfolio-type-toggle" id="adopt-type-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="adopt-type-menu">
+                            <span id="adopt-type-label">All adopts</span>
+                            <svg class="portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="portfolio-type-menu" id="adopt-type-menu" role="menu" aria-label="Adopt type" data-i18n-aria="shop.adopt.type" hidden>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="true" data-type=""><span data-i18n="shop.adopt.all">All adopts</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-type="chibi"><span data-i18n="shop.adopt.chibi">Chibi</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-type="sensitive"><span data-i18n="shop.adopt.sensitive">Sensitive</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-type-option" role="menuitemradio" aria-checked="false" data-type="full"><span data-i18n="shop.adopt.full">Full</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="portfolio-sort-control">
+                        <button type="button" class="portfolio-sort" id="adopt-sort" aria-label="Sort by price" title="Sort by price" aria-haspopup="menu" aria-expanded="false" aria-controls="adopt-sort-menu" data-i18n-aria="shop.adopt.sort" data-i18n-title="shop.adopt.sort">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19V5m0 0L3.5 8.5M7 5l3.5 3.5M17 5v14m0 0 3.5-3.5M17 19l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="portfolio-sort-menu" id="adopt-sort-menu" role="menu" aria-label="Sort by price" data-i18n-aria="shop.adopt.sort" hidden>
+                                <button type="button" class="portfolio-sort-option" role="menuitemcheckbox" aria-checked="false" data-sort="desc"><span data-i18n="shop.adopt.desc">Price: high to low</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                                <button type="button" class="portfolio-sort-option" role="menuitemcheckbox" aria-checked="false" data-sort="asc"><span data-i18n="shop.adopt.asc">Price: low to high</span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg></button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Прайс на комішени; далі сюди стануть картки товарів -->
@@ -412,13 +437,13 @@
         </main>
     </div>
 
-    <script src="site.js?v=1229adopt"></script>
+    <script src="site.js?v=1229adopt2"></script>
     <script src="search.js?v=shop2"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1228a"></script>
     <script src="lightbox.js?v=gallery1"></script>
-    <script src="adopts-data.js?v=10"></script>
-    <script src="shop.js?v=1229adopt10"></script>
+    <script src="adopts-data.js?v=11"></script>
+    <script src="shop.js?v=1229adopt11"></script>
     <script src="calendar.js?v=cal1"></script>
     <script src="shop-log.js?v=1229send"></script>
     <script src="shop-form.js?v=1229clear"></script>

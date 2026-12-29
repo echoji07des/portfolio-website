@@ -634,6 +634,28 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     flex: 1;
 }
 
+/* Фільтр і сортування: на широкому екрані праворуч від вкладок, на вузькому — під категоріями */
+.shop-page .adopt-filters {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.shop-page .adopt-filters[hidden] {
+    display: none;
+}
+
+.shop-page .adopt-filters .portfolio-sort-option {
+    white-space: nowrap;
+}
+
+@container about (max-width: 760px) {
+    .shop-page .adopt-filters {
+        position: static;
+        justify-content: flex-start;
+    }
+}
+
 /* «ADOPT #2 - Blind Bat» */
 body.shop-page .adopt-title {
     margin: 0;
