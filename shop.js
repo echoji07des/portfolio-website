@@ -198,9 +198,7 @@
     }
 
     function card(adopt) {
-        const lang = window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
-        const ownName = adopt.name && (adopt.name[lang] || adopt.name);
-        const name = "ADOPT #" + adopt.number + (ownName ? " - " + ownName : "");
+        const name = "ADOPT #" + adopt.number + (adopt.name ? " - " + adopt.name : "");
 
         const photo = el("div", "character-photo");
         const img = el("img");
