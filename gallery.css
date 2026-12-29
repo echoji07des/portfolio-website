@@ -633,12 +633,12 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     border-top: 1px solid var(--ink);
 }
 
-/* «ADOPT #2 - Blind Bat»: розмір росте з карткою, щоб рядок займав її ширину */
+/* «ADOPT #2 - Blind Bat» */
 body.shop-page .adopt-title {
     margin: 0;
-    font-size: clamp(16px, 8.8cqi, 32px);
-    line-height: 1.25 !important;   /* !important — перебиває загальну типографіку сайту */
-    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px !important;   /* !important — перебиває загальну типографіку сайту */
+    color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* Ціна й статус — на одній лінії */
@@ -646,20 +646,13 @@ body.shop-page .adopt-title {
     align-items: center;
 }
 
-/* Ціна: велика, жирна, з фіолетовим градієнтом */
+/* Ціна: велика й жирна */
 body.shop-page .adopt-cards .adopt-price {
     font-size: 24px;
     line-height: 28px;
     font-weight: 700 !important;
     letter-spacing: -0.02em !important;
-    color: transparent;
-    background: linear-gradient(90deg, #7440F0, #B63FDB);
-    -webkit-background-clip: text;
-    background-clip: text;
-}
-
-html[data-theme="dark"] body.shop-page .adopt-cards .adopt-price {
-    background-image: linear-gradient(90deg, #B98CFF, #EE9BFF);
+    color: var(--ink);
 }
 
 .gallery-page .gallery-grid {
