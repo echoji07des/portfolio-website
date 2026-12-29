@@ -116,7 +116,8 @@
 
         const price = el("span", "adopt-price", adopt.price);
         price.prepend(el("span", "visually-hidden", t("shop.adopt.price") + ": "));
-        const status = el("span", "story-status " + (adopt.sold ? "is-finished" : "is-active"), t(adopt.sold ? "shop.adopt.sold" : "shop.adopt.open"));
+        // Зелена крапка — лише у відкритих
+        const status = el("span", adopt.sold ? "" : "story-status is-active", t(adopt.sold ? "shop.adopt.sold" : "shop.adopt.open"));
         status.prepend(el("span", "visually-hidden", t("shop.adopt.status") + ": "));
         const line = el("p", "character-line");
         line.append(price, status);
