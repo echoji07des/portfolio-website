@@ -12,13 +12,13 @@
    ========================================================== */
 
 window.ADOPTS = [
-    { number: 14, name: "Red Fox", price: { usd: 55.25 }, sold: true,
+    { number: 14, name: { uk: "Руда лисиця", en: "Red Fox" }, price: { usd: 55.25 }, sold: true,
       src: "images/adopts/adopt-14.webp", thumb: "images/adopts/adopt-14-card.webp?v=2" },
-    { number: 13, name: "Fencer Feline", price: { usd: 60 }, sold: true,
+    { number: 13, name: { uk: "Кішка-фехтувальниця", en: "Fencer Feline" }, price: { usd: 60 }, sold: true,
       src: "images/adopts/adopt-13.webp", thumb: "images/adopts/adopt-13-card.webp?v=2" },
-    { number: 12, name: "White Tiger Samurai", price: { usd: 50 }, sold: true,
+    { number: 12, name: { uk: "Білий тигр-самурай", en: "White Tiger Samurai" }, price: { usd: 50 }, sold: true,
       src: "images/adopts/adopt-12.webp", thumb: "images/adopts/adopt-12-card.webp?v=2" },
-    { number: 11, name: "Alpaca Postgirl", price: { usd: 37.5 }, sold: true,
+    { number: 11, name: { uk: "Альпака-листоноша", en: "Alpaca Postgirl" }, price: { usd: 37.5 }, sold: true,
       src: "images/adopts/adopt-11.webp", thumb: "images/adopts/adopt-11-card.webp?v=2" },
     { number: 10, name: { uk: "Джейд Твінс", en: "Jade Guardian Twins" }, price: { usd: 28 }, sold: true,
       src: "images/adopts/adopt-10.webp", thumb: "images/adopts/adopt-10-card.webp?v=3" },
@@ -36,6 +36,6 @@ window.ADOPTS = [
       src: "images/adopts/adopt-4.webp", thumb: "images/adopts/adopt-4-card.webp?v=2" },
     { number: 3, name: { uk: "Дракон-фокусник", en: "Dragon Magician" }, price: { usd: 30 }, sold: true,
       src: "images/adopts/adopt-3.webp", thumb: "images/adopts/adopt-3-card.webp?v=2" },
-    { number: 2, name: "Blind Bat", price: { usd: 25 }, sold: true,
+    { number: 2, name: { uk: "Сліпа кажаниця", en: "Blind Bat" }, price: { usd: 25 }, sold: true,
       src: "images/adopts/blind-bat.webp", thumb: "images/adopts/blind-bat-card.webp?v=2" }
 ];
