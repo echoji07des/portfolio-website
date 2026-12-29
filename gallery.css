@@ -881,7 +881,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
-.shop-page .order-status + .shop-form-hint { margin-top: 4px; }
+.shop-page .order-status + .shop-form-hint { margin-top: 4px; white-space: pre-line; text-wrap: balance; }
 .shop-page .order-status:empty + .shop-form-hint { margin-top: 12px; }
 .shop-page .order-submit:disabled { opacity: 0.4; cursor: default; }
 
@@ -911,6 +911,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 }
 
 .shop-page .shop-log-task { white-space: pre-line; }
+.design-page.shop-page .shop-log .shop-log-state { color: var(--ink); }
 
 .shop-page .shop-log-until {
     display: flex;

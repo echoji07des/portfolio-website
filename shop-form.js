@@ -37,22 +37,18 @@
         try { return Number(localStorage.getItem(TIME_KEY)) || 0; } catch (e) { return 0; }
     }
 
-    // Рядок під кнопкою: лічильник під час надсилання, потім — скільки воно тривало
+    // Під кнопкою: лічильник під час надсилання (пояснення — рядком нижче), потім — скільки воно тривало
     function paintHint() {
         const last = lastTime();
-        if (startedAt) hint.textContent = t("shop.form.sec", elapsed()) + (elapsed() >= SLOW ? " · " + t("shop.form.slow") : "");
+        if (startedAt) hint.textContent = t("shop.form.sec", elapsed()) + (elapsed() >= SLOW ? "\n" + t("shop.form.slow") : "");
         else if (took) hint.textContent = t("shop.form.took", took);
         else hint.textContent = t("shop.form.wait") + (last ? " " + t("shop.form.last", last) : "");
     }
-
-    // Випадкове закриття вкладки під час надсилання: браузер перепитає
-    const keepOpen = event => { event.preventDefault(); event.returnValue = ""; };
 
     function startTimer() {
         startedAt = Date.now();
         took = 0;
         ticking = setInterval(paintHint, 500);
-        window.addEventListener("beforeunload", keepOpen);
         setStatus("shop.form.sending");
         paintHint();
     }
@@ -61,7 +57,6 @@
         took = sent ? elapsed() : 0;
         startedAt = 0;
         clearInterval(ticking);
-        window.removeEventListener("beforeunload", keepOpen);
         if (sent) try { localStorage.setItem(TIME_KEY, String(took)); } catch (e) { /* приватний режим */ }
         paintHint();
     }
@@ -157,15 +152,19 @@
         });
         submit.disabled = true;
         startTimer();
+        // Помітка праворуч від форми (shop-log.js) з'являється одразу: якщо сторінку оновлять посеред надсилання, вона лишиться
+        const note = window.ShopLog && window.ShopLog.add({ channel, handle: handle.value.trim(), task: task.value.trim() });
+        const mark = state => { if (window.ShopLog) window.ShopLog.finish(note, state); };
         const stop = new AbortController();
         const limit = setTimeout(() => stop.abort(), TIMEOUT * 1000);
         try {
-            const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: stop.signal });
+            const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: stop.signal,
+                // Запит доходить, навіть якщо сторінку оновлять чи закриють (браузер дозволяє це до 64 КБ)
+                keepalive: String(data).length < 60000 });
             const result = await res.json();
             if (!res.ok || String(result.success) === "false") throw new Error(result.message || res.status);
             stopTimer(true);
-            // Помітка для самої людини праворуч від форми (shop-log.js)
-            if (window.ShopLog) window.ShopLog.add({ channel, handle: handle.value.trim(), task: task.value.trim() });
+            mark("sent");
             form.reset();
             pick("");
             autosize();
@@ -173,6 +172,7 @@
         } catch (error) {
             console.warn(error);
             stopTimer(false);
+            mark(stop.signal.aborted ? "unsure" : "failed");
             setStatus(stop.signal.aborted ? "shop.form.timeout" : "order.status.failed");
         } finally {
             clearTimeout(limit);

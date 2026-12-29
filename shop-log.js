@@ -1,7 +1,8 @@
 /* ==========================================================
    Помітки людини про власні заявки на комішен (shop.html, праворуч від форми).
    Кожна заявка — пункт, що розкривається, як у частих запитаннях: у заголовку дата, усередині опис.
-   Після вдалого надсилання shop-form.js викликає ShopLog.add().
+   shop-form.js викликає ShopLog.add() на початку надсилання і ShopLog.finish() наприкінці.
+   Помітка з pending без відповіді (сторінку оновили посеред надсилання) показує «Підтвердження не надійшло».
 
    Зберігаються в localStorage (ключ echoji07-orders), не в кукі: нікуди не надсилаються,
    їх видно лише в тому самому браузері. Строк — KEEP_MONTHS, старіші прибираються самі.
@@ -20,6 +21,7 @@
     const list = box.querySelector(".shop-log-list");
     const empty = box.querySelector(".shop-log-empty");
     const removeNote = box.querySelector(".shop-log-remove-note");
+    const sending = new Set();  // заявки, які просто зараз надсилає ця сторінка
     const opened = new Set();   // розкриті пункти: лишаються розкритими після зміни мови
 
     const isUk = () => !!window.SiteI18n && window.SiteI18n.getLang() === "uk";
@@ -89,6 +91,7 @@
                 render();
             })
         );
+        if (item.pending) body.append(el("p", "shop-log-state", t(sending.has(item.time) ? "shop.log.sending" : "shop.log.unsure")));
         body.append(
             el("p", "", t("shop.log.reply", { channel: item.channel, handle: item.handle })),
             el("p", "shop-log-task", item.task),
@@ -122,8 +125,19 @@
     window.ShopLog = {
         add(order) {
             const time = Date.now();
-            save([{ time, ...order }, ...load()].slice(0, MAX));
+            save([{ time, ...order, pending: true }, ...load()].slice(0, MAX));
+            sending.add(time);
             opened.add(time);   // щойно надіслана заявка одразу розкрита
+            render();
+            return time;
+        },
+        // state: "sent" — дійшла, "failed" — сервіс відмовив (помітку прибираємо), "unsure" — відповіді не було
+        finish(time, state) {
+            sending.delete(time);
+            let items = load();
+            if (state === "failed") items = items.filter(item => item.time !== time);
+            if (state === "sent") items.forEach(item => { if (item.time === time) delete item.pending; });
+            save(items);
             render();
         }
     };
