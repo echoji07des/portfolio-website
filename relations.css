@@ -832,3 +832,29 @@ body.universe-page .relations-side .relations-side-title {
     backdrop-filter: none;
     background: rgba(10, 10, 14, 0.9);
 }
+
+/* Телефон: панель масштабу лежить унизу дошки (−, повзунок, +, відсотки), щоб не закривати картки */
+@container about (max-width: 640px) {
+    .relations-tools {
+        top: auto;
+        right: auto;
+        bottom: 12px;
+        left: 50%;
+        flex-direction: row;
+        transform: translateX(-50%);
+    }
+
+    .relations-tools > :nth-child(3) { order: -1; }   /* мінус ліворуч */
+    .relations-tools > :nth-child(1) { order: 1; }    /* плюс праворуч від повзунка */
+    .relations-tools > .relations-percent { order: 2; }
+
+    .relations-slider {
+        --line: linear-gradient(to right, #FFFFFF var(--part, 0%), rgba(255, 255, 255, 0.28) 0);
+        writing-mode: horizontal-tb;
+        direction: ltr;
+        width: 120px;
+        height: 40px;
+        margin: 0 2px;
+        background: var(--line) center / 100% 2px no-repeat;
+    }
+}

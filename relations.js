@@ -130,12 +130,11 @@
     if (!LOCK) root.append(title);   // на сторінці персонажа заголовок — сама вкладка
     root.append(hint, layout);
 
-    // Розмір поля: картка завширшки 260px, як в анкеті. Розкладки — wide і tall у даних
-    const SIZES = { wide: [2876, 2600], tall: [1432, 3404] };
+    // Розмір поля: картка завширшки 260px, як в анкеті. Розкладка одна для всіх екранів — wide у даних
     const cards = new Map();
     let shape = "wide";
-    let places = data.layout.wide;
-    let [width, height] = SIZES.wide;
+    const places = data.layout.wide;
+    const [width, height] = [2876, 2600];
     let chosenType = "";
     let chosenPerson = LOCK;   // id персонажа, вибраного під легендою
     let opener = null;       // id картки, на яку повернути фокус після закриття сцени
@@ -713,17 +712,18 @@
     }
 
     // 100% — композиція на всю ширину дошки: на низькій дошці верхні й нижні картки виходять за край, до них дошку тягнуть.
-    // Праворуч лишається місце для панелі масштабу. На телефоні 100% — уся композиція
-    const fitScale = () => shape === "tall"
-        ? Math.min((board.clientWidth - 40) / bounds.w, (board.clientHeight - 48) / bounds.h)
+    // Праворуч лишається місце для панелі масштабу. На телефоні 100% — уся композиція, панель під нею
+    const fitScale = () => shape === "phone"
+        ? Math.min((board.clientWidth - 24) / bounds.w, (board.clientHeight - 100) / bounds.h)
         : Math.min(board.clientWidth - 94, board.clientWidth * 0.87) / bounds.w;
+    const maxScale = () => shape === "phone" ? 0.9 : MAX;   // на телефоні картка й так заповнює дошку
     const minScale = fitScale;           // менше за 100% не віддаляємо
 
     // Не даємо полю загубитися: менше за дошку — тримається біля центру, більше — з запасом по краях
     function clamp(next) {
-        const k = Math.max(minScale(), Math.min(MAX, next.k));
+        const k = Math.max(minScale(), Math.min(maxScale(), next.k));
         const axis = (value, size, room) => {
-            const slack = shape === "tall" ? 60 : room * 0.3;
+            const slack = shape === "phone" ? 60 : room * 0.3;
             const low = Math.min((room - size * k) / 2, room - size * k) - slack;
             const high = Math.max((room - size * k) / 2, 0) + slack;
             return Math.max(low, Math.min(high, value));
@@ -761,13 +761,13 @@
         const whole = goal.k <= minScale() * 1.005;
         board.classList.toggle("is-whole", whole);   // на 100% ниточки сірі (relations.css)
         drawSoon();
-        const part = Math.max(0, Math.min(100, Math.log(goal.k / minScale()) / Math.log(MAX / minScale()) * 100));
+        const part = Math.max(0, Math.min(100, Math.log(goal.k / minScale()) / Math.log(maxScale() / minScale()) * 100));
         percent.textContent = Math.round(goal.k / minScale() * 100) + "%";
         slider.setAttribute("aria-valuetext", percent.textContent);
         if (Math.abs(slider.value - part) > 0.6) slider.value = part;   // поки тягнуть повзунок, не смикаємо його
         slider.style.setProperty("--part", part.toFixed(1) + "%");
         zoomOut.disabled = whole;
-        zoomIn.disabled = goal.k >= MAX * 0.995;
+        zoomIn.disabled = goal.k >= maxScale() * 0.995;
         percent.disabled = whole && !touched;
     }
 
@@ -785,7 +785,7 @@
     // Масштаб навколо точки (x, y) дошки: те, що під курсором, лишається на місці
     function zoomAt(x, y, k, instant) {
         parked = null;
-        const next = Math.max(minScale(), Math.min(MAX, k));
+        const next = Math.max(minScale(), Math.min(maxScale(), k));
         const ratio = next / goal.k;
         moveTo({ k: next, x: x - (x - goal.x) * ratio, y: y - (y - goal.y) * ratio }, instant);
     }
@@ -794,8 +794,8 @@
     function base(instant) {
         const W = board.clientWidth, H = board.clientHeight, k = fitScale();
         // Відсуваємо картки від панелі масштабу, на вужчій дошці — більше
-        const aside = shape === "tall" ? 0 : W / H < 1.6 ? 24 : 9;
-        moveTo({ k, x: W / 2 - aside - (bounds.x + bounds.w / 2) * k, y: H / 2 - (bounds.y + bounds.h / 2) * k }, instant);
+        const aside = shape === "phone" ? 0 : W / H < 1.6 ? 24 : 9;
+        moveTo({ k, x: W / 2 - aside - (bounds.x + bounds.w / 2) * k, y: H / 2 - (shape === "phone" ? 28 : 0) - (bounds.y + bounds.h / 2) * k }, instant);
     }
 
     function showAll() {
@@ -814,14 +814,6 @@
 
     function centerOn(x, y, k, instant) {
         moveTo({ k, x: board.clientWidth / 2 - x * k, y: board.clientHeight / 2 - y * k }, instant);
-    }
-
-    // Початковий вигляд: 100%, а на телефоні — ближче, з Ехо посередині
-    function home(instant) {
-        const k = shape === "tall" ? Math.max(fitScale(), 0.5) : fitScale();
-        const [x, y] = point(CENTER);
-        if (k > fitScale()) centerOn(x, y + cards.get(CENTER).offsetHeight / 2, k, instant);
-        else base(instant);
     }
 
     // Картка за краєм дошки сама заїжджає в поле зору (клавіатура або вибір імені)
@@ -960,7 +952,7 @@
         if (!part) return showAll();
         touched = true;
         close(false);
-        zoomAt(board.clientWidth / 2, board.clientHeight / 2, minScale() * (MAX / minScale()) ** part);
+        zoomAt(board.clientWidth / 2, board.clientHeight / 2, minScale() * (maxScale() / minScale()) ** part);
     });
 
     function drawTools() {
@@ -990,18 +982,16 @@
         if (again) again();
     }
 
-    // Вузька сторінка бере високу розкладку; межа та сама, що в relations.css (640px)
+    // Вузька сторінка: дошка відкривається цілою, панель масштабу внизу; межа та сама, що в relations.css (640px)
     let resizeFrame = 0;
     function fit() {
         if (!board.clientWidth) return;   // вкладка схована
         measure();
-        const next = layout.clientWidth <= 640 ? "tall" : "wide";
+        const next = layout.clientWidth <= 640 ? "phone" : "wide";
         if (next !== shape) {
             close(false);
             touched = false;
             shape = next;
-            places = data.layout[next];
-            [width, height] = SIZES[next];
             render();
             measure();
         }
@@ -1009,7 +999,7 @@
         highlight();
         if (touched) moveTo(goal, true);
         else {
-            home(true);
+            base(true);
             // Закріплений персонаж завжди в полі зору; це ще не рух відвідувача
             if (LOCK) {
                 reveal(LOCK);
