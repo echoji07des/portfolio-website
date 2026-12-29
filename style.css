@@ -5109,3 +5109,29 @@ html[data-theme="dark"] .search-result img {
 
     .design-page .row-main[aria-labelledby="about"] .status { margin-bottom: 16px; }
 }
+
+/* Телефон: кнопка резюме на всю ширину, Columns під нею рядком (щоб блок не був високим) */
+@media (max-width: 640px) {
+    .design-page #cv {
+        flex: 1 0 100%;
+        width: 100%;
+        max-width: none;
+    }
+
+    .design-page #cv .pill {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .design-page .row-side--split .columns {
+        flex: 1 0 100%;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .design-page .row-side--split .columns ul {
+        flex-flow: row wrap;
+        gap: 12px 20px;
+    }
+}
