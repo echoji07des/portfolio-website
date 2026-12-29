@@ -119,7 +119,7 @@
     // 1350 → «1 350 ₴» / "1,350 ₴"; долари — "$30", євро — "€30"
     function money(price) {
         if (region() === "euro") return "€" + price.eur;
-        if (region() !== "ua") return "$" + price.usd;
+        if (region() !== "ua") return "$" + (Number.isInteger(price.usd) ? price.usd : price.usd.toFixed(2));
         const digits = String(price.uah).replace(/\B(?=(\d{3})+$)/g, isUk() ? "\u00a0" : ",");
         return digits + "\u00a0₴";
     }
@@ -198,7 +198,7 @@
     }
 
     function card(adopt) {
-        const name = "ADOPT #" + adopt.number + " - " + adopt.name;
+        const name = "ADOPT #" + adopt.number + (adopt.name ? " - " + adopt.name : "");
 
         const photo = el("div", "character-photo");
         const img = el("img");

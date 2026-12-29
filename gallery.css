@@ -631,6 +631,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 /* Лінія між малюнком і підписом */
 .shop-page .adopt-cards .character-info {
     border-top: 1px solid var(--ink);
+    flex: 1;
 }
 
 /* «ADOPT #2 - Blind Bat» */
@@ -644,6 +645,7 @@ body.shop-page .adopt-title {
 /* Ціна й статус — на одній лінії */
 .shop-page .adopt-cards .character-line {
     align-items: center;
+    margin-top: auto;   /* ціни в ряду — на одній висоті, навіть коли назва на два рядки */
 }
 
 /* Ціна: велика */
