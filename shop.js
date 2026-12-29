@@ -234,7 +234,10 @@
         const title = el("h2", "adopt-title", hidden ? name : undefined);
         if (hidden) {
             photo.classList.add("is-hidden");
-            photo.append(el("p", "adopt-hidden-note", t("shop.adopt.hidden")));
+            const note = el("div", "adopt-hidden-note");
+            note.innerHTML = '<svg aria-hidden="true"><use href="#i-eye-off"/></svg>';
+            note.append(el("p", "", t("shop.adopt.hidden")));
+            photo.append(note);
         } else {
             const link = el("a", "character-link", name);
             link.href = adopt.src;

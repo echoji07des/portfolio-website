@@ -681,6 +681,8 @@ body.shop-page .adopt-hide span {
     position: absolute;
     inset: 0;
     display: flex;
+    flex-direction: column;
+    gap: 12px;
     align-items: center;
     justify-content: center;
     margin: 0;
@@ -690,6 +692,12 @@ body.shop-page .adopt-hide span {
     text-align: center;
     text-wrap: balance;
     color: #FFFFFF;
+}
+
+.shop-page .adopt-hidden-note svg {
+    flex: none;
+    width: 40px;
+    height: 40px;
 }
 
 @container about (max-width: 760px) {
@@ -708,7 +716,13 @@ body.shop-page .adopt-hide span {
     }
 
     .shop-page .adopt-hidden-note {
+        gap: 4px;
         padding: 12px;
+    }
+
+    .shop-page .adopt-hidden-note svg {
+        width: 32px;
+        height: 32px;
     }
 }
 

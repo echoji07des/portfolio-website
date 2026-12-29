@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=1229adopt">
     <link rel="stylesheet" href="lightbox.css?v=plain1">
-    <link rel="stylesheet" href="gallery.css?v=1229adopt10">
+    <link rel="stylesheet" href="gallery.css?v=1229adopt11">
     <script src="prefs.js?v=region3"></script>
 </head>
 <!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
@@ -43,6 +43,18 @@
         <!-- Лупа (akar-icons:search) -->
         <symbol id="i-search" viewBox="0 0 24 24" fill="none">
             <path d="M21 20L16.7501 15.7425M19.1053 10.0526C19.1053 12.1883 18.2569 14.2365 16.7467 15.7467C15.2365 17.2569 13.1883 18.1053 11.0526 18.1053C8.91694 18.1053 6.86872 17.2569 5.35856 15.7467C3.8484 14.2365 3 12.1883 3 10.0526C3 7.91694 3.8484 5.86872 5.35856 4.35856C6.86872 2.8484 8.91694 2 11.0526 2C13.1883 2 15.2365 2.8484 16.7467 4.35856C18.2569 5.86872 19.1053 7.91694 19.1053 10.0526Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+        <!-- Перекреслене око: на прихованих адоптах (shop.js). Маска лишає тонкий проміжок уздовж риски -->
+        <symbol id="i-eye-off" viewBox="0 0 40 40" fill="none">
+            <mask id="eye-off-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+                <path d="M0 0H40V40H0Z" fill="#fff"/>
+                <path d="M9 7 34 32" stroke="#000" stroke-width="2.5"/>
+            </mask>
+            <g mask="url(#eye-off-gap)">
+                <path d="M3 20C7.5 12.8 13.4 9.5 20 9.5S32.5 12.8 37 20C32.5 27.2 26.6 30.5 20 30.5S7.5 27.2 3 20Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <circle cx="20" cy="20" r="5.5" fill="currentColor"/>
+            <path d="M7.5 7.5 32.5 32.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </symbol>
         <symbol id="i-select-tick" viewBox="0 0 24 24" fill="none">
             <path d="M4 13.8636L8 18L20 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -448,7 +460,7 @@
     <script src="design.js?v=1228a"></script>
     <script src="lightbox.js?v=gallery1"></script>
     <script src="adopts-data.js?v=11"></script>
-    <script src="shop.js?v=1229adopt12"></script>
+    <script src="shop.js?v=1229adopt13"></script>
     <script src="calendar.js?v=cal1"></script>
     <script src="shop-log.js?v=1229send"></script>
     <script src="shop-form.js?v=1229clear"></script>
