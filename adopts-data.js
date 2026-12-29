@@ -36,7 +36,7 @@ window.ADOPTS = [
     { number: 4, name: "Sea Princess", price: { usd: 11 }, types: ["full", "sensitive"], sold: true,
       src: "images/adopts/adopt-4.webp", thumb: "images/adopts/adopt-4-card.webp?v=2" },
     { number: 3, name: "Dragon Magician", price: { usd: 30 }, types: ["full"], sold: true,
-      src: "images/adopts/adopt-3.webp", thumb: "images/adopts/adopt-3-card.webp?v=2" },
+      src: "images/adopts/adopt-3.webp", thumb: "images/adopts/adopt-3-card.webp?v=3" },
     { number: 2, name: "Blind Bat", price: { usd: 25 }, types: ["full", "chibi", "sensitive"], sold: true,
       src: "images/adopts/blind-bat.webp", thumb: "images/adopts/blind-bat-card.webp?v=2" }
 ];
