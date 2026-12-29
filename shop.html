@@ -6,7 +6,7 @@
     <title>Shop — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="stylesheet" href="style.css?v=1229a">
-    <link rel="stylesheet" href="gallery.css?v=log2">
+    <link rel="stylesheet" href="gallery.css?v=log3">
     <script src="prefs.js?v=region3"></script>
 </head>
 <!-- Магазин Art Side: шапка, вкладки й теги — як у gallery.html (gallery.css), перемикає shop.js. Прайс на комішени — тут, у розмітці -->
@@ -393,9 +393,9 @@
 
                     <!-- Помітки про надіслані заявки: бачить лише сама людина, зберігаються в її браузері (shop-log.js).
                          Поки заявок немає, блок прихований -->
-                    <section class="shop-log" id="shop-log" aria-labelledby="shop-log-title" hidden>
+                    <section class="shop-log order-faq" id="shop-log" aria-labelledby="shop-log-title" hidden>
                         <h2 class="order-block-title" id="shop-log-title" data-i18n="shop.log.title">Your orders</h2>
-                        <ul class="shop-log-list"></ul>
+                        <div class="acc order-acc shop-log-list"></div>
                         <p class="shop-form-note" data-i18n="shop.log.privacy">Only you can see these notes. They are kept in this browser for a year, without cookies, though the browser may clear them sooner.</p>
                         <p class="shop-form-note" data-i18n="shop.log.privacy2">Removing a note doesn’t cancel the order.</p>
                     </section>
@@ -406,13 +406,13 @@
         </main>
     </div>
 
-    <script src="site.js?v=1229d"></script>
+    <script src="site.js?v=1229e"></script>
     <script src="search.js?v=shop2"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1228a"></script>
     <script src="shop.js?v=region6"></script>
     <script src="calendar.js?v=cal1"></script>
-    <script src="shop-log.js?v=1"></script>
+    <script src="shop-log.js?v=2"></script>
     <script src="shop-form.js?v=3"></script>
 </body>
 </html>

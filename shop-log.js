@@ -1,5 +1,6 @@
 /* ==========================================================
    Помітки людини про власні заявки на комішен (shop.html, праворуч від форми).
+   Кожна заявка — пункт, що розкривається, як у частих запитаннях: у заголовку дата, усередині опис.
    Після вдалого надсилання shop-form.js викликає ShopLog.add().
 
    Зберігаються в localStorage (ключ echoji07-orders), не в кукі: нікуди не надсилаються,
@@ -17,6 +18,7 @@
     const box = document.getElementById("shop-log");
     if (!box) return;
     const list = box.querySelector(".shop-log-list");
+    const opened = new Set();   // розкриті пункти: лишаються розкритими після зміни мови
 
     const isUk = () => !!window.SiteI18n && window.SiteI18n.getLang() === "uk";
     // Заміна функцією, щоб «$» у ніку не сприймався як спецсимвол
@@ -31,7 +33,7 @@
     function load() {
         try {
             const saved = JSON.parse(localStorage.getItem(KEY));
-            return (Array.isArray(saved) ? saved : []).filter(item => item && item.time && expires(item.time) > new Date());
+            return (Array.isArray(saved) ? saved : []).filter(item => item && Number.isFinite(item.time) && expires(item.time) > new Date());
         } catch (e) { return []; }
     }
 
@@ -62,58 +64,65 @@
     }
 
     function row(item) {
-        const li = el("li", "shop-log-item", "");
         const sent = new Date(item.time);
         const time = sent.toLocaleTimeString("uk", { hour: "2-digit", minute: "2-digit" });
-        const task = el("p", "shop-log-task", item.task);
-        const until = el("p", "shop-log-until", t("shop.log.until", { date: day(expires(item.time)) }));
+        const id = "shop-log-" + item.time;
+        const box = el("div", "acc-item", "");
+        box.innerHTML = `<h3 class="acc-heading">
+                <button type="button" class="acc-head" id="${id}-head" aria-controls="${id}">
+                    <span class="acc-title"></span>
+                    <span class="acc-chevron" aria-hidden="true"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                </button>
+            </h3>
+            <div class="acc-panel" id="${id}" role="region" aria-labelledby="${id}-head"><div class="acc-inner"><div class="acc-body"></div></div></div>`;
+        const head = box.querySelector(".acc-head");
+        const body = box.querySelector(".acc-body");
+        box.querySelector(".acc-title").textContent = day(sent) + ", " + time;
 
-        until.append(button(t("shop.log.remove"), () => {
-            save(load().filter(other => other.time !== item.time));
-            render();
-        }));
-        li.append(
-            el("p", "shop-log-sent", t("shop.log.sent", { date: day(sent) + ", " + time })),
-            el("p", "", t("shop.log.reply", { channel: item.channel, handle: item.handle })),
-            task, until
+        const until = el("p", "shop-log-until", "");
+        until.append(
+            el("span", "", t("shop.log.until", { date: day(expires(item.time)) })),
+            button(t("shop.log.remove"), () => {
+                save(load().filter(other => other.time !== item.time));
+                render();
+            })
         );
-        return li;
-    }
+        body.append(
+            el("p", "", t("shop.log.reply", { channel: item.channel, handle: item.handle })),
+            el("p", "shop-log-task", item.task),
+            until
+        );
 
-    // Довгий опис згорнуто; кнопка є, лише поки текст справді не вміщується (ширина колонки може змінитись)
-    function addToggles() {
-        list.querySelectorAll(".shop-log-task").forEach(task => {
-            if (!task.clientHeight || task.classList.contains("is-full")) return;
-            const long = task.scrollHeight > task.clientHeight + 1;
-            const old = task.parentNode.querySelector("[aria-expanded]");
-            if (old && !long) old.remove();
-            if (old || !long) return;
-            const btn = button(t("shop.log.more"), () => {
-                const full = task.classList.toggle("is-full");
-                btn.textContent = t(full ? "shop.log.less" : "shop.log.more");
-                btn.setAttribute("aria-expanded", String(full));
-            });
-            btn.setAttribute("aria-expanded", "false");
-            task.after(btn);
+        function setOpen(open) {
+            if (open) opened.add(item.time);
+            else opened.delete(item.time);
+            box.classList.toggle("is-open", open);
+            head.setAttribute("aria-expanded", String(open));
+        }
+        head.addEventListener("click", () => setOpen(!opened.has(item.time)));
+        // Клік по тексту теж згортає пункт, як у design.js; кнопка й виділення тексту — ні
+        body.addEventListener("click", event => {
+            if (!event.target.closest("button") && !String(window.getSelection())) setOpen(false);
         });
+        setOpen(opened.has(item.time));
+        return box;
     }
 
     function render() {
         const items = load();
         list.replaceChildren(...items.map(row));
         box.hidden = !items.length;
-        addToggles();
     }
 
     window.ShopLog = {
         add(order) {
-            save([{ time: Date.now(), ...order }, ...load()].slice(0, MAX));
+            const time = Date.now();
+            save([{ time, ...order }, ...load()].slice(0, MAX));
+            opened.add(time);   // щойно надіслана заявка одразу розкрита
             render();
         }
     };
 
-    // Блок міг бути прихований (інша вкладка магазину) або стати вужчим — перевіряємо ще раз
-    if (window.ResizeObserver) new ResizeObserver(addToggles).observe(list);
     document.addEventListener("sitelanguagechange", render);
     window.addEventListener("storage", event => { if (event.key === KEY || event.key === null) render(); });
 

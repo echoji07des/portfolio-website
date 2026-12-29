@@ -895,48 +895,36 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
 .shop-page .shop-log[hidden] { display: none; }
 
-.shop-page .shop-log-list {
-    max-width: 592px;
-    margin: 0 0 16px;
-    padding: 0;
-    list-style: none;
+/* Пункти — той самий список, що розкривається, що й часті запитання (.order-faq у style.css) */
+.shop-page .shop-log-list { margin-bottom: 16px; }
+
+.shop-page .shop-log .acc-item {
+    box-sizing: border-box;
+    min-height: 68px;
 }
 
-.shop-page .shop-log-item {
-    padding: 16px 0;
-    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 22px;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+.design-page.shop-page .shop-log .acc-body {
+    gap: 12px;
     overflow-wrap: anywhere;
 }
 
-.shop-page .shop-log-item p { margin: 0 0 4px; }
-.shop-page .shop-log-item .shop-log-sent { font-weight: 500; }
-.shop-page .shop-log-item .shop-log-until { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 12px 0 0; color: rgb(var(--ink-rgb) / 0.6); }
+.shop-page .shop-log-task { white-space: pre-line; }
 
-/* Опис: чотири рядки, решта — за кнопкою */
-.shop-page .shop-log-task {
-    display: -webkit-box;
-    overflow: hidden;
-    white-space: pre-line;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
+.shop-page .shop-log-until {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
 }
 
-.shop-page .shop-log-task.is-full { display: block; }
-
-.shop-page .shop-log-item button {
+.shop-page .shop-log-until button {
     padding: 0;
     border: 0;
     background: none;
-    color: inherit;
+    color: var(--ink);
     font: inherit;
     letter-spacing: inherit;
     text-decoration: underline;
-    text-underline-position: from-font;
+    text-underline-offset: 4px;
     cursor: pointer;
 }
 
