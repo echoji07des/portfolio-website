@@ -4249,6 +4249,14 @@ body.art-page:is(.universe-page, .about-page) {
     text-decoration: none;
 }
 
+.about-page .section-text {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.about-page .skills .caption {
+    margin-bottom: 16px;
+}
+
 /* «Про мене»: кнопки під текстом */
 .about-page .about-actions {
     display: flex;
