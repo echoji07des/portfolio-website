@@ -4249,6 +4249,14 @@ body.art-page:is(.universe-page, .about-page) {
     text-decoration: none;
 }
 
+/* «Про мене»: кнопки під текстом */
+.about-page .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
 /* Шапка — сітка: ліворуч Open to work, заголовок в один рядок, запрошення, кнопка галереї й вкладки;
    праворуч години роботи, а на рівні запрошення — історія Ехо. Вкладки — на 24px нижче історії */
 .universe-page .portfolio-head {
