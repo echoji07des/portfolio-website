@@ -897,6 +897,8 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
 /* Пункти — той самий список, що розкривається, що й часті запитання (.order-faq у style.css) */
 .shop-page .shop-log-list { margin-bottom: 16px; }
+.shop-page .shop-log-list[hidden] { display: none; }
+.shop-page .shop-log-empty { margin: 12px 0; color: var(--ink); }
 
 .shop-page .shop-log .acc-item {
     box-sizing: border-box;

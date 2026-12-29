@@ -12,12 +12,14 @@
     "use strict";
 
     const KEY = "echoji07-orders";
-    const KEEP_MONTHS = 12;
+    const KEEP_MONTHS = 4;
     const MAX = 20;
 
     const box = document.getElementById("shop-log");
     if (!box) return;
     const list = box.querySelector(".shop-log-list");
+    const empty = box.querySelector(".shop-log-empty");
+    const removeNote = box.querySelector(".shop-log-remove-note");
     const opened = new Set();   // розкриті пункти: лишаються розкритими після зміни мови
 
     const isUk = () => !!window.SiteI18n && window.SiteI18n.getLang() === "uk";
@@ -111,7 +113,10 @@
     function render() {
         const items = load();
         list.replaceChildren(...items.map(row));
-        box.hidden = !items.length;
+        list.hidden = !items.length;
+        empty.hidden = !!items.length;
+        removeNote.hidden = !items.length;
+        box.hidden = false;   // блок видно завжди, щоб людина знала, де шукати свої замовлення
     }
 
     window.ShopLog = {
