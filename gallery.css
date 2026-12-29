@@ -649,10 +649,62 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     white-space: nowrap;
 }
 
+/* Тумблер «Ховати сенсітів» — як у Settings */
+.shop-page .adopt-hide {
+    --s-ink: var(--ink);
+    --s-bg: var(--paper);
+    display: flex;
+    align-items: center;
+    padding: 4px 0 8px;
+    font-size: 16px;
+    line-height: normal;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+body.shop-page .adopt-hide span {
+    letter-spacing: -0.02em !important;
+}
+
+/* Прихований адопт: сильний блюр, затемнення й білий напис */
+.shop-page .character-photo.is-hidden {
+    position: relative;
+    overflow: hidden;
+}
+
+.shop-page .character-photo.is-hidden img {
+    filter: blur(28px) brightness(0.6);
+    transform: scale(1.3);   /* розмиті краї лишаються за рамкою */
+}
+
+.shop-page .adopt-hidden-note {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 16px;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: center;
+    text-wrap: balance;
+    color: #FFFFFF;
+}
+
 @container about (max-width: 760px) {
     .shop-page .adopt-filters {
         position: static;
         justify-content: flex-start;
+        gap: 16px;
+    }
+
+    .shop-page .adopt-hide .switch {
+        margin-left: 8px;
+    }
+
+    .shop-page .adopt-hidden-note {
+        padding: 12px;
     }
 }
 
@@ -1014,4 +1066,11 @@ body.shop-page .adopt-cards .adopt-price {
 
 @container about (max-width: 560px) {
     .shop-page :is(.shop-calendar, .shop-form, .shop-log) { margin-top: 48px; }   /* як між розділами прайсу */
+}
+
+/* Вузька картка адопту (телефон): дрібніша ціна, щоб поруч умістився статус */
+@container character (max-width: 170px) {
+    body.shop-page .adopt-cards .adopt-price {
+        font-size: 20px;
+    }
 }

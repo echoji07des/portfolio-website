@@ -229,10 +229,17 @@
         img.loading = "lazy";
         photo.append(img);
 
-        const link = el("a", "character-link", name);
-        link.href = adopt.src;
-        const title = el("h2", "adopt-title");
-        title.append(link);
+        // Прихований тумблером: малюнок заблюрений, картка не відкривається
+        const hidden = state.hide && (adopt.types || []).includes("sensitive");
+        const title = el("h2", "adopt-title", hidden ? name : undefined);
+        if (hidden) {
+            photo.classList.add("is-hidden");
+            photo.append(el("p", "adopt-hidden-note", t("shop.adopt.hidden")));
+        } else {
+            const link = el("a", "character-link", name);
+            link.href = adopt.src;
+            title.append(link);
+        }
 
         const price = el("span", "adopt-price", prices.money(prices.fromUsd(adopt.price)));
         price.prepend(el("span", "visually-hidden", t("shop.adopt.price") + ": "));
@@ -246,9 +253,11 @@
         info.append(title, line);
 
         const item = el("li", "character-card");
-        item.dataset.lb = "adopts";
-        item.dataset.src = adopt.src;
-        item.dataset.alt = name;
+        if (!hidden) {
+            item.dataset.lb = "adopts";
+            item.dataset.src = adopt.src;
+            item.dataset.alt = name;
+        }
         item.append(photo, info);
         return item;
     }
@@ -259,13 +268,18 @@
         if (state.sort) shown.sort((a, b) => (a.price.usd - b.price.usd) * (state.sort === "desc" ? -1 : 1));
         list.replaceChildren(...shown.map(card));
 
+        hideSwitch.setAttribute("aria-checked", state.hide ? "true" : "false");
         label.textContent = t("shop.adopt." + (state.type || "all"));
         typeMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.type === state.type ? "true" : "false"));
         sortMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.sort === state.sort ? "true" : "false"));
     }
 
     // Повторний клік по вибраному пункту знімає галочку
-    const state = { type: "", sort: "" };
+    // hide — тумблер «Ховати сенсітів»: увімкнений, доки людина сама не вимкне; вибір пам'ятає браузер
+    const HIDE_KEY = "echoji07-adopts-sensitive";
+    const state = { type: "", sort: "", hide: true };
+    try { state.hide = localStorage.getItem(HIDE_KEY) !== "show"; } catch (e) { /* приватний режим */ }
+    const hideSwitch = document.getElementById("adopt-hide");
     const label = document.getElementById("adopt-type-label");
     const typeMenu = document.getElementById("adopt-type-menu");
     const sortMenu = document.getElementById("adopt-sort-menu");
@@ -273,6 +287,12 @@
         [document.getElementById("adopt-type-toggle"), typeMenu, "type"],
         [document.getElementById("adopt-sort"), sortMenu, "sort"]
     ];
+
+    hideSwitch.parentElement.addEventListener("click", () => {
+        state.hide = !state.hide;
+        try { localStorage.setItem(HIDE_KEY, state.hide ? "hide" : "show"); } catch (e) { /* приватний режим */ }
+        render();
+    });
 
     function setMenu(toggle, menu, open) {
         menu.hidden = !open;
