@@ -896,3 +896,79 @@ body.universe-page .relations-side .relations-side-title {
 @container about (max-width: 640px) {
     .is-full .relations-tools { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---------- Хрестик на телефоні: унизу, під великим пальцем ----------
+   Картка — ліворуч від кнопки до анкети; зв'язок двох — посередині під картками */
+
+.relations-actions .relations-close { display: none; }
+
+@container stage (max-width: 600px) {
+    .relations-stage[data-kind="person"] > .relations-close { display: none; }
+
+    .relations-close {
+        top: auto;
+        right: auto;
+        bottom: 8px;
+        left: calc(50% - 22px);
+        border: 1px solid #FFFCF9;
+        border-radius: 50%;
+    }
+
+    .is-full .relations-stage > .relations-close {
+        top: auto;
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .relations-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 28px;
+        position: sticky;      /* на низькій дошці кнопки завжди видно, решта гортається під ними */
+        z-index: 1;
+        bottom: 12px;
+    }
+
+    .relations-actions .relations-close,
+    .design-page .relations-side .relations-actions .pill:not(:hover, :focus-visible) { background: #0B0B0F; }
+
+    .relations-actions .relations-close {
+        position: static;
+        display: grid;
+        flex: none;
+        width: 50px;
+        height: 50px;
+    }
+
+    .design-page .relations-side .relations-actions .pill { margin-top: 0; }
+
+    /* Зверху хрестика вже немає: картка трохи вище середини */
+    .relations-scene.is-person {
+        --w: min(230px, 62cqw, max(160px, (100cqh - 396px) / 1.125));
+        top: calc(-1 * clamp(0px, (100cqh - 600px) * 0.25, 40px));
+        padding: 16px 0;
+    }
+
+    .relations-scene.is-link {
+        margin-top: max(16px, (100cqh - 644px) / 2);
+        margin-bottom: 60px;
+    }
+}
+
+/* Поки картку чи зв'язок відкрито, нижня таблетка сайту не закриває кнопок дошки */
+.dock { transition: opacity 0.25s ease, visibility 0.25s; }
+
+body:has(.relations-board.is-lite.is-open:not(.is-away)) .dock {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Низька дошка (не на весь екран): у картці лише ім'я й вік, щоб опис і кнопки вміщалися разом */
+@container stage (max-width: 600px) and (max-height: 560px) {
+    .universe-page .is-person .relations-figure .character-line:not(.character-head) { display: none; }
+    .universe-page .is-person .relations-figure .character-head { margin-bottom: 0; }
+    .relations-scene.is-person { gap: 16px; padding: 12px 0; }
+    .relations-actions { margin-top: 20px; }
+    .relations-scene.is-link { --w: min(116px, 34cqw); }
+}
