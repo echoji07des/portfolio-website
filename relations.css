@@ -910,8 +910,6 @@ body.universe-page .relations-side .relations-side-title {
         right: auto;
         bottom: 8px;
         left: calc(50% - 22px);
-        border: 1px solid #FFFCF9;
-        border-radius: 50%;
     }
 
     .is-full .relations-stage > .relations-close {
@@ -930,7 +928,6 @@ body.universe-page .relations-side .relations-side-title {
         bottom: 12px;
     }
 
-    .relations-actions .relations-close,
     .design-page .relations-side .relations-actions .pill:not(:hover, :focus-visible) { background: #0B0B0F; }
 
     .relations-actions .relations-close {
@@ -950,10 +947,23 @@ body.universe-page .relations-side .relations-side-title {
         padding: 16px 0;
     }
 
+    /* Зв'язок двох: картки рівно поруч на рівні очей, ниточка між ними, під ними — текст */
     .relations-scene.is-link {
-        margin-top: max(16px, (100cqh - 644px) / 2);
-        margin-bottom: 60px;
+        display: grid;
+        grid-template: "first . second" auto "text text text" auto / var(--w) 1fr var(--w);
+        row-gap: 24px;
+        height: auto;
+        margin-top: auto;
+        margin-bottom: auto;
+        padding: 16px 0 60px;   /* унизу місце для хрестика */
     }
+
+    .is-link .relations-figure,
+    .is-link .relations-text { position: relative; inset: auto; }
+    .is-link .is-first { grid-area: first; }
+    .is-link .is-second { grid-area: second; }
+    .is-link .relations-text { grid-area: text; }
+    .is-link .relations-figure .character-card { height: 100%; }   /* однакові, навіть якщо ім'я у два рядки */
 }
 
 /* Поки картку чи зв'язок відкрито, нижня таблетка сайту не закриває кнопок дошки */
@@ -970,5 +980,5 @@ body:has(.relations-board.is-lite.is-open:not(.is-away)) .dock {
     .universe-page .is-person .relations-figure .character-head { margin-bottom: 0; }
     .relations-scene.is-person { gap: 16px; padding: 12px 0; }
     .relations-actions { margin-top: 20px; }
-    .relations-scene.is-link { --w: min(116px, 34cqw); }
+    .relations-scene.is-link { --w: min(116px, 34cqw); row-gap: 16px; padding-top: 12px; }
 }
