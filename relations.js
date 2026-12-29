@@ -25,6 +25,8 @@
         zoomIn: { uk: "Наблизити", en: "Zoom in" },
         zoomOut: { uk: "Віддалити", en: "Zoom out" },
         zoomFit: { uk: "Повернути 100%", en: "Back to 100%" },
+        full: { uk: "На весь екран", en: "Full screen" },
+        fullExit: { uk: "Вийти з повного екрана", en: "Exit full screen" },
         legend: { uk: "Види взаємин", en: "Types of relationships" },
         people: { uk: "Натисніть на ім’я, щоб дізнатися зв’язки конкретного персонажа", en: "Select a name to see that character’s connections" },
         reset: { uk: "Скинути", en: "Reset" },
@@ -516,6 +518,7 @@
             go.type = "button";
             go.addEventListener("click", () => {
                 close(false);
+                leaveFull();
                 window.showCharacter(id);
             });
         }
@@ -714,8 +717,9 @@
     // 100% — композиція на всю ширину дошки: на низькій дошці верхні й нижні картки виходять за край, до них дошку тягнуть.
     // Праворуч лишається місце для панелі масштабу. На телефоні 100% — уся композиція, панель під нею
     const fitScale = () => shape === "phone"
-        ? Math.min((board.clientWidth - 24) / bounds.w, (board.clientHeight - 100) / bounds.h)
+        ? Math.min((board.clientWidth - 24) / bounds.w, (board.clientHeight - (panelBelow() ? 100 : 32)) / bounds.h)
         : Math.min(board.clientWidth - 94, board.clientWidth * 0.87) / bounds.w;
+    const panelBelow = () => layout.clientWidth <= 640;   // панель масштабу внизу (relations.css)
     const maxScale = () => shape === "phone" ? 0.9 : MAX;   // на телефоні картка й так заповнює дошку
     const minScale = fitScale;           // менше за 100% не віддаляємо
 
@@ -795,7 +799,7 @@
         const W = board.clientWidth, H = board.clientHeight, k = fitScale();
         // Відсуваємо картки від панелі масштабу, на вужчій дошці — більше
         const aside = shape === "phone" ? 0 : W / H < 1.6 ? 24 : 9;
-        moveTo({ k, x: W / 2 - aside - (bounds.x + bounds.w / 2) * k, y: H / 2 - (shape === "phone" ? 28 : 0) - (bounds.y + bounds.h / 2) * k }, instant);
+        moveTo({ k, x: W / 2 - aside - (bounds.x + bounds.w / 2) * k, y: H / 2 - (shape === "phone" && panelBelow() ? 28 : 0) - (bounds.y + bounds.h / 2) * k }, instant);
     }
 
     function showAll() {
@@ -946,6 +950,59 @@
     [zoomIn, zoomOut, percent].forEach(button => { button.type = "button"; });
     tools.append(zoomIn, slider, zoomOut, percent);
 
+    /* ---------- На весь екран (телефон і планшет) ----------
+       Кнопка в панелі масштабу; вийти — нею ж, жестом «назад» або Escape.
+       Де браузер не дає справжнього повного екрана (iPhone), дошка просто закриває всю сторінку */
+    const fullButton = el("button", "relations-full");
+    fullButton.type = "button";
+    const fullIcon = svg("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
+    const fullPath = svg("path", {});
+    fullIcon.append(fullPath);
+    fullButton.append(fullIcon);
+    tools.append(fullButton);
+    let full = false, pageScroll = 0;
+
+    function drawFull() {
+        fullPath.setAttribute("d", full ? "M6.5 2v4.5H2M9.5 2v4.5H14M6.5 14V9.5H2M9.5 14V9.5H14" : "M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4");
+        fullButton.setAttribute("aria-label", t(full ? "fullExit" : "full"));
+    }
+
+    // Дошка виходить з потоку сторінки: тримаємо її місце, щоб після виходу сторінка була там само
+    function setFull(on) {
+        if (full === on) return;
+        full = on;
+        board.classList.toggle("is-full", on);
+        layout.style.minHeight = on ? layout.dataset.height + "px" : "";
+        if (!on) window.scrollTo({ top: pageScroll, behavior: "instant" });
+        drawFull();
+    }
+
+    function cover() {
+        if (!board.showPopover) return;
+        board.setAttribute("popover", "manual");
+        setFull(true);
+        board.showPopover();
+    }
+
+    function enterFull() {
+        pageScroll = window.scrollY;
+        layout.dataset.height = layout.offsetHeight;
+        if (!board.requestFullscreen) return cover();
+        board.requestFullscreen({ navigationUI: "hide" }).catch(cover);
+    }
+
+    function leaveFull() {
+        if (!full) return;
+        if (document.fullscreenElement === board) return void document.exitFullscreen();
+        board.hidePopover();
+        board.removeAttribute("popover");
+        setFull(false);
+    }
+
+    fullButton.addEventListener("click", () => full ? leaveFull() : enterFull());
+    document.addEventListener("fullscreenchange", () => setFull(document.fullscreenElement === board));
+    window.addEventListener("keydown", event => { if (event.key === "Escape" && !opened) leaveFull(); });
+
     // Крок повзунка змінює масштаб у стільки ж разів угорі й унизу, тому рух рівномірний
     slider.addEventListener("input", () => {
         const part = slider.value / 100;
@@ -961,6 +1018,7 @@
         zoomIn.setAttribute("aria-label", t("zoomIn"));
         zoomOut.setAttribute("aria-label", t("zoomOut"));
         percent.setAttribute("aria-label", t("zoomFit"));
+        drawFull();
         updateTools();
     }
 
@@ -984,10 +1042,12 @@
 
     // Вузька сторінка: дошка відкривається цілою, панель масштабу внизу; межа та сама, що в relations.css (640px)
     let resizeFrame = 0;
+    let lastW = 0, lastH = 0;
     function fit() {
         if (!board.clientWidth) return;   // вкладка схована
         measure();
-        const next = layout.clientWidth <= 640 ? "phone" : "wide";
+        // Телефон, повернутий набік на весь екран, теж показує дошку цілою
+        const next = layout.clientWidth <= 640 || (full && board.clientHeight <= 500) ? "phone" : "wide";
         if (next !== shape) {
             close(false);
             touched = false;
@@ -997,7 +1057,11 @@
         }
         drawThreads();   // місце поділу двоколірних ниточок залежить від розміру карток
         highlight();
-        if (touched) moveTo(goal, true);
+        // Розмір змінився (на весь екран і назад) — посередині лишається те саме місце
+        const shiftX = lite.matches && lastW ? (board.clientWidth - lastW) / 2 : 0, shiftY = lite.matches && lastH ? (board.clientHeight - lastH) / 2 : 0;
+        lastW = board.clientWidth;
+        lastH = board.clientHeight;
+        if (touched) moveTo({ k: goal.k, x: goal.x + shiftX, y: goal.y + shiftY }, true);
         else {
             base(true);
             // Закріплений персонаж завжди в полі зору; це ще не рух відвідувача

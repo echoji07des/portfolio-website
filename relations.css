@@ -847,14 +847,52 @@ body.universe-page .relations-side .relations-side-title {
     .relations-tools > :nth-child(3) { order: -1; }   /* мінус ліворуч */
     .relations-tools > :nth-child(1) { order: 1; }    /* плюс праворуч від повзунка */
     .relations-tools > .relations-percent { order: 2; }
+    .relations-tools > .relations-full { order: 3; }
 
     .relations-slider {
         --line: linear-gradient(to right, #FFFFFF var(--part, 0%), rgba(255, 255, 255, 0.28) 0);
         writing-mode: horizontal-tb;
         direction: ltr;
-        width: 120px;
+        width: min(120px, 100vw - 240px);
         height: 40px;
         margin: 0 2px;
         background: var(--line) center / 100% 2px no-repeat;
     }
+}
+
+/* ---------- На весь екран: кнопка є лише на телефоні й планшеті ---------- */
+
+.relations-tools .relations-full { display: none; }
+.is-lite .relations-tools .relations-full { display: grid; }
+
+.relations-board.is-full {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: auto;
+    color: inherit;
+}
+
+/* Кнопка виходу помітна: біла */
+.is-full .relations-tools .relations-full,
+.is-full .relations-tools .relations-full:hover {
+    background: #FFFFFF;
+    color: #141414;
+}
+
+.is-full .relations-close {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+@container about (max-width: 640px) {
+    .is-full .relations-tools { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 }
