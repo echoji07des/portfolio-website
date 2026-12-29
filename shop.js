@@ -81,7 +81,7 @@
     fromHash();
 })();
 
-/* ---------- Картки адоптів (дані — adopts-data.js): «[ADOPT] назва - #номер», ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
+/* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус; клік відкриває весь аркуш (lightbox.js) ---------- */
 
 (function () {
     "use strict";
@@ -100,7 +100,7 @@
     }
 
     function card(adopt) {
-        const name = "[ADOPT] " + adopt.name + " - #" + adopt.number;
+        const name = "ADOPT #" + adopt.number + " - " + adopt.name;
 
         const photo = el("div", "character-photo");
         const img = el("img");

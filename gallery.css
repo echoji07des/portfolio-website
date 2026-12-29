@@ -628,13 +628,17 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     display: none;
 }
 
-/* «[ADOPT] Blind Bat - #2» */
+/* Лінія між малюнком і підписом */
+.shop-page .adopt-cards .character-info {
+    border-top: 1px solid var(--ink);
+}
+
+/* «ADOPT #2 - Blind Bat»: розмір росте з карткою, щоб рядок займав її ширину */
 body.shop-page .adopt-title {
     margin: 0;
-    font-size: 16px;
-    line-height: 22px !important;   /* !important — перебиває загальну типографіку сайту */
-    letter-spacing: -0.02em !important;
-    color: rgb(var(--ink-rgb) / 0.6);
+    font-size: clamp(16px, 8.8cqi, 32px);
+    line-height: 1.25 !important;   /* !important — перебиває загальну типографіку сайту */
+    color: var(--ink);
 }
 
 /* Ціна й статус — на одній лінії */
