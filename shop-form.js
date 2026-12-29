@@ -115,6 +115,8 @@
             const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data });
             const result = await res.json();
             if (!res.ok || String(result.success) === "false") throw new Error(result.message || res.status);
+            // Помітка для самої людини праворуч від форми (shop-log.js)
+            if (window.ShopLog) window.ShopLog.add({ channel, handle: handle.value.trim(), task: task.value.trim() });
             form.reset();
             pick("");
             autosize();

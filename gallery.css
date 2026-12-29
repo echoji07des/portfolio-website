@@ -870,18 +870,80 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 
 .shop-page .order-consent + .shop-form-note { margin-top: 12px; }
 
+/* Помітки людини про надіслані заявки (shop-log.js) */
+.shop-page .shop-log {
+    width: max(592px, calc(50% + var(--end) - var(--start)));
+    max-width: 100%;
+    min-width: 0;
+    margin: 60px 0 0 var(--start);
+}
+
+.shop-page .shop-log[hidden] { display: none; }
+
+.shop-page .shop-log-list {
+    max-width: 592px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.shop-page .shop-log-item {
+    padding: 16px 0;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.shop-page .shop-log-item p { margin: 0 0 4px; }
+.shop-page .shop-log-item .shop-log-sent { font-weight: 500; }
+.shop-page .shop-log-item .shop-log-until { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 12px 0 0; color: rgb(var(--ink-rgb) / 0.6); }
+
+/* Опис: чотири рядки, решта — за кнопкою */
+.shop-page .shop-log-task {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.shop-page .shop-log-task.is-full { display: block; }
+
+.shop-page .shop-log-item button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    text-underline-position: from-font;
+    cursor: pointer;
+}
+
 @container about (min-width: 1100px) {
     .shop-page .shop-form {
         grid-area: 5 / 1;
         width: auto;
         margin-top: 0;
     }
+
+    /* Помітки — праворуч від форми, у колонці запитань */
+    .shop-page .shop-log {
+        grid-area: 5 / 2;
+        width: auto;
+        margin: 0;
+    }
 }
 
 @container about (max-width: 900px) {
-    .shop-page .shop-form { margin-left: 0; }
+    .shop-page :is(.shop-form, .shop-log) { margin-left: 0; }
 }
 
 @container about (max-width: 560px) {
-    .shop-page :is(.shop-calendar, .shop-form) { margin-top: 48px; }   /* як між розділами прайсу */
+    .shop-page :is(.shop-calendar, .shop-form, .shop-log) { margin-top: 48px; }   /* як між розділами прайсу */
 }
