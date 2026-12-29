@@ -4238,6 +4238,17 @@ body.art-page:is(.universe-page, .about-page) {
     --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
 }
 
+/* «Про мене»: підкреслене посилання в тексті */
+.about-page .about-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.about-page .about-link:hover {
+    text-decoration: none;
+}
+
 /* Шапка — сітка: ліворуч Open to work, заголовок в один рядок, запрошення, кнопка галереї й вкладки;
    праворуч години роботи, а на рівні запрошення — історія Ехо. Вкладки — на 24px нижче історії */
 .universe-page .portfolio-head {
