@@ -920,6 +920,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 }
 
 .shop-page .shop-log-until button {
+    margin-left: auto;   /* праворуч */
     padding: 0;
     border: 0;
     background: none;
