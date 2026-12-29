@@ -184,7 +184,7 @@
         // Порядок розділів на телефоні: що потрібніше замовнику, то нижче, ближче до пальця.
         // На комп'ютері порядок лишається як у розмітці.
         const THUMB_ORDER = ["legal.html", "design.html", "products.html", "portfolio.html", "order.html"];
-        const THUMB_ORDER_ART = ["legal.html", "", "art.html", "gallery.html", "shop.html"];   // "" — «Про мене», поки без адреси (#)
+        const THUMB_ORDER_ART = ["legal.html", "about.html", "art.html", "gallery.html", "shop.html"];
         const links = nav ? Array.from(nav.children) : [];
         const order = body.classList.contains("art-page") ? THUMB_ORDER_ART : THUMB_ORDER;
         const rank = link => order.indexOf((link.getAttribute("href") || "").split(/[?#]/)[0]);
