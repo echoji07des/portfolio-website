@@ -5,7 +5,8 @@
    про це сказано рядком над кнопкою і в політиці конфіденційності.
 
    Під кнопкою видно, скільки секунд триває надсилання; результат з'являється сам, без оновлення сторінки.
-   Час останнього вдалого надсилання лишається в браузері (localStorage, TIME_KEY) і стає підказкою наступного разу.
+   Час останнього вдалого надсилання лишається в браузері (localStorage, TIME_KEY) і ще 3 хвилини видно в підказці.
+   Через 3 хвилини (SHOW) подяка й час зникають, лишається звичайна підказка. Повідомлення про помилку не зникають.
 
    Куди надсилати — data-endpoint у <form>. Поки він порожній, форми на сторінці не видно.
    ========================================================== */
@@ -29,23 +30,41 @@
     const TIME_KEY = "echoji07-send-time";
     const SLOW = 10;      // с: після цього просимо зачекати ще
     const TIMEOUT = 70;   // с: далі не чекаємо
-    let startedAt = 0, ticking = 0, took = 0;
+    const SHOW = 180;     // с: скільки після вдалого надсилання видно подяку й час
+    let startedAt = 0, ticking = 0, took = 0, clearing = 0;
 
     const elapsed = () => Math.max(1, Math.round((Date.now() - startedAt) / 1000));
 
-    function lastTime() {
-        try { return Number(localStorage.getItem(TIME_KEY)) || 0; } catch (e) { return 0; }
+    // Останнє вдале надсилання: { took — секунд, at — коли }, лише поки не минуло SHOW
+    function lastSend() {
+        try {
+            const last = JSON.parse(localStorage.getItem(TIME_KEY));
+            if (last && last.at && Date.now() - last.at < SHOW * 1000) return last;
+            localStorage.removeItem(TIME_KEY);
+        } catch (e) { /* приватний режим */ }
+        return null;
+    }
+
+    // Коли SHOW мине, прибираємо подяку й час
+    function clearLater(ms) {
+        clearTimeout(clearing);
+        clearing = setTimeout(() => {
+            took = 0;
+            if (statusKey === "shop.form.sent") setStatus("");
+            paintHint();
+        }, ms);
     }
 
     // Під кнопкою: лічильник під час надсилання (пояснення — рядком нижче), потім — скільки воно тривало
     function paintHint() {
-        const last = lastTime();
+        const last = lastSend();
         if (startedAt) hint.textContent = t("shop.form.sec", elapsed()) + (elapsed() >= SLOW ? "\n" + t("shop.form.slow") : "");
         else if (took) hint.textContent = t("shop.form.took", took);
-        else hint.textContent = t("shop.form.wait") + (last ? " " + t("shop.form.last", last) : "");
+        else hint.textContent = t("shop.form.wait") + (last ? " " + t("shop.form.last", last.took) : "");
     }
 
     function startTimer() {
+        clearTimeout(clearing);
         startedAt = Date.now();
         took = 0;
         ticking = setInterval(paintHint, 500);
@@ -57,7 +76,10 @@
         took = sent ? elapsed() : 0;
         startedAt = 0;
         clearInterval(ticking);
-        if (sent) try { localStorage.setItem(TIME_KEY, String(took)); } catch (e) { /* приватний режим */ }
+        if (sent) {
+            try { localStorage.setItem(TIME_KEY, JSON.stringify({ took, at: Date.now() })); } catch (e) { /* приватний режим */ }
+            clearLater(SHOW * 1000);
+        }
         paintHint();
     }
     let channel = "", statusKey = "";
@@ -122,6 +144,8 @@
     document.addEventListener("sitelanguagechange", () => { setStatus(statusKey); pick(channel); paintHint(); });
     pick("");
     paintHint();
+    const recent = lastSend();   // сторінку оновили невдовзі після надсилання
+    if (recent) clearLater(recent.at + SHOW * 1000 - Date.now());
 
     // «Німеччина (DE)»: лист читає авторка, тому завжди українською
     function countryName(code) {
