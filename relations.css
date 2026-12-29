@@ -898,21 +898,24 @@ body.universe-page .relations-side .relations-side-title {
 }
 
 /* ---------- Хрестик на телефоні: унизу, під великим пальцем ----------
-   Картка — праворуч від кнопки до анкети; зв'язок двох — унизу білого віконця, посередині */
+   Картка — праворуч від кнопки до анкети; зв'язок двох — у правому нижньому кутку білого віконця */
 
 :is(.relations-actions, .relations-text) .relations-close { display: none; }
 
 @container stage (max-width: 600px) {
     .relations-stage > .relations-close { display: none; }
 
-    .relations-text .relations-close {
-        position: static;
+    /* У правому нижньому кутку, на рівні останнього рядка */
+    .relations-board .relations-text .relations-close {
+        top: auto;
+        right: 2px;
+        bottom: 5px;
+        left: auto;
         display: grid;
-        margin: 4px auto 0;
         color: var(--ink);
     }
 
-    .is-link .relations-text { padding-bottom: 4px; }
+    .relations-text .relations-kind:nth-last-child(2) { padding-right: 32px; }
 
     .relations-actions {
         display: flex;
