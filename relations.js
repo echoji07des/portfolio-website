@@ -123,7 +123,9 @@
 
     world.append(threads);
     surface.setAttribute("aria-hidden", "true");
-    board.append(surface, world, tools, stage);
+    const canvas = el("canvas", "relations-canvas");   // телефон: фон і ниточки одним полотном, див. нижче
+    canvas.setAttribute("aria-hidden", "true");
+    board.append(surface, canvas, world, tools, stage);
     layout.append(board, aside);
     if (!LOCK) root.append(title);   // на сторінці персонажа заголовок — сама вкладка
     root.append(hint, layout);
@@ -260,9 +262,108 @@
             hit.addEventListener("click", () => openLink(link, link.a));
             group.append(hit);
             link.node = group;
+            link.ink = null;   // контури для полотна рахуємо наново
             return group;
         }));
+        drawSoon();
     }
+
+    /* ---------- Телефон і планшет: легка дошка ----------
+       Великі шари (плитки фону, порошинки, ниточки, левітація) не вміщаються у відеопам'ять телефона:
+       під час масштабування вони зникали разом із частинами сторінки. Тому тут фон і ниточки малює
+       одне полотно розміром із саму дошку, а картки лишаються звичайними елементами. Решту — у relations.css (.is-lite) */
+    const lite = window.matchMedia("(max-width: 900px), (pointer: coarse)");
+    const paper = new Image();
+    let drawFrame = 0, thickness = 0;
+
+    function drawSoon() {
+        if (lite.matches && !drawFrame) drawFrame = requestAnimationFrame(drawCanvas);
+    }
+
+    function ink(link) {
+        if (link.ink) return link.ink;
+        const two = uneven(link), a = point(link.a), b = point(link.b);
+        return link.ink = { line: new Path2D(route(link)), ply: new Path2D(ply(link, 0) + ply(link, 1)),
+            dark: link.types.some(isDark), a, b, middle: two ? middle(link) : 0 };
+    }
+
+    function drawCanvas() {
+        cancelAnimationFrame(drawFrame);
+        drawFrame = 0;
+        const W = board.clientWidth, H = board.clientHeight;
+        if (!lite.matches || !W) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(4e6 / (W * H)));   // не більше 4 мегапікселів
+        const w = Math.round(W * dpr), h = Math.round(H * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+        }
+        const pen = canvas.getContext("2d", { alpha: false });
+        const { x, y, k } = view;
+        pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pen.globalAlpha = 1;
+        pen.fillStyle = "#1A1A1A";
+        pen.fillRect(0, 0, W, H);
+
+        // Текстура дошки, за краями — дзеркальні копії
+        if (paper.complete && paper.naturalWidth) {
+            const tw = Math.max(width, height * TEXTURE) * k, th = tw / TEXTURE;
+            const left = x + surfaceLeft * k, top = y + surfaceTop * k;
+            for (let row = -1; row <= 1; row++) {
+                for (let column = -1; column <= 1; column++) {
+                    const tx = left + column * tw, ty = top + row * th;
+                    if (tx > W || ty > H || tx + tw < 0 || ty + th < 0) continue;
+                    pen.save();
+                    pen.translate(tx + (column ? tw : 0), ty + (row ? th : 0));
+                    pen.scale(column ? -1 : 1, row ? -1 : 1);
+                    pen.drawImage(paper, 0, 0, tw, th);
+                    pen.restore();
+                }
+            }
+        }
+
+        // Ниточки: ті самі мазки й товщини, що в relations.css
+        const whole = board.classList.contains("is-whole");
+        pen.setTransform(dpr * k, 0, 0, dpr * k, dpr * x, dpr * y);
+        pen.lineJoin = "round";
+        links.forEach(link => {
+            const faded = link.node.classList.contains("is-faded"), chosen = link.node.classList.contains("is-chosen");
+            const { line, ply: hair, dark, a, b, middle: offset } = ink(link);
+            const base = faded ? 0.08 : chosen ? 1 : 0.5, grey = whole && !chosen;
+            const paint = look => {
+                if (!uneven(link)) return look(link.types[0]);
+                const gradient = pen.createLinearGradient(a[0], a[1], b[0], b[1]);
+                link.types.forEach(type => gradient.addColorStop(offset, look(type)));
+                return gradient;
+            };
+            const color = grey ? "#A9A9B2" : paint(type => data.types[type].color);
+            const stroke = (path, size, alpha, style, cap) => {
+                pen.lineWidth = size / k;
+                pen.globalAlpha = base * alpha;
+                pen.strokeStyle = style;
+                pen.lineCap = cap || "round";
+                pen.stroke(path);
+            };
+            stroke(line, 10, 0.1, color, "butt");
+            stroke(line, 4.5, 0.2, color, "butt");
+            if (dark && !grey) stroke(line, 3.2, 0.6, paint(type => isDark(type) ? SHADE : "rgba(233,233,238,0)"));
+            stroke(line, dark ? 1.8 : 1.1, 1, color);
+            stroke(hair, 0.6, 0.6, color);
+        });
+    }
+
+    function setLite() {
+        board.classList.toggle("is-lite", lite.matches);
+        if (lite.matches && !paper.src) {
+            paper.onload = drawSoon;
+            paper.src = "images/relations/board.webp";
+        }
+        drawSoon();
+    }
+    lite.addEventListener("change", () => {
+        setLite();
+        paint();
+    });
 
     const byType = link => !chosenType || link.types.includes(chosenType);
     const byPerson = link => !chosenPerson || link.a === chosenPerson || link.b === chosenPerson;
@@ -278,6 +379,7 @@
             link.node.classList.toggle("is-chosen", chosen && fits(link));
         });
         cards.forEach((card, id) => card.classList.toggle("is-faded", !!active && !active.includes(id)));
+        drawSoon();
     }
 
     const other = (link, id) => link.a === id ? link.b : link.a;
@@ -630,10 +732,18 @@
     }
 
     function paint() {
+        const setK = () => world.style.setProperty("--k", (1 / view.k).toFixed(3));   // нитки однаково товсті за будь-якого масштабу
+        world.style.transform = "translate(" + view.x.toFixed(2) + "px," + view.y.toFixed(2) + "px) scale(" + view.k.toFixed(4) + ")";
+        if (lite.matches) {
+            drawSoon();
+            // Товщина зон натискання потрібна лише тоді, коли рух скінчився
+            clearTimeout(thickness);
+            thickness = setTimeout(setK, 150);
+            return;
+        }
         surface.style.transform = "translate(" + (view.x + surfaceLeft * view.k).toFixed(2) + "px," +
             (view.y + surfaceTop * view.k).toFixed(2) + "px) scale(" + view.k.toFixed(4) + ")";
-        world.style.transform = "translate(" + view.x.toFixed(2) + "px," + view.y.toFixed(2) + "px) scale(" + view.k.toFixed(4) + ")";
-        world.style.setProperty("--k", (1 / view.k).toFixed(3));   // нитки однаково товсті за будь-якого масштабу
+        setK();
     }
 
     function glide() {
@@ -642,6 +752,7 @@
         const step = rest < 0.6 ? 1 : 0.2;
         ["x", "y", "k"].forEach(key => { view[key] += (goal[key] - view[key]) * step; });
         paint();
+        drawCanvas();   // у тому самому кадрі, що й картки
         if (step < 1) frame = requestAnimationFrame(glide);
     }
 
@@ -649,6 +760,7 @@
         if (!board.clientWidth) return;
         const whole = goal.k <= minScale() * 1.005;
         board.classList.toggle("is-whole", whole);   // на 100% ниточки сірі (relations.css)
+        drawSoon();
         const part = Math.max(0, Math.min(100, Math.log(goal.k / minScale()) / Math.log(MAX / minScale()) * 100));
         percent.textContent = Math.round(goal.k / minScale() * 100) + "%";
         slider.setAttribute("aria-valuetext", percent.textContent);
@@ -909,6 +1021,7 @@
     }
 
     document.addEventListener("sitelanguagechange", render);
+    setLite();
     render();
     fit();
     new ResizeObserver(() => {
