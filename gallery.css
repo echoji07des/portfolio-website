@@ -1078,3 +1078,15 @@ body.shop-page .adopt-cards .adopt-price {
         font-size: 20px;
     }
 }
+
+/* Телефон: фільтр і сортування одним рядком, тумблер — під ними */
+@container about (max-width: 480px) {
+    .shop-page .adopt-filters {
+        flex-wrap: wrap;
+    }
+
+    .shop-page .adopt-hide {
+        order: 1;
+        flex: 1 0 100%;
+    }
+}
