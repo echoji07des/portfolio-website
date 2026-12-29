@@ -5114,6 +5114,7 @@ html[data-theme="dark"] .search-result img {
 @media (max-width: 640px) {
     .design-page #cv {
         flex: 1 0 100%;
+        gap: 12px;   /* від напису до кнопки */
         width: 100%;
         max-width: none;
     }
