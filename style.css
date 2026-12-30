@@ -1661,7 +1661,7 @@ html[lang="uk"] .design-page .skills {
     list-style: none;
 }
 
-/* «Чим малюю»: соцмережі словами */
+/* «За кадром»: соцмережі словами */
 .design-page .skills-social a {
     color: inherit;
     text-decoration: none;
@@ -4282,7 +4282,7 @@ body.art-page:is(.universe-page, .about-page) {
     margin-top: 32px;
 }
 
-/* «Про мене»: запитання — як у магазині (.order-faq), але заголовок врівень із «Чим малюю»,
+/* «Про мене»: запитання — як у магазині (.order-faq), але заголовок врівень із «За кадром»,
    а перше запитання — врівень із підписом «Софт» */
 .about-page.design-page .order-faq {
     margin-top: 0;
@@ -4295,6 +4295,48 @@ body.art-page:is(.universe-page, .about-page) {
 .about-page.design-page .order-faq .acc-body {
     gap: 12px;
     padding: 0 24px 24px;   /* і на телефоні відповідь врівень із запитанням */
+}
+
+/* «За кадром»: списки — рівно під заголовком (числа — під літери «За кадром» / «Backstage», див. .skills) */
+.about-page.design-page .skills {
+    --t: clamp(40px, 6cqw, 110px);
+    --l: 0.075;
+    --w: 5.39;
+}
+
+html[lang="uk"] .about-page.design-page .skills {
+    --l: 0.064;
+    --w: 5.57;
+}
+
+@container about (max-width: 760px) {
+    .about-page.design-page .skills { --t: clamp(40px, 12cqw, 110px); }
+}
+
+/* Заголовки «Часті запитання» й «За кадром» стоять в одному рядку сітки, списки — в другому:
+   коли лівий заголовок переноситься на два рядки, правий блок опускається разом із запитаннями.
+   Відкриті запитання праву колонку не розсувають */
+@container about (min-width: 760.02px) {
+    .about-page .row:has(> .order-faq) {
+        grid-template-rows: auto auto;
+    }
+
+    .about-page .row:has(> .order-faq) > section {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .about-page .row:has(> .order-faq) .section-title {
+        align-self: end;
+    }
+
+    .about-page.design-page .skills {
+        grid-template-columns: repeat(2, max-content);   /* 2 × 2 і на широкому екрані, щоб блок доходив до низу */
+        row-gap: 45px;   /* останнє слово — на рівні нижньої лінії запитань */
+    }
 }
 
 /* «Про мене»: на телефоні кнопки замовлення йдуть після тексту, а не над заголовком */
