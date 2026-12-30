@@ -4314,6 +4314,48 @@ body.art-page:is(.universe-page, .about-page) {
     justify-content: center;
 }
 
+/* Найновіші арти праворуч від питань (about.js): 2 × 2, у ряду однакова висота */
+.about-page .recent-arts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-page .recent-arts li {
+    flex: var(--ratio) 1 0;
+    min-width: 34%;   /* не більше двох у ряду */
+}
+
+.about-page .recent-arts button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.about-page .recent-arts img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.2s ease;
+}
+
+.about-page .recent-arts button:hover img {
+    opacity: 0.85;
+}
+
+/* Телефон: по одній у ряд */
+@container about (max-width: 480px) {
+    .about-page .recent-arts li { flex-basis: 100%; }
+}
+
 /* «Мій всесвіт»: кнопка під абзацом */
 .about-page .about-actions {
     margin-top: 32px;

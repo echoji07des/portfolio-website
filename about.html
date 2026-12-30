@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About me — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=1231d">
+    <link rel="stylesheet" href="style.css?v=1231e">
+    <link rel="stylesheet" href="lightbox.css?v=plain1">
     <script src="prefs.js?v=region3"></script>
 </head>
 <!-- «Про мене» на Art Side: шапка — як у design.html (style.css), без резюме й розділів. Текст — у site.js (artabout.*) -->
@@ -272,6 +273,14 @@
                         </div>
                     </div>
                 </section>
+                <!-- Найновіші арти: картинки підставляє about.js із gallery-data.js -->
+                <div class="row-side recent">
+                    <a class="pill pill--lg" href="gallery.html">
+                        <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        <span data-i18n="shop.gallery">View gallery</span>
+                    </a>
+                    <ul class="recent-arts" id="recent-arts"></ul>
+                </div>
             </div>
 
             <!-- ===== Мій всесвіт: як я до нього прийшла. Праворуч — «Додатково» ===== -->
@@ -335,5 +344,8 @@
     <script src="search.js?v=about1"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1229about"></script>
+    <script src="gallery-data.js?v=39"></script>
+    <script src="about.js?v=1"></script>
+    <script src="lightbox.js?v=gallery1"></script>
 </body>
 </html>
