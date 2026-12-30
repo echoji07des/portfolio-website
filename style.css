@@ -4282,8 +4282,7 @@ body.art-page:is(.universe-page, .about-page) {
     margin-top: 32px;
 }
 
-/* «Про мене»: запитання — як у магазині (.order-faq), але заголовок врівень із «Додатково»,
-   а перше запитання — врівень із підписом «Софт» */
+/* «Про мене»: запитання — як у магазині (.order-faq), але без зайвого відступу зверху */
 .about-page.design-page .order-faq {
     margin-top: 0;
 }
@@ -4321,34 +4320,6 @@ html[lang="uk"] .about-page.design-page .skills {
 
 @container about (max-width: 760px) {
     .about-page.design-page .skills { --t: clamp(40px, 12cqw, 110px); }
-}
-
-/* Заголовки «Часті запитання» й «Додатково» стоять в одному рядку сітки, списки — в другому:
-   коли лівий заголовок переноситься на два рядки, правий блок опускається разом із запитаннями.
-   Відкриті запитання праву колонку не розсувають */
-@container about (min-width: 760.02px) {
-    .about-page .row:has(> .order-faq) {
-        grid-template-rows: auto auto;
-    }
-
-    .about-page .row:has(> .order-faq) > section {
-        display: grid;
-        grid-row: span 2;
-        grid-template-rows: subgrid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: start;
-    }
-
-    .about-page .row:has(> .order-faq) .section-title {
-        align-self: end;
-    }
-
-    .about-page.design-page .skills {
-        /* Списки притиснуті до низу: останнє слово — на рівні нижньої лінії запитань (7 рядків по 68px).
-           Додасте чи приберете запитання — змініть висоту на 68px */
-        align-content: end;
-        min-height: 457px;
-    }
 }
 
 /* «Про мене»: на телефоні кнопки замовлення йдуть після тексту, а не над заголовком */
