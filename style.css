@@ -1661,6 +1661,24 @@ html[lang="uk"] .design-page .skills {
     list-style: none;
 }
 
+/* Соцмережі й YouTube у «Чим малюю»: на всю ширину блока, не розпирають колонки сітки */
+.design-page .skills > .skills-social,
+.design-page .skills > .cta {
+    grid-column: 1 / -1;
+    width: 0;
+    min-width: 100%;
+}
+
+.design-page .skills > .cta { gap: 8px; }   /* разом із відступом підпису — 24 */
+
+/* Усі іконки в один рядок: на вузькому екрані проміжки меншають */
+.design-page .skills-social .social-icons {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+    max-width: 360px;   /* 8 іконок по 24 + проміжки 24 */
+}
+
 @container about (max-width: 1200px) {
     .design-page .columns {
         margin-right: 0;
