@@ -75,10 +75,10 @@
             "artabout.hard": "Hardware",
             "artabout.pc": "PC + graphics tablet (XPPen)",
             "artabout.brush": "Brushes",
-            "artabout.p1a": "Hi! My name is Angelina, and I’m an artist and also a",
+            "artabout.p1a": "Hi! I’m Angelina, an artist and",
             "artabout.p1link": "graphic and web designer",
-            "artabout.p1b": ". I promote my own work, which is all about my universe. You can learn more about it here on my site.",
-            "artabout.p2": "I’ve been drawing since childhood and have always been drawn to creating. That’s why I don’t only draw and design: I also write stories and I’m learning to make animations. I take commissions too, so you’re welcome to get a piece of my art, see your character in my style and support the artist.",
+            "artabout.p1b": ". I’ve been drawing since childhood, and it’s no exaggeration to say it’s part of my life. Right now I’m creating my own original universe through illustrations, stories and animation. You can learn more about it here on the site.",
+            "artabout.p2": "I’m also open for commissions: you can get a piece of my art and support the artist at the same time.",
             "artmenu.legal": "Legal",
 
             /* About Universe (art.html) */
@@ -784,10 +784,10 @@
             "artabout.hard": "Техніка",
             "artabout.pc": "ПК + графічний планшет (XPPen)",
             "artabout.brush": "Пензлі",
-            "artabout.p1a": "Привіт! Мене звати Ангеліна, я художниця, а за сумісництвом",
+            "artabout.p1a": "Привіт! Я Ангеліна — художниця,",
             "artabout.p1link": "графічна й вебдизайнерка",
-            "artabout.p1b": ". Просуваю власну творчість, зосереджену лише на моєму всесвіті. Більше про нього можна дізнатися тут, на моєму сайті.",
-            "artabout.p2": "Малюю з самого дитинства й завжди тяжіла до творчості. Тому я не тільки малюю та займаюся дизайном, а ще й пишу історії та вчуся робити анімації. Також приймаю замовлення, тож ви можете отримати частинку моєї творчості, побачити свого персонажа в моєму стилі й підтримати автора.",
+            "artabout.p1b": ". Малюю з дитинства, і без перебільшення — це частина мого життя. Зараз створюю власний авторський всесвіт через ілюстрації, історії та анімацію. Більше про нього можете дізнатися тут на сайті.",
+            "artabout.p2": "Також я відкрита до замовлень — ви можете придбати частинку моєї творчості й водночас підтримати автора.",
             "artmenu.legal": "Правова інформація",
 
             /* About Universe (art.html) */
