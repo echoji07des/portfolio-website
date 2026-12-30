@@ -4275,6 +4275,15 @@ body.art-page:is(.universe-page, .about-page) {
     margin-bottom: 16px;
 }
 
+/* «Про мене»: підпис і кнопки замовлення — врівень із заголовком, як резюме на Design Side */
+@media (min-width: 901px) {
+    @container about (min-width: 760.02px) {
+        .about-page.design-page .row:has(#about) > .row-side {
+            padding-top: 52px;
+        }
+    }
+}
+
 /* «Про мене»: запитання — як у магазині (.order-faq), але заголовок врівень із «Чим малюю»,
    а перше запитання — врівень із підписом «Софт» */
 .about-page.design-page .order-faq {
