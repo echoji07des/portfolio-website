@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About me — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=1230k">
+    <link rel="stylesheet" href="style.css?v=1230m">
     <script src="prefs.js?v=region3"></script>
 </head>
 <!-- «Про мене» на Art Side: шапка — як у design.html (style.css), без резюме й розділів. Текст — у site.js (artabout.*) -->
@@ -210,7 +210,7 @@
                 </div>
             </div>
 
-            <!-- ===== Часті запитання + За кадром (разом із соцмережами). «Скоро» — ще немає відповіді (artabout.soon у site.js) ===== -->
+            <!-- ===== Часті запитання + Додатково (разом із соцмережами). «Скоро» — ще немає відповіді (artabout.soon у site.js) ===== -->
             <div class="row">
                 <section class="row-main order-faq" aria-labelledby="faq">
                     <h2 class="section-title" id="faq" data-i18n="artabout.faq">FAQ</h2>
@@ -296,21 +296,24 @@
                 </section>
 
                 <section class="row-side" aria-labelledby="tools">
-                    <h2 class="section-title" id="tools" data-i18n="artabout.tools">Backstage</h2>
+                    <h2 class="section-title" id="tools" data-i18n="artabout.tools">Extras</h2>
                     <div class="skills">
                         <div>
                             <p class="caption" data-i18n="artabout.soft">Software</p>
                             <ul><li>Procreate</li><li>Photoshop</li><li>Illustrator</li></ul>
                         </div>
-                        <div>
-                            <p class="caption" data-i18n="artabout.hard">Hardware</p>
-                            <ul><li data-i18n="artabout.soon">Coming soon</li></ul>
+                        <!-- Середня колонка: залізо, під ним пензлі -->
+                        <div class="skills-stack">
+                            <div>
+                                <p class="caption" data-i18n="artabout.hard">Hardware</p>
+                                <ul><li data-i18n="artabout.soon">Coming soon</li></ul>
+                            </div>
+                            <div>
+                                <p class="caption" data-i18n="artabout.brush">Brushes</p>
+                                <ul><li data-i18n="artabout.soon">Coming soon</li></ul>
+                            </div>
                         </div>
-                        <div>
-                            <p class="caption" data-i18n="artabout.brush">Brushes</p>
-                            <ul><li data-i18n="artabout.soon">Coming soon</li></ul>
-                        </div>
-                        <!-- Соцмережі словами: четверта колонка, під «Залізом» -->
+                        <!-- Соцмережі словами: третя колонка -->
                         <div class="skills-social">
                             <p class="caption" id="follow" data-i18n="artabout.follow">Follow me</p>
                             <ul aria-labelledby="follow">
@@ -346,7 +349,7 @@
         </main>
     </div>
 
-    <script src="site.js?v=1230l"></script>
+    <script src="site.js?v=1230m"></script>
     <script src="search.js?v=about1"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1229about"></script>
