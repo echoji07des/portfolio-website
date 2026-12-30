@@ -4275,6 +4275,21 @@ body.art-page:is(.universe-page, .about-page) {
     margin-bottom: 16px;
 }
 
+/* «Про мене»: запитання — як у магазині (.order-faq), але заголовок врівень із «Чим малюю»,
+   а перше запитання — врівень із підписом «Софт» */
+.about-page.design-page .order-faq {
+    margin-top: 0;
+}
+
+.about-page.design-page .order-faq .order-acc {
+    margin-top: 9px;
+}
+
+.about-page.design-page .order-faq .acc-body {
+    gap: 12px;
+    padding: 0 24px 24px;   /* і на телефоні відповідь врівень із запитанням */
+}
+
 /* «Про мене»: на телефоні кнопки замовлення йдуть після тексту, а не над заголовком */
 .about-page.design-page .row:has(#about) > .row-side {
     order: 0;
