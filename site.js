@@ -77,8 +77,7 @@
             "artabout.p1a": "Hi! My name is Angelina, and I’m an artist and also a",
             "artabout.p1link": "graphic and web designer",
             "artabout.p1b": ". I promote my own work, which is all about my universe. You can learn more about it here on my site.",
-            "artabout.p2": "I’ve been drawing since childhood and have always been drawn to creating. That’s why I don’t only draw and design: I also write stories and I’m learning to make animations.",
-            "artabout.p3": "I take commissions too, so you’re welcome to get a piece of my art, see your character in my style and support the artist.",
+            "artabout.p2": "I’ve been drawing since childhood and have always been drawn to creating. That’s why I don’t only draw and design: I also write stories and I’m learning to make animations. I take commissions too, so you’re welcome to get a piece of my art, see your character in my style and support the artist.",
             "artmenu.legal": "Legal",
 
             /* About Universe (art.html) */
@@ -786,8 +785,7 @@
             "artabout.p1a": "Привіт! Мене звати Ангеліна, я художниця, а за сумісництвом",
             "artabout.p1link": "графічна й вебдизайнерка",
             "artabout.p1b": ". Просуваю власну творчість, зосереджену лише на моєму всесвіті. Більше про нього можна дізнатися тут, на моєму сайті.",
-            "artabout.p2": "Малюю з самого дитинства й завжди тяжіла до творчості. Тому я не тільки малюю та займаюся дизайном, а ще й пишу історії та вчуся робити анімації.",
-            "artabout.p3": "Також приймаю замовлення, тож ви можете отримати частинку моєї творчості, побачити свого персонажа в моєму стилі й підтримати автора.",
+            "artabout.p2": "Малюю з самого дитинства й завжди тяжіла до творчості. Тому я не тільки малюю та займаюся дизайном, а ще й пишу історії та вчуся робити анімації. Також приймаю замовлення, тож ви можете отримати частинку моєї творчості, побачити свого персонажа в моєму стилі й підтримати автора.",
             "artmenu.legal": "Правова інформація",
 
             /* About Universe (art.html) */
