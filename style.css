@@ -4302,6 +4302,18 @@ body.art-page:is(.universe-page, .about-page) {
     .about-page.design-page .skills { column-gap: 14px; }
 }
 
+/* Кнопки замовлення: однакова ширина, за довшою; текст по центру */
+.about-page .cta-actions {
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: start;
+}
+
+.about-page .cta-actions .pill {
+    width: 100%;
+    justify-content: center;
+}
+
 /* «Мій всесвіт»: кнопка під абзацом */
 .about-page .about-actions {
     margin-top: 32px;
