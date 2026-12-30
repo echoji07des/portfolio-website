@@ -4277,6 +4277,11 @@ body.art-page:is(.universe-page, .about-page) {
     }
 }
 
+/* «Мій всесвіт»: кнопка під абзацом */
+.about-page .about-actions {
+    margin-top: 32px;
+}
+
 /* «Про мене»: запитання — як у магазині (.order-faq), але заголовок врівень із «Чим малюю»,
    а перше запитання — врівень із підписом «Софт» */
 .about-page.design-page .order-faq {
