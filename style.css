@@ -4271,8 +4271,24 @@ body.art-page:is(.universe-page, .about-page) {
 /* «Про мене»: підпис і кнопки замовлення — врівень із заголовком, як резюме на Design Side */
 @media (min-width: 901px) {
     @container about (min-width: 760.02px) {
+        /* Правий край підпису — там, де починається «Доступна: Пн–Пт…»: 208px — ширина цього рядка.
+           Якщо місця мало, блок лишається біля лівого краю колонки (--cta — ширина підпису) */
         .about-page.design-page .row:has(#about) > .row-side {
+            --cta: 220px;
+
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
             padding-top: 52px;
+            padding-right: clamp(0px, 100% - var(--cta), 208px);
+        }
+
+        html[lang="uk"] .about-page.design-page .row:has(#about) > .row-side { --cta: 272px; }
+
+        .about-page.design-page .row:has(#about) > .row-side > .cta {
+            flex: none;
+            width: var(--cta);
+            white-space: nowrap;
         }
     }
 }
