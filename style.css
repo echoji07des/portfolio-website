@@ -1661,14 +1661,14 @@ html[lang="uk"] .design-page .skills {
     list-style: none;
 }
 
-/* «Додатково»: соцмережі словами */
-.design-page .skills-social a {
+/* «Додатково»: соцмережі й пензлі — посилання словами */
+.design-page .skills a {
     color: inherit;
     text-decoration: none;
     transition: opacity 0.2s ease;
 }
 
-.design-page .skills-social a:hover {
+.design-page .skills a:hover {
     opacity: 0.55;
 }
 
@@ -4277,6 +4277,15 @@ body.art-page:is(.universe-page, .about-page) {
     }
 }
 
+/* Вузька права колонка й малий телефон: проміжки між трьома колонками менші */
+@container about (min-width: 760.02px) and (max-width: 880px) {
+    .about-page.design-page .skills { column-gap: 14px; }
+}
+
+@container about (max-width: 380px) {
+    .about-page.design-page .skills { column-gap: 14px; }
+}
+
 /* «Мій всесвіт»: кнопка під абзацом */
 .about-page .about-actions {
     margin-top: 32px;
@@ -4306,11 +4315,12 @@ body.art-page:is(.universe-page, .about-page) {
     min-width: max-content;   /* короткий заголовок: колонки не злипаються */
 }
 
-/* Середня колонка: «Залізо», під ним «Пензлі» */
+/* Середня колонка: «Техніка», під ним «Пензлі» */
 .about-page .skills-stack {
     display: flex;
     flex-direction: column;
     gap: 40px;
+    max-width: 118px;   /* довга назва планшета переноситься, щоб три колонки вміщалися на телефоні */
 }
 
 html[lang="uk"] .about-page.design-page .skills {
