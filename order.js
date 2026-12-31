@@ -22,6 +22,7 @@
     const phoneEl   = document.getElementById("order-phone");
     const taskEl    = document.getElementById("order-task");
     const consentEl = document.getElementById("order-consent");
+    const termsEl   = document.getElementById("order-terms");
     const submitBtn = document.getElementById("order-submit");
     const statusEl  = document.getElementById("order-status");
 
@@ -221,14 +222,14 @@
     });
 
     function setInvalid(el, bad) {
-        const target = el === consentEl ? el.closest(".order-check") : el;
+        const target = el.type === "checkbox" ? el.closest(".order-check") : el;
         if (target) target.classList.toggle("is-invalid", bad);
         if (bad) el.setAttribute("aria-invalid", "true");
         else el.removeAttribute("aria-invalid");
     }
 
-    [nameEl, emailEl, phoneEl, taskEl, consentEl].forEach(el => {
-        el.addEventListener(el === consentEl ? "change" : "input", () => setInvalid(el, false));
+    [nameEl, emailEl, phoneEl, taskEl, consentEl, termsEl].forEach(el => {
+        el.addEventListener(el.type === "checkbox" ? "change" : "input", () => setInvalid(el, false));
     });
 
     function validate() {
@@ -242,7 +243,8 @@
             email:   email.length === 0,
             task:    task.length === 0,
             contact: !contactKey,
-            consent: !consentEl.checked
+            consent: !consentEl.checked,
+            terms:   !termsEl.checked
         };
         const badEmail = !missing.email && !EMAIL_RE.test(email);
         const badPhone = phoneDigits.length > 0 && phoneDigits.length < 9;
@@ -253,9 +255,10 @@
         setInvalid(selectToggle, missing.contact);
         setInvalid(taskEl, missing.task);
         setInvalid(consentEl, missing.consent);
+        setInvalid(termsEl, missing.terms);
 
         let key = "";
-        if (missing.name || missing.email || missing.task || missing.contact || missing.consent) key = "order.status.required";
+        if (missing.name || missing.email || missing.task || missing.contact || missing.consent || missing.terms) key = "order.status.required";
         else if (badEmail) key = "order.status.email";
         else if (badPhone) key = "order.status.phone";
 
@@ -263,7 +266,7 @@
 
         // Підказки під кнопкою немає: незаповнені поля просто підсвічуються лінією
         setStatus("");
-        const firstBad = [nameEl, emailEl, phoneEl, selectToggle, taskEl, consentEl].find(el => el.getAttribute("aria-invalid") === "true");
+        const firstBad = [nameEl, emailEl, phoneEl, selectToggle, taskEl, consentEl, termsEl].find(el => el.getAttribute("aria-invalid") === "true");
         if (firstBad) firstBad.focus();
         return false;
     }

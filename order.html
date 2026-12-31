@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Service — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="style.css?v=1229j">
+    <link rel="stylesheet" href="style.css?v=1231m">
     <script src="prefs.js"></script>
 </head>
 <!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
@@ -324,6 +324,10 @@
                                 <input type="checkbox" id="order-consent" name="consent" required>
                                 <span><span data-i18n="order.consent.before">I consent to the processing of my</span> <a href="legal.html" target="_blank" rel="noopener" data-i18n="order.consent.link">Personal Data</a></span>
                             </label>
+                            <label class="order-check">
+                                <input type="checkbox" id="order-terms" name="terms" required>
+                                <span><span data-i18n="order.terms.before">I have read and accept the</span> <a href="legal.html#terms-of-service" target="_blank" rel="noopener" data-i18n="order.terms.link">terms of use</a></span>
+                            </label>
                         </div>
 
                         <button type="submit" class="pill pill--lg order-submit" id="order-submit">
@@ -582,11 +586,11 @@
         </main>
     </div>
 
-    <script src="site.js?v=1229g"></script>
+    <script src="site.js?v=1231m"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1228a"></script>
-    <script src="order.js?v=2"></script>
+    <script src="order.js?v=1231terms"></script>
     <script src="price.js?v=price7"></script>
     <script src="calendar.js?v=cal1"></script>
 </body>

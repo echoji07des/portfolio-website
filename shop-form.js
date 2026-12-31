@@ -18,7 +18,8 @@
     if (!form || !form.dataset.endpoint) return;   // немає куди надсилати — форма лишається прихованою
     form.closest(".shop-form").hidden = false;
 
-    const nick = form.elements.nick, handle = form.elements.handle, task = form.elements.task, consent = form.elements.consent;
+    const nick = form.elements.nick, handle = form.elements.handle, task = form.elements.task;
+    const consent = form.elements.consent, terms = form.elements.terms;   // персональні дані й умови використання
     const select = form.querySelector(".order-select"), toggle = select.querySelector(".order-select-toggle");
     const label = select.querySelector(".order-select-label"), menu = select.querySelector(".order-select-menu");
     const options = Array.from(menu.querySelectorAll("[data-channel]"));
@@ -85,7 +86,7 @@
     let channel = "", statusKey = "";
 
     function setInvalid(node, bad) {
-        (node === consent ? node.closest(".order-check") : node).classList.toggle("is-invalid", bad);
+        (node.type === "checkbox" ? node.closest(".order-check") : node).classList.toggle("is-invalid", bad);
         if (bad) node.setAttribute("aria-invalid", "true");
         else node.removeAttribute("aria-invalid");
     }
@@ -133,7 +134,7 @@
     document.addEventListener("click", event => { if (!select.contains(event.target)) setOpen(false); });
 
     [nick, handle, task].forEach(node => node.addEventListener("input", () => setInvalid(node, false)));
-    consent.addEventListener("change", () => setInvalid(consent, false));
+    [consent, terms].forEach(node => node.addEventListener("change", () => setInvalid(node, false)));
 
     function autosize() {
         task.style.height = "auto";
@@ -155,7 +156,7 @@
 
     form.addEventListener("submit", async event => {
         event.preventDefault();
-        const bad = [[nick, !nick.value.trim()], [toggle, !channel], [handle, !handle.value.trim()], [task, !task.value.trim()], [consent, !consent.checked]];
+        const bad = [[nick, !nick.value.trim()], [toggle, !channel], [handle, !handle.value.trim()], [task, !task.value.trim()], [consent, !consent.checked], [terms, !terms.checked]];
         bad.forEach(([node, wrong]) => setInvalid(node, wrong));
         setStatus("");
         const first = bad.find(item => item[1]);
