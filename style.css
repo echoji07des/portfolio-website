@@ -4318,10 +4318,10 @@ body.art-page:is(.universe-page, .about-page) {
     justify-content: center;
 }
 
-/* «Про мене»: між розділами 180 (на Design Side — 80, на телефоні й планшеті — як було) */
+/* «Про мене»: між розділами 120 (на Design Side — 80, на телефоні й планшеті — як було) */
 @media (min-width: 901px) {
     .about-page.design-page .row + .row {
-        margin-top: 180px;
+        margin-top: 120px;
     }
 }
 
