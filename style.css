@@ -4335,9 +4335,9 @@ body.art-page:is(.universe-page, .about-page) {
     overscroll-behavior-x: contain;
     scrollbar-width: none;
 
-    /* Праворуч картинки плавно стають прозорими; --fade зменшує about.js біля кінця стрічки */
-    -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--fade, 32%));
-    mask-image: linear-gradient(to left, transparent, #000 var(--fade, 32%));
+    /* Праворуч картинки плавно стають напівпрозорими (до 50%); --fade зменшує about.js біля кінця стрічки */
+    -webkit-mask-image: linear-gradient(to left, rgb(0 0 0 / 0.5), #000 var(--fade, 32%));
+    mask-image: linear-gradient(to left, rgb(0 0 0 / 0.5), #000 var(--fade, 32%));
 }
 
 .about-page .recent-arts::-webkit-scrollbar {
