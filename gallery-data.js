@@ -2,11 +2,13 @@
    Дані галереї (gallery.html). Щоб додати арт, достатньо дописати рядок у works.
 
    works — арти, скетчі та арти від аудиторії:
-     type   "art" (фул рендер) | "sketch" (скетч) | "trad" (традиційний, на папері) | "location" (локація) | "audience" (від аудиторії)
+     type   "art" (фул рендер) | "sketch" (скетч) | "trad" (традиційний, на папері) | "location" (локація) | "anim" (анімація) | "audience" (від аудиторії)
      chars  усі персонажі на малюнку: ["kashi", "echo"] — арт знайдеться за кожним із них;
             якщо на локації нікого немає — chars: [], а назву місця можна дати в title
      date   "2025-08-14", "2025-08" або "2025" — за нею працюють рік і сортування
      src    файл картинки: "images/gallery/kashi-01.webp"
+     Анімація: src — відео mp4, thumb — кадр-обкладинка (обов'язково), w і h — розміри відео:
+     { type: "anim", chars: ["tenshi"], date: "2026-04-14", w: 1280, h: 846, src: "images/gallery/….mp4", thumb: "images/gallery/…-poster.webp" }
    commissions — комішени: type "art" | "sketch" | "trad" | "request" (реквест, forWho — для кого), date, src і tags — кадр та фон (id зі списку commissionTags):
      { type: "art", tags: ["full-body", "simple-bg"], date: "2026-05", src: "images/gallery/…" }
    refs — рефи: char, date, src. Реф вибраного персонажа закріплюється на початку галереї.

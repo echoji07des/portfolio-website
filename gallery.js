@@ -43,10 +43,12 @@
     const isRefs = () => state.tab === "refs";
     // Які типи пропонує список у кожному розділі (немає розділу — немає списку)
     const KINDS = {
-        mine: ["art", "sketch", "trad", "location"],
+        mine: ["art", "sketch", "trad", "anim", "location"],
         refs: ["location"],
         commissions: ["art", "sketch", "trad", "request"]
     };
+    // «Анімація» з'являється у списку, щойно в gallery-data.js є хоч одна
+    if (!works.some(w => w.type === "anim")) KINDS.mine = KINDS.mine.filter(kind => kind !== "anim");
     const kindsHere = () => KINDS[state.tab] || [];
     const hasKind = () => kindsHere().length > 0;
     const picked = () => isCommissions() ? "tags" : "chars";          // що вибирають тегами в цьому розділі
@@ -169,6 +171,7 @@
         el.dataset.type = item.type;
         el.innerHTML =
             '<button type="button" class="gallery-frame" data-lb="gallery"><img alt="" loading="lazy" decoding="async">' +
+            (item.type === "anim" ? '<span class="gallery-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></span>' : "") +
             '<span class="gallery-hover" aria-hidden="true"><span class="gallery-hover-name"></span><span class="gallery-hover-meta"></span></span>' +
             '<span class="gallery-pin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 4 4H6l4-4-1-6ZM12 14v6"/></svg><span></span></span></button>';
         const img = el.querySelector("img");
@@ -194,6 +197,7 @@
         const full = item.src || demo(item);
         const thumb = item.thumb || full;
         if (frame.dataset.src !== full) frame.dataset.src = full;
+        if (item.type === "anim") frame.dataset.poster = thumb;
         if (img.getAttribute("src") !== thumb) img.src = thumb;
         img.alt = describe(item);
         frame.dataset.alt = img.alt;

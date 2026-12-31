@@ -828,6 +828,26 @@ body.shop-page .adopt-cards .adopt-price {
     stroke-linejoin: round;
 }
 
+/* Анімація: значок відтворення поверх обкладинки */
+.gallery-page .gallery-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgb(255 252 249 / 0.92);
+    transform: translate(-50%, -50%);
+}
+
+.gallery-play svg {
+    width: 26px;
+    height: 26px;
+    fill: #131032;
+}
+
 /* Підпис при наведенні */
 .gallery-page .gallery-hover {
     position: absolute;
