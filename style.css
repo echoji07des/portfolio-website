@@ -4318,6 +4318,13 @@ body.art-page:is(.universe-page, .about-page) {
     justify-content: center;
 }
 
+/* «Про мене»: між розділами 180 (на Design Side — 80, на телефоні й планшеті — як було) */
+@media (min-width: 901px) {
+    .about-page.design-page .row + .row {
+        margin-top: 180px;
+    }
+}
+
 /* Найновіші арти праворуч від питань (about.js): два ряди, що заходять за правий край екрана */
 .about-page .recent-arts {
     --h: clamp(120px, 91px + 4.7cqw, 176px);   /* висота ряду: низ стрічки врівень із питаннями */
