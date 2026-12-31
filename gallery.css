@@ -650,7 +650,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 }
 
 /* Тумблер «Ховати делікатне» — як у Settings */
-.shop-page .adopt-hide {
+.gallery-page .adopt-hide {
     --s-ink: var(--ink);
     --s-bg: var(--paper);
     display: flex;
@@ -662,8 +662,52 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     cursor: pointer;
 }
 
-body.shop-page .adopt-hide span {
+body.gallery-page .adopt-hide span {
     letter-spacing: -0.02em !important;
+}
+
+.gallery-page .adopt-hide[hidden] {
+    display: none;
+}
+
+/* Галерея: прихований делікатний адопт — той самий блюр, що в магазині */
+.gallery-page .gallery-frame.is-hidden {
+    cursor: default;
+}
+
+.gallery-page .gallery-frame.is-hidden img {
+    filter: blur(28px) brightness(0.6);
+    transform: scale(1.3);
+}
+
+.gallery-page .gallery-frame.is-hidden .gallery-hover {
+    display: none;
+}
+
+.gallery-page .gallery-sensitive {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: center;
+    text-wrap: balance;
+    color: #FFFFFF;
+}
+
+.gallery-page .gallery-sensitive[hidden] {
+    display: none;
+}
+
+.gallery-page .gallery-sensitive svg {
+    flex: none;
+    width: 40px;
+    height: 40px;
 }
 
 /* Прихований адопт: сильний блюр, затемнення й білий напис */

@@ -1,11 +1,12 @@
 /* ==========================================================
    Сторінка Gallery (gallery.html). Дані — у gallery-data.js.
    1) розділи: «OC Content» (лише свої роботи, з фільтром за типом), «Референси»,
-      «Комішени» (теги кадру й фону замість імен, теж із типом), «Від аудиторії»;
-      рік і сортування працюють у кожному розділі, персонажі (можна кілька) — в усіх, крім комішенів
+      «Комішени» (теги кадру й фону замість імен, теж із типом), «Адопти» (дані — adopts-data.js, спільні з магазином;
+      теги — тип адопту, тумблер ховає делікатні), «Від аудиторії»;
+      рік і сортування працюють у кожному розділі, персонажі (можна кілька) — в усіх, крім комішенів та адоптів
    2) реф вибраного персонажа закріплений на початку стрічки
    3) стрічка «як у Pinterest»: кожен фрейм стає в найкоротшу колонку
-   4) вибір зберігається в адресі: gallery.html?type=sketch&char=kashi&year=2025, розділи — ?tab=refs, ?tab=commissions, ?tab=audience
+   4) вибір зберігається в адресі: gallery.html?type=sketch&char=kashi&year=2025, розділи — ?tab=refs, ?tab=commissions, ?tab=adopts, ?tab=audience
    5) підпис і кредит під час перегляду на весь екран (подія lbshow з lightbox.js)
    ========================================================== */
 
@@ -33,14 +34,35 @@
     const refs = data.refs.map((r, i) => Object.assign({}, r, { key: "r" + i, type: r.location ? "concept" : "ref", chars: r.chars || (r.char ? [r.char] : []) }));
     const works = data.works.map((w, i) => Object.assign({}, w, { key: "w" + i }));
     const commissions = (data.commissions || []).map((c, i) => Object.assign({}, c, { key: "c" + i, chars: [] }));
-    const tagById = new Map((data.commissionTags || []).map(tag => [tag.id, tag]));
-    const years = Array.from(new Set(works.concat(refs, commissions).map(i => i.date.slice(0, 4)))).sort().reverse();
+    // Адопти: ті самі, що в магазині. sensitive — не тег, а позначка для тумблера «Ховати делікатне»
+    const adoptTags = [
+        { id: "full",  group: "adopt", uk: "На повний зріст", en: "Full body" },
+        { id: "chibi", group: "adopt", uk: "Чібі",            en: "Chibi" }
+    ];
+    const adopts = (window.ADOPTS || []).filter(a => a.date).map(a => {
+        const name = "ADOPT #" + a.number + (a.name ? " - " + a.name : "");
+        const types = a.types || [];
+        return { key: "a" + a.number, type: "adopt", number: a.number, chars: [], date: a.date, src: a.src, thumb: a.preview, w: a.w, h: a.h,
+            title: { uk: name, en: name }, tags: types.filter(id => id !== "sensitive"), sensitive: types.includes("sensitive") };
+    });
+    const tagById = new Map((data.commissionTags || []).concat(adoptTags).map(tag => [tag.id, tag]));
+    const years = Array.from(new Set(works.concat(refs, commissions, adopts).map(i => i.date.slice(0, 4)))).sort().reverse();
 
     /* ---------- Стан і адреса сторінки ---------- */
 
     const state = { tab: "mine", kind: "", chars: [], tags: [], year: "", sort: "new", together: false };
     const isCommissions = () => state.tab === "commissions";
     const isRefs = () => state.tab === "refs";
+    const isAdopts = () => state.tab === "adopts";
+    const hasTags = () => isCommissions() || isAdopts();              // розділи з тегами замість імен
+    const tagsHere = () => isAdopts() ? adoptTags : isCommissions() ? data.commissionTags : [];
+
+    // Тумблер «Ховати делікатне» спільний із магазином (shop.js): увімкнений, доки людина сама не вимкне
+    const HIDE_KEY = "echoji07-adopts-sensitive";
+    const hideBox = $("gallery-hide-box"), hideSwitch = $("adopt-hide");
+    let hideSensitive = true;
+    try { hideSensitive = localStorage.getItem(HIDE_KEY) !== "show"; } catch (e) { /* приватний режим */ }
+    const isHidden = item => Boolean(item.sensitive) && hideSensitive;
     // Які типи пропонує список у кожному розділі (немає розділу — немає списку)
     const KINDS = {
         mine: ["art", "sketch", "trad", "anim", "location"],
@@ -51,11 +73,13 @@
     if (!works.some(w => w.type === "anim")) KINDS.mine = KINDS.mine.filter(kind => kind !== "anim");
     const kindsHere = () => KINDS[state.tab] || [];
     const hasKind = () => kindsHere().length > 0;
-    const picked = () => isCommissions() ? "tags" : "chars";          // що вибирають тегами в цьому розділі
+    const picked = () => hasTags() ? "tags" : "chars";          // що вибирають тегами в цьому розділі
 
     // Типу немає в цьому розділі — вибір скидається на перший пункт («Усі типи» або «Персонажі»)
     function fixKind() {
         if (hasKind() && !kindsHere().includes(state.kind)) state.kind = "";
+        // Теги з іншого розділу не діють
+        if (hasTags()) state.tags = state.tags.filter(id => tagsHere().some(tag => tag.id === id));
     }
 
     function readUrl() {
@@ -74,25 +98,26 @@
         const q = [];
         if (state.tab !== "mine") q.push("tab=" + state.tab);
         if (hasKind() && state.kind) q.push("type=" + state.kind);
-        if (isCommissions()) {
+        if (hasTags()) {
             if (state.tags.length) q.push("tags=" + state.tags.join(","));
         } else if (state.chars.length) q.push("char=" + state.chars.join(","));
         if (state.year) q.push("year=" + state.year);
         if (state.sort === "old") q.push("sort=old");
-        if (state.together && state.chars.length > 1 && !isCommissions()) q.push("together=1");
+        if (state.together && state.chars.length > 1 && !hasTags()) q.push("together=1");
         history.replaceState(null, "", location.pathname + (q.length ? "?" + q.join("&") : ""));
     }
 
     /* ---------- Відбір ---------- */
 
     function byDate(a, b) {
-        if (a.date === b.date) return 0;
-        return (a.date < b.date ? 1 : -1) * (state.sort === "old" ? -1 : 1);
+        const dir = state.sort === "old" ? -1 : 1;
+        if (a.date === b.date) return ((b.number || 0) - (a.number || 0)) * dir;   // адопти одного дня — за номером
+        return (a.date < b.date ? 1 : -1) * dir;
     }
 
     function matches(item) {
         if (state.year && item.date.slice(0, 4) !== state.year) return false;
-        if (isCommissions()) {
+        if (hasTags()) {
             // У межах групи — будь-який із тегів, між групами — обидва: «Фул боді» + «Простий фон» = фул боді на простому фоні
             const groups = new Set(state.tags.map(id => tagById.get(id).group));
             return Array.from(groups).every(group =>
@@ -108,11 +133,12 @@
         // «ОС контент» — лише свої роботи; тип (фул рендер / скетч) діє тут і в комішенах
         const pool = isRefs() ? refs.filter(r => r.type === (state.kind === "location" ? "concept" : "ref"))
             : isCommissions() ? commissions.filter(c => !state.kind || c.type === state.kind)
+            : isAdopts() ? adopts
             : state.tab === "audience" ? works.filter(w => w.type === "audience")
             : works.filter(w => KINDS.mine.includes(w.type) && (!state.kind || w.type === state.kind));
         const found = pool.filter(matches).sort(byDate);
         // Закріплені рефи не залежать від року й розділу: найновіший реф кожного вибраного персонажа
-        const pinned = state.tab === "refs" || isCommissions() ? [] : state.chars
+        const pinned = isRefs() || hasTags() ? [] : state.chars
             .map(id => refs.filter(r => r.type === "ref" && r.char === id).sort((a, b) => a.date < b.date ? 1 : -1)[0])
             .filter(Boolean);
         return { pinned, found };
@@ -137,7 +163,7 @@
     // Заглушка для запису без src
     function demo(item) {
         const w = 600, h = Math.round(600 * (item.h || 5) / (item.w || 4));
-        const tone = { art: "#D9DAEC", sketch: "#ECECF4", trad: "#EDE6DC", location: "#D5E0E6", audience: "#EADFE2", request: "#E6DFEA", concept: "#D5E0E6", ref: "#C6C8E2" }[item.type];
+        const tone = { art: "#D9DAEC", sketch: "#ECECF4", trad: "#EDE6DC", location: "#D5E0E6", audience: "#EADFE2", request: "#E6DFEA", concept: "#D5E0E6", adopt: "#E3DDF0", ref: "#C6C8E2" }[item.type];
         const line = (text, y, size) => '<text x="300" y="' + y + '" font-size="' + size + '">' + text + "</text>";
         const lines = labels(item).length ? labels(item) : [titleOf(item)].filter(Boolean);
         const top = h / 2 - lines.length * 22;
@@ -173,6 +199,7 @@
             '<button type="button" class="gallery-frame" data-lb="gallery"><img alt="" loading="lazy" decoding="async">' +
             (item.type === "anim" ? '<span class="gallery-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></svg></span>' : "") +
             '<span class="gallery-hover" aria-hidden="true"><span class="gallery-hover-name"></span><span class="gallery-hover-meta"></span></span>' +
+            (item.sensitive ? '<span class="gallery-sensitive" hidden><svg aria-hidden="true"><use href="#i-eye-off"/></svg><span></span></span>' : "") +
             '<span class="gallery-pin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 4 4H6l4-4-1-6ZM12 14v6"/></svg><span></span></span></button>';
         const img = el.querySelector("img");
         if (item.w && item.h) ratios.set(item.key, item.h / item.w);
@@ -203,6 +230,15 @@
         frame.dataset.alt = img.alt;
         el.querySelector(".gallery-hover-name").textContent = titleOf(item) || names(item);
         el.querySelector(".gallery-hover-meta").textContent = typeName(item) + " · " + dateText(item);
+        // Прихований делікатний адопт: заблюрений, на весь екран не відкривається й у гортання не потрапляє
+        if (item.sensitive) {
+            const hidden = isHidden(item), note = el.querySelector(".gallery-sensitive");
+            frame.classList.toggle("is-hidden", hidden);
+            frame.disabled = hidden;
+            if (hidden) frame.removeAttribute("data-lb"); else frame.dataset.lb = "gallery";
+            note.hidden = !hidden;
+            note.lastChild.textContent = t("gallery.sensitive");
+        }
         const pin = el.querySelector(".gallery-pin");
         pin.hidden = !isPinned;
         pin.lastChild.textContent = t("gallery.kind.ref");
@@ -295,7 +331,9 @@
             tab.tabIndex = on ? 0 : -1;
             if (on) grid.parentElement.setAttribute("aria-labelledby", tab.id);
         });
-        if (charBox.dataset.mode !== picked()) buildTags();
+        if (charBox.dataset.mode !== tagMode()) buildTags();
+        hideBox.hidden = !isAdopts();
+        hideSwitch.setAttribute("aria-checked", hideSensitive ? "true" : "false");
         charBox.querySelectorAll("button").forEach(btn => {
             btn.setAttribute("aria-pressed", state[picked()].includes(btn.dataset.id) ? "true" : "false");
         });
@@ -313,7 +351,7 @@
 
         count.textContent = countText(found.length);
         empty.hidden = found.length > 0;
-        together.hidden = state.chars.length < 2 || state.tab === "refs" || isCommissions();
+        together.hidden = state.chars.length < 2 || isRefs() || hasTags();
         together.setAttribute("aria-pressed", state.together ? "true" : "false");
         reset.hidden = !(hasKind() && state.kind) && !state[picked()].length && !state.year;
     }
@@ -327,12 +365,13 @@
     }
 
     // Імена за алфавітом поточної мови; у комішенах — теги кадру й фону в порядку з gallery-data.js
+    const tagMode = () => hasTags() ? state.tab : "chars";
     function buildTags() {
-        charBox.dataset.mode = picked();
-        const ariaKey = isCommissions() ? "gallery.tags" : "gallery.characters";
+        charBox.dataset.mode = tagMode();
+        const ariaKey = isCommissions() ? "gallery.tags" : isAdopts() ? "shop.adopt.type" : "gallery.characters";
         charBox.dataset.i18nAria = ariaKey;
         charBox.setAttribute("aria-label", t(ariaKey));
-        const list = isCommissions() ? data.commissionTags
+        const list = hasTags() ? tagsHere()
             : data.characters.slice().sort((a, b) => (b.first ? 1 : 0) - (a.first ? 1 : 0) || a[lang()].localeCompare(b[lang()], lang()));
         charBox.scrollLeft = 0;
         charBox.replaceChildren(...list.map(c => {
@@ -378,6 +417,12 @@
         if (!btn) return;
         const id = btn.dataset.id, key = picked(), now = state[key];
         change({ [key]: now.includes(id) ? now.filter(c => c !== id) : now.concat(id) });
+    });
+
+    hideBox.addEventListener("click", () => {
+        hideSensitive = !hideSensitive;
+        try { localStorage.setItem(HIDE_KEY, hideSensitive ? "hide" : "show"); } catch (e) { /* приватний режим */ }
+        render(false);
     });
 
     together.addEventListener("click", () => change({ together: !state.together }));

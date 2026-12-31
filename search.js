@@ -40,7 +40,7 @@ const SUGGESTIONS = [
     { title: "About me", titleUk: "Про мене", side: "art", url: "about.html", keywords: "about me artist echoji07 про мене художниця" },
     { title: "Shop", titleUk: "Магазин", side: "art", url: "shop.html", keywords: "shop store merch keychains postcards prints adopts commissions магазин мерч брелки листівки поліграфія адопти комішени" },
     { title: "Commission calendar", titleUk: "Календар комішенів", side: "art", url: "shop.html#calendar", keywords: "calendar availability schedule booking commissions календар зайнятість бронювання комішени" },
-    { title: "Gallery", titleUk: "Галерея", side: "art", url: "gallery.html", keywords: "gallery art sketches references refs audience fanart characters галерея арти скетчі рефи персонажі" }
+    { title: "Gallery", titleUk: "Галерея", side: "art", url: "gallery.html", keywords: "gallery art sketches references refs audience fanart characters adopts адопти галерея арти скетчі рефи персонажі" }
 ];
 
 // Підпис сторони береться з перекладів (site.js), щоб відповідати вибраній мові
