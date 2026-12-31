@@ -46,6 +46,14 @@
     paint();
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
+    /* ---------- Згасання праворуч: 32% ширини, а в кінці стрічки зникає, щоб останні арти було видно ---------- */
+    function fade() {
+        const left = strip.scrollWidth - strip.clientWidth - strip.scrollLeft;
+        strip.style.setProperty("--fade", Math.max(0, Math.min(strip.clientWidth * 0.32, left)) + "px");
+    }
+    strip.addEventListener("scroll", fade, { passive: true });
+    new ResizeObserver(fade).observe(strip);
+
     /* ---------- Гортання мишкою: потягнути стрічку; після протягування клік арт не відкриває ---------- */
     let startX = 0, startLeft = 0, dragging = false, moved = false;
     strip.addEventListener("pointerdown", event => {
