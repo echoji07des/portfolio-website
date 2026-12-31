@@ -103,6 +103,7 @@ window.GALLERY = {
         { type: "art",      chars: ["gagan", "kashi", "echo"],  date: "2026-06-08", w: 2560, h: 1472, src: "images/gallery/gagan-kashi-echo-2026.webp", thumb: "images/gallery/gagan-kashi-echo-2026-thumb.webp" },
         { type: "location", chars: ["fear"],                    date: "2026-05-10", w: 1290, h: 2576, src: "images/gallery/fear-boat-koi-2026.webp", thumb: "images/gallery/fear-boat-koi-2026-thumb.webp" },
         { type: "location", chars: ["fuyo", "kashi", "lai-sheng"], date: "2026-04-23", w: 2482, h: 999, src: "images/gallery/temple-2026-04.webp", thumb: "images/gallery/temple-2026-04-thumb.webp" },
+        { type: "anim",     chars: ["tenshi", "echo", "toko"],   date: "2026-04-14", w: 1280, h: 840, src: "images/gallery/tenshi-echo-anim-2026.mp4", thumb: "images/gallery/tenshi-echo-anim-2026-poster.webp" },
         { type: "art",      chars: ["kashi"],                   date: "2026-02-14", w: 2560, h: 993, src: "images/gallery/kashi-sunset-2026.webp", thumb: "images/gallery/kashi-sunset-2026-thumb.webp" },
         { type: "art",      chars: ["kai-wen"],                 date: "2026-02-14", w: 2560, h: 996, src: "images/gallery/kai-wen-birds-2026.webp", thumb: "images/gallery/kai-wen-birds-2026-thumb.webp" },
         { type: "art",      chars: ["hokka"],                   date: "2026-02-14", w: 2560, h: 993, src: "images/gallery/hokka-candles-2026.webp", thumb: "images/gallery/hokka-candles-2026-thumb.webp" },
