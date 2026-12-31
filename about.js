@@ -1,13 +1,14 @@
 /* ==========================================================
-   «Про мене» (about.html): найновіші арти з галереї під кнопкою «Переглянути галерею».
-   Беруться самі з gallery-data.js: 4 найсвіжіші горизонтальні рендери (type "art").
-   Новий арт у галереї — і він з'явиться тут без правок. Клік відкриває арт на весь екран (lightbox.js).
+   «Про мене» (about.html): стрічка найновіших артів під кнопкою «Переглянути галерею».
+   Беруться самі з gallery-data.js: найсвіжіші горизонтальні рендери (type "art").
+   Новий арт у галереї — і він з'явиться тут першим. Два ряди заходять за правий край екрана:
+   гортаються пальцем, тачпадом або мишкою (потягнути). Клік відкриває арт на весь екран (lightbox.js).
    ========================================================== */
 (function () {
     "use strict";
-    const COUNT = 4;
-    const list = document.getElementById("recent-arts");
-    if (!list || !window.GALLERY) return;
+    const COUNT = 8;
+    const strip = document.getElementById("recent-arts");
+    if (!strip || !window.GALLERY) return;
 
     const lang = () => (document.documentElement.lang === "uk" ? "uk" : "en");
     const nameOf = id => (window.GALLERY.characters.find(c => c.id === id) || {})[lang()] || "";
@@ -18,24 +19,54 @@
         .sort((a, b) => b.date.localeCompare(a.date))
         .slice(0, COUNT);
 
+    // Кожен наступний арт іде в коротший ряд: найновіші — ліворуч, а ряди майже однакової довжини
+    const track = strip.appendChild(document.createElement("div"));
+    track.className = "recent-track";
+    const rows = [0, 0].map(() => ({ el: track.appendChild(document.createElement("ul")), length: 0 }));
+    const painted = [];
+
     items.forEach(item => {
-        const li = document.createElement("li");
-        // Ширина за пропорцією: картинки в ряду однакової висоти й нічого не обрізано
-        li.style.setProperty("--ratio", (item.w / item.h).toFixed(4));
-        li.innerHTML = '<button type="button" data-lb="recent"><img loading="lazy" decoding="async"></button>';
+        const ratio = item.w / item.h;
+        const row = rows[1].length < rows[0].length ? rows[1] : rows[0];
+        row.length += ratio;
+        const li = row.el.appendChild(document.createElement("li"));
+        li.style.setProperty("--ratio", ratio.toFixed(4));
+        li.innerHTML = '<button type="button" data-lb="recent"><img decoding="async" loading="lazy" draggable="false"></button>';
         const button = li.firstChild, img = button.firstChild;
         button.dataset.src = item.src;
         img.width = item.w;
         img.height = item.h;
         img.src = item.thumb || item.src;
-        list.append(li);
+        painted.push([button, item]);
     });
 
     function paint() {
-        list.querySelectorAll("button").forEach((button, i) => {
-            button.dataset.alt = button.firstChild.alt = describe(items[i]);
-        });
+        painted.forEach(([button, item]) => { button.dataset.alt = button.firstChild.alt = describe(item); });
     }
     paint();
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+    /* ---------- Гортання мишкою: потягнути стрічку; після протягування клік арт не відкриває ---------- */
+    let startX = 0, startLeft = 0, dragging = false, moved = false;
+    strip.addEventListener("pointerdown", event => {
+        moved = false;
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        dragging = true;
+        startX = event.clientX;
+        startLeft = strip.scrollLeft;
+    });
+    window.addEventListener("pointermove", event => {
+        if (!dragging) return;
+        const shift = event.clientX - startX;
+        if (Math.abs(shift) > 5) moved = true;
+        if (moved) strip.scrollLeft = startLeft - shift;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointercancel", () => { dragging = false; });
+    strip.addEventListener("click", event => {
+        if (!moved) return;
+        event.preventDefault();
+        event.stopPropagation();
+        moved = false;
+    }, true);
 })();

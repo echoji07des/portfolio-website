@@ -4274,8 +4274,6 @@ body.art-page:is(.universe-page, .about-page) {
         /* Правий край підпису — там, де починається «Доступна: Пн–Пт…»: 208px — ширина цього рядка.
            Якщо місця мало, блок лишається біля лівого краю колонки (--cta — ширина підпису) */
         .about-page.design-page .row:has(#about) > .row-side {
-            --cta: 220px;
-
             display: flex;
             justify-content: flex-end;
             align-items: flex-start;
@@ -4283,7 +4281,13 @@ body.art-page:is(.universe-page, .about-page) {
             padding-right: clamp(0px, 100% - var(--cta), 208px);
         }
 
-        html[lang="uk"] .about-page.design-page .row:has(#about) > .row-side { --cta: 272px; }
+        .about-page .row-side { --cta: 220px; }
+        html[lang="uk"] .about-page .row-side { --cta: 272px; }
+
+        /* Галерея починається там само, де кнопки замовлення */
+        .about-page .row-side.recent {
+            margin-left: calc(100% - var(--cta) - clamp(0px, 100% - var(--cta), 208px));
+        }
 
         .about-page.design-page .row:has(#about) > .row-side > .cta {
             flex: none;
@@ -4314,24 +4318,47 @@ body.art-page:is(.universe-page, .about-page) {
     justify-content: center;
 }
 
-/* Найновіші арти праворуч від питань (about.js): 2 × 2, у ряду однакова висота */
+/* Найновіші арти праворуч від питань (about.js): два ряди, що заходять за правий край екрана */
 .about-page .recent-arts {
+    --h: clamp(120px, 91px + 4.7cqw, 176px);   /* висота ряду: низ стрічки врівень із питаннями */
+
+    margin-top: 24px;
+    margin-right: calc(-1 * clamp(16px, 2.3vw, 44px));   /* відступ сторінки (.page) */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.about-page .recent-arts::-webkit-scrollbar {
+    display: none;
+}
+
+.about-page .recent-track {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 12px;
-    margin: 24px 0 0;
+    width: max-content;
+    padding-right: clamp(16px, 2.3vw, 44px);
+}
+
+.about-page .recent-track ul {
+    display: flex;
+    gap: 12px;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.about-page .recent-arts li {
-    flex: var(--ratio) 1 0;
-    min-width: 34%;   /* не більше двох у ряду */
+/* Коротший ряд трохи розтягується, щоб обидва закінчувалися разом */
+.about-page .recent-track li {
+    flex: var(--ratio) 0 calc(var(--h) * var(--ratio));
+    height: var(--h);
 }
 
-.about-page .recent-arts button {
+.about-page .recent-track button {
     display: block;
     width: 100%;
+    height: 100%;
     padding: 0;
     border: 0;
     border-radius: 8px;
@@ -4340,20 +4367,21 @@ body.art-page:is(.universe-page, .about-page) {
     cursor: pointer;
 }
 
-.about-page .recent-arts img {
+.about-page .recent-track img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     transition: opacity 0.2s ease;
 }
 
-.about-page .recent-arts button:hover img {
+.about-page .recent-track button:hover img {
     opacity: 0.85;
 }
 
-/* Телефон: по одній у ряд */
-@container about (max-width: 480px) {
-    .about-page .recent-arts li { flex-basis: 100%; }
+.about-page .recent-track button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
 }
 
 /* «Мій всесвіт»: кнопка під абзацом */
