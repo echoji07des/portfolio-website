@@ -204,7 +204,7 @@
 
 /* Продано: ціна того самого розміру, але 32% і перекреслена; напис за 60px від неї */
 .adopt-buy-sum .is-total.is-sold { color: rgb(var(--ink-rgb) / 0.32); }
-.adopt-buy-sum .is-sold dd { text-decoration: line-through; text-decoration-thickness: 1px; }
+.adopt-buy-sum .is-sold dd { text-decoration: line-through; text-decoration-thickness: 2px; }
 .design-page .adopt-buy-back { align-self: flex-start; margin-top: 24px; }
 
 .design-page .adopt-buy .adopt-buy-sold {
