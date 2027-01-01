@@ -1,12 +1,14 @@
 /* ==========================================================
    Сторінка адопту (adopt.html?id=14, номер — з adopts-data.js). Сюди ведуть картки з магазину (shop.js).
-   Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, оплата (лише Monobank), чайові, пошта для файлів і сума.
-   У проданих замість форми лише ціна й напис «Цей адопт уже продано».
+   Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, ціна, кнопка на VGen і маленька заявка.
+   VGen — основний спосіб купити, там ціна в доларах. Посилання — поле vgen у adopts-data.js, без нього веде на весь магазин VGen.
+   Заявка — для тих, хто хоче заплатити в гривнях або євро: на пошту приходять адопт, валюта, країна, мова сайту й пошта для відповіді.
+   У проданих замість кнопки й заявки лише ціна й напис «Цей адопт уже продано».
    Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»:
    тумблер є і тут, вибір спільний із магазином і галереєю.
 
-   Сайт грошей не приймає: кнопка надсилає запит на пошту (сервіс Web3Forms, ключ — data-key в adopt.html),
-   а посилання для оплати й файли авторка надсилає на пошту покупця сама. Якщо запит не пішов, form-help.js показує лист і Telegram.
+   Сайт грошей не приймає: заявка йде на пошту через сервіс Web3Forms (ключ — data-key в adopt.html), про оплату домовляються в листуванні.
+   Якщо заявка не пішла, form-help.js показує лист і Telegram.
 
    Приватність: введене живе лише на відкритій сторінці. Після надсилання форма видаляється разом із даними,
    а коли людина йде зі сторінки — очищується; у браузері нічого не записується. Про це сказано в adopt.buy.safe (site.js):
@@ -18,9 +20,8 @@
 (function () {
     "use strict";
 
-    const PAY = "Monobank";   // єдиний спосіб оплати адоптів
-    const TIPS = { usd: [0, 3, 5, 10], eur: [0, 3, 5, 10], uah: [0, 50, 100, 200] };   // готові суми чайових
-    const MAX_TIP = { usd: 1000, eur: 1000, uah: 50000 };
+    const VGEN = "https://vgen.co/echoji07/shop";   // коли в адопту немає свого посилання vgen
+    const CURRENCIES = { uah: "гривня", eur: "євро" };
     const TIMEOUT = 40000;
 
     const HIDE_KEY = "echoji07-adopts-sensitive";   // той самий, що в shop.js і gallery.js
@@ -30,8 +31,6 @@
     if (!root || !prices) return;
 
     const t = key => (window.SiteI18n ? window.SiteI18n.t(key) : key);
-    const currency = () => ({ ua: "uah", euro: "eur" }[prices.region()] || "usd");
-    const money = value => prices.money({ usd: value, eur: value, uah: value });
 
     let repaint = null;
 
@@ -66,6 +65,7 @@
     }
 
     function build(adopt) {
+        let touched = false;   // валюту заявки вибрала сама людина
         const name = "ADOPT #" + adopt.number + (adopt.name ? " - " + adopt.name : "");
         document.title = name + " — echoji07";
 
@@ -161,48 +161,45 @@
             return;
         }
 
-        const pay = el("div", "adopt-buy-choice");
-        pay.append(el("p", "", "adopt.buy.pay"), el("p", "adopt-buy-pay", "adopt.buy.card"));
+        // Ціна й основна кнопка: VGen, у доларах
+        const sum = el("dl", "adopt-buy-sum");
+        const cost = el("dd");
+        const line = el("div", "is-total");
+        line.append(el("dt", "", "shop.adopt.price"), cost);
+        sum.append(line);
+        const shownPrice = () => prices.money(prices.fromUsd(adopt.price));
+
+        const usd = adopt.price.usd;
+        const vgen = el("a", "pill pill--lg pill--primary adopt-buy-send");
+        vgen.href = adopt.vgen || VGEN;
+        vgen.target = "_blank";
+        vgen.rel = "noopener noreferrer";
+
+        // Заявка: гривні або євро
+        const ask = el("section", "adopt-buy-ask");
+        ask.append(el("h2", "adopt-buy-subtitle", "adopt.buy.ask"));
+        const pay = el("fieldset", "adopt-buy-choice");
+        pay.append(el("legend", "", "adopt.buy.currency"));
+        const row = el("div", "adopt-buy-options");
+        const inputs = Object.keys(CURRENCIES).map(code => {
+            const label = el("label", "adopt-buy-option");
+            const input = el("input");
+            input.type = "radio";
+            input.name = "currency";
+            input.value = code;
+            input.addEventListener("change", () => { touched = true; pay.classList.remove("is-invalid"); });
+            label.append(input, el("span", "", "adopt.buy." + code));
+            row.append(label);
+            return input;
+        });
+        pay.append(row);
+        // Валюта країни вже вибрана, доки людина сама не змінила (touched)
+        const guess = () => ({ ua: "uah", euro: "eur" }[prices.region()] || "");
+
         const mail = field("email", "adopt.buy.email");
         mail.type = "email";
         mail.autocomplete = "email";
         mail.maxLength = 254;
-
-        // Чайові: готові суми або своя
-        const tips = el("fieldset", "adopt-buy-choice");
-        tips.append(el("legend", "", "adopt.buy.tips"));
-        const tipRow = el("div", "adopt-buy-options");
-        const own = el("input", "adopt-buy-own");
-        own.type = "text";
-        own.inputMode = "numeric";
-        own.autocomplete = "off";
-        own.maxLength = 5;
-        own.dataset.placeholder = "adopt.buy.own";
-        tips.append(tipRow);
-        let tip = 0;
-
-        function paintTips() {
-            tipRow.replaceChildren(...TIPS[currency()].map(value => {
-                const label = el("label", "adopt-buy-option");
-                const input = el("input");
-                input.type = "radio";
-                input.name = "tip";
-                input.checked = !own.value && value === tip;
-                input.addEventListener("change", () => { tip = value; own.value = ""; paintTotal(); });
-                const text = el("span");
-                text.textContent = value ? money(value) : t("adopt.buy.notip");
-                label.append(input, text);
-                return label;
-            }), own);
-        }
-
-        own.addEventListener("input", () => {
-            own.value = own.value.replace(/\D/g, "");
-            tip = Math.min(Number(own.value) || 0, MAX_TIP[currency()]);
-            if (own.value) own.value = String(tip);
-            tipRow.querySelectorAll("input[name=tip]").forEach((input, i) => { input.checked = !own.value && i === 0; });
-            paintTotal();
-        });
 
         const consent = el("label", "order-check adopt-buy-consent");
         const agree = el("input");
@@ -220,24 +217,7 @@
         consent.append(agree, words);
         agree.addEventListener("change", () => consent.classList.remove("is-invalid"));
 
-        // Сума: ціна, чайові, разом
-        const sum = el("dl", "adopt-buy-sum");
-        const cells = {};
-        [["price", "shop.adopt.price"], ["tip", "adopt.buy.tips"], ["total", "adopt.buy.total"]].forEach(([id, key]) => {
-            const row = el("div", id === "total" ? "is-total" : "");
-            cells[id] = el("dd");
-            row.append(el("dt", "", key), cells[id]);
-            sum.append(row);
-        });
-        const price = () => prices.fromUsd(adopt.price)[currency()];
-        function paintTotal() {
-            sum.classList.toggle("is-pending", prices.region() === "pending");
-            cells.price.textContent = money(price());
-            cells.tip.textContent = money(tip);
-            cells.total.textContent = money(price() + tip);
-        }
-
-        const send = el("button", "pill pill--lg pill--primary adopt-buy-send", "adopt.buy.send");
+        const send = el("button", "pill pill--lg adopt-buy-send", "adopt.buy.send");
         send.type = "submit";
         const status = el("p", "order-status");
         status.setAttribute("role", "status");
@@ -247,26 +227,28 @@
             status.textContent = key ? t(key) : "";
         };
 
-        form.append(pay, tips, mail, consent, sum, send, status,
-            el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
+        ask.append(pay, mail, consent, send, status, el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
+        form.append(sum, vgen, el("p", "adopt-buy-note", "adopt.buy.vgennote"), ask);
 
         // Підказка «Заповніть поля» зникає, щойно людина щось вводить
         ["input", "change"].forEach(type => form.addEventListener(type, () => {
             if (/^(adopt\.buy\.required|order\.status\.email)$/.test(status.dataset.key)) setStatus("");
         }));
 
-        // Мова або валюта змінилась, поки сторінка відкрита
-        repaint = regionChanged => {
-            if (regionChanged) { tip = 0; own.value = ""; }   // сума чайових була в іншій валюті
-            paintTips();
+        // Мова або країна змінилась, поки сторінка відкрита
+        repaint = () => {
             paintTexts();
-            paintTotal();
+            sum.classList.toggle("is-pending", prices.region() === "pending");
+            cost.textContent = shownPrice();
+            vgen.textContent = t("adopt.buy.vgen").replace("{price}", "$" + (Number.isInteger(usd) ? usd : usd.toFixed(2)));
+            if (!touched) inputs.forEach(input => { input.checked = input.value === guess(); });
         };
 
         form.addEventListener("submit", async event => {
             event.preventDefault();
             const address = mail.value.trim();
-            const bad = [[mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [consent, !agree.checked]];
+            const picked = inputs.find(input => input.checked);
+            const bad = [[pay, !picked], [mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [consent, !agree.checked]];
             bad.forEach(([node, wrong]) => node.classList.toggle("is-invalid", wrong));
             window.FormHelp.hide();
             const first = bad.find(item => item[1]);
@@ -279,15 +261,14 @@
             const region = window.SiteRegion || {};
             const fields = {
                 "Адопт": name,
-                "Ціна": money(price()),
-                "Чайові": money(tip),
-                "Разом": money(price() + tip),
-                "Спосіб оплати": PAY,
-                "Пошта для файлів": address,
+                "Валюта": CURRENCIES[picked.value],
+                "Ціна, яку бачили": shownPrice(),
+                "Ціна на VGen": "$" + usd,
+                "Пошта для відповіді": address,
                 "Країна": countryName(region.country),
                 "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська"
             };
-            const subject = "Купівля: " + name;
+            const subject = "Заявка на адопт: " + name;
             send.disabled = true;
             setStatus("shop.form.sending");
             try {
@@ -299,14 +280,13 @@
                 });
                 const result = await res.json();
                 if (!res.ok || String(result.success) === "false") throw new Error(result.message || res.status);
-                // Форму з усім введеним прибираємо одразу
+                // Заявку з усім введеним прибираємо одразу
                 const done = el("div", "adopt-buy-done");
-                const thanks = el("h2", "adopt-buy-title", "adopt.buy.sent");
-                thanks.id = "adopt-buy-title";
+                const thanks = el("h2", "adopt-buy-subtitle", "adopt.buy.sent");
                 thanks.tabIndex = -1;
                 done.append(thanks, el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.cleared"));
                 form.reset();
-                form.replaceWith(done);
+                ask.replaceWith(done);
                 thanks.focus();
             } catch (error) {
                 console.warn(error);
@@ -321,11 +301,12 @@
 
         function show() {
             root.replaceChildren(photo, form);
-            repaint(false);
+            repaint();
             // Йдуть зі сторінки — введене стираємо, щоб воно не повернулося кнопкою «Назад»
             window.addEventListener("pagehide", () => {
                 form.reset();
-                repaint(true);
+                touched = false;
+                repaint();
             });
         }
     }
@@ -340,8 +321,8 @@
         root.querySelectorAll("[data-aria]").forEach(node => node.setAttribute("aria-label", t(node.dataset.aria)));
     }
 
-    document.addEventListener("sitelanguagechange", () => { if (repaint) repaint(false); else paintTexts(); });
-    document.addEventListener("siteregionchange", () => { if (repaint) repaint(true); });
+    document.addEventListener("sitelanguagechange", () => { if (repaint) repaint(); else paintTexts(); });
+    document.addEventListener("siteregionchange", () => { if (repaint) repaint(); });
 
     const id = new URLSearchParams(location.search).get("id");
     const adopt = (window.ADOPTS || []).find(item => String(item.number) === id);

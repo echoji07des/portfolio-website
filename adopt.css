@@ -107,8 +107,6 @@
 .design-page .adopt-buy-photo .adopt-hidden-note { padding: 24px 15%; }
 .design-page .adopt-buy-hide { width: fit-content; margin-top: 12px; padding: 4px 0; }
 
-.design-page .adopt-buy .adopt-buy-pay { margin-top: 4px; color: rgb(var(--ink-rgb) / 0.6); }
-
 /* Вибір одного з кількох: вигляд — як теги на сайті */
 .adopt-buy-option {
     position: relative;
@@ -123,8 +121,7 @@
     cursor: pointer;
 }
 
-.adopt-buy-option span,
-.design-page .adopt-buy-own {
+.adopt-buy-option span {
     display: block;
     padding: 8px 16px;
     border: 1px solid rgb(var(--ink-rgb) / 0.32);
@@ -144,15 +141,26 @@
     outline-offset: 2px;
 }
 
-.design-page .adopt-buy-own {
-    width: 124px;
-    background: transparent;
-    font: 300 16px/22px "Inter", Arial, sans-serif;
-    letter-spacing: -0.02em;
+.adopt-buy-choice.is-invalid .adopt-buy-option span { border-color: var(--ink); color: var(--ink); }
+
+/* Заявка на оплату в гривнях або євро */
+.adopt-buy-ask {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
 }
 
-.design-page .adopt-buy-own::placeholder { color: rgb(var(--ink-rgb) / 0.6); opacity: 1; }
-.design-page .adopt-buy-own:not(:placeholder-shown) { border-color: var(--ink); color: var(--ink); }
+.design-page .adopt-buy-subtitle {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 28px;
+    letter-spacing: -0.02em;
+    outline: 0;
+}
+
+.adopt-buy-ask .adopt-buy-choice { margin-top: 16px; }
+.adopt-buy-done { margin-top: 40px; }
 
 .design-page .adopt-buy .order-field { padding-top: 24px; padding-bottom: 12px; }
 .design-page .adopt-buy-consent { margin-top: 20px; }
