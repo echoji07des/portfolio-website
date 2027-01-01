@@ -14,7 +14,7 @@
     display: grid;
     grid-template-columns: minmax(0, calc(527px + var(--e-offset, 0px))) minmax(0, 558px);
     justify-content: space-between;   /* форма притиснута до лівого краю, послуги — до правого */
-    column-gap: 32px;
+    column-gap: 60px;   /* простір між лівою й правою колонками — однаковий у всіх блоках */
     align-items: start;
     margin-top: 80px;
     margin-bottom: 120px;
@@ -419,7 +419,7 @@ body.design-page:not(.menu-open) .order-layout {
     grid-template-columns: minmax(0, 860px) minmax(0, 558px);
 }
 
-/* Права колонка на висоту прайсу разом із «Додатково»: оплата, через 60 — запитання, NDA притиснута до низу */
+/* Права колонка на висоту прайсу разом із «Додатково»: оплата, запитання (нижня лінія — урівень із таблицею, price.js), NDA притиснута до низу */
 .design-page .order-pay {
     grid-column: 2;
     grid-row: 1;
@@ -429,11 +429,20 @@ body.design-page:not(.menu-open) .order-layout {
     flex-direction: column;
 }
 
-.design-page .order-nda { margin-top: auto; padding-top: 60px; }
+.design-page .order-nda { margin-top: auto; margin-bottom: -5px; padding-top: 60px; }   /* -5px: базова лінія тексту на лінії таблиці */
 .design-page .order-nda .price-nda { margin-top: 0; }
 
 /* Правки — під прайсом */
 .design-page .order-rev { grid-column: 1; grid-row: 2; min-width: 0; }
+
+/* Без «Додатково» NDA стоїть одразу після запитань і не відсуває «Правки» ліворуч */
+@container about (min-width: 901px) {
+    .design-page .order-price:has(.price-extra[hidden]) ~ .order-pay { grid-row: 1 / span 2; }
+    .design-page .order-price:has(.price-extra[hidden]) ~ .order-pay .order-nda { margin-top: 0; }
+}
+
+/* Примітка про розробку належить до «Додатково»: немає блоку — немає й примітки */
+.design-page .order-price:has(.price-extra[hidden]) + .order-rev .price-dev-note { display: none; }
 
 .design-page .order-block-title {
     margin: 0 0 18px;
@@ -642,7 +651,8 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 /* Текст блоку Additional вирівняний з текстом у таблиці */
-.design-page .price-extra > :not(table) {
+.design-page .price-extra > :not(table),
+.design-page .price-dev-note {
     padding-left: 16px;
 }
 
@@ -823,7 +833,8 @@ body.design-page:not(.menu-open) .order-layout {
         grid-row: auto;
     }
 
-    .design-page .order-rev { margin-top: -20px; }   /* 44 від «Додатково», як на широкому екрані */
+    .design-page .order-rev { margin-top: calc(-1 * var(--rev-gap, 64px)); }   /* прибирає проміжок сітки: відступи вже є в самих текстах */
+    .design-page .order-nda { margin-bottom: 0; }
 }
 
 /* Телефон: рядки таблиці стають картками */
@@ -907,7 +918,7 @@ body.design-page:not(.menu-open) .order-layout {
     display: grid;
     grid-template-columns: minmax(0, 640px) minmax(0, 558px);
     justify-content: space-between;
-    column-gap: 32px;
+    column-gap: 60px;   /* простір між лівою й правою колонками — однаковий у всіх блоках */
     align-items: start;
     margin-bottom: var(--block-gap);
 }
