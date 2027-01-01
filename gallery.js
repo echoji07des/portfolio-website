@@ -33,7 +33,7 @@
 
     const refs = data.refs.map((r, i) => Object.assign({}, r, { key: "r" + i, type: r.location ? "concept" : "ref", chars: r.chars || (r.char ? [r.char] : []) }));
     const works = data.works.map((w, i) => Object.assign({}, w, { key: "w" + i }));
-    const commissions = (data.commissions || []).map((c, i) => Object.assign({}, c, { key: "c" + i, chars: [] }));
+    const commissions = (data.commissions || []).map((c, i) => Object.assign({}, c, { key: "c" + i, chars: [], client: true }));
     // Адопти: ті самі, що в магазині. sensitive — не тег, а позначка для тумблера «Ховати делікатне»
     const adoptTags = [
         { id: "full",  group: "adopt", uk: "На повний зріст", en: "Full body" },
@@ -225,8 +225,8 @@
         const thumb = item.thumb || full;
         if (frame.dataset.src !== full) frame.dataset.src = full;
         if (item.type === "anim") frame.dataset.poster = thumb;
-        // Завантажити можна лише мої роботи з images/gallery: не адопти й не малюнки інших авторів (by)
-        if (!item.by && /^images\/gallery\//.test(item.src || "")) frame.dataset.lbDownload = "echoji07-" + item.src.split("/").pop();
+        // Завантажити можна лише власні роботи з images/gallery: не адопти, не комішени (client) й не малюнки інших авторів (by)
+        if (!item.by && !item.client && /^images\/gallery\//.test(item.src || "")) frame.dataset.lbDownload = "echoji07-" + item.src.split("/").pop();
         if (img.getAttribute("src") !== thumb) img.src = thumb;
         img.alt = describe(item);
         frame.dataset.alt = img.alt;
