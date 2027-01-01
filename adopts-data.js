@@ -17,7 +17,7 @@
    ========================================================== */
 
 window.ADOPTS = [
-    { number: 14, date: "2026-10-30", name: "Red Fox", price: { usd: 55.25 }, types: ["full", "sensitive"], sold: true,
+    { number: 14, date: "2026-10-30", name: "Red Fox", price: { usd: 55.25 }, types: ["full", "sensitive"], sold: false,   /* ТИМЧАСОВО для тесту купівлі: насправді продано, повернути true */
       src: "images/adopts/adopt-14.webp", w: 2400, h: 1967, preview: "images/adopts/adopt-14-thumb.webp", thumb: "images/adopts/adopt-14-card.webp?v=2" },
     { number: 13, date: "2026-10-30", name: "Fencer Feline", price: { usd: 60 }, types: ["full"], sold: true,
       src: "images/adopts/adopt-13.webp", w: 2200, h: 1247, preview: "images/adopts/adopt-13-thumb.webp", thumb: "images/adopts/adopt-13-card.webp?v=2" },
