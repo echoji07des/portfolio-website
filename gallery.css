@@ -607,15 +607,15 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     min-width: 0;
 }
 
-/* Кількість робіт, «Лише разом», «Скинути»: кількість завжди біля правого краю, кнопки під нею,
-   а на широкому екрані — ліворуч від неї. Ширина стала, щоб імена не перескакували */
+/* Кількість робіт завжди біля правого краю, «Скинути фільтри» в тому самому рядку ліворуч від неї, «Лише разом» — нижче
+   (на широкому екрані теж у рядку). Місце під «Скинути» лишається завжди, щоб імена не перескакували */
 .gallery-page .gallery-status {
     display: flex;
     flex: none;
     flex-flow: row-reverse wrap;
     align-items: center;
     gap: 0 24px;
-    width: 140px;
+    width: 232px;
     font-size: 16px;
     line-height: 22px;
     color: var(--ink);
@@ -978,10 +978,16 @@ body.shop-page .adopt-cards .adopt-price {
     white-space: nowrap;
 }
 
+/* Є місце — усе в одному рядку: «Лише разом», «Скинути фільтри», кількість; кілька останніх імен переходять на другий */
+@container about (min-width: 1300px) {
+    .gallery-page .gallery-status { width: 390px; }
+}
+
 @container about (min-width: 1700px) {
     .gallery-page .gallery-status {
         flex-wrap: nowrap;
         width: auto;
+        min-width: 232px;
     }
 }
 
