@@ -298,9 +298,9 @@
 
             "about.open": "Open to work",
             "about.available": "Available: Mon-fri (10AM - 6PM)",
-            "about.p1": "Hi! I’m Angelina, a Brand Designer & Design Engineer. I create brands people remember and design websites and apps they understand right away. Then I build the website in code myself, so you get a live site, not just a layout.",
-            "about.p3": "Design should work for your business, not just look good. So I start with questions: what you offer, who it’s for, and what result you need. Colors and style come after that.",
-            "about.p2": "I’ve been in design since 2023. I also do print, media visuals, and illustration. Behind my work are a Graphic Design degree and 9 years of art school. That’s where my eye for color, composition, and detail comes from. I work with international clients and teams.",
+            "about.p1": "Hi! I’m Angelina, a Brand Designer & Design Engineer.",
+            "about.p3": "Good design without business logic is a wasted budget. And the gap between designer and developer often kills a project before launch. I solve both problems: I build brands and websites that sell, and I bring them to life in code myself. You get not a set of static pictures but a ready online tool your clients understand from the first second.",
+            "about.p2": "I start by analyzing your product and setting goals. I’ve been in design since 2023 (a Graphic Design degree + 9 years of art school). I work with clients all over the world.",
 
             "cta.cv": "Download and explore my experience",
             "lb.download": "Download",
@@ -1049,9 +1049,9 @@
 
             "about.open": "Відкрита до роботи",
             "about.available": "Доступна: пн–пт (10:00 – 18:00)",
-            "about.p1": "Привіт! Я Ангеліна, бренд-дизайнерка й дизайн-інженерка. Створюю бренди, які запам’ятовують, і проєктую сайти й застосунки, зрозумілі з першого погляду. Сайт сама ж і втілюю в коді, тож ви отримаєте не просто макет, а готову сторінку в інтернеті.",
-            "about.p3": "Дизайн має працювати на ваш бізнес, а не просто гарно виглядати. Тому я починаю з питань: що ви пропонуєте, кому та який результат потрібен. Кольори й стиль будуть потім.",
-            "about.p2": "У дизайні я з 2023 року. Ще роблю поліграфію, візуали для медіа та ілюстрації. За плечима диплом із графічного дизайну й 9 років художньої школи. Звідти й увага до кольору, композиції та деталей. Працюю з міжнародними клієнтами й командами.",
+            "about.p1": "Привіт! Я Ангеліна, бренд-дизайнерка та дизайн-інженерка.",
+            "about.p3": "Гарний дизайн без бізнес-логіки — це злитий бюджет. А розрив між дизайнером і розробником часто вбиває проєкт ще до запуску. Я вирішую обидві проблеми: будую бренди й сайти, які продають, і сама ж втілюю їх у коді. Ви отримуєте не набір статичних картинок, а готовий інструмент в інтернеті, зрозумілий клієнтам з першої секунди.",
+            "about.p2": "Починаю з аналізу вашого продукту та постановки цілей. У дизайні з 2023 року (диплом графічного дизайнера + 9 років художньої школи). Працюю з клієнтами по всьому світу.",
 
             "cta.cv": "Завантажте резюме та ознайомтеся з моїм досвідом",
             "lb.download": "Завантажити",
