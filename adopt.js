@@ -226,7 +226,10 @@
             status.textContent = key ? t(key) : "";
         };
 
-        ask.append(mail, consent, send, status, el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
+        // Примітки стоять біля нижнього краю аркуша
+        const notes = el("div", "adopt-buy-notes");
+        notes.append(el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
+        ask.append(mail, consent, send, status, notes);
         form.append(sum, vgen, or, ask);
 
         // Підказка «Заповніть поля» зникає, щойно людина щось вводить

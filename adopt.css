@@ -74,6 +74,31 @@
 .adopt-buy-form,
 .adopt-buy-done { min-width: 0; }
 
+/* Форма заввишки з аркуш: заявка займає решту висоти, примітки — біля нижнього краю аркуша */
+.adopt-buy-form {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+/* order: на телефоні gallery.css пересуває .adopt-hide у фільтрах магазину, тут не треба */
+.design-page .adopt-buy-form > * { order: 0; flex: none; }
+
+.design-page .adopt-buy-form > .adopt-buy-ask {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.adopt-buy-ask > * { flex: none; }
+
+.adopt-buy-notes {
+    margin-top: auto;
+    text-align: center;
+}
+
+.design-page .adopt-buy .adopt-buy-notes .adopt-buy-note { text-wrap: balance; }   /* рівні рядки, без самотнього слова внизу */
+
 .design-page .adopt-buy-title {
     margin: 0;
     font-size: 40px;
