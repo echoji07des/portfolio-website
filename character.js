@@ -71,7 +71,7 @@
             pair: "These two stories are connected, so the biography is shared with",
             saved: "Saved", hint: "Click a sentence to mark it. Click it again to remove the mark.",
             para: "paragraph {n}", show: "Show", hide: "Hide",
-            pages: "Biography pages", prev: "Previous", next: "Next", page: "Page {n}", pageShort: "Page {n}", remove: "Remove mark", go: "Go to the mark",
+            pages: "Biography pages", prev: "Previous", next: "Next", page: "Page {n}", pageShort: "Page {n}", remove: "Remove mark", clear: "Clear all", undo: "Undo", go: "Go to the mark",
             facts: "Character facts",
             refDownload: "Download PNG", noRef: "The reference sheet will appear here soon.",
             arts: "Art", noArts: "No art yet.", noMatch: "Nothing here yet. Try another year.", whose: "Whose art", mine: "By the author", all: "All", by: "Art by",
@@ -90,7 +90,7 @@
             pair: "Ці історії пов’язані, тому біографія спільна. Другий персонаж:",
             saved: "Збережене", hint: "Натисніть на речення, щоб зробити помітку. Ще раз — щоб прибрати її.",
             para: "абзац {n}", show: "Показати", hide: "Сховати",
-            pages: "Сторінки біографії", prev: "Попередня", next: "Наступна", page: "Сторінка {n}", pageShort: "Стор. {n}", remove: "Прибрати помітку", go: "Перейти до помітки",
+            pages: "Сторінки біографії", prev: "Попередня", next: "Наступна", page: "Сторінка {n}", pageShort: "Стор. {n}", remove: "Прибрати помітку", clear: "Очистити все", undo: "Повернути", go: "Перейти до помітки",
             facts: "Факти про персонажа",
             refDownload: "Завантажити PNG", noRef: "Тут незабаром з'явиться референс.",
             arts: "Арти", noArts: "Артів поки немає.", noMatch: "Тут поки порожньо. Спробуйте інший рік.", whose: "Чиї арти", mine: "Від автора", all: "Усі", by: "Автор арту",
@@ -762,6 +762,8 @@
             }
         }
 
+        let cleared = null;   // щойно очищені помітки: поки нових немає, їх можна повернути
+
         function update() {
             const marks = readMarks()
                 .map(mark => ({ mark, span: spanOf(mark) }))
@@ -783,7 +785,31 @@
             toggle.setAttribute("aria-expanded", savedOpen ? "true" : "false");
             toggle.addEventListener("click", () => { savedOpen = !savedOpen; update(); });
             const head = el("div", "char-saved-head");
-            head.append(title, toggle);
+            head.append(title);
+            // Помічено більше двох речень — праворуч смітник; підпис «Очистити все» з'являється при наведенні
+            if (marks.length > 2) {
+                const clear = el("button", "char-saved-clear");
+                clear.type = "button";
+                clear.setAttribute("aria-label", t("clear"));
+                clear.append(el("span", "char-saved-tip", t("clear")));
+                clear.insertAdjacentHTML("beforeend", '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 12.5h10L18 7M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                clear.addEventListener("click", () => {
+                    cleared = readMarks();
+                    saveMarks([]);
+                    activeMark = null;
+                    update();
+                    side.querySelector(".char-saved-undo").focus({ preventScroll: true });
+                });
+                head.append(clear);
+            }
+            if (marks.length) cleared = null;
+            if (cleared) {
+                const undo = el("button", "char-saved-undo", t("undo"));
+                undo.type = "button";
+                undo.addEventListener("click", () => { saveMarks(cleared); update(); });
+                head.append(undo);
+            }
+            head.append(toggle);
             side.classList.toggle("is-open", savedOpen);
             side.replaceChildren(head, el("p", "char-saved-hint", t("hint")));
             if (!marks.length) return;
