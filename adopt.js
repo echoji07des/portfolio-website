@@ -93,6 +93,7 @@
         const ratio = adopt.w / adopt.h;
         const wide = ratio >= 1.5;
         root.style.setProperty("--ratio", wide ? 1.25 : ratio.toFixed(4));
+        root.classList.toggle("is-tall", ratio < 0.85);
         if (wide) {
             const backdrop = el("img", "adopt-buy-backdrop");
             backdrop.src = adopt.preview || adopt.src;
