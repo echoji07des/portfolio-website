@@ -89,6 +89,18 @@
         img.alt = name;
         photo.append(img);
 
+        // Рамка — за формою аркуша; у панорамних (від 3:2) вона стала, а позаду той самий аркуш, розмитий і темний
+        const ratio = adopt.w / adopt.h;
+        const wide = ratio >= 1.5;
+        root.style.setProperty("--ratio", wide ? 1.25 : ratio.toFixed(4));
+        if (wide) {
+            const backdrop = el("img", "adopt-buy-backdrop");
+            backdrop.src = adopt.preview || adopt.src;
+            backdrop.alt = "";
+            photo.classList.add("is-wide");
+            photo.prepend(backdrop);
+        }
+
         const form = el("form", "adopt-buy-form");
         form.noValidate = true;
         form.dataset.mailto = root.dataset.mailto;

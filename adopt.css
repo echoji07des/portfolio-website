@@ -18,8 +18,10 @@
 .adopt-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .adopt-buy {
+    --sheet-h: min(760px, 100vh - 96px);   /* найбільша висота аркуша: не вища за екран */
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 527px);
+    /* Колонка аркуша — рівно за його формою (--ratio дає adopt.js), форма стоїть поруч */
+    grid-template-columns: minmax(0, calc(var(--sheet-h) * var(--ratio, 1.25) + 48px)) minmax(0, 527px);
     gap: 48px;
     align-items: start;
     margin-bottom: var(--block-gap);
@@ -31,6 +33,7 @@
     position: sticky;   /* аркуш лишається на місці, поки форму гортають */
     top: 24px;
     width: 100%;
+    max-width: calc(var(--sheet-h) * var(--ratio, 1.25) + 48px);   /* в одній колонці вузький аркуш не розтягується */
     overflow: hidden;
     padding: 24px;
     border: 0;
@@ -42,10 +45,29 @@
 .adopt-buy-photo img {
     display: block;
     width: 100%;
-    height: auto;   /* рамка — за формою аркуша, але не вища за екран */
-    max-height: min(760px, calc(100vh - 96px));
-    object-fit: contain;
+    height: auto;   /* рамка — за формою аркуша, з однаковими полями */
 }
+
+/* Панорамний аркуш: рамка сталої форми, позаду той самий аркуш, розмитий і затемнений на 80% */
+.adopt-buy-photo.is-wide {
+    display: grid;
+    align-items: center;
+    aspect-ratio: 5 / 4;
+    background: #131032;
+}
+
+.adopt-buy-photo.is-wide img { position: relative; }
+
+.adopt-buy-photo.is-wide .adopt-buy-backdrop {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px) brightness(0.2);
+    transform: scale(1.2);
+}
+
+.adopt-buy-photo.is-hidden .adopt-buy-backdrop { display: none; }
 
 .adopt-buy-form,
 .adopt-buy-done { min-width: 0; }
@@ -163,9 +185,8 @@
 
 /* Вузька область: аркуш згори, форма під ним */
 @container about (max-width: 900px) {
-    .adopt-buy { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .adopt-buy { --sheet-h: 70vh; grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .adopt-buy-photo { position: relative; top: 0; padding: 16px; }
-    .adopt-buy-photo img { max-height: 70vh; }
     .design-page .adopt-buy-title { font-size: 28px; }
 }
 
