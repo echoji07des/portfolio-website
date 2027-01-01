@@ -45,8 +45,13 @@ body.art-page.gallery-page {
 .gallery-page .gallery-aside .pill {
     justify-content: center;
     margin-top: 12px;
-    gap: 10px;
     padding-inline: 12px;
+}
+
+/* About Universe довше за «Про всесвіт»: тісніший проміжок, щоб напис не торкався краю */
+html[lang="en"] .gallery-page .gallery-aside .pill {
+    gap: 4px;
+    padding-inline: 8px 12px;
 }
 
 /* Магазин: соцмережі в рядок, по середині висоти кнопки «Переглянути галерею» (54px — висота кнопки) */
