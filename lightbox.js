@@ -18,6 +18,9 @@
  * Клікабельні прототипи просто не позначайте data-lb (або дайте data-lb-ignore) —
  * вони працюють як звичайні посилання. Елементи з <iframe> всередині пропускаються автоматично.
  *
+ * data-lb-download="імʼя-файлу.webp" — у переглядачі праворуч згори з'являється іконка «Завантажити»
+ * (лише там, де цей атрибут є: адоптам його не даємо).
+ *
  * Керування: → та ↓ — далі, ← та ↑ — назад, Esc або клік по фону — закрити.
  * Подвійний клік по фото — приблизити в точці кліку, тягнути долонею; ще подвійний — віддалити.
  * Панель знизу «− 100% +» (або клавіші + / − / 0) наближає і віддаляє фото кроками;
@@ -27,7 +30,7 @@
   'use strict';
   var VIDEO_RE = /\.(mp4|webm|mov|m4v|ogv)(\?|#|$)/i;
   var opts = { loop: false, selector: '[data-lb]', auto: '.case-page main img, .case-page main video, .case-page main [data-lb-src]' };
-  var root, stage, frame, prevBtn, nextBtn, zoomOut, zoomIn, zoomVal;
+  var root, stage, frame, prevBtn, nextBtn, zoomOut, zoomIn, zoomVal, saveLink;
   var ZOOM_STEP = 1.5;                     // на скільки разів змінює масштаб одне натискання + / −
   var items = [], index = 0, media = null, opener = null, isOpen = false;
   var z = { s: 1, tx: 0, ty: 0 };          // стан зуму
@@ -55,7 +58,8 @@
         '<button class="lb__zoom-btn lb__zoom-out" type="button" aria-label="Зменшити"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/></svg></button>' +
         '<button class="lb__zoom-val" type="button" aria-label="Повернути 100%">100%</button>' +
         '<button class="lb__zoom-btn lb__zoom-in" type="button" aria-label="Збільшити"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg></button>' +
-      '</div>';
+      '</div>' +
+      '<a class="lb__save" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12M6.5 10.5 12 16l5.5-5.5M4 20.5h16"/></svg><span class="lb__tip" aria-hidden="true"></span></a>';
     document.body.appendChild(root);
     stage = root.querySelector('.lb__stage');
     frame = root.querySelector('.lb__frame');
@@ -64,6 +68,7 @@
     zoomOut = root.querySelector('.lb__zoom-out');
     zoomIn  = root.querySelector('.lb__zoom-in');
     zoomVal = root.querySelector('.lb__zoom-val');
+    saveLink = root.querySelector('.lb__save');
     zoomOut.addEventListener('click', function (e) { e.stopPropagation(); zoomBy(-1); });
     zoomIn.addEventListener('click', function (e) { e.stopPropagation(); zoomBy(1); });
     zoomVal.addEventListener('click', function (e) { e.stopPropagation(); resetZoom(true); });
@@ -225,6 +230,7 @@
     root.classList.toggle('is-plain', it.el.dataset.lbPlain !== undefined);
     root.classList.toggle('is-video', it.type === 'video');   // для відео панель масштабу ховаємо
     updateZoomBar();
+    updateSave(it);
     updateArrows();
     preload();
     // Сторінка може показати свій підпис до слайда (gallery.js)
@@ -297,6 +303,18 @@
     }
     index = n;
     show(step, false);
+  }
+
+  // Іконка «Завантажити»: підпис — мовою сайту
+  function updateSave(it) {
+    var name = it.el.dataset.lbDownload;
+    saveLink.hidden = !name;
+    if (!name) return;
+    var label = window.SiteI18n ? window.SiteI18n.t('lb.download') : 'Download';
+    saveLink.href = it.src;
+    saveLink.download = name;
+    saveLink.setAttribute('aria-label', label);
+    saveLink.querySelector('.lb__tip').textContent = label;
   }
 
   function updateArrows() {
@@ -467,7 +485,7 @@
         if (media && media.tagName === 'VIDEO') { if (media.paused) media.play().catch(function () {}); else media.pause(); }
         break;
       case 'Tab': // фокус лишається в переглядачі
-        var f = [prevBtn, nextBtn, zoomOut, zoomVal, zoomIn].filter(function (b) { return !b.disabled && b.offsetParent; });
+        var f = [prevBtn, nextBtn, zoomOut, zoomVal, zoomIn, saveLink].filter(function (b) { return !b.disabled && b.offsetParent; });
         if (media && media.tagName === 'VIDEO') f.push(media);
         if (!f.length) { e.preventDefault(); return; }
         var i = f.indexOf(document.activeElement);

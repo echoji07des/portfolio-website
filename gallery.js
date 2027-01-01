@@ -225,6 +225,8 @@
         const thumb = item.thumb || full;
         if (frame.dataset.src !== full) frame.dataset.src = full;
         if (item.type === "anim") frame.dataset.poster = thumb;
+        // Завантажити можна лише мої роботи з images/gallery: не адопти й не малюнки інших авторів (by)
+        if (!item.by && /^images\/gallery\//.test(item.src || "")) frame.dataset.lbDownload = "echoji07-" + item.src.split("/").pop();
         if (img.getAttribute("src") !== thumb) img.src = thumb;
         img.alt = describe(item);
         frame.dataset.alt = img.alt;

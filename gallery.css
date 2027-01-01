@@ -972,6 +972,11 @@ body.shop-page .adopt-cards .adopt-price {
     pointer-events: auto;
 }
 
+/* На вузькому екрані підпис не заходить під іконку «Завантажити» (lightbox.css) */
+@media (max-width: 900px) {
+    .gallery-lb-caption { padding-left: 56px; padding-right: 56px; }
+}
+
 /* Кількість і кнопки — висотою з рядок імен (40px) */
 .gallery-page .gallery-status > span {
     line-height: 40px;

@@ -102,6 +102,26 @@ video.lb__media{background:#000; outline:none}
 .lb__zoom-btn[disabled]{opacity:.3; cursor:default; background:none}
 .lb__zoom-val[disabled]{cursor:default; background:none}
 
+/* «Завантажити»: іконка праворуч згори, при наведенні — підказка ліворуч від неї */
+.lb__save{
+  position:absolute; top:12px; right:40px; z-index:4;
+  display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
+  color:#fff; opacity:.9; filter:drop-shadow(0 0 6px rgba(0,0,0,.55)); transition:opacity .2s, background .2s;
+}
+.lb__save[hidden]{display:none}
+.lb__save svg{width:24px; height:24px}
+.lb__save path{fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+.lb__save:hover{opacity:1; background:rgba(255,255,255,.12)}
+.lb__save:focus-visible{opacity:1; outline:2px solid rgba(255,255,255,.7); outline-offset:-2px}
+.lb__tip{
+  position:absolute; right:calc(100% + 8px); top:50%; transform:translate(4px,-50%);
+  padding:6px 12px; border-radius:40px; background:rgba(20,20,20,.85); color:#fff;
+  font-size:16px; line-height:22px; letter-spacing:-.02em; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .2s, transform .2s var(--lb-ease);
+}
+.lb__save:focus-visible .lb__tip{opacity:1; transform:translate(0,-50%)}
+@media (hover:hover){ .lb__save:hover .lb__tip{opacity:1; transform:translate(0,-50%)} }
+
 /* Поява / перехід між слайдами */
 .lb__frame.is-enter{opacity:0; transform:translateX(var(--lb-dx,0)) scale(.97)}
 .lb__frame.is-anim{transition:transform .38s var(--lb-ease), opacity .3s var(--lb-ease)}
@@ -111,6 +131,7 @@ video.lb__media{background:#000; outline:none}
   .lb{--lb-side:12px; --lb-pad-y:64px; --lb-arrow-w:16px; --lb-arrow-h:32px; --lb-arrow-x:0px}
   .lb__arrow{top:auto; bottom:8px; margin-top:0}
   .lb__zoom{bottom:12px}
+  .lb__save{top:8px; right:4px}
 }
 @media (prefers-reduced-motion:reduce){
   .lb,.lb__media,.lb__frame.is-anim,.lb__arrow{transition:none!important}

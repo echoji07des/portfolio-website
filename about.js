@@ -34,6 +34,7 @@
         li.innerHTML = '<button type="button" data-lb="recent"><img decoding="async" loading="lazy" draggable="false"></button>';
         const button = li.firstChild, img = button.firstChild;
         button.dataset.src = item.src;
+        button.dataset.lbDownload = "echoji07-" + item.src.split("/").pop();   // іконка «Завантажити» в переглядачі
         img.width = item.w;
         img.height = item.h;
         img.src = item.thumb || item.src;

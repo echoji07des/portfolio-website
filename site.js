@@ -114,7 +114,7 @@
             "gallery.description": "Here are my art and sketches from all the years, along with art from my audience, credited to the artists.",
             "gallery.youtube": "Curious how I draw? Speedpaints are waiting on",
             "gallery.order": "Order commission",
-            "gallery.universe": "Explore the universe:",
+            "gallery.universe": "About the characters:",
             "shop.description": "Here you can buy any kind of product I make, support the artist and get an original piece. You can order on the site (that’s the better way) or message me directly if you have questions.",
             "shop.gallery": "View gallery",
             "shop.contact": "For direct contact:",
@@ -299,6 +299,7 @@
             "about.p2": "I’ve been in design since 2023. I also do print, media visuals, and illustration. Behind my work are a Graphic Design degree and 9 years of art school. That’s where my eye for color, composition, and detail comes from. I work with international clients and teams.",
 
             "cta.cv": "Download and explore my experience",
+            "lb.download": "Download",
             "cta.download": "Download CV",
             "cta.connect": "Let’s connect and build a product!",
             "cta.order": "Order Service",
@@ -860,7 +861,7 @@
             "gallery.description": "Тут зібрані мої арти та скетчі за всі роки, а також арти від аудиторії з кредитами авторів.",
             "gallery.youtube": "Цікаво, як я малюю? Спідпейнти чекають на",
             "gallery.order": "Замовити комішен",
-            "gallery.universe": "Ознайомитись зі всесвітом:",
+            "gallery.universe": "Про персонажів:",
             "shop.description": "Тут ви можете придбати будь-який тип продукції від мене, підтримати автора й отримати оригінальну річ. Замовити можна на сайті (так краще) або написати мені в особисті, якщо є питання.",
             "shop.gallery": "Переглянути галерею",
             "shop.contact": "Для прямого зв’язку:",
@@ -1045,6 +1046,7 @@
             "about.p2": "У дизайні я з 2023 року. Ще роблю поліграфію, візуали для медіа та ілюстрації. За плечима диплом із графічного дизайну й 9 років художньої школи. Звідти й увага до кольору, композиції та деталей. Працюю з міжнародними клієнтами й командами.",
 
             "cta.cv": "Завантажте резюме та ознайомтеся з моїм досвідом",
+            "lb.download": "Завантажити",
             "cta.download": "Завантажити резюме",
             "cta.connect": "Давайте зв’яжемося та створимо продукт!",
             "cta.order": "Замовити послугу",
