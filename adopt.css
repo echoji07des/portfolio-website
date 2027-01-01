@@ -81,7 +81,7 @@
 .adopt-buy-form,
 .adopt-buy-done { min-width: 0; }
 
-/* Форма заввишки з аркуш: заявка займає решту висоти, примітки — біля нижнього краю аркуша */
+/* Форма заввишки з аркуш: угорі назва, ціна й VGen, заявка притиснута до нижнього краю аркуша */
 .adopt-buy-form {
     display: flex;
     flex-direction: column;
@@ -90,15 +90,7 @@
 
 .design-page .adopt-buy-form > * { flex: none; }
 
-.design-page .adopt-buy-form > .adopt-buy-ask {
-    flex: 1 0 auto;
-    display: flex;
-    flex-direction: column;
-}
-
-.adopt-buy-ask > * { flex: none; }
-
-.adopt-buy-notes { margin-top: auto; }
+.adopt-buy-notes { margin-top: 44px; }   /* від кнопки до приміток */
 
 .design-page .adopt-buy-title {
     margin: 0;
@@ -142,12 +134,15 @@
 /* Від’ємні поля: вищий за «Назад» перемикач не зсуває сторінку */
 .design-page .adopt-buy-hide { order: 0; flex: none; margin: -4px 0; padding: 4px 0; }
 
-/* «або» між двома варіантами, з лініями обабіч */
-.design-page .adopt-buy .adopt-buy-or {
+/* «або» займає все місце між кнопкою VGen і заявкою, тому лінія завжди рівно посередині.
+   -6px — порожнє над літерами заголовка, щоб відстані були однакові й на око */
+.design-page .adopt-buy .adopt-buy-form > .adopt-buy-or {
+    flex: 1 0 auto;
     display: flex;
     align-items: center;
     gap: 16px;
-    margin: 20px 0;
+    margin: 0 0 -6px;
+    min-height: 68px;
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
