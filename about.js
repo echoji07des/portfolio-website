@@ -54,6 +54,25 @@
     strip.addEventListener("scroll", fade, { passive: true });
     new ResizeObserver(fade).observe(strip);
 
+    /* ---------- Низ стрічки врівень із нижньою лінією питань ----------
+       Блок із кнопкою опускається рівно настільки, скільки бракує. Відкриті відповіді не рахуються,
+       тому блок стоїть на місці, коли питання розгортають. Коли колонка одна, зсуву немає */
+    const block = strip.closest(".recent"), list = block.closest(".row").querySelector(".acc");
+    let shift = 0;
+    function alignBottom() {
+        const faq = list.getBoundingClientRect(), side = block.getBoundingClientRect();
+        let next = 0;
+        if (side.left >= faq.right) {
+            const open = [...list.querySelectorAll(".acc-panel")].reduce((sum, panel) => sum + panel.getBoundingClientRect().height, 0);
+            next = Math.max(0, faq.bottom - open - (strip.getBoundingClientRect().bottom - shift));
+        }
+        if (Math.abs(next - shift) < 0.5) return;
+        shift = next;
+        block.style.marginTop = shift ? shift + "px" : "";
+    }
+    const watcher = new ResizeObserver(alignBottom);
+    [list, strip, block].forEach(node => watcher.observe(node));
+
     /* ---------- Гортання мишкою: потягнути стрічку; після протягування клік арт не відкриває ---------- */
     let startX = 0, startLeft = 0, dragging = false, moved = false;
     strip.addEventListener("pointerdown", event => {
