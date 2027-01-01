@@ -1103,9 +1103,11 @@ html[data-theme="dark"] .character-page .char-portrait {
     list-style: none;
 }
 
-/* Прогрес під номерами сторінок, на ширину тексту: відсоток ліворуч, «Почати спочатку» праворуч, під ними смужка */
+/* Прогрес під номерами сторінок, посередині, на пів ширини тексту (на телефоні не вужче 280px, щоб підписи вмістились): відсоток ліворуч, «Почати спочатку» праворуч, під ними смужка */
 .story-page .char-progress {
     display: grid;
+    width: max(50%, min(100%, 280px));
+    justify-self: center;
     grid-template-columns: 1fr auto;
     gap: 10px 16px;
     font-size: 16px;
