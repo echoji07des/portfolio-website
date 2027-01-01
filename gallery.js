@@ -41,7 +41,7 @@
     const bgTags = (data.commissionTags || []).filter(tag => tag.group !== "frame");
     const chibiTag = { id: "chibi", group: "frame", uk: "Чібі", en: "Chibi" };
     const adoptTag = { id: "adopt", group: "adopt", uk: "Адопт", en: "Adopt" };   // завжди перший; поки вибраний — лише адопти
-    const adoptTags = [adoptTag].concat(frameTags.filter(tag => tag.id === "full-body"), chibiTag);
+    const adoptTags = [adoptTag, chibiTag].concat(frameTags.filter(tag => tag.id === "full-body"));
     const adopts = (window.ADOPTS || []).filter(a => a.date).map(a => {
         const name = "ADOPT #" + a.number + (a.name ? " - " + a.name : "");
         const types = a.types || [];
@@ -60,7 +60,7 @@
     const onlyAdopts = () => isCommerce() && state.tags.includes("adopt");
     // Теги під вибір: в адоптів немає тегів фону, у комішенів — «Чібі»
     const tagsHere = () => !isCommerce() ? [] : onlyAdopts() ? adoptTags
-        : [adoptTag].concat(frameTags, state.kind ? [] : chibiTag, bgTags);
+        : [adoptTag].concat(state.kind ? [] : chibiTag, frameTags, bgTags);
 
     // Тумблер «Ховати делікатне» спільний із магазином (shop.js): увімкнений, доки людина сама не вимкне
     const HIDE_KEY = "echoji07-adopts-sensitive";
