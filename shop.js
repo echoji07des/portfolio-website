@@ -27,6 +27,7 @@
         const cat = active ? active.dataset.cat : "";
         const hasAdopts = cat === "adopts" && (window.ADOPTS || []).length > 0;
         price.hidden = cat !== "commissions";
+        document.getElementById("shop-open-note").hidden = price.hidden;   // примітка над прайсом
         adopts.hidden = !hasAdopts;
         adoptFilters.hidden = !hasAdopts;
         empty.hidden = cat === "commissions" || hasAdopts;

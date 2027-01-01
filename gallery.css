@@ -121,6 +121,9 @@ html[lang="en"] .gallery-page .gallery-aside .pill {
     --end: 99px;
 }
 
+.shop-page .shop-open-note { --start: 78px; }
+html[lang="en"] .shop-page .shop-open-note { --start: 47px; }
+
 html[lang="en"] .shop-page .shop-price {
     --start: 47px;
     --end: 107px;
@@ -193,6 +196,23 @@ html[lang="en"] .shop-page .shop-price {
         border-bottom-color: var(--ink);
         color: var(--paper);
     }
+}
+
+/* Примітка над прайсом комішенів: ліворуч, на одній лінії із заголовком цін */
+.shop-page .shop-open-note {
+    max-width: 660px;
+    margin: 0 0 48px var(--start);
+    text-wrap: pretty;
+}
+
+.shop-page .shop-open-note[hidden] { display: none; }
+
+@container about (min-width: 1100px) {
+    .shop-page .shop-open-note { margin-bottom: 12px; }   /* ще 48 дає сам прайс */
+}
+
+@container about (max-width: 900px) {
+    .shop-page .shop-open-note { margin-left: 0; }
 }
 
 .shop-page .shop-price-note {
