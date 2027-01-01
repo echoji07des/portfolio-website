@@ -1065,10 +1065,15 @@ body.shop-page .adopt-cards .adopt-price {
 
 /* ---------- Магазин: форма замовлення під календарем (shop-form.js; вигляд полів — style.css) ---------- */
 
+/* Ширина — як у контактної форми на Order Service: колонка 527px, на вужчому екрані половина області */
 .shop-page .shop-form {
-    width: max(592px, calc(50% + var(--end) - var(--start)));
+    width: 527px;
     max-width: 100%;
     margin: 60px 0 0 var(--start);
+}
+
+@container about (min-width: 900.02px) {
+    .shop-page .shop-form { max-width: calc((100cqw - 32px) / 2); }
 }
 
 /* Пояснення над кнопкою: ліворуч, напівпрозоре */
@@ -1097,11 +1102,6 @@ body.shop-page .adopt-cards .adopt-price {
 .shop-page .order-status + .shop-form-hint { margin-top: 4px; white-space: pre-line; text-wrap: balance; }
 .shop-page .order-status:empty + .shop-form-hint { margin-top: 12px; }
 .shop-page .order-submit:disabled { opacity: 0.4; cursor: default; }
-
-/* Є місце праворуч від форми — пояснення лишається в один рядок, навіть якщо воно трохи ширше за поля */
-@container about (min-width: 800px) {
-    .shop-page .shop-form .shop-form-note { white-space: nowrap; }
-}
 
 /* Помітки людини про надіслані заявки (shop-log.js) */
 .shop-page .shop-log {
@@ -1153,7 +1153,6 @@ body.shop-page .adopt-cards .adopt-price {
 @container about (min-width: 1100px) {
     .shop-page .shop-form {
         grid-area: 5 / 1;
-        width: auto;
         margin-top: 0;
     }
 
