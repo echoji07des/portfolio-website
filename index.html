@@ -15,8 +15,8 @@
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" imagesrcset="images/redbg-2x.webp 2x, images/redbg.webp 4x">
     <link rel="preload" as="image" imagesrcset="images/bluebg-2x.webp 2x, images/bluebg.webp 4x">
-    <link rel="stylesheet" href="hub.css?v=0104">
-    <link rel="stylesheet" href="style.css?v=0201">
+    <link rel="stylesheet" href="hub.css?v=0216">
+    <link rel="stylesheet" href="style.css?v=0216">
     <link rel="stylesheet" href="theme.css?v=0102">
     <script src="prefs.js"></script>
 </head>
@@ -125,10 +125,6 @@
         <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
             <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
         </symbol>
-        <symbol id="i-cookie" viewBox="-3 -3 30 30" fill="none">
-            <path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 3.8 3.8 0 0 1-4.75-4.75A3.8 3.8 0 0 1 12 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </symbol>
         <symbol id="i-contrast" viewBox="-3 -3 30 30" fill="none">
             <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
             <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
@@ -208,12 +204,6 @@
                 <div class="settings-menu" id="settings-menu">
                     <div class="settings-panel">
                         <div class="settings-row">
-                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-cookie"/></svg>
-                            <span class="settings-label" data-i18n="settings.cookies">Cookies</span>
-                            <!-- Тут буде перехід на сторінку: замініть <span> на <a href="..."> -->
-                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
-                        </div>
-                        <div class="settings-row">
                             <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
                             <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
                             <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
@@ -277,8 +267,8 @@
 
     </main>
 
-    <script src="site.js?v=0207"></script>
-    <script src="search.js?v=0204"></script>
+    <script src="site.js?v=0216"></script>
+    <script src="search.js?v=0216"></script>
     <script src="settings.js"></script>
     <!-- Зі спліт-сторінки Art чи Design Side завжди відкривається з розгорнутим меню: згорнутий стан (design.js) тут забувається.
          pageshow — щоб спрацювало й після кнопки «Назад» у браузері -->

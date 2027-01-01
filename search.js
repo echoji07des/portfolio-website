@@ -29,7 +29,7 @@ const SUGGESTIONS = [
     { title: "Public calendar", titleUk: "Публічний календар", side: "design", url: "order.html#cal-title", keywords: "calendar availability schedule booking" },
     { title: "Reviews", titleUk: "Відгуки", side: "design", url: "order.html#reviews-title", keywords: "reviews feedback testimonials" },
     { title: "Products", titleUk: "Продукти", side: "design", url: "products.html", keywords: "products templates resources downloads" },
-    { title: "Legal", titleUk: "Правова інформація", side: "design", url: "legal.html", keywords: "legal privacy policy terms cookies disclaimer copyright dmca" },
+    { title: "Legal", titleUk: "Правова інформація", side: "design", url: "legal.html", keywords: "legal privacy policy terms disclaimer copyright dmca" },
     { title: "Privacy Policy", titleUk: "Політика конфіденційності", side: "design", url: "legal.html#privacy-policy", keywords: "privacy personal data cookies gdpr" },
     { title: "Terms of Service", titleUk: "Умови користування", side: "design", url: "legal.html#terms-of-service", keywords: "terms service agreement timelines revisions nda disputes" },
     { title: "Commission Terms", titleUk: "Умови для артів", side: "art", url: "legal-art.html#commission-terms", keywords: "commission terms art payment refund revisions nda license комішени умови оплата правки повернення" },

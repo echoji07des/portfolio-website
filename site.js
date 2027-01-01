@@ -292,7 +292,6 @@
             "gallery.empty": "Nothing here yet. Try another year or section.",
 
             "settings.title": "Settings",
-            "settings.cookies": "Cookies",
             "settings.font": "Dyslexia",
             "settings.theme": "Light / Dark theme",
 
@@ -1082,7 +1081,6 @@
             "gallery.empty": "Тут поки порожньо. Спробуйте інший рік або розділ.",
 
             "settings.title": "Налаштування",
-            "settings.cookies": "Кукі",
             "settings.font": "Дислексія",
             "settings.theme": "Світла / темна тема",
 

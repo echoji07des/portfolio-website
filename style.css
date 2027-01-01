@@ -364,7 +364,7 @@ body.design-page .settings {
     display: flex;
     flex-direction: column;
     width: 360px;
-    height: 204px;
+    height: 136px;
     max-width: calc(100vw - 32px);
     overflow: hidden;
     border-radius: 8px;
