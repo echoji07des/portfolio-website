@@ -1,0 +1,1206 @@
+/* ==========================================================
+   Сторінка Art Side (art.html)
+   Та сама будова, що й Design Side (клас design-page), але синій колір.
+   Макет меню: Figma 149:325.
+   ========================================================== */
+
+body.art-page {
+    --ink: #131032;
+    --ink-soft: rgba(8, 7, 47, 0.32);   /* підпис echoji07 і плейсхолдер пошуку */
+    --ink-line: rgba(19, 16, 50, 0.12); /* тонкі лінії, напр. у результатах пошуку */
+}
+
+body.art-page .settings {
+    --s-ink: #131032;
+    --s-btn: #131032;
+}
+
+.art-page .search-input::placeholder {
+    color: var(--ink-soft);
+}
+
+.art-page .menu .search-result {
+    border-top-color: var(--ink-line);
+}
+
+.art-page .lang-btn {
+    color: rgba(19, 16, 50, 0.24);
+}
+
+.art-page .lang-btn:hover {
+    color: rgba(19, 16, 50, 0.6);
+}
+
+.art-page .lang-btn.is-active {
+    color: var(--ink);
+}
+
+/* ---------- About Universe: шапка й категорії (вкладки перемикає art.js) ---------- */
+
+body.art-page:is(.universe-page, .about-page) {
+    --ink-rgb: 19 16 50;   /* напівпрозорі відтінки — з синього Art Side */
+}
+
+/* «Про мене»: підкреслене посилання в тексті */
+.about-page .about-link {
+    color: inherit;   /* напівпрозоре, як увесь текст */
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.about-page .about-link:hover {
+    text-decoration: none;
+}
+
+.about-page .section-text {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.about-page .skills .caption {
+    margin-bottom: 16px;
+}
+
+/* «Про мене»: підпис і кнопки замовлення — врівень із заголовком, як резюме на Design Side */
+@media (min-width: 901px) {
+    @container about (min-width: 760.02px) {
+        /* Правий край підпису — там, де починається «Доступна: Пн–Пт…»: 208px — ширина цього рядка.
+           Якщо місця мало, блок лишається біля лівого краю колонки (--cta — ширина підпису) */
+        .about-page.design-page .row:has(#about) > .row-side {
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding-top: 52px;
+            padding-right: clamp(0px, 100% - var(--cta), 208px);
+        }
+
+        .about-page .row-side { --cta: 220px; }
+        html[lang="uk"] .about-page .row-side { --cta: 272px; }
+
+        /* Галерея починається там само, де кнопки замовлення */
+        .about-page .row-side.recent {
+            margin-left: calc(100% - var(--cta) - clamp(0px, 100% - var(--cta), 208px));
+        }
+
+        .about-page.design-page .row:has(#about) > .row-side > .cta {
+            flex: none;
+            width: var(--cta);
+            white-space: nowrap;
+        }
+    }
+}
+
+/* Вузька права колонка й малий телефон: проміжки між трьома колонками менші */
+@container about (min-width: 760.02px) and (max-width: 880px) {
+    .about-page.design-page .skills { column-gap: 14px; }
+}
+
+@container about (max-width: 380px) {
+    .about-page.design-page .skills { column-gap: 14px; }
+}
+
+/* Кнопки замовлення: однакова ширина, за довшою; текст по центру */
+.about-page .cta-actions {
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: start;
+}
+
+.about-page .cta-actions .pill {
+    width: 100%;
+    justify-content: center;
+}
+
+/* «Про мене»: між розділами 120 (на Design Side — 80, на телефоні й планшеті — як було) */
+@media (min-width: 901px) {
+    .about-page.design-page .row + .row {
+        margin-top: 120px;
+    }
+}
+
+/* Найновіші арти праворуч від питань (about.js): два ряди, що заходять за правий край екрана */
+.about-page .recent-arts {
+    --h: clamp(120px, 91px + 4.7cqw, 176px);   /* висота ряду: низ стрічки врівень із питаннями */
+
+    margin-top: 24px;
+    margin-right: calc(-1 * clamp(16px, 2.3vw, 44px));   /* відступ сторінки (.page) */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    /* Праворуч картинки плавно стають напівпрозорими (до 50%); --fade зменшує about.js біля кінця стрічки */
+    -webkit-mask-image: linear-gradient(to left, rgb(0 0 0 / 0.5), #000 var(--fade, 32%));
+    mask-image: linear-gradient(to left, rgb(0 0 0 / 0.5), #000 var(--fade, 32%));
+}
+
+.about-page .recent-arts::-webkit-scrollbar {
+    display: none;
+}
+
+.about-page .recent-track {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: max-content;
+    padding-right: clamp(16px, 2.3vw, 44px);
+}
+
+.about-page .recent-track ul {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Коротший ряд трохи розтягується, щоб обидва закінчувалися разом */
+.about-page .recent-track li {
+    flex: var(--ratio) 0 calc(var(--h) * var(--ratio));
+    height: var(--h);
+}
+
+.about-page .recent-track button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.about-page .recent-track img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.2s ease;
+}
+
+.about-page .recent-track button:hover img {
+    opacity: 0.85;
+}
+
+.about-page .recent-track button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+/* «Мій всесвіт»: кнопка під абзацом */
+.about-page .about-actions {
+    margin-top: 32px;
+}
+
+/* «Про мене»: запитання — як у магазині (.order-faq), але без зайвого відступу зверху */
+.about-page.design-page .order-faq {
+    margin-top: 0;
+}
+
+.about-page.design-page .order-faq .order-acc {
+    margin-top: 9px;
+}
+
+.about-page.design-page .order-faq .acc-body {
+    gap: 12px;
+    padding: 0 24px 24px;   /* і на телефоні відповідь врівень із запитанням */
+}
+
+/* «Додатково»: списки — рівно під заголовком (числа — під літери «Додатково» / «Extras», див. .skills) */
+.about-page.design-page .skills {
+    --t: clamp(40px, 6cqw, 110px);
+    --l: 0.09;
+    --w: 3.45;
+
+    grid-template-columns: repeat(3, max-content);
+    min-width: max-content;   /* короткий заголовок: колонки не злипаються */
+}
+
+/* Середня колонка: «Техніка», під ним «Пензлі» */
+.about-page .skills-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 118px;   /* довга назва планшета переноситься, щоб три колонки вміщалися на телефоні */
+}
+
+html[lang="uk"] .about-page.design-page .skills {
+    --l: 0.055;
+    --w: 5.94;
+}
+
+@container about (max-width: 760px) {
+    .about-page.design-page .skills { --t: clamp(40px, 12cqw, 110px); }
+}
+
+/* «Про мене»: на телефоні кнопки замовлення йдуть після тексту, а не над заголовком */
+.about-page.design-page .row:has(#about) > .row-side {
+    order: 0;
+}
+
+/* Шапка — сітка: ліворуч Open to work, заголовок в один рядок, запрошення, кнопка галереї й вкладки;
+   праворуч години роботи, а на рівні запрошення — історія Ехо. Вкладки — на 24px нижче історії */
+.universe-page .portfolio-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 580px);   /* EN: четвертий рядок історії доходить щонайменше до половини */
+    grid-template-rows: auto auto auto auto 1fr;
+    gap: 0 48px;
+}
+
+/* UA: текст довший, вужче 620px з'являється п'ятий рядок */
+html[lang="uk"] .universe-page .portfolio-head {
+    grid-template-columns: auto minmax(0, 630px);
+}
+
+/* На вузьких робочих екранах дві макетні колонки не вміщаються поруч. */
+@media (max-width: 1500px) {
+    .universe-page .portfolio-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 32px;
+    }
+
+    body.design-page.universe-page .portfolio-intro {
+        display: block;
+    }
+
+    body.design-page.universe-page .portfolio-intro .section-title {
+        max-width: 100%;
+        font-size: clamp(40px, 5.2vw, 72px);
+        white-space: normal;
+    }
+
+    body.design-page.universe-page .universe-story {
+        max-width: 740px;
+        margin-top: 0;
+    }
+
+    .universe-page .universe-controls {
+        width: 100%;
+        margin-top: 8px;
+    }
+}
+
+body.design-page.universe-page .portfolio-intro {
+    display: contents;
+}
+
+.universe-page .portfolio-intro > * {
+    grid-column: 1;
+    justify-self: start;
+}
+
+body.design-page.universe-page .portfolio-intro .section-title {
+    white-space: nowrap;
+}
+
+body.design-page.universe-page .portfolio-intro .section-text {
+    max-width: 360px;
+    text-wrap: balance;
+}
+
+.universe-page .portfolio-meta {
+    grid-area: 1 / 2 / 3 / 3;
+    justify-self: end;
+}
+
+body.design-page.universe-page .universe-story {
+    grid-area: 3 / 2 / 6 / 3;
+    max-width: none;
+    margin-top: 12px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.universe-page .universe-controls {
+    position: relative;
+    z-index: 2;   /* випадні списки — над картками */
+    grid-area: 6 / 1 / 7 / 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px 40px;
+    margin-top: 80px;
+}
+
+.universe-page .universe-controls .tabs {
+    margin-top: 0;
+}
+
+/* Теги історій навпроти категорій: вигляд як у тегів Gallery */
+.universe-page .story-filters {
+    flex: none;
+    margin-top: -4px;   /* текст тегів на одній лінії з вкладками */
+}
+
+.universe-page .story-filters .portfolio-industry-filter[aria-pressed="false"] {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.universe-page .story-filters .portfolio-industry-filter[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Меню сортування і статі — як у Gallery */
+.universe-page .portfolio-filter-row {
+    flex: none;
+    flex-wrap: nowrap;
+    min-height: 35px;
+}
+
+.universe-page .portfolio-filter-row[hidden] {
+    display: none;
+}
+
+.universe-page .portfolio-sort-option {
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.universe-page .portfolio-sort-menu {
+    width: max-content;
+}
+
+/* Вузька область: усе одне під одним */
+@container about (max-width: 900px) {
+    .universe-page .portfolio-head {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    body.design-page.universe-page .portfolio-intro {
+        display: block;
+    }
+
+    body.design-page.universe-page .universe-story {
+        max-width: 740px;
+        margin-top: 0;
+    }
+
+    .universe-page .universe-controls {
+        margin-top: 8px;
+    }
+
+    /* Теги історій не вміщаються поруч із вкладками — стають під ними */
+    .universe-page .universe-controls:has(.story-filters:not([hidden])) {
+        flex-direction: column;
+    }
+
+    .universe-page .story-filters {
+        margin-top: 0;
+    }
+}
+
+/* Вкладки всесвіту використовують той самий каркас, що й Portfolio. */
+.design-page .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+}
+
+.design-page .tab {
+    padding: 4px 4px 8px;
+    border: 0;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    background: transparent;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: normal;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+}
+
+.design-page .tab:hover {
+    border-bottom-color: rgb(var(--ink-rgb) / 0.4);
+}
+
+.design-page .tab[aria-selected="true"] {
+    border-bottom-color: var(--ink);
+    cursor: default;
+}
+
+/* Неактивні вкладки темніші, ніж у Portfolio, — як у Gallery */
+.universe-page .tab:not([aria-selected="true"]) {
+    opacity: 1;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.universe-page .tab-panel {
+    margin-top: 32px;
+}
+
+.universe-page .universe-empty {
+    font-size: 16px;
+    line-height: 22px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Побічні історії: картки ті самі, під назвою — опис, порада і статус із крапкою (active, frozen, finished) */
+.universe-page .story-info {
+    gap: 8px;
+}
+
+.universe-page .story-info .character-head {
+    margin-bottom: 0;
+}
+
+/* Назва історії більша за ім'я персонажа (там до 32px) */
+.universe-page .story-info .character-name {
+    font-size: clamp(22px, 9cqi, 36px);
+}
+
+.universe-page .story-tagline,
+.universe-page .story-hint {
+    margin: 0;
+    padding-right: calc(clamp(16px, 6.5cqi, 22px) * 1.5 + 8px);   /* рядки закінчуються там, де починається рейтинг (16+) */
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.universe-page .story-hint {
+    margin-top: 6px;   /* разом із gap 8px — 14px від опису */
+    margin-bottom: 4px;
+    color: rgb(var(--ink-rgb) / 0.32);
+}
+
+/* Статус і кількість частин — непрозорі, решта підписів світліша */
+:is(.universe-page, .shop-page) .character-line.story-state {
+    color: var(--ink);
+}
+
+:is(.universe-page, .shop-page) .story-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+:is(.universe-page, .shop-page) .story-status::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #30541D;   /* той самий зелений, що в Open to work (.status-dot) */
+}
+
+html[data-theme="dark"] :is(.universe-page, .shop-page) .story-status.is-active::before { background: #A3C98A; }
+
+:is(.universe-page, .shop-page) .story-status.is-frozen::before { background: #4CC9F0; }
+:is(.universe-page, .shop-page) .story-status.is-finished::before { background: rgb(var(--ink-rgb) / 0.4); }
+
+/* Картки персонажів (макет Figma 521:420): 4 у ряд, рамка, фото впритул до країв, знизу плашка з підписом.
+   Ті самі картки — в адоптів у магазині (shop.html, shop.js).
+   Поки немає малюнка — сірий фон */
+:is(.universe-page, .shop-page) .character-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+}
+
+:is(.universe-page, .shop-page) .character-card {
+    container: character / inline-size;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+html[data-theme="dark"] :is(.universe-page, .shop-page) .character-card {
+    background: var(--paper);
+}
+
+/* Наведення: картка плавно трохи збільшується й стає над сусідніми */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.universe-page, .shop-page) .character-card {
+        transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :is(.universe-page, .shop-page) .character-card:hover {
+        z-index: 1;
+        scale: 1.03;
+    }
+}
+
+:is(.universe-page, .shop-page) .character-photo {
+    aspect-ratio: 8 / 9;
+    background: #363636;
+}
+
+:is(.universe-page, .shop-page) .character-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Підпис: ім'я — вік, вид — тип особистості, день народження — зріст */
+:is(.universe-page, .shop-page) .character-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;   /* на око: під ім'ям 20px, між видом і датою 14px */
+    padding: 10px 16px 11px;   /* від самих літер до країв виходить рівно 16px з усіх боків */
+}
+
+:is(.universe-page, .shop-page) .character-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 20px;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+:is(.universe-page, .shop-page) .character-line > :last-child {
+    flex: none;
+    text-align: right;
+}
+
+:is(.universe-page, .shop-page) .character-head {
+    margin-bottom: 4px;
+}
+
+/* Вік: синій, як ім'я, але дрібніший і легший (!important — перебиває загальну типографіку сайту) */
+:is(.universe-page, .shop-page) .character-cards .character-card .character-age {
+    font-size: clamp(16px, 6.5cqi, 22px);
+    font-weight: 300 !important;
+    color: var(--ink);
+}
+
+/* Уся картка веде на сторінку персонажа (character.html) */
+:is(.universe-page, .shop-page) .character-card {
+    position: relative;
+}
+
+:is(.universe-page, .shop-page) .character-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+:is(.universe-page, .shop-page) .character-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+:is(.universe-page, .shop-page) .character-link:focus-visible {
+    outline: none;
+}
+
+:is(.universe-page, .shop-page) .character-card:has(.character-link:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+:is(.universe-page, .shop-page) .character-name {
+    margin: 0;
+    font-size: clamp(22px, 9cqi, 32px);
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+:is(.universe-page, .shop-page) .character-dot {
+    font-size: 12px;
+    line-height: 1;
+    vertical-align: 1.5px;   /* крапка лишається посередині рядка */
+}
+
+/* Режим Dyslexia: у шрифті Andika крапка стоїть вище, тому опускаємо */
+html.font-accessible :is(.universe-page, .shop-page) .character-dot {
+    vertical-align: 0;
+}
+
+/* Друге ім'я (кличка) — дрібніше, поруч з основним */
+:is(.universe-page, .shop-page) .character-alias {
+    margin-left: 4px;
+    font-size: 16px;
+    text-transform: none;
+    white-space: nowrap;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+@container character (max-width: 260px) {
+    :is(.universe-page, .shop-page) .character-info {
+        padding: 8px 12px 7px;
+    }
+
+    :is(.universe-page, .shop-page) .character-head {
+        margin-bottom: 6px;
+    }
+}
+
+@container character (max-width: 200px) {
+    :is(.universe-page, .shop-page) .character-info {
+        padding: 7px 10px 5px;
+    }
+
+    :is(.universe-page, .shop-page) .character-name {
+        font-size: 20px;
+    }
+
+    :is(.universe-page, .shop-page) .character-alias {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+@container about (max-width: 760px) {
+    :is(.universe-page, .shop-page) .character-cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container about (max-width: 560px) {
+    :is(.universe-page, .shop-page) .character-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* В історій є опис, у вузькій картці він задовгий */
+    .universe-page #story-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Нік і кнопка Design Side не зливаються, навіть коли меню високе */
+.art-page .menu-handle {
+    margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+    .art-page .menu {
+        box-shadow: 8px 0 24px rgba(19, 16, 50, 0.12);
+    }
+}
+
+/* ==========================================================
+   ТИПОГРАФІКА САЙТУ (зразок — kateriis.github.io)
+   Inter 500 — текст і заголовки, Inter 700 — виділення,
+   Inter Tight 500 — дрібні підписи та кнопки.
+   Розміри й кольори не змінюються: тут лише насиченість, трекінг, інтерліньяж і регістр.
+   Бічне меню (.menu) не чіпаємо — там усе як було.
+   Блок стоїть у кінці файлу й має !important, бо перебиває старі значення по всьому сайту
+   (і в case.css). Щоб повернути стару типографіку — достатньо видалити цей блок.
+   ========================================================== */
+
+/* 1. Увесь текст: Inter Medium, трекінг −5% */
+body :not(.menu, .menu *, svg, svg *) {
+    font-weight: 500 !important;
+    letter-spacing: -0.05em !important;
+}
+
+/* 2. Виділення в тексті — Bold */
+body :is(strong, b, .acc-name):not(.menu *) {
+    font-weight: 700 !important;
+}
+
+/* 3. Описовий текст (абзаци, списки, текст у списках, що розкриваються) — легший, Regular 400.
+      Інтерліньяж тексту лишається старий (16 / 22), тому блоки мають таку саму висоту, як раніше.
+      Дрібні підписи, кнопки й виділення Bold сюди не належать. */
+body :is(p, li, dd, td, .acc-body):not(.menu *, .local-time, .availability, .caption, .portfolio-card-tag-row, .status),
+body :is(p, li, dd, td, .acc-body):not(.menu *, .local-time, .availability, .caption, .portfolio-card-tag-row, .status) :not(strong, b, .acc-name, .pill, .pill *, .chip, .chip *, .btn, .btn *) {
+    font-weight: 400 !important;
+}
+
+/* Заголовки всіх рівнів (ABOUT ME, підзаголовки, назви списків) — Regular 400 */
+body :is(h1, h2, h3, h4, .hero-title, .section-title, .case-title, .legal-policy-title):not(.menu *),
+body :is(h1, h2, h3, h4):not(.menu *) :not(strong, b) {
+    font-weight: 400 !important;
+}
+
+/* 4. Великі заголовки: щільні, інтерліньяж 0.9 */
+body :is(.hero-title, .section-title, .case-title, .legal-policy-title) {
+    line-height: 0.9 !important;
+}
+
+/* Найбільший заголовок головної — ще трохи щільніший */
+body .hero-title {
+    letter-spacing: -0.06em !important;
+}
+
+/* 5. Підзаголовки (18–32px): інтерліньяж 1.1 */
+body :is(h2, h3, h4):not(.section-title, .case-title, .legal-policy-title, .acc-heading, .visually-hidden, .menu *) {
+    line-height: 1.1 !important;
+}
+
+/* 6. Дрібні підписи (час, доступність, caption, Settings, EN/UA, дати, теги):
+      Inter Tight, трекінг −3%, інтерліньяж 1.1 */
+body :is(.local-time, .availability, .caption, .settings-btn, .lang-btn, .kyiv-time-copy, .cal-wd, .cal-badge, .portfolio-card-tag-row, .portfolio-card-heading time):not(.menu *),
+body :is(.local-time, .availability, .caption, .portfolio-card-tag-row):not(.menu *) * {
+    letter-spacing: -0.03em !important;
+    line-height: 1.1 !important;
+}
+
+/* 7. Кнопки (Home Page, Download CV, чіпи і EXPLORE на головній): Inter Tight, великі літери, трекінг +2%.
+      Кнопка в меню (Art Side / Design Side) лишається як була */
+body :is(.pill, .chip, .btn):not(.menu *),
+body :is(.pill, .chip, .btn):not(.menu *) * {
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+}
+
+/* Шрифт Inter Tight для пунктів 6 і 7 (крім режиму Accessible Font — там свій шрифт на весь сайт) */
+html:not(.font-accessible) body :is(.local-time, .availability, .caption, .settings-btn, .lang-btn, .kyiv-time-copy, .cal-wd, .cal-badge, .portfolio-card-tag-row, .portfolio-card-heading time, .pill, .chip, .btn):not(.menu *),
+html:not(.font-accessible) body :is(.local-time, .availability, .caption, .portfolio-card-tag-row, .pill, .chip, .btn):not(.menu *) * {
+    font-family: "Inter Tight", "Inter", Arial, sans-serif !important;
+}
+
+/* Portfolio: теги-фільтри (FinTech… і Shipped…) — дрібніше: текст 14px, відступи пропорційно менші (було 16px, 12 / 24) */
+body.design-page .portfolio-case-filter,
+body.design-page .portfolio-industry-filter {
+    padding: 10px 20px;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+}
+
+/* Portfolio: від категорій (All…) до тегів — 24px, ліві й праві теги на одній лінії, від тегів до карток — 32px.
+   Рядок фільтрів праворуч має ту ж висоту, що й вкладки (35px), тож однаковий проміжок ставить теги порівно */
+.design-page.portfolio-page .portfolio-category-controls,
+.design-page.portfolio-page .portfolio-tools { gap: 24px; }
+.design-page.portfolio-page .portfolio-filter-row { min-height: 35px; }
+.design-page.portfolio-page .portfolio-grid { margin-top: 32px; }
+
+/* Кількість робіт і «Скинути фільтри» під тегами, ліворуч — як у Gallery */
+.design-page .portfolio-status {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0 24px;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .portfolio-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.design-page .portfolio-reset[hidden] { display: none; }
+
+/* ==========================================================
+   Темна тема (тумблер у Settings, атрибут data-theme ставить prefs.js)
+   Фон — темно-сірий, текст — світлий беж із Design side (#FFFCF9).
+   Щоб змінити відтінок усієї теми, досить змінних у цьому першому блоці.
+   ========================================================== */
+
+html[data-theme="dark"] {
+    --dark-bg: #1A1A1A;
+    --dark-ink: #FFFCF9;
+    color-scheme: dark;
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] body.design-page {
+    --paper: var(--dark-bg);
+    --ink: var(--dark-ink);
+    --ink-rgb: 255 252 249;
+    --ink-soft: rgb(var(--ink-rgb) / 0.4);
+    --ink-line: rgb(var(--ink-rgb) / 0.16);
+}
+
+/* Меню Settings (Design side, Art side і головна) */
+html[data-theme="dark"] body .settings {
+    --s-ink: var(--dark-ink);
+    --s-bg: var(--dark-bg);
+    --s-btn: var(--dark-ink);
+}
+
+/* Art side: неактивна мова */
+html[data-theme="dark"] .art-page .lang-btn:not(.is-active) {
+    color: rgb(var(--ink-rgb) / 0.32);
+}
+
+html[data-theme="dark"] .art-page .lang-btn:not(.is-active):hover {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Плейсхолдер пошуку в меню */
+html[data-theme="dark"] .design-page .menu .search-input::placeholder,
+html[data-theme="dark"] .design-page .menu .search-result-side {
+    color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .design-page .menu .search-result {
+    border-top-color: var(--ink-line);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .design-page .menu .search-result:hover .search-result-side {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Заглушка фото: світліша за фон, щоб не було чорної плями */
+html[data-theme="dark"] .design-page .photo {
+    background: #282828;
+}
+
+/* Open to work: світліший зелений, щоб читався на сірому */
+html[data-theme="dark"] .design-page .status {
+    color: #A3C98A;
+}
+
+html[data-theme="dark"] .design-page .status-dot {
+    background: #A3C98A;
+}
+
+/* Календар: світлі позначки з темними цифрами */
+html[data-theme="dark"] .design-page .order-calendar {
+    --cal-design: #D9B8B2;
+    --cal-illustration: #B3B2E0;
+}
+
+/* У темній темі градієнт білий (беж сайту) з темними цифрами */
+html[data-theme="dark"] .design-page .cal-badge--design {
+    background: linear-gradient(180deg, #FFFCF9 0%, rgba(255, 252, 249, 0.4) 100%) border-box;
+    color: var(--dark-bg);
+}
+
+/* Логотипи мають білий фон: інвертуємо, а screen ховає фон на сірому */
+html[data-theme="dark"] .design-page .collab-logo {
+    filter: invert(1) hue-rotate(180deg) brightness(1.5);
+    mix-blend-mode: screen;
+}
+
+/* Головна: пошук */
+html[data-theme="dark"] body.hub-page {
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] .hub-page .search {
+    background: var(--dark-bg);
+}
+
+html[data-theme="dark"] .hub-page .search input,
+html[data-theme="dark"] .hub-page .search-icon,
+html[data-theme="dark"] .hub-page .search-clear svg,
+html[data-theme="dark"] .hub-page .search-result {
+    color: var(--dark-ink);
+}
+
+html[data-theme="dark"] .hub-page .search input::placeholder,
+html[data-theme="dark"] .hub-page .search-result-side {
+    color: rgba(255, 252, 249, 0.4);
+}
+
+html[data-theme="dark"] .hub-page .search-result {
+    border-top-color: rgba(255, 252, 249, 0.12);
+}
+
+html[data-theme="dark"] .hub-page .search-result:hover .search-result-side {
+    color: rgba(255, 252, 249, 0.6);
+}
+
+/* Лупа — чорний svg-файл */
+html[data-theme="dark"] .hub-page img.search-icon {
+    filter: invert(1);
+}
+
+/* Чекбокс намальовано темним у svg-фоні: інвертуємо */
+html[data-theme="dark"] .design-page .order-check input {
+    filter: invert(1) grayscale(1) brightness(1.15);
+}
+
+html[data-theme="dark"] .search-result img {
+    filter: invert(1);
+}
+
+/* ==========================================================
+   ТЕЛЕФОН І ПЛАНШЕТ (до 900px): таблетка внизу замість шапки
+   Стрілка на головну, налаштування, меню; поруч — кнопка «згорнути».
+   Згорнута таблетка — напівпрозорий кружечок праворуч унизу.
+   Меню й налаштування відкриваються карткою над таблеткою.
+   Елементи збирає й переставляє design.js (initDock).
+   ========================================================== */
+
+@media (max-width: 900px) {
+    body.design-page {
+        --dock-w: min(100vw - 32px, 440px);
+        --dock-x: calc((100vw - var(--dock-w)) / 2);
+        --dock-y: calc(16px + env(safe-area-inset-bottom, 0px));
+        --dock-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));   /* щоб таблетка не закривала кінець сторінки */
+    }
+
+    /* Шапка порожня: від неї лишається тільки відступ зверху */
+    body.design-page .topbar { height: 24px; }
+    body.design-page .topbar > * { display: none; }
+
+    .dock {
+        position: fixed;
+        z-index: 30;
+        bottom: var(--dock-y);
+        left: var(--dock-x);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: var(--dock-w);
+        pointer-events: none;
+    }
+
+    .dock-bar {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 4px;                /* кнопки стоять щільно, разом */
+        height: 64px;
+        padding: 0 7px;
+        border: 1px solid var(--ink);
+        border-radius: 32px;
+        background: var(--paper);
+        box-shadow: var(--dock-shadow);
+        pointer-events: auto;
+        transform-origin: 100% 50%;
+        transition: transform var(--ease), opacity 0.25s ease, visibility 0s;
+    }
+
+    body.design-page .dock-btn,
+    body.design-page.has-dock .dock .menu-toggle.menu-toggle {
+        position: relative;
+        inset: auto;
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+    }
+
+    body.design-page.has-dock .dock .menu-toggle .icon { inset: 11px; }
+    body.design-page .dock .dock-home { border-color: var(--ink); }
+
+    /* Відкриті налаштування: шестерня зафарбована, бургер лишається бургером */
+    body.design-page.dock-settings .dock .dock-gear {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    body.design-page.dock-settings .menu-toggle .icon-close { opacity: 0; }
+    body.design-page.dock-settings .menu-toggle .icon-burger { opacity: 1; transform: none; }
+
+    body.design-page .dock .dock-fold {
+        border-color: var(--ink);
+        background: var(--paper);
+        box-shadow: var(--dock-shadow);
+        pointer-events: auto;
+        transition: transform var(--ease), opacity 0.25s ease;
+    }
+
+    .dock-fold .icon { transition: transform var(--ease); }
+
+    .dock-folded .dock-bar {
+        transform: translateX(56px) scaleX(0.2);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform var(--ease), opacity 0.2s ease, visibility 0s linear 0.35s;
+    }
+
+    /* Згорнута: кружечок від'їжджає до правого краю (224 = таблетка 168 + проміжок 8 + кнопка 48) */
+    body.design-page.dock-folded .dock .dock-fold {
+        opacity: 0.5;
+        transform: translateX(calc((var(--dock-w) - 224px) / 2));
+    }
+    .dock-folded .dock-fold .icon { transform: rotate(180deg); }
+
+    /* ---------- Картка меню над таблеткою ---------- */
+
+    body.design-page .menu {
+        --s-ink: var(--ink);
+        --s-bg: var(--paper);
+        --s-btn: var(--ink);
+        top: auto;
+        bottom: calc(var(--dock-y) + 72px);
+        left: var(--dock-x);
+        width: var(--dock-w);
+        max-height: calc(100vh - 104px - env(safe-area-inset-bottom, 0px));
+        max-height: calc(100dvh - 104px - env(safe-area-inset-bottom, 0px));
+        border: 1px solid var(--ink);
+        border-radius: 24px;
+        box-shadow: var(--dock-shadow);
+        transform: translateY(16px);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform var(--ease), opacity 0.25s ease, visibility 0s linear 0.35s;
+    }
+
+    body.design-page.has-dock.menu-open .menu {
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        transition: transform var(--ease), opacity 0.25s ease, visibility 0s;
+    }
+
+    /* Settings і мова — лише в картці налаштувань (шестерня), у меню їх немає */
+    .dock-head { display: none; }
+
+    .dock-settings .dock-head {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 24px;   /* разом із висотою кнопок (44) дає 24px від тексту до ліній */
+    }
+
+    .dock-title {
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 22px;
+        letter-spacing: -0.02em;
+    }
+
+    .dock-head .lang-btn {
+        min-height: 44px;
+        padding: 0;
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .dock-head .lang { gap: 4px; }
+
+    .dock-head .lang-btn {
+        min-width: 40px;
+        border: 0;
+        text-underline-offset: 4px;
+    }
+
+    .dock-head .lang-btn.is-active { text-decoration: underline; }
+
+    body.design-page .menu .search {
+        width: auto;
+        margin: 24px;
+    }
+
+    body.design-page .menu-nav { margin-top: 0; }
+    body.design-page .menu-link { padding: 18px 24px; }
+
+    .dock-foot {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 24px;
+    }
+
+    body.design-page .menu-handle,
+    body.design-page .menu-art { margin: 0; }
+
+    /* Налаштування: ті самі рядки з тумблерами, на місці пошуку й розділів */
+    body.design-page .menu .settings-panel {
+        display: none;
+        flex: none;
+        width: auto;
+        max-width: none;
+        height: auto;
+        border: 0;
+        border-top: 1px solid var(--ink);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    body.design-page .menu .settings-row {
+        flex: none;
+        min-height: 60px;
+        padding: 0 24px;
+    }
+
+    body.design-page.dock-settings .menu .settings-panel { display: flex; }
+    body.design-page.dock-settings .menu > :is(.search, .menu-nav, .dock-foot) { display: none; }
+}
+
+/* ---------- About me на телефоні ----------
+   Зверху вниз: час і доступність по центру, фото, резюме й Columns, Open to work, заголовок.
+   На комп'ютері все як було. */
+
+@media (max-width: 900px) {
+    .design-page main:has(> .photo) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .design-page main > .meta-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        order: -1;
+        margin: 0 0 16px;
+        text-align: center;
+    }
+
+    .design-page main > .photo { flex: none; }
+
+    .design-page main > .photo ~ .row:has(#about) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 60px;
+        margin-top: 44px;   /* від фото до резюме */
+    }
+
+    .design-page .row:has(#about) > .row-side {
+        order: -1;
+        padding-top: 0;
+    }
+
+    .design-page .row-main[aria-labelledby="about"] .status { margin-bottom: 16px; }
+}
+
+/* Телефон: кнопка резюме на всю ширину, Columns під нею рядком по центру (щоб блок не був високим) */
+@media (max-width: 640px) {
+    .design-page .row-side--split { row-gap: 60px; }   /* від кнопки до Columns */
+    .design-page .cta:has(> .caption + [href="order.html"]) { gap: 12px; }   /* від напису до Order Service */
+
+    .design-page #cv {
+        flex: 1 0 100%;
+        gap: 12px;   /* від напису до кнопки */
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        max-width: none;
+    }
+
+    .design-page #cv .pill {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .design-page .row-side--split .columns {
+        flex: 1 0 100%;
+        width: 100%;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .design-page .row-side--split .columns ul {
+        flex-flow: row wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+}

@@ -1,0 +1,238 @@
+/* ==========================================================
+   Legal: Privacy Policy with section navigation
+   ========================================================== */
+
+.design-page .legal-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px 48px;
+    margin-top: 60px;
+}
+
+.design-page .legal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+}
+
+.design-page .legal-tab {
+    padding: 0 6px 8px;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    color: var(--ink-soft);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.design-page .legal-tab.is-active {
+    border-bottom-color: var(--ink);
+    color: var(--ink);
+}
+
+.design-page .legal-tab.is-unavailable {
+    cursor: default;
+}
+
+/* Вкладки, які можна відкрити, при наведенні темнішають */
+.design-page .legal-tab[href]:not(.is-active):hover {
+    color: var(--ink);
+}
+
+.design-page .legal-layout {
+    display: grid;
+    grid-template-areas:
+        "article sidebar"
+        "contact contact";
+    grid-template-columns: minmax(0, 3fr) minmax(200px, 2fr);
+    align-items: start;
+    gap: 32px 48px;
+    margin-top: 60px;
+    margin-bottom: 120px;
+}
+
+/* legal.js aligns the document text and title to the "P" in the page heading. */
+.design-page .legal-article {
+    grid-area: article;
+    margin-left: var(--legal-article-x, min(16vw, 200px));
+    min-width: 0;
+    max-width: 760px;
+}
+
+.design-page #copyright-dmca-policy {
+    width: min(900px, 48vw);
+    max-width: none;
+}
+
+.design-page .legal-policy-title {
+    margin-left: var(--legal-title-shift, 0px);
+    margin-bottom: 12px;
+    font-size: clamp(32px, 3.8cqw, 64px);
+    line-height: 1;
+}
+
+/* Довгий заголовок (особливо українською) не лізе на блок «Розділи»: переноситься на два рівні рядки */
+.design-page #copyright-dmca-policy-title {
+    white-space: normal;
+    text-wrap: balance;
+    max-width: 100%;
+}
+
+.design-page .legal-copy {
+    max-width: 100%;
+    color: rgb(var(--ink-rgb) / 0.6);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+}
+
+.design-page .legal-copy p {
+    margin: 0;
+}
+
+/* Текстові блоки документів вужчі (у вступі DMCA перший рядок закінчується на «…з нею можна»),
+   заголовки лишаються на повну ширину */
+.design-page .legal-copy :is(p, ul, ol) {
+    max-width: 560px;
+}
+
+.design-page .legal-copy a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-position: from-font;
+    overflow-wrap: anywhere;
+}
+
+.design-page .legal-section {
+    margin-top: 28px;
+    scroll-margin-top: 24px;
+}
+
+.design-page .legal-section h3 {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: clamp(22px, 1.8cqw, 28px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-transform: none;
+}
+
+.design-page .legal-section p + p {
+    margin-top: 12px;
+}
+
+.design-page .legal-section ul {
+    margin: 12px 0;
+    padding-left: 20px;
+}
+
+.design-page .legal-section li + li {
+    margin-top: 4px;
+}
+
+.design-page .legal-sidebar {
+    grid-area: sidebar;
+    margin-left: var(--legal-sidebar-x, min(10vw, 125px));
+    min-width: 0;
+}
+
+.design-page .legal-page-contact {
+    grid-area: contact;
+    width: max-content;
+    margin-top: 0;
+    margin-left: var(--legal-article-x, min(16vw, 200px));
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.design-page .legal-page-contact > * {
+    flex: none;
+}
+
+.design-page .legal-page-contact .email {
+    flex-wrap: nowrap;
+}
+
+.design-page .legal-page-contact .email-link {
+    overflow-wrap: normal;
+    white-space: nowrap;
+}
+
+.design-page .legal-page-contact .copy-btn {
+    width: 24px;
+    margin-left: 0;
+    opacity: 1;
+}
+
+.design-page .legal-toc {
+    position: sticky;
+    top: 24px;
+}
+
+.design-page .legal-toc ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.design-page .legal-toc a {
+    color: var(--ink-soft);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    text-decoration: underline;
+    text-underline-position: from-font;
+}
+
+.design-page .legal-toc a:hover {
+    color: var(--ink);
+}
+
+@container about (max-width: 760px) {
+    .design-page .legal-toolbar {
+        flex-direction: column;
+    }
+
+    .design-page .legal-layout {
+        grid-template-areas:
+            "sidebar"
+            "article"
+            "contact";
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .design-page .legal-article,
+    .design-page .legal-sidebar {
+        margin-left: 0;
+    }
+
+    /* Контакти переносяться на новий рядок, щоб сторінка не була ширша за екран */
+    .design-page .legal-page-contact {
+        width: auto;
+        margin-left: 0;
+        flex-wrap: wrap;
+        white-space: normal;
+    }
+
+    .design-page #copyright-dmca-policy {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .design-page .legal-toc {
+        position: static;
+    }
+}
+
+/* ==========================================================

@@ -1,0 +1,150 @@
+/* ==========================================================
+   Спільне випадаюче меню налаштувань для внутрішніх сторінок
+   ========================================================== */
+
+body.design-page .settings {
+    --s-ink: #2E0908;
+    --s-bg: #FFFCF9;
+    --s-btn: #2E0908;
+    --s-fs: 14px;
+}
+
+.settings {
+    position: relative;
+    z-index: 10;
+}
+
+.settings-btn {
+    display: block;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--s-btn);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: var(--s-fs);
+    font-weight: 300;
+    line-height: normal;
+    text-decoration: underline;
+    text-underline-position: from-font;
+    opacity: 1;
+    cursor: pointer;
+}
+
+.settings-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.settings:hover .settings-menu,
+.settings:has(:focus-visible) .settings-menu,
+.settings.is-open .settings-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+}
+
+.settings-panel {
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+    height: 204px;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--s-bg);
+    color: var(--s-ink);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+body.design-page .settings-panel {
+    border: 1px solid var(--s-ink);
+}
+
+.settings-row {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-height: 0;
+    padding: 0 20px;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: normal;
+    color: var(--s-ink);
+}
+
+.settings-row + .settings-row {
+    border-top: 1px solid var(--s-ink);
+}
+
+.settings .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.settings-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+}
+
+.settings-icon--text {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.settings-label {
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+.settings-go {
+    display: block;
+    flex: none;
+    margin-left: auto;
+    padding-left: 12px;
+    color: var(--s-ink);
+}
+
+.switch {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 20px;
+    margin-left: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 30px;
+    background: color-mix(in srgb, var(--s-ink) 25%, transparent);
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.switch-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--s-bg);
+    transition: transform 0.25s ease;
+}
+
+.switch[aria-checked="true"] {
+    background: var(--s-ink);
+}
+
+.switch[aria-checked="true"] .switch-knob {
+    transform: translateX(14px);
+}

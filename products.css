@@ -1,0 +1,146 @@
+/* ==========================================================
+   Сторінка Products (products.html)
+   Ті самі компоненти, що у Portfolio і About me; додано лише порожній стан.
+   ========================================================== */
+
+/* Категорії та сортування, поки продуктів немає: приглушені й неактивні */
+.design-page .products-controls {
+    margin-top: 60px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.design-page .products-controls .tab {
+    cursor: default;
+}
+
+/* Риска під «All» має прозорість 12%. */
+.design-page .products-controls .tab[aria-selected="true"] {
+    color: rgb(var(--ink-rgb) / 0.32);
+    border-bottom-color: rgb(var(--ink-rgb) / 0.12);
+}
+
+.design-page .products-controls .portfolio-sort {
+    opacity: 0.32;
+}
+
+/* Порожній стан: заголовок, текст і контакти зліва, кнопки праворуч */
+.design-page .products-empty {
+    margin-top: 60px;
+}
+
+.design-page .products-empty #products-empty-title {
+    text-transform: none;
+}
+
+.design-page .section-title--sm {
+    max-width: 10em;                          /* заголовок переноситься на два рядки */
+    font-size: clamp(24px, 3.5cqw, 64px);     /* 64px на широкому екрані; зменшується разом із шириною, як основні заголовки */
+    text-wrap: balance;
+}
+
+.design-page .products-empty .section-title--sm {
+    font-size: clamp(24px, 4.2cqw, 54px);
+    line-height: 1.1111;
+}
+
+.design-page .section-text--muted {
+    max-width: 440px;
+    margin-top: 16px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .products-empty .section-text--muted {
+    margin-top: 12px;
+}
+
+/* «Nothing has been created here yet»: більший міжрядковий інтервал (загальне правило заголовків ставить 0.9 !important),
+   опис вужчий — перший рядок закінчується на «…your team and», «help you…» переходить нижче */
+body.design-page .products-empty .section-title--sm {
+    line-height: 1.1 !important;
+}
+
+body.design-page .products-empty .section-text--muted {
+    max-width: 535px;
+}
+
+/* Order Service: блок на всю вільну ширину, щоб великий заголовок стояв в один рядок (ширину опису задано нижче окремо) */
+body.design-page .order-intro {
+    max-width: none;
+}
+
+/* Опис під великим заголовком сторінок Products / Portfolio / Order Service — вужчий, як текст у Legal */
+body.design-page .portfolio-intro .section-text {
+    max-width: 560px;
+}
+
+/* Order Service: опис доходить до літери «C» у «ORDER SERVICE» (6em великого заголовка, той самий clamp, що в .section-title).
+   Коли заголовок менший, опис не вужчий за 560px */
+body.design-page .order-intro .section-text {
+    max-width: max(560px, calc(clamp(40px, 6cqw, 110px) * 6));
+}
+
+.design-page .products-empty .row-side {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.design-page .products-empty .cta {
+    width: max-content;
+}
+
+/* Пошта, «або» і соцмережі — у один рядок */
+.design-page .contacts--inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.design-page .contacts-or {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Кнопка «копіювати» не займає місця, поки не наведено на пошту:
+   при наведенні вона плавно з'являється й відсуває «або» та іконки вбік
+   (margin-left: -12px компенсує gap між поштою й кнопкою, поки вона схована). */
+.design-page .contacts--inline .copy-btn {
+    width: 0;
+    margin-left: -12px;
+    overflow: hidden;
+    opacity: 0;
+    transition: width 0.25s ease, margin-left 0.25s ease, opacity 0.2s ease;
+}
+
+.design-page .contacts--inline .email:hover .copy-btn,
+.design-page .contacts--inline .email:focus-within .copy-btn,
+.design-page .contacts--inline .copy-btn.is-copied {
+    width: 24px;
+    margin-left: 0;
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .design-page .contacts--inline .copy-btn {
+        width: 24px;
+        margin-left: 0;
+        opacity: 1;
+    }
+}
+
+@container about (max-width: 760px) {
+    .design-page .products-empty .row-side {
+        justify-content: flex-start;
+    }
+
+    .design-page .products-empty .section-title--sm {
+        font-size: clamp(24px, 7cqw, 54px);   /* у вузькій області основні заголовки теж збільшуються відносно ширини */
+        line-height: 1.1111;
+    }
+}
+
+/* ==========================================================

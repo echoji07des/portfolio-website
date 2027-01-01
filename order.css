@@ -1,0 +1,1264 @@
+/* ==========================================================
+   Сторінка Order Service (order.html)
+   Шапка — ті самі елементи, що в Portfolio і Products (portfolio-head, status, pill, meta).
+   Нижче: ліворуч послуги (список, що розкривається, як Experience на design.html),
+   праворуч контактна форма. Розміри з макета 1920: колонки 558 і 527, проміжок 339.
+   ========================================================== */
+
+.design-page .order-intro,
+.design-page .order-intro .section-text {
+    max-width: 700px;
+}
+
+.design-page .order-layout {
+    display: grid;
+    grid-template-columns: minmax(0, calc(527px + var(--e-offset, 0px))) minmax(0, 558px);
+    justify-content: space-between;   /* форма притиснута до лівого краю, послуги — до правого */
+    column-gap: 32px;
+    align-items: start;
+    margin-top: 80px;
+    margin-bottom: 120px;
+}
+
+/* Закрите меню: лівий край форми стає під літерою «E» у «ORDER SERVICE».
+   Зсув рахується в em заголовка (такий сам clamp, як у .section-title), тому буква й форма рухаються разом.
+   Зі відкритим меню зсуву немає — форма біля лівого краю. */
+body.design-page:not(.menu-open) .order-layout {
+    --e-offset: calc(clamp(40px, 6cqw, 110px) * 1.85);
+}
+
+.design-page .order-contact {
+    padding-left: var(--e-offset, 0px);
+}
+
+/* Візуально: форма ліворуч, послуги праворуч (у розмітці послуги йдуть першими — так зручніше читати з екранів і на телефоні) */
+.design-page .order-contact {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Список послуг починається на рівні першого поля форми: висота заголовка «Contact Form» (32px × 1.2) + його нижній відступ 18px.
+   Тоді лінія під UI/UX = Name, під Graphic Design = E-mail, під Illustration = телефон. */
+.design-page .order-services {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 56.4px;
+}
+
+/* ---------- Послуги: той самий список, що розкривається, але з лініями між пунктами ---------- */
+
+.design-page .order-acc {
+    margin-top: 0;
+    gap: 0;
+}
+
+.design-page .order-acc .acc-item {
+    border-bottom: 1px solid var(--ink);
+    transition: border-color 0.25s ease;
+}
+
+/* Біля відкритого пункту лінія світла, у закритих — темна (як у макеті) */
+.design-page .order-acc .acc-item.is-open {
+    border-bottom-color: rgb(var(--ink-rgb) / 0.12);
+}
+
+/* Висота рядка = 73px (як у поля форми), щоб лінії пунктів ішли в рівень з лініями полів */
+.design-page .order-acc .acc-head {
+    padding: 32px 24px 16px;   /* верх 32, низ 16 — так само, як у поля; шеврон 24 + 1px лінія = 73px */
+}
+
+.design-page .order-acc .acc-title {
+    font-size: 16px;
+    line-height: 20px;
+    text-transform: uppercase;
+}
+
+.design-page .order-acc .acc-body {
+    max-width: none;
+    gap: 24px;
+    padding: 0 24px 24px;
+    color: rgb(var(--ink-rgb) / 0.6);   /* усі описи послуг — 60% */
+}
+
+.design-page .order-acc .acc-body > p,
+.design-page .order-acc .order-flow-block {
+    max-width: 460px;
+}
+
+.design-page .order-cols {
+    display: grid;
+    grid-template-columns: 244px minmax(0, 1fr);
+    gap: 24px 0;
+}
+
+.design-page .order-list-title {
+    margin: 0 0 12px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .order-acc .acc-body ul {
+    margin: 0;
+    padding-left: 24px;
+}
+
+.design-page .order-acc .acc-body li + li {
+    margin-top: 4px;
+}
+
+.design-page .order-flow-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.design-page .order-flow {
+    text-align: center;
+}
+
+/* Блок під списком послуг: відступ 44px, заголовок капсом, текст 16 / 22 / -2% */
+.design-page .order-services {
+    align-self: stretch;      /* колонка послуг такої ж висоти, як форма */
+    display: flex;
+    flex-direction: column;
+}
+
+.design-page .order-why {
+    margin-top: auto;         /* низ абзацу тримається низу соцмереж */
+    margin-bottom: -5px;      /* базова лінія тексту на рівні низу іконок */
+    padding-top: 44px;        /* мінімальний відступ від списку послуг */
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .order-why-title {
+    margin: 0 0 12px;
+    font: inherit;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.design-page .order-why-text {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* ---------- Контактна форма ---------- */
+
+.design-page .order-contact {
+    min-width: 0;
+}
+
+.design-page .order-form-title {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+}
+
+.design-page .order-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Поля з однією лінією знизу; підпис — це placeholder */
+.design-page .order-field {
+    display: block;
+    width: 100%;
+    padding: 32px 0 16px;   /* верх 32, низ 16 */
+    border: 0;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.6);   /* спокійний стан: лінія 60% */
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 300 16px/24px "Inter", Arial, sans-serif;
+    letter-spacing: -0.02em;
+    outline: 0;
+    resize: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Спокійний стан: неактивний текст (підпис) 32%, лінія 60% */
+.design-page .order-field::placeholder {
+    color: rgb(var(--ink-rgb) / 0.32);
+    opacity: 1;
+    transition: color 0.2s ease;
+}
+
+/* Активне поле: підпис лишається блідим, щоб не здавався введеним текстом; активність показує темна лінія */
+.design-page .order-field:focus,
+.design-page .order-field:focus-visible {
+    outline: 0;
+    border-bottom-color: var(--ink);
+}
+
+/* Телефон: текст поля прозорий, а поверх нього — дзеркало (order.js), де введені цифри 100%,
+   а незаповнені «_» та решта шаблону — 32%. Курсор залишається видимим. */
+.design-page .order-phone-wrap {
+    position: relative;
+}
+
+.design-page .order-phone-wrap .order-field {
+    color: transparent;
+    caret-color: var(--ink);
+}
+
+.design-page .order-phone-mirror {
+    position: absolute;
+    inset: 0;
+    padding: 32px 0 16px;
+    font: 300 16px/24px "Inter", Arial, sans-serif;
+    letter-spacing: -0.02em;
+    white-space: pre;
+    overflow: hidden;
+    color: var(--ink);
+    pointer-events: none;
+}
+
+.design-page .order-phone-mirror .is-free {
+    color: rgb(var(--ink-rgb) / 0.32);
+}
+
+/* Спадний список «Бажаний спосіб зв’язку»: кнопка виглядає як інші поля, панель — та сама,
+   що у фільтра Design type на Portfolio (класи portfolio-type-menu / portfolio-type-option). */
+.design-page .order-select {
+    position: relative;
+}
+
+.design-page .order-select-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.design-page .order-select-label {
+    color: rgb(var(--ink-rgb) / 0.32);
+    transition: color 0.2s ease;
+}
+
+/* Обрано пункт — текст 100% */
+.design-page .order-select-toggle.has-value .order-select-label {
+    color: var(--ink);
+}
+
+.design-page .order-select-toggle[aria-expanded="true"] {
+    border-bottom-color: var(--ink);
+}
+
+.design-page .order-select-toggle .portfolio-chevron {
+    color: var(--ink);
+}
+
+.design-page .order-select-toggle[aria-expanded="true"] .portfolio-chevron {
+    transform: rotate(180deg);
+}
+
+.design-page .order-select .order-select-menu {
+    top: calc(100% + 8px);   /* список трохи нижче лінії поля */
+    left: 0;
+    right: auto;
+    width: 100%;
+}
+
+.design-page .order-select-menu .portfolio-type-option[aria-selected="true"] .portfolio-check {
+    opacity: 1;
+}
+
+.design-page .order-field--area {
+    overflow: hidden;
+    field-sizing: content;   /* росте разом з текстом (запасний варіант — order.js) */
+}
+
+/* Незаповнене обов’язкове поле: та сама тонка лінія 1px, але повного кольору (100%) — як лінії списку послуг */
+.design-page .order-field.is-invalid {
+    border-bottom-color: var(--ink);
+    box-shadow: none;
+}
+
+/* Згода на обробку даних і умови використання: світлий підпис, темнішає, коли галочку поставлено */
+.design-page .order-consent {
+    margin-top: 18px;
+}
+
+.design-page .order-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.design-page .order-check:has(input:checked) {
+    color: var(--ink);
+}
+
+.design-page .order-check input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 0;
+    /* Порожня (неактивна) рамка — контур з дизайну галочки (32%) */
+    background: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.3999 6.00002C20.3999 5.3635 20.147 4.75305 19.697 4.30297C19.2469 3.85288 18.6364 3.60002 17.9999 3.60002H5.9999C5.36338 3.60002 4.75293 3.85288 4.30285 4.30297C3.85276 4.75305 3.5999 5.3635 3.5999 6.00002V18C3.5999 18.6365 3.85276 19.247 4.30285 19.6971C4.75293 20.1472 5.36338 20.4 5.9999 20.4H17.9999C18.6364 20.4 19.2469 20.1472 19.697 19.6971C20.147 19.247 20.3999 18.6365 20.3999 18V6.00002ZM21.5999 18C21.5999 18.9548 21.2206 19.8705 20.5455 20.5456C19.8704 21.2207 18.9547 21.6 17.9999 21.6H5.9999C5.04512 21.6 4.12945 21.2207 3.45432 20.5456C2.77919 19.8705 2.3999 18.9548 2.3999 18V6.00002C2.3999 5.04524 2.77919 4.12957 3.45432 3.45444C4.12945 2.77931 5.04512 2.40002 5.9999 2.40002H17.9999C18.9547 2.40002 19.8704 2.77931 20.5455 3.45444C21.2206 4.12957 21.5999 5.04524 21.5999 6.00002V18Z' fill='%232E0908' fill-opacity='0.32'/%3E%3C/svg%3E") center / 24px no-repeat;
+    cursor: pointer;
+}
+
+/* Позначено — галочка з дизайну (файл чекбокс.svg) */
+.design-page .order-check input:checked {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%232E0908'/%3E%3Cpath d='M20.3999 6.00002C20.3999 5.3635 20.147 4.75305 19.697 4.30297C19.2469 3.85288 18.6364 3.60002 17.9999 3.60002H5.9999C5.36338 3.60002 4.75293 3.85288 4.30285 4.30297C3.85276 4.75305 3.5999 5.3635 3.5999 6.00002V18C3.5999 18.6365 3.85276 19.247 4.30285 19.6971C4.75293 20.1472 5.36338 20.4 5.9999 20.4H17.9999C18.6364 20.4 19.2469 20.1472 19.697 19.6971C20.147 19.247 20.3999 18.6365 20.3999 18V6.00002ZM21.5999 18C21.5999 18.9548 21.2206 19.8705 20.5455 20.5456C19.8704 21.2207 18.9547 21.6 17.9999 21.6H5.9999C5.04512 21.6 4.12945 21.2207 3.45432 20.5456C2.77919 19.8705 2.3999 18.9548 2.3999 18V6.00002C2.3999 5.04524 2.77919 4.12957 3.45432 3.45444C4.12945 2.77931 5.04512 2.40002 5.9999 2.40002H17.9999C18.9547 2.40002 19.8704 2.77931 20.5455 3.45444C21.2206 4.12957 21.5999 5.04524 21.5999 6.00002V18Z' fill='%232E0908'/%3E%3Cpath d='M7 13.4545L9.5 16L17 8' stroke-linecap='round' stroke-linejoin='round' stroke='%23FFF9F3'/%3E%3C/svg%3E");
+}
+
+/* Не позначено при спробі відправити — контур повного кольору (100%) */
+.design-page .order-check.is-invalid input:not(:checked) {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20.3999 6.00002C20.3999 5.3635 20.147 4.75305 19.697 4.30297C19.2469 3.85288 18.6364 3.60002 17.9999 3.60002H5.9999C5.36338 3.60002 4.75293 3.85288 4.30285 4.30297C3.85276 4.75305 3.5999 5.3635 3.5999 6.00002V18C3.5999 18.6365 3.85276 19.247 4.30285 19.6971C4.75293 20.1472 5.36338 20.4 5.9999 20.4H17.9999C18.6364 20.4 19.2469 20.1472 19.697 19.6971C20.147 19.247 20.3999 18.6365 20.3999 18V6.00002ZM21.5999 18C21.5999 18.9548 21.2206 19.8705 20.5455 20.5456C19.8704 21.2207 18.9547 21.6 17.9999 21.6H5.9999C5.04512 21.6 4.12945 21.2207 3.45432 20.5456C2.77919 19.8705 2.3999 18.9548 2.3999 18V6.00002C2.3999 5.04524 2.77919 4.12957 3.45432 3.45444C4.12945 2.77931 5.04512 2.40002 5.9999 2.40002H17.9999C18.9547 2.40002 19.8704 2.77931 20.5455 3.45444C21.2206 4.12957 21.5999 5.04524 21.5999 6.00002V18Z' fill='%232E0908'/%3E%3C/svg%3E");
+}
+
+.design-page .order-check a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-position: from-font;
+}
+
+.design-page .order-submit {
+    align-self: center;
+    margin-top: 24px;
+}
+
+.design-page .order-status {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .order-status:empty {
+    display: none;
+}
+
+.design-page .order-status.is-error {
+    color: var(--ink);
+}
+
+.design-page .order-or {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .order-contact .order-social {
+    justify-content: center;
+    margin-top: 16px;
+}
+
+/* Вузька область: послуги й форма одна під одною */
+@container about (max-width: 900px) {
+    .design-page .order-layout {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 64px;
+    }
+
+    body.design-page:not(.menu-open) .order-layout {
+        --e-offset: 0px;
+    }
+
+    .design-page .order-contact,
+    .design-page .order-services {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .design-page .order-services {
+        margin-top: 0;
+    }
+
+    .design-page .order-form-title {
+        text-align: left;
+    }
+}
+
+@media (max-width: 560px) {
+    .design-page .order-cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .design-page .order-acc .acc-head,
+    .design-page .order-acc .acc-body {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+/* Legal: вступні абзаци («…Website”).» і «By using the Website…») мають ту саму відстань 12px,
+   що й абзаци всередині розділів (.legal-section p + p) */
+.design-page .legal-copy > p {
+    margin: 0;
+    padding: 0;
+}
+
+.design-page .legal-copy > p + p {
+    margin-top: 12px;
+}
+
+/* ==========================================================
+   Order Service: Price list + Payment method + FAQ
+   Блок іде одразу після .order-layout у звичайному потоці, тому разом з усім вмістом
+   зсувається вниз, коли вище розкривається список послуг. Сітка колонок — та сама, що в .order-layout:
+   ліворуч Price list (під формою), праворуч Payment method (під послугами); заголовки на одному рівні.
+   ========================================================== */
+
+.design-page .order-pricing {
+    margin-top: var(--block-gap);
+    margin-bottom: var(--block-gap);
+}
+
+/* Нижній відступ 120 лишається тільки після прайсу (послуги/форма вище мають менший) */
+.design-page .order-layout:has(+ .order-pricing) {
+    margin-bottom: 0;
+}
+
+.design-page .order-price {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;   /* лівий край — разом із заголовком сторінки (без зсуву під «E», як у форми) */
+}
+
+/* Ліва колонка ширша (860), щоб чотирьом колонкам Graphic Design вистачало простору і ціни не налазили на сусідні.
+   Права колонка та сама (558), що у послуг. */
+.design-page .order-pricing {
+    grid-template-columns: minmax(0, 860px) minmax(0, 558px);
+}
+
+.design-page .order-pay {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.design-page .order-block-title {
+    margin: 0 0 18px;
+    font-size: 32px;
+    font-weight: 200;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+/* ---------- Price list ---------- */
+
+.design-page .price-note {
+    max-width: 440px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .price-note-lead {
+    text-decoration: underline;
+    text-underline-position: from-font;
+}
+
+.design-page .price-cat {
+    display: inline-block;
+    margin-top: 28px;
+}
+
+/* Меню категорій відкривається вліво-вправо від лівого краю кнопки (у Portfolio воно притиснуте праворуч) */
+.design-page .price-cat .price-cat-menu {
+    left: 0;
+    right: auto;
+    min-width: 280px;
+}
+
+.design-page .price-collab {
+    margin: 8px 0 28px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.design-page .price-table[hidden],
+.design-page .price-empty[hidden],
+.design-page .price-extra[hidden],
+.design-page .price-collab[hidden] {
+    display: none;
+}
+
+.design-page .price-table th {
+    padding: 0 16px 16px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .price-table th:nth-child(1),
+.design-page .price-table--plain td:nth-child(1) { width: 26%; }
+
+.design-page .price-table th:nth-child(2),
+.design-page .price-table--plain td:nth-child(2) { width: 38%; }   /* було 34%: колонка Details трохи далі від ціни */
+
+.design-page .price-table td {
+    padding: 32px 16px 16px;   /* верх 32, боки та низ 16 — для всіх категорій */
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    vertical-align: middle;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .price-name {
+    white-space: pre-line;
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.design-page .price-cell {
+    color: var(--ink);
+}
+
+.design-page .price-line {
+    display: block;
+}
+
+/* Підпис у дужках стоїть поруч із ціною, а якщо не вміщується — цілим переходить на новий рядок
+   і не налазить на сусідню колонку */
+.design-page .price-line-note {
+    display: inline-block;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Примітка під заголовком Price list: два рядки, як у макеті */
+.design-page .order-price .price-note {
+    max-width: 660px;
+}
+
+/* ---------- Graphic Design: таблиці з назвами ---------- */
+
+.design-page .price-group-title {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .price-table + .price-group-title,
+.design-page .price-group-note + .price-group-title {
+    margin-top: 80px;
+}
+
+.design-page .price-cell--off {
+    color: rgb(var(--ink-rgb) / 0.24);
+}
+
+.design-page .price-group-note {
+    max-width: 650px;
+    margin: 16px 0 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+@container about (min-width: 641px) {
+    .design-page .price-table--digital td:nth-child(1) { width: 19%; }
+    .design-page .price-table--digital td:nth-child(2) { width: 26%; }
+    .design-page .price-table--digital td:nth-child(3) { width: 27%; }
+
+    .design-page .price-table--brand { width: 78%; }
+    .design-page .price-table--brand td:nth-child(1) { width: 27%; }
+    .design-page .price-table--brand td:nth-child(2) { width: 32%; }
+
+    /* Українські підписи довші — у чотирьох колонках стоять під ціною */
+    html[lang="uk"] .design-page .price-table--digital .price-line-note { display: block; }
+}
+
+/* Середня ширина: таблиці на всю колонку, підпис у дужках — під ціною */
+@container about (min-width: 641px) and (max-width: 1420px) {
+    .design-page .price-table--brand { width: 100%; }
+    .design-page .price-table--digital .price-line-note { display: block; }
+}
+
+/* Дві колонки сторінки на невеликому екрані (напр. 1366–1536 з відкритим меню): чотири колонки не вміщаються,
+   тому ціна за motion стоїть під основною ціною, а «Unavailable» не показується */
+@container about (min-width: 901px) and (max-width: 1180px) {
+    .design-page .price-line { white-space: normal; }
+    .design-page .price-line-note { display: block; }
+
+    .design-page .price-cell .pill {
+        padding-left: 14px;
+        padding-right: 14px;
+        gap: 6px;
+    }
+
+    .design-page .price-table--digital,
+    .design-page .price-table--digital tbody { display: block; }
+
+    .design-page .price-table--digital tr {
+        display: grid;
+        grid-template-columns: 27% 32% minmax(0, 1fr);
+        align-items: center;
+        padding: 32px 0 16px;
+        border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    }
+
+    .design-page .price-table--digital td:nth-child(n) {
+        width: auto;
+        padding: 0 16px;
+        border: 0;
+    }
+
+    .design-page .price-table--digital td:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+    .design-page .price-table--digital td:nth-child(2) { grid-area: 1 / 2 / 2 / 3; align-self: end; }
+    .design-page .price-table--digital td:nth-child(3) { grid-area: 2 / 2 / 3 / 3; align-self: start; }
+    .design-page .price-table--digital td:nth-child(4) { grid-area: 1 / 3 / 3 / 4; }
+
+    .design-page .price-table--digital .price-cell--off { display: none; }
+    .design-page .price-table--digital tr:has(.price-cell--off) td:nth-child(2) { grid-row: 1 / 3; align-self: center; }
+}
+
+/* Коли підпису співпраці немає, таблиця не прилипає до списку категорій */
+.design-page .price-collab[hidden] + .price-table {
+    margin-top: 28px;
+}
+
+/* Текст блоку Additional вирівняний з текстом у таблиці */
+.design-page .price-extra > :not(table) {
+    padding-left: 16px;
+}
+
+.design-page .price-details {
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .price-empty {
+    margin: 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--ink);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .price-sub {
+    margin: 48px 0 4px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .price-sub-note {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Текстові блоки під таблицею: 44px перед кожним блоком, 12px між заголовком і описом */
+.design-page .price-dev-note {
+    max-width: 650px;
+    margin: 24px 0 0;   /* 24px від лінії таблиці Additional */
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .price-rev {
+    margin: 44px 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--ink);
+}
+
+.design-page .price-rev-text {
+    max-width: 660px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .price-rev-text p + p {
+    margin-top: 12px;
+}
+
+.design-page .price-rev-text .price-rev-footnote {
+    margin-top: 30px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .price-nda {
+    margin: 44px 0 12px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .price-nda-text {
+    max-width: 650px;   /* бокс закінчується на «strict» / «lost», як на макеті */
+    margin: 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* ---------- Payment method ---------- */
+
+.design-page .pay-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 460px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .pay-copy p {
+    margin: 0;
+}
+
+.design-page .pay-banks {
+    margin: 8px 0 0;
+    padding-left: 24px;
+}
+
+.design-page .pay-banks li + li {
+    margin-top: 4px;
+}
+
+/* ---------- FAQ (той самий список, що розкривається, що й Services) ---------- */
+
+.design-page .order-faq {
+    margin-top: 80px;
+}
+
+/* Між заголовком FAQ і першим питанням — 12px */
+.design-page .order-faq .order-block-title {
+    margin-bottom: 12px;
+    line-height: 44px;
+}
+
+/* Рядок FAQ за макетом: 68px разом із лінією, текст по центру, бокові відступи 24px */
+.design-page .order-faq .order-acc .acc-head {
+    align-items: center;
+    min-height: 67px;
+    padding: 12px 24px;
+}
+
+.design-page .order-faq .acc-chevron,
+.design-page .order-faq .acc-chevron .icon {
+    color: var(--ink);
+}
+
+/* ---------- Ширші блоки тексту (як на макеті): текст заповнює свою колонку ---------- */
+
+.design-page .row-main,
+.design-page .portfolio-intro,
+.design-page .order-intro,
+.design-page .section-text,
+.design-page .order-intro .section-text,
+.design-page .row-main[aria-labelledby="about"] .section-text,
+.design-page .section-text--muted,
+.design-page .acc-body,
+.design-page .order-acc .acc-body > p,
+.design-page .order-acc .order-flow-block,
+.design-page .legal-article,
+.design-page .price-note,
+.design-page .price-nda-text,
+.design-page .pay-copy,
+.design-page .cal-legend li,
+.design-page .cal-notes {
+    max-width: 740px;
+}
+
+/* Вузька область: Price list і Payment method одне під одним */
+@container about (max-width: 900px) {
+    .design-page .order-pricing {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .design-page .order-price,
+    .design-page .order-pay {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* Телефон: рядки таблиці стають картками */
+@media (max-width: 560px) {
+    .design-page .price-table,
+    .design-page .price-table tbody,
+    .design-page .price-table tr,
+    .design-page .price-table td {
+        display: block;
+    }
+
+    .design-page .price-table thead {
+        display: none;
+    }
+
+    .design-page .price-table tr {
+        padding: 32px 16px 16px;
+        border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    }
+
+    .design-page .price-table td {
+        padding: 0;
+        border: 0;
+    }
+
+    .design-page .price-table td + td {
+        margin-top: 8px;
+    }
+
+    .design-page .price-cat .price-cat-menu {
+        min-width: min(280px, calc(100vw - 32px));
+    }
+}
+
+/* Вузька область (наприклад, відкрите меню на невеликом екрані): три колонки були б надто вузькі,
+   тому рядки стають картками: послуга, ціна і опис одне під одним */
+@container about (max-width: 640px) {
+    .design-page .price-table,
+    .design-page .price-table tbody,
+    .design-page .price-table tr,
+    .design-page .price-table td {
+        display: block;
+    }
+
+    .design-page .price-table thead {
+        display: none;
+    }
+
+    .design-page .price-table tr {
+        padding: 32px 16px 16px;
+        border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
+    }
+
+    .design-page .price-table td {
+        width: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .design-page .price-table td + td {
+        margin-top: 8px;
+    }
+}
+
+/* ==========================================================
+   Order Service: Public calendar (лише верстка, calendar.js)
+   Ліворуч календар (3 місяці) + статус/час, праворуч кнопка звʼязку, легенда та примітки.
+   Кольори легенди — змінні, щоб пізніше програма зайнятості брала їх звідусіль.
+   ========================================================== */
+
+.design-page .order-calendar {
+    --cal-design: #7d5c57;
+    --cal-illustration: #6b6a9f;
+
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(0, 558px);
+    justify-content: space-between;
+    column-gap: 32px;
+    align-items: start;
+    margin-bottom: var(--block-gap);
+}
+
+.design-page .cal-main,
+.design-page .cal-side {
+    min-width: 0;
+}
+
+/* Права колонка стоїть на рівні заголовка «Public calendar» і тягнеться на всю висоту лівої,
+   щоб примітки (cal-notes) стояли внизу, на рівні рядка Local time */
+.design-page .cal-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+}
+
+.design-page .cal {
+    position: relative;
+    margin-top: 44px;
+}
+
+.design-page .cal-nav {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.design-page .cal-nav--prev { left: 0; }
+.design-page .cal-nav--next { right: 0; }
+
+.design-page .cal-nav--prev .icon { transform: rotate(90deg); }
+.design-page .cal-nav--next .icon { transform: rotate(-90deg); }
+
+.design-page .cal-nav:hover:not(:disabled) {
+    opacity: 1;
+}
+
+.design-page .cal-nav:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+.design-page .cal-months {
+    display: grid;
+    grid-template-columns: repeat(var(--cal-cols, 3), minmax(0, 1fr));
+    column-gap: 32px;
+}
+
+.design-page .cal-month-title {
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.design-page .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.design-page .cal-wd {
+    padding-bottom: 14px;
+    font-size: 11px;
+    font-weight: 300;
+    line-height: 16px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .cal-day {
+    display: grid;
+    place-items: center;
+    height: 30px;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+}
+
+.design-page .cal-day.is-outside {
+    color: rgb(var(--ink-rgb) / 0.2);
+}
+
+/* Статус і час під календарем */
+.design-page .cal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+}
+
+/* Відстані з макета: Open to work → Available = 24, Available → Local time = 12 */
+.design-page .cal-info .status {
+    margin: 0 0 24px;
+}
+
+.design-page .cal-info .availability {
+    margin: 0 0 12px;
+}
+
+.design-page .cal-info .local-time {
+    margin: 0;
+}
+
+.design-page .cal-info .availability,
+.design-page .cal-info .local-time {
+    font-size: 12px;
+}
+
+/* Права колонка */
+.design-page .cal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 24px;
+}
+
+.design-page .cal-or {
+    font-size: 12px;
+    font-weight: 300;
+    text-transform: lowercase;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .cal-actions .social-icons {
+    gap: 20px;
+}
+
+.design-page .cal-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 48px 0 77px;   /* 77 — мінімальна відстань до приміток, як у макеті */
+    padding: 0;
+    list-style: none;
+}
+
+.design-page .cal-legend li {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 557px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .cal-badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--paper);
+}
+
+.design-page .cal-badge--design       { background: linear-gradient(180deg, #2E0908 0%, rgba(46, 9, 8, 0.4) 100%) border-box; }
+.design-page .cal-badge--illustration { background: var(--cal-illustration); }
+.design-page .cal-badge--off {
+    background: transparent;
+    border-color: rgb(var(--ink-rgb) / 0.32);
+    color: rgb(var(--ink-rgb) / 0.32);
+}
+
+.design-page .cal-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 557px;
+    margin-top: auto;   /* притискається до низу колонки (на рівень Local time) */
+    padding-left: 24px;
+    list-style: disc;
+}
+
+.design-page .cal-notes li {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+/* Вузька область: календар і права частина одне під одним */
+@container about (max-width: 900px) {
+    .design-page .order-calendar {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 48px;
+    }
+
+    .design-page .cal-side {
+        padding-top: 0;
+    }
+}
+
+/* ==========================================================
+   Order Service: Collaborations + Reviews
+   ========================================================== */
+
+.design-page .order-collab {
+    margin-bottom: var(--block-gap);
+}
+
+/* Останній блок сторінки: далі вже нічого, тому нижній відступ звичайний (120), як на інших сторінках */
+.design-page .order-reviews {
+    margin-bottom: 120px;
+}
+
+.design-page .collab-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 96px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Файли логотипів вже бліді, тому прозорість не зменшуємо.
+   multiply робить білий фон картинок невидимим на кремовому фоні сторінки. */
+.design-page .collab-logo {
+    display: block;
+    height: 80px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.design-page .collab-name {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.32);
+}
+
+.design-page .collab-name[hidden] {
+    display: none;
+}
+
+.design-page .reviews-empty {
+    margin: 32px 0 0;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.32);
+}
+
+@media (max-width: 560px) {
+    :root {
+        --block-gap: 120px;   /* на телефоні 180 занадто більше */
+    }
+
+    .design-page .collab-list {
+        gap: 24px 40px;
+    }
+
+    .design-page .collab-logo {
+        height: 56px;
+    }
+}
+
+/* ==========================================================
+   Стандартний текст Design side (як у Figma): 16px / 22px / -2%
+   Блок стоїть у кінці файлу і перекриває попередні значення.
+   Не входять: заголовки, великі підписи (caption), час/години,
+   вкладки й зміст Legal, EN/UA, Settings-кнопка, теги й дати карток, дні календаря.
+   ========================================================== */
+body.design-page .section-text,
+body.design-page .menu-link,
+body.design-page .menu-handle,
+body.design-page .pill,
+body.design-page .status,
+body.design-page .social-note,
+body.design-page .contacts-or,
+body.design-page .columns a,
+body.design-page .acc-body,
+body.design-page .skills,
+body.design-page .settings-row,
+body.design-page .search-result,
+body.design-page .tab,
+body.design-page .portfolio-type-toggle,
+body.design-page .portfolio-type-option,
+body.design-page .portfolio-sort-option,
+body.design-page .portfolio-case-filter,
+body.design-page .portfolio-industry-filter,
+body.design-page .portfolio-card-description,
+body.design-page .order-acc .acc-title,
+body.design-page .order-check,
+body.design-page .order-status,
+body.design-page .order-or,
+body.design-page .price-note,
+body.design-page .price-collab,
+body.design-page .price-table th,
+body.design-page .price-table td,
+body.design-page .price-empty,
+body.design-page .price-sub,
+body.design-page .price-sub-note,
+body.design-page .price-nda,
+body.design-page .price-nda-text,
+body.design-page .pay-copy,
+body.design-page .cal-or,
+body.design-page .cal-legend li,
+body.design-page .cal-notes p,
+body.design-page .collab-name,
+body.design-page .reviews-empty,
+body.design-page .legal-copy {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+/* Поля форми: рядок 22px, відступи 33 / 17, щоб висота лишилась 73px
+   і лінії полів далі збігались із лініями списку послуг */
+body.design-page .order-field,
+body.design-page .order-phone-mirror {
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    padding-top: 33px;
+    padding-bottom: 17px;
+}
+
+/* ==========================================================
