@@ -200,8 +200,10 @@
     text-wrap: pretty;
 }
 
-/* Продано: ціна того самого розміру, але 32%; напис за 60px від неї */
+/* Продано: ціна того самого розміру, але 32% і перекреслена; напис за 60px від неї */
 .adopt-buy-sum .is-total.is-sold { color: rgb(var(--ink-rgb) / 0.32); }
+.adopt-buy-sum .is-sold dd { text-decoration: line-through; text-decoration-thickness: 1px; }
+.design-page .adopt-buy-back { align-self: flex-start; margin-top: 24px; }
 
 .design-page .adopt-buy .adopt-buy-sold {
     margin: 60px 0 0;
@@ -209,6 +211,7 @@
     font-weight: 300;
     line-height: 1.2;
     letter-spacing: -0.03em;
+    text-transform: uppercase;
 }
 
 /* Вузька область: аркуш згори, форма під ним */

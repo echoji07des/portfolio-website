@@ -231,7 +231,7 @@
             const value = el("dd");
             row.append(el("dt", "", "shop.adopt.price"), value);
             cost.append(row);
-            const back = el("a", "pill pill--lg pill--primary adopt-buy-send", "adopt.buy.back");
+            const back = el("a", "pill pill--lg adopt-buy-back", "adopt.buy.back");
             back.href = "shop.html#adopts";
             form.append(cost, el("h2", "adopt-buy-sold", "adopt.buy.sold"), el("p", "adopt-buy-note", "adopt.buy.soldnote"), back);
             repaint = () => {
