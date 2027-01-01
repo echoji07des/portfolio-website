@@ -1,0 +1,217 @@
+/* ==========================================================
+   Вікно купівлі адопту (adopt-buy.js): ліворуч аркуш, праворуч форма.
+   ========================================================== */
+
+.has-adopt-buy { overflow: hidden; }
+
+.adopt-buy {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;   /* під переглядачем (9999) */
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgb(8 7 30 / 0.6);
+}
+
+.adopt-buy-box {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    width: min(1180px, 100%);
+    height: min(760px, 100%);
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.adopt-buy-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.adopt-buy-photo {
+    display: block;
+    min-height: 0;
+    padding: 24px;
+    border: 0;
+    background: rgb(var(--ink-rgb) / 0.06);
+    cursor: zoom-in;
+}
+
+.adopt-buy-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.adopt-buy-form,
+.adopt-buy-done {
+    min-height: 0;
+    padding: 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.adopt-buy-done { align-self: center; }
+
+.design-page .adopt-buy-title {
+    margin: 0 48px 0 0;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    outline: 0;
+}
+
+.design-page .adopt-buy :is(p, legend, dt, dd, label) {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.adopt-buy-files {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.adopt-buy-files svg {
+    flex: none;
+    width: 32px;
+    height: 32px;
+}
+
+.adopt-buy-choice {
+    min-width: 0;
+    margin: 24px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.adopt-buy-choice legend { padding: 0; }
+
+.adopt-buy-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Вибір одного з кількох: вигляд — як теги на сайті */
+.adopt-buy-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.adopt-buy-option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.adopt-buy-option span,
+.design-page .adopt-buy-own {
+    display: block;
+    padding: 8px 16px;
+    border: 1px solid rgb(var(--ink-rgb) / 0.32);
+    border-radius: 999px;
+    color: rgb(var(--ink-rgb) / 0.6);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.adopt-buy-option input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.adopt-buy-option input:focus-visible + span {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.adopt-buy-choice.is-invalid .adopt-buy-option span { border-color: var(--ink); color: var(--ink); }
+
+.design-page .adopt-buy-own {
+    width: 124px;
+    background: transparent;
+    font: 300 16px/22px "Inter", Arial, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.design-page .adopt-buy-own::placeholder { color: rgb(var(--ink-rgb) / 0.6); opacity: 1; }
+.design-page .adopt-buy-own:not(:placeholder-shown) { border-color: var(--ink); color: var(--ink); }
+
+.design-page .adopt-buy .order-field { padding-top: 24px; padding-bottom: 12px; }
+.design-page .adopt-buy-consent { margin-top: 20px; }
+
+.adopt-buy-sum {
+    margin: 24px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
+}
+
+.adopt-buy-sum > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.adopt-buy-sum > div + div { margin-top: 4px; }
+.adopt-buy-sum dd { margin: 0; }
+.adopt-buy-sum .is-total { margin-top: 10px; color: var(--ink); }
+.design-page .adopt-buy-sum .is-total :is(dt, dd) { font-size: 22px; line-height: 28px; }
+.adopt-buy-sum.is-pending dd { visibility: hidden; }
+
+.design-page .adopt-buy-send {
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.design-page .adopt-buy-send:disabled { opacity: 0.4; cursor: default; }
+
+.design-page .adopt-buy .adopt-buy-note {
+    margin: 12px 0 0;
+    color: rgb(var(--ink-rgb) / 0.6);
+    text-wrap: pretty;
+}
+
+/* Вузький екран: аркуш згори, гортається все вікно */
+@media (max-width: 820px) {
+    .adopt-buy { padding: 0; }
+
+    .adopt-buy-box {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 0;
+    }
+
+    .adopt-buy-close { position: fixed; top: 12px; right: 12px; }
+    .adopt-buy-photo { width: 100%; height: 44vh; padding: 16px; }
+    .adopt-buy-form, .adopt-buy-done { padding: 24px 16px 40px; overflow: visible; }
+    .design-page .adopt-buy-title { margin-right: 0; font-size: 24px; }
+}
