@@ -1030,8 +1030,8 @@ html[data-theme="dark"] .character-page .char-portrait {
     display: none;
 }
 
-/* «Зміст»: рядки як у меню сайту — темні лінії, назва капсом, поточний розділ залитий синім 12%,
-   наведення — 6%. Вузька сторінка — згорнутий рядок над текстом, широка — ліворуч від тексту,
+/* «Зміст»: рядки як у меню сайту — темні лінії, назва капсом, поточний розділ залитий синім 6%,
+   наведення — 3%. Вузька сторінка — згорнутий рядок над текстом, широка — ліворуч від тексту,
    під обкладинкою. Стоїть нерухомо біля початку тексту, як і «Збережене» */
 .story-page .char-read {
     position: relative;
@@ -1196,9 +1196,9 @@ html[data-theme="dark"] .character-page .char-portrait {
     white-space: nowrap;
 }
 
-/* Поточний розділ: увесь рядок — синій 12%, текст темний */
+/* Поточний розділ: увесь рядок — синій 6%, текст темний */
 .story-page .is-now .char-toc-go {
-    background: rgb(var(--ink-rgb) / 0.12);
+    background: rgb(var(--ink-rgb) / 0.06);
 }
 
 .story-page .is-now .char-toc-info {
@@ -1207,7 +1207,7 @@ html[data-theme="dark"] .character-page .char-portrait {
 
 @media (hover: hover) {
     .story-page .char-toc-item:not(.is-now) .char-toc-go:hover {
-        background: rgb(var(--ink-rgb) / 0.06);
+        background: rgb(var(--ink-rgb) / 0.03);
     }
 
     .story-page .char-toc-go:hover .char-toc-info {
