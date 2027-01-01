@@ -293,8 +293,8 @@
             a.rel = "noopener";
             return a;
         };
-        words.append(el("span", "", "order.consent.before"), " ", link("order.consent.link", "legal.html"), " ",
-            el("span", "", "order.terms.before"), " ", link("order.terms.link", "legal.html#commission-terms"));
+        words.append(el("span", "", "order.consent.before"), " ", link("order.consent.link", "legal-art.html"), " ",
+            el("span", "", "order.terms.before"), " ", link("order.terms.link", "legal-art.html#commission-terms"));
         consent.append(agree, words);
         agree.addEventListener("change", () => consent.classList.remove("is-invalid"));
 

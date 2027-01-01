@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal — Art Side — echoji07</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=0201">
+    <link rel="stylesheet" href="legal.css?v=0102">
+    <link rel="stylesheet" href="art.css?v=0201">
+    <link rel="stylesheet" href="theme.css?v=0102">
+    <script src="prefs.js?v=region3"></script>
+</head>
+<!-- Політики арт-сторони. Для дизайну — окрема сторінка legal.html -->
+<!-- menu-open: як і на сторінці About me, меню при відкритті сторінки вже відкрите -->
+<body class="design-page art-page menu-open">
+
+    <!-- ===== SVG-спрайт іконок (колір береться з currentColor) ===== -->
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-burger" viewBox="0 0 24 24" fill="none">
+            <path d="M2.71997 5.19H21.28M2.71997 11.94H21.28M2.71997 18.81H21.28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-close" viewBox="-4 -4 32 32" fill="none">
+            <path d="M20 20 4 4m16 0L4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="-1.5 -1.5 27 27" fill="none">
+            <path d="M3 12H21M11.55 21L21 12L11.55 3" stroke="currentColor" stroke-width="1.125" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-arrow-out" viewBox="0 0 24 24" fill="none">
+            <path d="M6.65685 17.6569L17.9706 6.34315M17.6877 17.9397L17.9706 6.34315L6.37401 6.62599" stroke="currentColor" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-cookie" viewBox="-3 -3 30 30" fill="none">
+            <path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 3.8 3.8 0 0 1-4.75-4.75A3.8 3.8 0 0 1 12 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-contrast" viewBox="-3 -3 30 30" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none">
+            <path d="M21 20L16.7501 15.7425M19.1053 10.0526C19.1053 12.1883 18.2569 14.2365 16.7467 15.7467C15.2365 17.2569 13.1883 18.1053 11.0526 18.1053C8.91694 18.1053 6.86872 17.2569 5.35856 15.7467C3.8484 14.2365 3 12.1883 3 10.0526C3 7.91694 3.8484 5.86872 5.35856 4.35856C6.86872 2.8484 8.91694 2 11.0526 2C13.1883 2 15.2365 2.8484 16.7467 4.35856C18.2569 5.86872 19.1053 7.91694 19.1053 10.0526Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none">
+            <path d="M8 7V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="4" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+    </svg>
+
+    <!-- Кнопка меню: у відкритому меню це хрестик, у закритому — бургер -->
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-menu" aria-expanded="true" aria-label="Close menu">
+        <svg class="icon icon-burger" aria-hidden="true"><use href="#i-burger"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+
+    <!-- ===== Бічне меню (те саме, що на design.html; крапка стоїть біля Legal) ===== -->
+    <aside class="menu" id="site-menu" aria-label="Site menu">
+
+        <form class="search" role="search" onsubmit="return false;">
+            <div class="search-field">
+                <input class="search-input" type="text" placeholder="Search by keywords..." data-i18n-placeholder="search.placeholder" aria-label="Search by keywords" data-i18n-aria="search.placeholder" autocomplete="off">
+                <button class="search-clear" type="button" aria-label="Clear" hidden>
+                    <svg class="search-clear-icon" aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
+                <svg class="search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            </div>
+            <div class="search-results"></div>
+        </form>
+
+        <nav class="menu-nav" aria-label="Art sections">
+            <a href="art.html" class="menu-link">
+                <span data-i18n="artmenu.universe">About Universe</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="shop.html" class="menu-link">
+                <span data-i18n="artmenu.shop">Shop</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="gallery.html" class="menu-link">
+                <span data-i18n="artmenu.gallery">Gallery</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="about.html" class="menu-link">
+                <span data-i18n="artmenu.about">About me</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="legal-art.html" class="menu-link is-active" aria-current="page">
+                <span data-i18n="artmenu.legal">Legal</span>
+                <svg class="icon menu-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+        </nav>
+
+        <p class="menu-handle">echoji07</p>
+
+        <!-- Перехід на Design Side -->
+        <a href="design.html" class="pill menu-art">
+            <span data-i18n="nav.design">Design Side</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-out"/></svg>
+        </a>
+    </aside>
+
+    <!-- ===== Сторінка ===== -->
+    <div class="page">
+
+        <header class="topbar">
+            <a href="index.html" class="pill">
+                <svg class="icon icon-back" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span data-i18n="nav.home">Home Page</span>
+            </a>
+
+            <div class="settings" id="settings">
+                <button type="button" class="settings-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-menu" data-i18n="settings.title">Settings</button>
+                <div class="settings-menu" id="settings-menu">
+                    <div class="settings-panel">
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-cookie"/></svg>
+                            <span class="settings-label" data-i18n="settings.cookies">Cookies</span>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
+                            <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
+                            <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                        <div class="settings-row">
+                            <svg class="icon settings-icon" aria-hidden="true"><use href="#i-contrast"/></svg>
+                            <span class="settings-label" id="label-theme" data-i18n="settings.theme">Light / Dark theme</span>
+                            <button type="button" class="switch" id="switch-theme" role="switch" aria-checked="false" aria-labelledby="label-theme"><span class="switch-knob"></span></button>
+                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lang" role="group" aria-label="Language">
+                <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UA</button>
+            </div>
+        </header>
+
+        <main class="legal-page">
+            <div class="portfolio-head legal-head">
+                <section class="portfolio-intro" aria-labelledby="legal-title">
+                    <h1 class="section-title" id="legal-title" data-i18n="legal.title">Legal Page</h1>
+                </section>
+                <div class="portfolio-meta">
+                    <p class="availability" data-i18n="about.available">Available: Mon-fri (10:00 - 18:00)</p>
+                    <p class="local-time">
+                        <span data-i18n="time.label">Local time (Kyiv):</span>
+                        <span id="kyiv-time">--:--</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="legal-toolbar">
+                <nav class="legal-tabs" aria-label="Legal documents" data-i18n-aria="legal.documents">
+                    <a class="legal-tab is-active" href="#privacy-policy" data-doc="privacy-policy" aria-current="page" data-i18n="legal.tab.privacy">Privacy Policy</a>
+                    <a class="legal-tab" href="#commission-terms" data-doc="commission-terms" data-i18n="legal.art.tab">Commission Terms</a>
+                    <a class="legal-tab" href="#disclaimer" data-doc="disclaimer" data-i18n="legal.tab.disclaimer">Disclaimer</a>
+                    <a class="legal-tab" href="#copyright-dmca-policy" data-doc="copyright-dmca-policy" data-i18n="legal.tab.dmca">Copyright / DMCA Policy</a>
+                </nav>
+
+            </div>
+
+            <div class="legal-layout">
+                <aside class="legal-sidebar">
+                    <nav class="legal-toc" data-doc="privacy-policy" aria-label="Privacy Policy sections" data-i18n-aria="legal.toc">
+                        <p class="caption" data-i18n="legal.sections">Sections</p>
+                        <ul>
+                            <li><a href="#pp-who" data-i18n="legal.pp.who.title">Who I am</a></li>
+                            <li><a href="#pp-data" data-i18n="legal.pp.data.title">What data I receive</a></li>
+                            <li><a href="#pp-purpose" data-i18n="legal.pp.purpose.title">Why I need it</a></li>
+                            <li><a href="#pp-basis" data-i18n="legal.pp.basis.title">Legal basis</a></li>
+                            <li><a href="#pp-sharing" data-i18n="legal.pp.sharing.title">Who else has access</a></li>
+                            <li><a href="#pp-retention" data-i18n="legal.pp.retention.title">How long I keep it</a></li>
+                            <li><a href="#pp-rights" data-i18n="legal.pp.rights.title">Your rights</a></li>
+                            <li><a href="#pp-materials" data-i18n="legal.pp.materials.title">Your materials and my portfolio</a></li>
+                            <li><a href="#pp-security" data-i18n="legal.pp.security.title">Security</a></li>
+                            <li><a href="#pp-changes" data-i18n="legal.pp.changes.title">Changes</a></li>
+                            <li><a href="#pp-contact" data-i18n="legal.pp.contact.title">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="legal-toc" data-doc="commission-terms" aria-label="Commission Terms sections" data-i18n-aria="legal.art.toc" hidden>
+                        <p class="caption" data-i18n="legal.sections">Sections</p>
+                        <ul>
+                            <li><a href="#art-general" data-i18n="legal.tos.general.title">How an order starts</a></li>
+                            <li><a href="#art-payment" data-i18n="legal.tos.payment.title">Price and payment</a></li>
+                            <li><a href="#art-adopts" data-i18n="legal.art.adopts.title">Adopts</a></li>
+                            <li><a href="#art-timelines" data-i18n="legal.tos.timelines.title">Timelines</a></li>
+                            <li><a href="#art-revisions" data-i18n="legal.tos.revisions.title">Revisions</a></li>
+                            <li><a href="#art-acceptance" data-i18n="legal.tos.acceptance.title">Delivery and acceptance</a></li>
+                            <li><a href="#art-copyright" data-i18n="legal.tos.copyright.title">Authorship</a></li>
+                            <li><a href="#art-license" data-i18n="legal.tos.license.title">Your right to use the result</a></li>
+                            <li><a href="#art-portfolio" data-i18n="legal.tos.portfolio.title">Portfolio and NDA</a></li>
+                            <li><a href="#art-materials" data-i18n="legal.tos.materials.title">Your materials</a></li>
+                            <li><a href="#art-cancellation" data-i18n="legal.tos.cancellation.title">Cancellation</a></li>
+                            <li><a href="#art-liability" data-i18n="legal.tos.liability.title">Liability</a></li>
+                            <li><a href="#art-disputes" data-i18n="legal.tos.disputes.title">Disputes</a></li>
+                            <li><a href="#art-changes" data-i18n="legal.tos.changes.title">Changes</a></li>
+                            <li><a href="#art-contact" data-i18n="legal.tos.contact.title">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="legal-toc" data-doc="disclaimer" aria-label="Disclaimer sections" data-i18n-aria="legal.dis.toc" hidden>
+                        <p class="caption" data-i18n="legal.sections">Sections</p>
+                        <ul>
+                            <li><a href="#dis-general" data-i18n="legal.dis.general.title">About the information</a></li>
+                            <li><a href="#dis-fiction" data-i18n="legal.art.dis.fiction.title">Characters and stories</a></li>
+                            <li><a href="#dis-sensitive" data-i18n="legal.art.dis.sensitive.title">Sensitive works</a></li>
+                            <li><a href="#dis-advice" data-i18n="legal.dis.advice.title">Not legal advice</a></li>
+                            <li><a href="#dis-links" data-i18n="legal.dis.links.title">External links</a></li>
+                            <li><a href="#dis-availability" data-i18n="legal.dis.availability.title">Website availability</a></li>
+                            <li><a href="#dis-liability" data-i18n="legal.dis.liability.title">Limitation of liability</a></li>
+                            <li><a href="#dis-changes" data-i18n="legal.dis.changes.title">Changes</a></li>
+                            <li><a href="#dis-contact" data-i18n="legal.dis.contact.title">Contact</a></li>
+                        </ul>
+                    </nav>
+
+                    <nav class="legal-toc" data-doc="copyright-dmca-policy" aria-label="Copyright / DMCA Policy sections" data-i18n-aria="legal.dmca.toc" hidden>
+                        <p class="caption" data-i18n="legal.sections">Sections</p>
+                        <ul>
+                            <li><a href="#dmca-ownership" data-i18n="legal.dmca.ownership.title">What belongs to me</a></li>
+                            <li><a href="#dmca-use" data-i18n="legal.dmca.use.title">What you can and can’t do</a></li>
+                            <li><a href="#dmca-clients" data-i18n="legal.art.dmca.clients.title">Commissions and adopts</a></li>
+                            <li><a href="#dmca-report" data-i18n="legal.dmca.report.title">If you think I’ve infringed your rights</a></li>
+                            <li><a href="#dmca-response" data-i18n="legal.dmca.response.title">What I’ll do</a></li>
+                            <li><a href="#dmca-counter" data-i18n="legal.dmca.counter.title">If your material was removed</a></li>
+                            <li><a href="#dmca-repeat" data-i18n="legal.dmca.repeat.title">Repeat infringement</a></li>
+                            <li><a href="#dmca-changes" data-i18n="legal.dmca.changes.title">Changes</a></li>
+                            <li><a href="#dmca-contact" data-i18n="legal.dmca.contact.title">Contact</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <article class="legal-article" id="privacy-policy" aria-labelledby="privacy-policy-title">
+                    <h2 class="section-title legal-policy-title" id="privacy-policy-title" data-i18n="legal.tab.privacy">Privacy Policy</h2>
+                    <div class="legal-copy">
+                        <p class="legal-updated" data-i18n="legal.updated">Last updated: January 2, 2027</p>
+                        <p data-i18n="legal.art.pp.intro">This policy is for the Art Side: what data you share with me when you order a commission or an adopt, why I need it, where it is kept and how to have it deleted.</p>
+                        <p><span data-i18n="legal.other.design.lead">Design projects have their own documents:</span> <a href="legal.html" data-i18n="legal.other.design.link">Design Side policies</a>.</p>
+
+                        <section class="legal-section" id="pp-who" aria-labelledby="pp-who-title">
+                            <h3 id="pp-who-title" data-i18n="legal.pp.who.title">Who I am</h3>
+                            <p data-i18n="legal.art.pp.who.p1">I’m Angelina (echoji07), an artist from Ukraine. I run this website myself, and I’m the only person who handles your data.</p>
+                            <p data-i18n="legal.pp.who.p2">I follow the Law of Ukraine “On Personal Data Protection” and, for visitors from the EU, the GDPR.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-data" aria-labelledby="pp-data-title">
+                            <h3 id="pp-data-title" data-i18n="legal.pp.data.title">What data I receive</h3>
+                            <p data-i18n="legal.art.pp.data.intro">Through the forms on the Art Side:</p>
+                            <ul>
+                                <li data-i18n="legal.art.pp.data.commission">commission form: what to call you, the messenger and your username there, and the description of your idea</li>
+                                <li data-i18n="legal.art.pp.data.adopt">adopt request: the adopt, the messenger and your username there, or your email</li>
+                                <li data-i18n="legal.art.pp.data.region">with both: your country, the currency and prices you saw, and the website language</li>
+                            </ul>
+                            <p data-i18n="legal.art.pp.data.p2">If you write to me directly or we start working together, I also get what you send me: messages, references and files.</p>
+                            <p data-i18n="legal.pp.data.p3">Please don’t send passwords, card details or other people’s personal data through the form.</p>
+                            <p data-i18n="legal.art.pp.data.p4">The website has no analytics, ads or tracking cookies.</p>
+                            <p data-i18n="legal.art.pp.data.p5">Your browser only remembers your settings, your marks and page in character biographies, and notes about commissions you sent (for up to 4 months) — this stays on your device.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-purpose" aria-labelledby="pp-purpose-title">
+                            <h3 id="pp-purpose-title" data-i18n="legal.pp.purpose.title">Why I need it</h3>
+                            <ul>
+                                <li data-i18n="legal.art.pp.purpose.reply">to reply to your request and discuss the art</li>
+                                <li data-i18n="legal.art.pp.purpose.price">to use the right price list and currency</li>
+                                <li data-i18n="legal.art.pp.purpose.work">to do the work, send files and accept payment</li>
+                            </ul>
+                            <p data-i18n="legal.pp.purpose.p1">I don’t send newsletters or ads, and I never sell your data.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-basis" aria-labelledby="pp-basis-title">
+                            <h3 id="pp-basis-title" data-i18n="legal.pp.basis.title">Legal basis</h3>
+                            <p data-i18n="legal.art.pp.basis.p1">I process your data based on your consent (the checkbox in the form), to fulfil your order, and where the law requires it — for example, for payment records.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-sharing" aria-labelledby="pp-sharing-title">
+                            <h3 id="pp-sharing-title" data-i18n="legal.pp.sharing.title">Who else has access</h3>
+                            <p data-i18n="legal.pp.sharing.intro">Only the services this website and our work depend on:</p>
+                            <ul>
+                                <li data-i18n="legal.pp.sharing.github">GitHub Pages — hosts the website and may log your IP address</li>
+                                <li data-i18n="legal.art.pp.sharing.country">country.is — tells the website your country by IP address, to show the right prices and restrict access from some countries</li>
+                                <li data-i18n="legal.pp.sharing.form">Web3Forms — delivers the form to my email</li>
+                                <li data-i18n="legal.pp.sharing.gmail">Gmail — where your emails arrive</li>
+                                <li data-i18n="legal.art.pp.sharing.messengers">the messenger you choose: Telegram, Discord or Instagram</li>
+                                <li data-i18n="legal.pp.sharing.payments">Payoneer, PayPal, Monobank or Privat24 — only when you pay</li>
+                                <li data-i18n="legal.art.pp.sharing.vgen">VGen — only if you order or buy there</li>
+                                <li data-i18n="legal.art.pp.sharing.fonts">Google Fonts — only if you turn on the Dyslexia setting</li>
+                            </ul>
+                            <p data-i18n="legal.pp.sharing.p1">Some of them are based outside Ukraine and the EU, mostly in the US, and handle data under their own privacy policies.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-retention" aria-labelledby="pp-retention-title">
+                            <h3 id="pp-retention-title" data-i18n="legal.pp.retention.title">How long I keep it</h3>
+                            <ul>
+                                <li data-i18n="legal.art.pp.retention.noorder">a request that didn’t turn into an order — up to 6 months</li>
+                                <li data-i18n="legal.art.pp.retention.order">order messages and files — for the order and 3 years after it</li>
+                                <li data-i18n="legal.pp.retention.withdraw">if you withdraw consent — I delete your data within 30 days</li>
+                            </ul>
+                            <p data-i18n="legal.pp.retention.p1">I keep payment records as long as tax law requires.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-rights" aria-labelledby="pp-rights-title">
+                            <h3 id="pp-rights-title" data-i18n="legal.pp.rights.title">Your rights</h3>
+                            <p data-i18n="legal.pp.rights.intro">You can ask me at any time to:</p>
+                            <ul>
+                                <li data-i18n="legal.pp.rights.access">tell you what data I have and send you a copy</li>
+                                <li data-i18n="legal.pp.rights.fix">correct it</li>
+                                <li data-i18n="legal.pp.rights.delete">delete it</li>
+                                <li data-i18n="legal.pp.rights.limit">stop or limit using it</li>
+                                <li data-i18n="legal.pp.rights.move">pass it to you or another service</li>
+                                <li data-i18n="legal.pp.rights.consent">withdraw your consent</li>
+                            </ul>
+                            <p data-i18n="legal.pp.rights.p1">Just email me — I’ll reply within 30 days, usually much sooner.</p>
+                            <p data-i18n="legal.pp.rights.p2">You can also complain to the Ukrainian Parliament Commissioner for Human Rights or, if you’re in the EU, to your local data protection authority.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-materials" aria-labelledby="pp-materials-title">
+                            <h3 id="pp-materials-title" data-i18n="legal.pp.materials.title">Your materials and my portfolio</h3>
+                            <p data-i18n="legal.art.pp.materials.p1">I use the references and files you send only for your order.</p>
+                            <p data-i18n="legal.art.pp.materials.p2">I may show the finished art in my portfolio and on social media, as described in the Commission Terms. Before that, I hide personal data and confidential information.</p>
+                            <p data-i18n="legal.pp.materials.p3">I’ll mention your personal name or tag you on social media only if you agree.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-security" aria-labelledby="pp-security-title">
+                            <h3 id="pp-security-title" data-i18n="legal.pp.security.title">Security</h3>
+                            <p data-i18n="legal.art.pp.security.p1">The website works over HTTPS. Requests come only to my email, and only I have access to it and to order files.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-changes" aria-labelledby="pp-changes-title">
+                            <h3 id="pp-changes-title" data-i18n="legal.pp.changes.title">Changes</h3>
+                            <p data-i18n="legal.pp.changes.p1">When I update this policy, I change the date at the top. Requests you’ve already sent stay under the version that was in force at the time.</p>
+                        </section>
+
+                        <section class="legal-section" id="pp-contact" aria-labelledby="pp-contact-title">
+                            <h3 id="pp-contact-title" data-i18n="legal.pp.contact.title">Contact</h3>
+                            <p data-i18n="legal.pp.contact.text">Questions about your data or a request to delete it — write to me by email:</p>
+                        </section>
+                    </div>
+                </article>
+
+                <!-- Умови для артів (комішени): скорочено — у shop.html, «Часті запитання». Зміните тут — змініть і там -->
+                <article class="legal-article" id="commission-terms" aria-labelledby="commission-terms-title" hidden>
+                    <h2 class="section-title legal-policy-title" id="commission-terms-title" data-i18n="legal.art.tab">Commission Terms</h2>
+                    <div class="legal-copy">
+                        <p class="legal-updated" data-i18n="legal.updated">Last updated: January 2, 2027</p>
+                        <p data-i18n="legal.art.intro.p1">These terms are for commissions and adopts: orders, payment, revisions and the rights to the art.</p>
+                        <p data-i18n="legal.tos.intro.p2">By sending an order, you agree to them. If we sign a contract, the contract takes priority.</p>
+                        <p><span data-i18n="legal.other.design.lead">Design projects have their own documents:</span> <a href="legal.html" data-i18n="legal.other.design.link">Design Side policies</a>.</p>
+
+                        <section class="legal-section" id="art-general" aria-labelledby="art-general-title">
+                            <h3 id="art-general-title" data-i18n="legal.tos.general.title">How an order starts</h3>
+                            <p data-i18n="legal.tos.general.p1">You send a request through the form or a messenger. We discuss the task, and I name the price and timeline.</p>
+                            <p data-i18n="legal.art.general.p2">Before I start, we agree on the framing, type of work, background and extras.</p>
+                            <p data-i18n="legal.tos.general.p3">Anything beyond the agreed scope is extra work and is priced separately.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-payment" aria-labelledby="art-payment-title">
+                            <h3 id="art-payment-title" data-i18n="legal.tos.payment.title">Price and payment</h3>
+                            <p data-i18n="legal.art.payment.p1">Prices are listed on the Shop page. The final price depends on the framing, type of work, background and extras.</p>
+                            <p data-i18n="legal.art.payment.p2">After you approve the sketch, 100% prepayment is due within 48 hours or, if you let me know in advance, by a specific agreed time. I don’t work on the order until it’s paid.</p>
+                            <p data-i18n="legal.tos.payment.p3">I accept Payoneer, PayPal, Monobank and Privat24 in US dollars, euros or hryvnias at the official NBU rate.</p>
+                            <p data-i18n="legal.art.payment.p4">Want it faster? Priority is +30% to the order price.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-adopts" aria-labelledby="art-adopts-title">
+                            <h3 id="art-adopts-title" data-i18n="legal.art.adopts.title">Adopts</h3>
+                            <p data-i18n="legal.art.adopts.p1">You can buy an open adopt on VGen or send a request on its page. After the request I message you, and we agree on the payment and files.</p>
+                            <p data-i18n="legal.art.adopts.p2">Purchases on VGen also follow VGen’s own rules.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-timelines" aria-labelledby="art-timelines-title">
+                            <h3 id="art-timelines-title" data-i18n="legal.tos.timelines.title">Timelines</h3>
+                            <p data-i18n="legal.art.timelines.p1">We agree on the deadline for each order individually.</p>
+                            <p data-i18n="legal.tos.timelines.p2">I reply within 1–2 business days. If materials or feedback from you are delayed, the deadlines shift by the same time.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-revisions" aria-labelledby="art-revisions-title">
+                            <h3 id="art-revisions-title" data-i18n="legal.tos.revisions.title">Revisions</h3>
+                            <p data-i18n="legal.art.revisions.p1">The price includes 3 rounds of minor revisions — changing small details within the approved style.</p>
+                            <p data-i18n="legal.tos.revisions.p2">One round is one combined list of comments on the current version, not a series of separate messages.</p>
+                            <p data-i18n="legal.art.revisions.p3">Changing the concept, colors or composition after a stage is approved costs +20% of the order for each new round.</p>
+                            <p data-i18n="legal.art.revisions.p4">I fix my own mistakes free of charge.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-acceptance" aria-labelledby="art-acceptance-title">
+                            <h3 id="art-acceptance-title" data-i18n="legal.tos.acceptance.title">Delivery and acceptance</h3>
+                            <p data-i18n="legal.art.acceptance.p1">I deliver the finished art as files in the agreed format.</p>
+                            <p data-i18n="legal.tos.acceptance.p2">If you don’t send reasoned comments within 5 business days, the work is considered accepted. Changes after that are new work.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-copyright" aria-labelledby="art-copyright-title">
+                            <h3 id="art-copyright-title" data-i18n="legal.tos.copyright.title">Authorship</h3>
+                            <p data-i18n="legal.art.copyright.p1">I remain the author of the art in any case. Authorship can’t be transferred, and you can’t pass my work off as your own.</p>
+                            <p data-i18n="legal.art.copyright.p3">Crediting my handle, echoji07, is optional but appreciated.</p>
+                            <p data-i18n="legal.art.copyright.p2">Source files and unused sketches stay with me, unless we agree otherwise in writing.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-license" aria-labelledby="art-license-title">
+                            <h3 id="art-license-title" data-i18n="legal.tos.license.title">Your right to use the result</h3>
+                            <p data-i18n="legal.art.license.p1">After full payment, you can use the finished art for personal, non-commercial purposes.</p>
+                            <p data-i18n="legal.art.license.com">Commercial use for your personal brand — print, merchandise and so on — costs +100% of the order price.</p>
+                            <p data-i18n="legal.art.license.p2">Without my written consent, you can’t resell the art or transfer rights to it, redraw or substantially alter it, remove my signature or use it for NFTs.</p>
+                            <p data-i18n="legal.art.license.ai">The same goes for training AI on the art or uploading it to AI generators.</p>
+                            <p data-i18n="legal.art.license.p3">Until full payment, sketches and previews can’t be used or published.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-portfolio" aria-labelledby="art-portfolio-title">
+                            <h3 id="art-portfolio-title" data-i18n="legal.tos.portfolio.title">Portfolio and NDA</h3>
+                            <p data-i18n="legal.art.portfolio.p1">By default, I have the right to show the finished art in my portfolio and on social media. I hide confidential information and personal data.</p>
+                            <p data-i18n="legal.art.portfolio.p2">If you don’t want me to publish the art, tell me before we start. The NDA fee is +30% of the order price — it compensates for the work I can’t show to new clients.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-materials" aria-labelledby="art-materials-title">
+                            <h3 id="art-materials-title" data-i18n="legal.tos.materials.title">Your materials</h3>
+                            <p data-i18n="legal.art.materials.p1">You confirm that you have the rights to the characters, references and other materials you send. Any third-party claims about them are your responsibility.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-cancellation" aria-labelledby="art-cancellation-title">
+                            <h3 id="art-cancellation-title" data-i18n="legal.tos.cancellation.title">Cancellation</h3>
+                            <p data-i18n="legal.art.cancellation.p1">Please think it over before ordering: after you approve the sketch I start working, so I don’t refund the payment for the time already spent.</p>
+                            <p data-i18n="legal.art.cancellation.p2">Once the sketch is approved, the order can’t be cancelled: I see it through to the end, and the prepayment is non-refundable.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-liability" aria-labelledby="art-liability-title">
+                            <h3 id="art-liability-title" data-i18n="legal.tos.liability.title">Liability</h3>
+                            <p data-i18n="legal.art.liability.p1">I’m responsible for quality according to the approved sketch and what we agreed on.</p>
+                            <p data-i18n="legal.art.liability.p2">I’m not responsible for changes made to the art by others. My total liability is limited to what you paid for the order.</p>
+                            <p data-i18n="legal.tos.liability.p3">Neither of us is liable for delays caused by martial law, blackouts, internet outages or other force majeure.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-disputes" aria-labelledby="art-disputes-title">
+                            <h3 id="art-disputes-title" data-i18n="legal.tos.disputes.title">Disputes</h3>
+                            <p data-i18n="legal.tos.disputes.p1">First, we talk. I reply to a written claim within 14 days. If we can’t agree, Ukrainian law applies, without limiting your mandatory consumer rights in your country.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-changes" aria-labelledby="art-changes-title">
+                            <h3 id="art-changes-title" data-i18n="legal.tos.changes.title">Changes</h3>
+                            <p data-i18n="legal.tos.changes.p1">When I update these terms, I change the date at the top. Orders we’ve already agreed on stay under the old terms.</p>
+                        </section>
+
+                        <section class="legal-section" id="art-contact" aria-labelledby="art-contact-title">
+                            <h3 id="art-contact-title" data-i18n="legal.tos.contact.title">Contact</h3>
+                            <p data-i18n="legal.tos.contact.text">Questions about an order or these terms — write to me by email:</p>
+                        </section>
+                    </div>
+                </article>
+
+                <article class="legal-article" id="disclaimer" aria-labelledby="disclaimer-title" hidden>
+                    <h2 class="section-title legal-policy-title" id="disclaimer-title" data-i18n="legal.dis.title">Disclaimer</h2>
+                    <div class="legal-copy">
+                        <p class="legal-updated" data-i18n="legal.updated">Last updated: January 2, 2027</p>
+                        <p data-i18n="legal.art.dis.intro">The Art Side shows my art, characters and their stories, and the shop. Here’s what you should keep in mind when reading it.</p>
+                        <p><span data-i18n="legal.other.design.lead">Design projects have their own documents:</span> <a href="legal.html" data-i18n="legal.other.design.link">Design Side policies</a>.</p>
+
+                        <section class="legal-section" id="dis-general" aria-labelledby="dis-general-title">
+                            <h3 id="dis-general-title" data-i18n="legal.dis.general.title">About the information</h3>
+                            <p data-i18n="legal.dis.general.p1">I keep the information accurate, but something may be outdated or contain a mistake. If you notice one, let me know.</p>
+                            <p data-i18n="legal.art.dis.general.p2">The final commission price depends on the framing, type of work, background and extras, and we agree on it individually.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-fiction" aria-labelledby="dis-fiction-title">
+                            <h3 id="dis-fiction-title" data-i18n="legal.art.dis.fiction.title">Characters and stories</h3>
+                            <p data-i18n="legal.art.dis.fiction.p1">The characters, places and events of my universe are fictional. Any resemblance to real people or events is a coincidence.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-sensitive" aria-labelledby="dis-sensitive-title">
+                            <h3 id="dis-sensitive-title" data-i18n="legal.art.dis.sensitive.title">Sensitive works</h3>
+                            <p data-i18n="legal.art.dis.sensitive.p1">Some works have revealing designs. They are hidden by default, and you can show them with the “Hide sensitive” switch.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-advice" aria-labelledby="dis-advice-title">
+                            <h3 id="dis-advice-title" data-i18n="legal.dis.advice.title">Not legal advice</h3>
+                            <p data-i18n="legal.dis.advice.p1">The documents on this page describe how I work. They aren’t legal, financial or other professional advice.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-links" aria-labelledby="dis-links-title">
+                            <h3 id="dis-links-title" data-i18n="legal.dis.links.title">External links</h3>
+                            <p data-i18n="legal.art.dis.links.p1">Links to VGen, Instagram, Telegram, Discord and other services lead to third-party websites. I’m not responsible for their content or privacy practices.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-availability" aria-labelledby="dis-availability-title">
+                            <h3 id="dis-availability-title" data-i18n="legal.dis.availability.title">Website availability</h3>
+                            <p data-i18n="legal.dis.availability.p1">The website may be temporarily unavailable because of hosting, blackouts or martial law. I can change or remove any part of it without notice.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-liability" aria-labelledby="dis-liability-title">
+                            <h3 id="dis-liability-title" data-i18n="legal.dis.liability.title">Limitation of liability</h3>
+                            <p data-i18n="legal.art.dis.liability.p1">As far as the law allows, I’m not liable for losses from using the website or relying on its content. This doesn’t limit your mandatory consumer rights. Art orders follow the Commission Terms.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-changes" aria-labelledby="dis-changes-title">
+                            <h3 id="dis-changes-title" data-i18n="legal.dis.changes.title">Changes</h3>
+                            <p data-i18n="legal.dis.changes.p1">I may update this page; the date at the top shows the current version.</p>
+                        </section>
+
+                        <section class="legal-section" id="dis-contact" aria-labelledby="dis-contact-title">
+                            <h3 id="dis-contact-title" data-i18n="legal.dis.contact.title">Contact</h3>
+                            <p data-i18n="legal.dis.contact.text">Found a mistake or have a question — write to me by email:</p>
+                        </section>
+                    </div>
+                </article>
+
+                <article class="legal-article" id="copyright-dmca-policy" aria-labelledby="copyright-dmca-policy-title" hidden>
+                    <h2 class="section-title legal-policy-title" id="copyright-dmca-policy-title" data-i18n="legal.dmca.title">Copyright / DMCA Policy</h2>
+                    <div class="legal-copy">
+                        <p class="legal-updated" data-i18n="legal.updated">Last updated: January 2, 2027</p>
+                        <p data-i18n="legal.art.dmca.intro">The art, characters and stories on the Art Side are mine, unless another author is credited. Here’s what you can do with them, and how to tell me if you think something here infringes your rights.</p>
+                        <p><span data-i18n="legal.other.design.lead">Design projects have their own documents:</span> <a href="legal.html" data-i18n="legal.other.design.link">Design Side policies</a>.</p>
+
+                        <section class="legal-section" id="dmca-ownership" aria-labelledby="dmca-ownership-title">
+                            <h3 id="dmca-ownership-title" data-i18n="legal.dmca.ownership.title">What belongs to me</h3>
+                            <p data-i18n="legal.art.dmca.ownership.p1">My art, characters, their biographies and stories are protected by copyright. Gifts from my audience belong to their authors.</p>
+                        </section>
+
+                        <section class="legal-section" id="dmca-use" aria-labelledby="dmca-use-title">
+                            <h3 id="dmca-use-title" data-i18n="legal.dmca.use.title">What you can and can’t do</h3>
+                            <p data-i18n="legal.art.dmca.use.p1">You can view the art, save it for yourself and share links with credit — my handle, echoji07.</p>
+                            <p data-i18n="legal.art.dmca.use.p2">Without my written permission, you can’t sell, redraw or pass off my art and characters as your own, use them commercially or for NFTs, or train AI models on them.</p>
+                        </section>
+
+                        <section class="legal-section" id="dmca-clients" aria-labelledby="dmca-clients-title">
+                            <h3 id="dmca-clients-title" data-i18n="legal.art.dmca.clients.title">Commissions and adopts</h3>
+                            <p data-i18n="legal.art.dmca.clients.p1">Rights to commissioned art follow the Commission Terms. I remain the author and keep the right to show the work.</p>
+                        </section>
+
+                        <section class="legal-section" id="dmca-report" aria-labelledby="dmca-report-title">
+                            <h3 id="dmca-report-title" data-i18n="legal.dmca.report.title">If you think I’ve infringed your rights</h3>
+                            <p data-i18n="legal.dmca.report.intro">Email me with the subject “Copyright / DMCA” and include:</p>
+                            <ul>
+                                <li data-i18n="legal.dmca.report.i1">your full name and contact details</li>
+                                <li data-i18n="legal.dmca.report.i2">the work you own</li>
+                                <li data-i18n="legal.dmca.report.i3">a link to the material on my website</li>
+                                <li data-i18n="legal.dmca.report.i4">a statement that you’re the owner or act on their behalf</li>
+                                <li data-i18n="legal.dmca.report.i5">a statement that the information is accurate, and your signature</li>
+                            </ul>
+                        </section>
+
+                        <section class="legal-section" id="dmca-response" aria-labelledby="dmca-response-title">
+                            <h3 id="dmca-response-title" data-i18n="legal.dmca.response.title">What I’ll do</h3>
+                            <p data-i18n="legal.dmca.response.p1">I’ll review the notice, may hide the material while I check, and usually reply within 14 days.</p>
+                            <p data-i18n="legal.dmca.response.p2">Incomplete notices may be rejected. Knowingly false ones may lead to legal liability.</p>
+                        </section>
+
+                        <section class="legal-section" id="dmca-counter" aria-labelledby="dmca-counter-title">
+                            <h3 id="dmca-counter-title" data-i18n="legal.dmca.counter.title">If your material was removed</h3>
+                            <p data-i18n="legal.dmca.counter.p1">Send me a counter-notice: your name and contacts, what was removed and where it was, and why you think it was a mistake.</p>
+                            <p data-i18n="legal.dmca.counter.p2">I’ll forward it to the person who complained and may restore the material in 10–14 business days, unless they go to court.</p>
+                        </section>
+
+                        <section class="legal-section" id="dmca-repeat" aria-labelledby="dmca-repeat-title">
+                            <h3 id="dmca-repeat-title" data-i18n="legal.dmca.repeat.title">Repeat infringement</h3>
+                            <p data-i18n="legal.dmca.repeat.p1">If someone infringes repeatedly, I may restrict their access or end our cooperation.</p>
+                        </section>
+
+                        <section class="legal-section" id="dmca-changes" aria-labelledby="dmca-changes-title">
+                            <h3 id="dmca-changes-title" data-i18n="legal.dmca.changes.title">Changes</h3>
+                            <p data-i18n="legal.dmca.changes.p1">I may update this policy; the date at the top shows the current version.</p>
+                        </section>
+
+                        <section class="legal-section" id="dmca-contact" aria-labelledby="dmca-contact-title">
+                            <h3 id="dmca-contact-title" data-i18n="legal.dmca.contact.title">Contact</h3>
+                            <p data-i18n="legal.dmca.contact.text">Send notices and counter-notices to my email with the subject “Copyright / DMCA”:</p>
+                        </section>
+                    </div>
+                </article>
+
+                <div class="contacts contacts--inline legal-page-contact">
+                    <div class="email">
+                        <a class="email-link" id="email-link" href="mailto:echoji07@gmail.com">echoji07@gmail.com</a>
+                        <button type="button" class="copy-btn" id="copy-email">
+                            <span class="visually-hidden" data-i18n="contacts.copy">Copy</span>
+                            <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+                            <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>
+                        </button>
+                        <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="site.js?v=0204"></script>
+    <script src="search.js?v=0204"></script>
+    <script src="settings.js"></script>
+    <script src="design.js?v=0204"></script>
+    <script src="legal.js?v=0204"></script>
+</body>
+</html>

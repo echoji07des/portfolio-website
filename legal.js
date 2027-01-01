@@ -15,6 +15,12 @@
     var main = document.querySelector('main');
     if (!layout || !sidebar || !title || !localTime) return;
 
+    /* Умови для артів переїхали на legal-art.html: старі посилання ведуть туди */
+    if (/^#(commission-terms|art-)/.test(location.hash) && !document.getElementById('commission-terms')) {
+        location.replace('legal-art.html' + location.hash);
+        return;
+    }
+
     var ctx = document.createElement('canvas').getContext('2d');
 
     /* ---------- Вирівнювання ---------- */
