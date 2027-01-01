@@ -912,7 +912,7 @@ body.shop-page .adopt-cards .adopt-price {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: rgb(19 16 50 / 0.12);   /* лише легке затемнення й блюр */
+    background: rgb(19 16 50 / 0.48);   /* затемнення й блюр: білий трикутник читається і на білому скетчі */
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
 }
@@ -920,7 +920,7 @@ body.shop-page .adopt-cards .adopt-price {
 .gallery-play svg {
     width: 20px;
     height: 20px;
-    fill: #131032;
+    fill: #FFFCF9;
 }
 
 /* Підпис при наведенні */
