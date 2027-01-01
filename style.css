@@ -2501,3 +2501,15 @@ body.design-page .order-phone-mirror {
 .design-page .pay-copy {
     max-width: 740px;
 }
+
+/* ---------- Світлий малюнок на світлому фоні: тонка рамка, щоб було видно межу (клас ставить light-frame.js) ---------- */
+.is-light-art { position: relative; }
+
+html:not([data-theme="dark"]) .is-light-art:not(.is-hidden)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(var(--ink-rgb) / 0.12);
+    border-radius: inherit;
+    pointer-events: none;
+}
