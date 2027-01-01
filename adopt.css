@@ -21,7 +21,7 @@
     --sheet-h: min(760px, 100vh - 96px);   /* найбільша висота аркуша: не вища за екран */
     display: grid;
     /* Колонка аркуша — рівно за його формою (--ratio дає adopt.js), форма стоїть поруч */
-    grid-template-columns: minmax(0, calc(var(--sheet-h) * var(--ratio, 1.25) + 48px)) minmax(0, 527px);
+    grid-template-columns: minmax(0, calc(var(--sheet-h) * var(--ratio, 1.25))) minmax(0, 527px);
     gap: 48px;
     align-items: start;
     margin-bottom: var(--block-gap);
@@ -33,9 +33,9 @@
     position: sticky;   /* аркуш лишається на місці, поки форму гортають */
     top: 24px;
     width: 100%;
-    max-width: calc(var(--sheet-h) * var(--ratio, 1.25) + 48px);   /* в одній колонці вузький аркуш не розтягується */
+    max-width: calc(var(--sheet-h) * var(--ratio, 1.25));   /* в одній колонці вузький аркуш не розтягується */
     overflow: hidden;
-    padding: 24px;
+    padding: 0;
     border: 0;
     border-radius: 12px;
     background: rgb(var(--ink-rgb) / 0.06);
@@ -45,10 +45,10 @@
 .adopt-buy-photo img {
     display: block;
     width: 100%;
-    height: auto;   /* рамка — за формою аркуша, з однаковими полями */
+    height: auto;   /* рамка — за формою аркуша, без полів */
 }
 
-/* Панорамний аркуш: рамка сталої форми, позаду той самий аркуш, розмитий і затемнений на 80% */
+/* Панорамний аркуш: рамка сталої форми, з боків упритик, згори й знизу той самий аркуш, розмитий і затемнений на 80% */
 .adopt-buy-photo.is-wide {
     display: grid;
     align-items: center;
@@ -186,7 +186,7 @@
 /* Вузька область: аркуш згори, форма під ним */
 @container about (max-width: 900px) {
     .adopt-buy { --sheet-h: 70vh; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .adopt-buy-photo { position: relative; top: 0; padding: 16px; }
+    .adopt-buy-photo { position: relative; top: 0; }
     .design-page .adopt-buy-title { font-size: 28px; }
 }
 
