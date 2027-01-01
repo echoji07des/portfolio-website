@@ -573,6 +573,16 @@
             tocList.inert = !open;
         }
 
+        // Час читання закінчується рівно під кінцем найдовшої назви розділу (ширину бере character.css)
+        function fitToc() {
+            const range = document.createRange();
+            const widths = [...tocList.querySelectorAll(".char-toc-name")].map(name => {
+                range.selectNodeContents(name);
+                return range.getBoundingClientRect().width;
+            });
+            tocList.style.setProperty("--toc-text", (Math.max(0, ...widths) - 1.5).toFixed(2) + "px");   // 1.5 — порожнє місце праворуч від літери
+        }
+
         if (parts) {
             tocToggle.type = tocRestart.type = "button";
             tocToggle.append(el("span", "char-toc-title", t("contents")), tocNow);
@@ -594,7 +604,8 @@
             fold.append(tocList);
             progress.append(tocRead, tocRestart, tocBar);
             toc.append(tocToggle, fold);
-            new ResizeObserver(foldToc).observe(toc);
+            new ResizeObserver(() => { foldToc(); fitToc(); }).observe(toc);
+            if (document.fonts) document.fonts.ready.then(fitToc);
         }
 
         function drawToc() {

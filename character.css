@@ -1253,6 +1253,11 @@ html[data-theme="dark"] .character-page .char-portrait {
         padding: 0 16px 14px;   /* від «Змісту» до першої назви 32px: 14 + 18 у рядку */
     }
 
+    /* Час закінчується під кінцем найдовшої назви; ширину рахує character.js */
+    .story-page .char-toc-info {
+        max-width: var(--toc-text, none);
+    }
+
     .story-page .char-toc-now {
         display: none;
     }
