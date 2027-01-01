@@ -60,7 +60,7 @@
         const last = lastSend();
         if (startedAt) hint.textContent = t("shop.form.sec", elapsed()) + (elapsed() >= SLOW ? "\n" + t("shop.form.slow") : "");
         else if (took) hint.textContent = t("shop.form.took", took);
-        else hint.textContent = t("shop.form.wait") + (last ? " " + t("shop.form.last", last.took) : "");
+        else hint.textContent = t("shop.form.wait") + (last ? "\n" + t("shop.form.last", last.took) : "");
     }
 
     function startTimer() {

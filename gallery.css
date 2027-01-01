@@ -1099,7 +1099,8 @@ body.shop-page .adopt-cards .adopt-price {
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
-.shop-page .order-status + .shop-form-hint { margin-top: 4px; white-space: pre-line; text-wrap: balance; }
+.shop-page .shop-form-hint { white-space: pre-line; text-wrap: balance; }   /* \n у тексті — новий рядок */
+.shop-page .order-status + .shop-form-hint { margin-top: 4px; }
 .shop-page .order-status:empty + .shop-form-hint { margin-top: 12px; }
 .shop-page .order-submit:disabled { opacity: 0.4; cursor: default; }
 
