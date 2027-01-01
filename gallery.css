@@ -269,7 +269,7 @@ html[lang="en"] .shop-page .shop-price {
 }
 
 .shop-page .shop-faq .acc-body p a {
-    color: var(--ink);
+    color: inherit;   /* напівпрозоре, як увесь текст */
     text-decoration: underline;
     text-underline-offset: 4px;
 }
