@@ -18,16 +18,35 @@ body.art-page.gallery-page {
     align-self: stretch;
 }
 
-.gallery-page .portfolio-meta .pill {
-    margin-top: auto;
+/* Місцевий час, запрошення й кнопка. Ширина — за рядком часу: решта на неї не впливає (width: 0 + min-width: 100%) */
+.gallery-aside {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    max-width: 100%;
 }
 
-/* Кнопка — біля правого краю; ширину блока задає текст, навіть коли кнопка довша, тож він стоїть як у Portfolio */
-@container about (min-width: 760.02px) {
-    .gallery-page .portfolio-meta .pill {
-        align-self: flex-end;
-        margin-left: -80px;
-    }
+.gallery-page .gallery-aside .local-time {
+    white-space: nowrap;
+}
+
+.gallery-aside .gallery-offer,
+.gallery-page .gallery-aside .pill {
+    width: 0;
+    min-width: 100%;
+}
+
+.gallery-aside .gallery-offer {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.gallery-page .gallery-aside .pill {
+    justify-content: center;
+    margin-top: 12px;
+    gap: 10px;
+    padding-inline: 12px;
 }
 
 /* Магазин: соцмережі в рядок, по середині висоти кнопки «Переглянути галерею» (54px — висота кнопки) */
