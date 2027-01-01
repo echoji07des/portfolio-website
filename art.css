@@ -52,6 +52,10 @@ body.art-page:is(.universe-page, .about-page) {
     text-decoration: none;
 }
 
+/* У першому абзаці посилання виглядає як звичайний текст, підкреслення — лише при наведенні */
+.about-page .about-link--plain { text-decoration: none; }
+.about-page .about-link--plain:is(:hover, :focus-visible) { text-decoration: underline; }
+
 .about-page .section-text {
     color: rgb(var(--ink-rgb) / 0.6);
 }
