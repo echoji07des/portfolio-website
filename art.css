@@ -117,6 +117,11 @@ body.art-page:is(.universe-page, .about-page) {
     }
 }
 
+/* «Мій всесвіт»: текст закінчується там, де починається стрілка в питаннях над ним (44 від краю колонки) */
+@media (min-width: 901px) {
+    .about-page #my-universe + .section-text { max-width: calc(100% - 44px); }
+}
+
 /* Найновіші арти праворуч від питань (about.js): два ряди, що заходять за правий край екрана */
 .about-page .recent-arts {
     --h: clamp(120px, 91px + 4.7cqw, 176px);   /* висота ряду: низ стрічки врівень із питаннями */
