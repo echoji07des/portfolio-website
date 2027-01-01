@@ -2,7 +2,7 @@
    «Про мене» (about.html): стрічка найновіших артів під кнопкою «Переглянути галерею».
    Беруться самі з gallery-data.js: найсвіжіші горизонтальні рендери (type "art").
    Новий арт у галереї — і він з'явиться тут першим. Два ряди заходять за правий край екрана:
-   гортаються пальцем, тачпадом або мишкою (потягнути). Клік відкриває арт на весь екран (lightbox.js).
+   гортаються пальцем, тачпадом або мишкою (потягнути). Це лише картинки: на весь екран арти відкриваються в самій галереї.
    ========================================================== */
 (function () {
     "use strict";
@@ -31,18 +31,20 @@
         row.length += ratio;
         const li = row.el.appendChild(document.createElement("li"));
         li.style.setProperty("--ratio", ratio.toFixed(4));
-        li.innerHTML = '<button type="button" data-lb="recent"><img decoding="async" loading="lazy" draggable="false"></button>';
-        const button = li.firstChild, img = button.firstChild;
-        button.dataset.src = item.src;
-        button.dataset.lbDownload = "echoji07-" + item.src.split("/").pop();   // іконка «Завантажити» в переглядачі
+        const box = li.appendChild(document.createElement("div"));
+        box.className = "recent-art";
+        const img = box.appendChild(new Image());
+        img.decoding = "async";
+        img.loading = "lazy";
+        img.draggable = false;
         img.width = item.w;
         img.height = item.h;
         img.src = item.thumb || item.src;
-        painted.push([button, item]);
+        painted.push([img, item]);
     });
 
     function paint() {
-        painted.forEach(([button, item]) => { button.dataset.alt = button.firstChild.alt = describe(item); });
+        painted.forEach(([img, item]) => { img.alt = describe(item); });
     }
     paint();
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -74,27 +76,18 @@
     const watcher = new ResizeObserver(alignBottom);
     [list, strip, block].forEach(node => watcher.observe(node));
 
-    /* ---------- Гортання мишкою: потягнути стрічку; після протягування клік арт не відкриває ---------- */
-    let startX = 0, startLeft = 0, dragging = false, moved = false;
+    /* ---------- Гортання: мишкою — потягнути стрічку, з клавіатури — стрілками ---------- */
+    strip.tabIndex = 0;
+    let startX = 0, startLeft = 0, dragging = false;
     strip.addEventListener("pointerdown", event => {
-        moved = false;
         if (event.pointerType !== "mouse" || event.button !== 0) return;
         dragging = true;
         startX = event.clientX;
         startLeft = strip.scrollLeft;
     });
     window.addEventListener("pointermove", event => {
-        if (!dragging) return;
-        const shift = event.clientX - startX;
-        if (Math.abs(shift) > 5) moved = true;
-        if (moved) strip.scrollLeft = startLeft - shift;
+        if (dragging) strip.scrollLeft = startLeft - (event.clientX - startX);
     });
     window.addEventListener("pointerup", () => { dragging = false; });
     window.addEventListener("pointercancel", () => { dragging = false; });
-    strip.addEventListener("click", event => {
-        if (!moved) return;
-        event.preventDefault();
-        event.stopPropagation();
-        moved = false;
-    }, true);
 })();

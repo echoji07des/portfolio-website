@@ -163,16 +163,11 @@ body.art-page:is(.universe-page, .about-page) {
     height: var(--h);
 }
 
-.about-page .recent-track button {
-    display: block;
+.about-page .recent-art {
     width: 100%;
     height: 100%;
-    padding: 0;
-    border: 0;
     border-radius: 8px;
-    background: none;
     overflow: hidden;
-    cursor: pointer;
 }
 
 .about-page .recent-track img {
@@ -180,17 +175,12 @@ body.art-page:is(.universe-page, .about-page) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 0.2s ease;
 }
 
-.about-page .recent-track button:hover img {
-    opacity: 0.85;
-}
-
-.about-page .recent-track button:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -2px;
-}
+/* Стрічку можна потягнути мишкою */
+.about-page .recent-arts { cursor: grab; user-select: none; -webkit-user-select: none; }
+.about-page .recent-arts:active { cursor: grabbing; }
+.about-page .recent-arts:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
 
 /* «Мій всесвіт»: кнопка під абзацом */
 .about-page .about-actions {
