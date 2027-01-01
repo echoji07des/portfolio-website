@@ -14,7 +14,7 @@
    refs — рефи: char, date, src. Реф вибраного персонажа закріплюється на початку галереї.
      png — оригінал для кнопки «Завантажити PNG» на сторінці персонажа (повний розмір, без втрат якості):
      { char: "echo", date: "2026-12", src: "images/gallery/ref-echo.webp", png: "files/refs/ref-echo.png" }
-     Концепт локації (тип «Локація» в «Референсах»): location: true, date, src і title; персонажі — за бажанням, у chars:
+     Концепт локації (тип «Локація» в «Концептах»): location: true, date, src і title; персонажі — за бажанням, у chars: за імʼям концепт знайдеться разом із рефом:
      { location: true, title: { uk: "Храм", en: "Temple" }, chars: ["tenshi"], date: "2026-05", src: "images/gallery/…" }
 
    Необов'язково:

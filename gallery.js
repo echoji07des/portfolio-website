@@ -66,7 +66,7 @@
     // Які типи пропонує список у кожному розділі (немає розділу — немає списку)
     const KINDS = {
         mine: ["art", "sketch", "trad", "anim", "location"],
-        refs: ["location"],
+        refs: ["character", "location"],   // «Персонажі» (рефи) і «Локація» (концепти локацій)
         commissions: ["art", "sketch", "trad", "request"]
     };
     // «Анімація» з'являється у списку, щойно в gallery-data.js є хоч одна
@@ -75,7 +75,7 @@
     const hasKind = () => kindsHere().length > 0;
     const picked = () => hasTags() ? "tags" : "chars";          // що вибирають тегами в цьому розділі
 
-    // Типу немає в цьому розділі — вибір скидається на перший пункт («Усі типи» або «Персонажі»)
+    // Типу немає в цьому розділі — вибір скидається на «Усі типи»
     function fixKind() {
         if (hasKind() && !kindsHere().includes(state.kind)) state.kind = "";
         // Теги з іншого розділу не діють
@@ -125,18 +125,20 @@
         }
         if (!state.chars.length) return true;
         const has = id => item.chars.includes(id);
-        // Реф — завжди про одного персонажа, тому «Лише разом» на рефи не діє
-        return state.together && item.type !== "ref" ? state.chars.every(has) : state.chars.some(has);
+        // «Лише разом» у концептах немає: там імʼя тягне і реф персонажа, і його локації
+        return state.together && !isRefs() ? state.chars.every(has) : state.chars.some(has);
     }
 
     function select() {
         // «ОС контент» — лише свої роботи; тип (фул рендер / скетч) діє тут і в комішенах
-        const pool = isRefs() ? refs.filter(r => r.type === (state.kind === "location" ? "concept" : "ref"))
+        const pool = isRefs() ? refs.filter(r => !state.kind || r.type === (state.kind === "location" ? "concept" : "ref"))
             : isCommissions() ? commissions.filter(c => !state.kind || c.type === state.kind)
             : isAdopts() ? adopts
             : state.tab === "audience" ? works.filter(w => w.type === "audience")
             : works.filter(w => KINDS.mine.includes(w.type) && (!state.kind || w.type === state.kind));
         const found = pool.filter(matches).sort(byDate);
+        // Концепти з вибраним імʼям, «Усі типи»: спершу реф персонажа, за ним його локації
+        if (isRefs() && state.chars.length) found.sort((a, b) => (a.type === "concept") - (b.type === "concept"));
         // Закріплені рефи не залежать від року й розділу: найновіший реф кожного вибраного персонажа
         const pinned = isRefs() || hasTags() ? [] : state.chars
             .map(id => refs.filter(r => r.type === "ref" && r.char === id).sort((a, b) => a.date < b.date ? 1 : -1)[0])
@@ -341,11 +343,7 @@
         });
         kindBox.hidden = !hasKind();
         kindMenu.querySelectorAll("button").forEach(btn => { btn.hidden = Boolean(btn.dataset.kind) && !kindsHere().includes(btn.dataset.kind); });
-        const allKey = isRefs() ? "gallery.kind.refs" : "gallery.kind.all";   // у рефах перший пункт — «Персонажі»
-        const allText = kindMenu.querySelector('[data-kind=""] span');
-        allText.dataset.i18n = allKey;
-        allText.textContent = t(allKey);
-        kindLabel.textContent = t(state.kind ? "gallery.kind." + state.kind : allKey);
+        kindLabel.textContent = t("gallery.kind." + (state.kind || "all"));
         kindMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.kind === state.kind ? "true" : "false"));
         yearLabel.textContent = state.year || t("gallery.year.all");
         yearMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.year === state.year ? "true" : "false"));
