@@ -1,14 +1,15 @@
 /* ==========================================================
-   Вікно купівлі адопту (shop.html → Адопти). Відкривається кліком по картці будь-якого адопту (shop.js).
-   У проданих замість форми лише ціна й напис «Цей адопт уже продано».
-   Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»: тумблер є і тут, спільний зі сторінкою.
+   Сторінка адопту (adopt.html?id=14, номер — з adopts-data.js). Сюди ведуть картки з магазину (shop.js).
    Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, спосіб оплати, чайові, контакт і сума.
+   У проданих замість форми лише ціна й напис «Цей адопт уже продано».
+   Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»:
+   тумблер є і тут, вибір спільний із магазином і галереєю.
 
-   Сайт грошей не приймає: кнопка надсилає запит на пошту (сервіс Web3Forms, ключ той самий, що у форми комішенів),
+   Сайт грошей не приймає: кнопка надсилає запит на пошту (сервіс Web3Forms, ключ — data-key в adopt.html),
    а реквізити авторка надсилає сама. Якщо запит не пішов, form-help.js показує лист і Telegram.
 
-   Приватність: введене живе лише в цьому вікні. Після надсилання або закриття вікно видаляється разом із даними,
-   у браузері нічого не записується (на відміну від поміток про комішени). Про це сказано в adopt.buy.safe (site.js):
+   Приватність: введене живе лише на відкритій сторінці. Після надсилання форма видаляється разом із даними,
+   а коли людина йде зі сторінки — очищується; у браузері нічого не записується. Про це сказано в adopt.buy.safe (site.js):
    міняєте поведінку — поправте й текст.
 
    Файли до адопту — поле files у adopts-data.js.
@@ -23,15 +24,17 @@
     const MAX_TIP = { usd: 1000, eur: 1000, uah: 50000 };
     const TIMEOUT = 40000;
 
-    const source = document.getElementById("order-form");   // звідси ключ сервісу, пошта й нік Telegram
+    const HIDE_KEY = "echoji07-adopts-sensitive";   // той самий, що в shop.js і gallery.js
+
+    const root = document.getElementById("adopt");   // тут ключ сервісу, пошта й нік Telegram
     const prices = window.ShopPrices;
-    if (!source || !prices) return;
+    if (!root || !prices) return;
 
     const t = key => (window.SiteI18n ? window.SiteI18n.t(key) : key);
     const currency = () => ({ ua: "uah", euro: "eur" }[prices.region()] || "usd");
     const money = value => prices.money({ usd: value, eur: value, uah: value });
 
-    let root = null, opened = null, behind = [];
+    let repaint = null;
 
     function el(tag, className, key) {
         const node = document.createElement(tag);
@@ -78,22 +81,14 @@
         try { return new Intl.DisplayNames(["uk"], { type: "region" }).of(code) + " (" + code + ")"; } catch (e) { return code; }
     }
 
-    function open(adopt) {
-        close();
-        opened = adopt.number;
+    // «Ховати делікатне»: увімкнено, доки людина сама не вимкне
+    function isHiding() {
+        try { return localStorage.getItem(HIDE_KEY) !== "show"; } catch (e) { return true; }
+    }
+
+    function build(adopt) {
         const name = "ADOPT #" + adopt.number + (adopt.name ? " - " + adopt.name : "");
-
-        root = el("div", "adopt-buy");
-        root.setAttribute("role", "dialog");
-        root.setAttribute("aria-modal", "true");
-        root.setAttribute("aria-labelledby", "adopt-buy-title");
-        const box = el("div", "adopt-buy-box");
-
-        const shut = el("button", "adopt-buy-close");
-        shut.type = "button";
-        shut.dataset.aria = "adopt.buy.close";
-        shut.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>';
-        shut.addEventListener("click", close);
+        document.title = name + " — echoji07";
 
         // Аркуш: клік відкриває його в переглядачі
         const photo = el("button", "adopt-buy-photo");
@@ -103,21 +98,29 @@
         photo.dataset.alt = name;
         photo.dataset.aria = "adopt.buy.zoom";
         const img = el("img");
+        if (adopt.preview) {
+            // Менша копія — до 900px по довшій стороні; великий аркуш лише для чітких екранів
+            img.sizes = "(max-width: 1100px) 100vw, 50vw";
+            img.srcset = adopt.preview + " " + Math.round(900 * adopt.w / Math.max(adopt.w, adopt.h)) + "w, " + adopt.src + " " + adopt.w + "w";
+        }
         img.src = adopt.preview || adopt.src;
+        img.width = adopt.w;
+        img.height = adopt.h;
         img.alt = name;
         photo.append(img);
 
         const form = el("form", "adopt-buy-form");
         form.noValidate = true;
-        form.dataset.mailto = source.dataset.mailto;
-        form.dataset.telegram = source.dataset.telegram;
+        form.dataset.mailto = root.dataset.mailto;
+        form.dataset.telegram = root.dataset.telegram;
 
-        const title = el("h2", "adopt-buy-title");
+        const title = el("h1", "adopt-buy-title");
         title.id = "adopt-buy-title";
         title.textContent = name;
         form.append(title);
 
-        if ((adopt.types || []).includes("sensitive") && window.AdoptHide) {
+        if ((adopt.types || []).includes("sensitive")) {
+            let hiding = isHiding();
             const veil = el("span", "adopt-hidden-note");
             veil.innerHTML = '<svg aria-hidden="true"><use href="#i-eye-off"/></svg>';
             veil.append(el("span", "", "shop.adopt.hidden"));
@@ -133,7 +136,7 @@
             form.append(row);
 
             const paintHidden = () => {
-                const on = window.AdoptHide.isOn();
+                const on = hiding;
                 toggle.setAttribute("aria-checked", on ? "true" : "false");
                 photo.classList.toggle("is-hidden", on);
                 photo.disabled = on;   // заблюрене не збільшується
@@ -141,7 +144,8 @@
                 else veil.remove();
             };
             row.addEventListener("click", () => {
-                window.AdoptHide.toggle();
+                hiding = !hiding;
+                try { localStorage.setItem(HIDE_KEY, hiding ? "hide" : "show"); } catch (e) { /* приватний режим */ }
                 paintHidden();
                 paintTexts();
             });
@@ -168,7 +172,7 @@
             row.append(el("dt", "", "shop.adopt.price"), value);
             cost.append(row);
             form.append(cost, el("p", "adopt-buy-sold", "adopt.buy.sold"));
-            root.repaint = () => {
+            repaint = () => {
                 paintTexts();
                 cost.classList.toggle("is-pending", prices.region() === "pending");
                 value.textContent = prices.money(prices.fromUsd(adopt.price));
@@ -271,8 +275,8 @@
             if (status.dataset.key === "adopt.buy.required") setStatus("");
         }));
 
-        // Мова або валюта змінилась, поки вікно відкрите
-        root.repaint = regionChanged => {
+        // Мова або валюта змінилась, поки сторінка відкрита
+        repaint = regionChanged => {
             if (regionChanged) { tip = 0; own.value = ""; }   // сума чайових була в іншій валюті
             paintTips();
             paintTexts();
@@ -307,19 +311,17 @@
                 "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська"
             };
             const subject = "Купівля: " + name;
-            const mine = root;
             send.disabled = true;
             setStatus("shop.form.sending");
             try {
-                const res = await fetch(source.dataset.endpoint, {
+                const res = await fetch(root.dataset.endpoint, {
                     method: "POST",
                     headers: { "Content-Type": "application/json", Accept: "application/json" },
-                    body: JSON.stringify(Object.assign({ access_key: source.dataset.key, subject: subject, from_name: "echoji07 — адопти" }, fields)),
+                    body: JSON.stringify(Object.assign({ access_key: root.dataset.key, subject: subject, from_name: "echoji07 — адопти" }, fields)),
                     signal: AbortSignal.timeout(TIMEOUT)
                 });
                 const result = await res.json();
                 if (!res.ok || String(result.success) === "false") throw new Error(result.message || res.status);
-                if (root !== mine) return;   // вікно вже закрили
                 // Форму з усім введеним прибираємо одразу
                 const done = el("div", "adopt-buy-done");
                 const thanks = el("h2", "adopt-buy-title", "adopt.buy.sent");
@@ -331,7 +333,6 @@
                 thanks.focus();
             } catch (error) {
                 console.warn(error);
-                if (root !== mine) return;
                 setStatus(error.name === "TimeoutError" ? "shop.form.timeout" : "order.status.failed");
                 window.FormHelp.show(form, status, { subject: subject, lines: Object.entries(fields).map(pair => pair.join(": ")) });
             } finally {
@@ -342,15 +343,17 @@
         show();
 
         function show() {
-            box.append(shut, photo, form);
-            root.append(box);
-            root.addEventListener("mousedown", event => { if (event.target === root) close(); });
-            root.repaint(false);
-            place(shut);
+            root.replaceChildren(photo, form);
+            repaint(false);
+            // Йдуть зі сторінки — введене стираємо, щоб воно не повернулося кнопкою «Назад»
+            window.addEventListener("pagehide", () => {
+                form.reset();
+                repaint(true);
+            });
         }
     }
 
-    // Усі написи вікна мовою сайту
+    // Усі написи сторінки мовою сайту
     function paintTexts() {
         root.querySelectorAll("[data-key]").forEach(node => { node.textContent = node.dataset.key ? t(node.dataset.key) : ""; });
         root.querySelectorAll("[data-placeholder]").forEach(node => {
@@ -360,34 +363,11 @@
         root.querySelectorAll("[data-aria]").forEach(node => node.setAttribute("aria-label", t(node.dataset.aria)));
     }
 
-    function place(shut) {
-        // Решта сторінки недоступна, поки відкрите вікно
-        behind = Array.from(document.body.children).filter(node => !node.inert && !/^(SCRIPT|svg)$/i.test(node.tagName) && !node.matches(".lb"));
-        behind.forEach(node => { node.inert = true; });
-        document.documentElement.classList.add("has-adopt-buy");
-        document.body.append(root);
-        shut.focus({ preventScroll: true });
-    }
+    document.addEventListener("sitelanguagechange", () => { if (repaint) repaint(false); else paintTexts(); });
+    document.addEventListener("siteregionchange", () => { if (repaint) repaint(true); });
 
-    function close() {
-        if (!root) return;
-        window.FormHelp.hide();
-        root.remove();   // разом із введеними даними
-        root = null;
-        behind.forEach(node => { node.inert = false; });
-        document.documentElement.classList.remove("has-adopt-buy");
-        // Картки могли перемалюватися, тому шукаємо ту саму за номером
-        const link = document.querySelector('.character-card[data-adopt="' + opened + '"] .character-link');
-        if (link) link.focus({ preventScroll: true });
-        opened = null;
-    }
-
-    document.addEventListener("keydown", event => {
-        // Escape спершу закриває переглядач, якщо він поверх вікна
-        if (event.key === "Escape" && root && !document.querySelector(".lb.is-open")) close();
-    }, true);
-    document.addEventListener("sitelanguagechange", () => { if (root) root.repaint(false); });
-    document.addEventListener("siteregionchange", () => { if (root) root.repaint(true); });
-
-    window.AdoptBuy = { open: open, close: close };
+    const id = new URLSearchParams(location.search).get("id");
+    const adopt = (window.ADOPTS || []).find(item => String(item.number) === id);
+    if (adopt) build(adopt);
+    else root.replaceChildren(el("h1", "adopt-buy-title", "adopt.buy.missing"));
 })();

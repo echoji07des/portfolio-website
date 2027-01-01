@@ -132,8 +132,6 @@
 
     const box = document.getElementById("shop-price");
     const sum = document.getElementById("shop-example-sum");
-    if (!box) return;
-
     const region = () => window.SiteRegion ? window.SiteRegion.value : "world";
     const isUk = () => !!window.SiteI18n && window.SiteI18n.getLang() === "uk";
 
@@ -175,6 +173,7 @@
     }
 
     window.ShopPrices = { money: money, fromUsd: fromUsd, region: region };
+    if (!box) return;   // adopt.html: потрібні лише ціни, прайсу там немає
 
     function render() {
         // Поки країна невідома, місце під ціни є, але цифр не видно — щоб долари не блимали
@@ -200,7 +199,7 @@
 })();
 
 /* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус.
-   Клік по картці — вікно адопту (adopt-buy.js); увесь аркуш відкривається вже з нього (lightbox.js).
+   Картка веде на сторінку адопту (adopt.html, adopt.js).
    Фільтр за типом і сортування за ціною; знята галочка — усі адопти в порядку з adopts-data.js ---------- */
 
 (function () {
@@ -241,7 +240,7 @@
             photo.append(note);
         }
         const link = el("a", "character-link", name);
-        link.href = "#adopts";   // не на файл: адресу картинки посиланням не даємо
+        link.href = "adopt.html?id=" + adopt.number;
         title.append(link);
 
         const price = el("span", "adopt-price", prices.money(prices.fromUsd(adopt.price)));
@@ -256,12 +255,6 @@
         info.append(title, line);
 
         const item = el("li", "character-card");
-        // Вікно адопту (adopt-buy.js): у проданих замість форми напис, делікатні там теж заблюрені
-        item.dataset.adopt = adopt.number;
-        item.addEventListener("click", event => {
-            event.preventDefault();
-            window.AdoptBuy.open(adopt);
-        });
         item.append(photo, info);
         return item;
     }
@@ -298,9 +291,6 @@
         render();
     }
     hideSwitch.parentElement.addEventListener("click", toggleHide);
-
-    // Такий самий тумблер є у вікні делікатного адопту (adopt-buy.js): вибір спільний
-    window.AdoptHide = { isOn: () => state.hide, toggle: toggleHide };
 
     function setMenu(toggle, menu, open) {
         menu.hidden = !open;
@@ -340,5 +330,11 @@
     document.addEventListener("siteregionchange", render);
 
     document.addEventListener("sitelanguagechange", render);
+    // Повернулися кнопкою «Назад»: тумблер могли перемкнути на сторінці адопту
+    window.addEventListener("pageshow", event => {
+        if (!event.persisted) return;
+        try { state.hide = localStorage.getItem(HIDE_KEY) !== "show"; } catch (e) { /* приватний режим */ }
+        render();
+    });
     render();
 })();
