@@ -3,7 +3,7 @@
    Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, ціна, кнопка на VGen і маленька заявка.
    Два рівні варіанти, як зручніше людині:
    1) VGen, ціна в доларах. Посилання — поле vgen у adopts-data.js, без нього веде на весь магазин VGen;
-   2) заявка: на пошту приходять адопт, країна, валюта, мова сайту, пошта людини й месенджер (CHANNELS), де їй написати.
+   2) заявка: на пошту приходять адопт, країна, валюта, мова сайту й де написати людині: месенджер (CHANNELS) і нік там.
    Валюта — за країною відвідувача, як і ціни на сайті (prefs.js → SiteRegion): Україна — гривня, країни з євро — євро, решта — долар.
    У проданих замість кнопки й заявки лише ціна й напис «Цей адопт уже продано».
    Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»:
@@ -262,20 +262,19 @@
         const about = el("p", "adopt-buy-note");
         ask.append(el("h2", "adopt-buy-subtitle", "adopt.buy.ask"), about);
 
-        const mail = field("email", "adopt.buy.email");
-        mail.type = "email";
-        mail.autocomplete = "email";
-        mail.maxLength = 254;
-
-        // Де написати людині; нік питаємо лише для месенджерів
-        const nick = field("handle", "shop.form.handle");
-        nick.maxLength = 100;
-        nick.autocapitalize = "off";
-        nick.spellcheck = false;
+        // Де написати людині, під ним — нік там; для E-mail те саме поле питає адресу
+        const contact = field("handle", "shop.form.handle");
+        contact.maxLength = 254;
+        contact.autocapitalize = "off";
+        contact.spellcheck = false;
+        const byMail = () => channel.value === "E-mail";
         const channel = channelSelect(name => {
-            nick.hidden = !name || name === "E-mail";
-            nick.value = "";
-            nick.classList.remove("is-invalid");
+            const key = name === "E-mail" ? "adopt.buy.email" : "shop.form.handle";
+            if (!name || contact.dataset.placeholder !== key) contact.value = "";
+            contact.dataset.placeholder = key;
+            contact.inputMode = name === "E-mail" ? "email" : "text";
+            contact.classList.remove("is-invalid");
+            paintTexts();
             clearHint();
         });
 
@@ -308,9 +307,7 @@
         // Примітки стоять біля нижнього краю аркуша
         const notes = el("div", "adopt-buy-notes");
         notes.append(el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
-        const where = el("div", "adopt-buy-where");   // месенджер і нік в один рядок
-        where.append(channel.box, nick);
-        ask.append(mail, where, consent, send, status, notes);
+        ask.append(channel.box, contact, consent, send, status, notes);
         form.append(sum, vgen, or, ask);
 
         // Підказка «Заповніть поля» зникає, щойно людина щось вводить
@@ -332,14 +329,14 @@
 
         form.addEventListener("submit", async event => {
             event.preventDefault();
-            const address = mail.value.trim();
-            const bad = [[mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [channel.toggle, !channel.value],
-                [nick, !nick.hidden && !nick.value.trim()], [consent, !agree.checked]];
+            const address = contact.value.trim();
+            const bad = [[channel.toggle, !channel.value],
+                [contact, !address || (byMail() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address))], [consent, !agree.checked]];
             bad.forEach(([node, wrong]) => node.classList.toggle("is-invalid", wrong));
             window.FormHelp.hide();
             const first = bad.find(item => item[1]);
             if (first) {
-                setStatus(first[0] === mail && address ? "order.status.email" : "adopt.buy.required");
+                setStatus(first[0] === contact && address ? "order.status.email" : "adopt.buy.required");
                 (first[0].matches("input, button") ? first[0] : first[0].querySelector("input")).focus();
                 return;
             }
@@ -350,8 +347,7 @@
                 "Валюта": CURRENCIES[prices.region()] || "долар",
                 "Ціна": shownPrice(),
                 "Ціна на VGen": "$" + usd,
-                "Пошта": address,
-                "Де написати": channel.value + (nick.hidden ? "" : " — " + nick.value.trim()),
+                "Де написати": channel.value + " — " + address,
                 "Країна": countryName(region.country),
                 "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська"
             };
@@ -362,7 +358,7 @@
                 const res = await fetch(root.dataset.endpoint, {
                     method: "POST",
                     headers: { "Content-Type": "application/json", Accept: "application/json" },
-                    body: JSON.stringify(Object.assign({ access_key: root.dataset.key, subject: subject, from_name: "echoji07 — адопти", replyto: address }, fields)),
+                    body: JSON.stringify(Object.assign({ access_key: root.dataset.key, subject: subject, from_name: "echoji07 — адопти" }, byMail() ? { replyto: address } : {}, fields)),
                     signal: AbortSignal.timeout(TIMEOUT)
                 });
                 const result = await res.json();
