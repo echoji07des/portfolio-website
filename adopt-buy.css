@@ -197,6 +197,12 @@
     text-wrap: pretty;
 }
 
+.design-page .adopt-buy .adopt-buy-sold {
+    margin: 16px 0 0;
+    font-size: 22px;
+    line-height: 28px;
+}
+
 /* Вузький екран: аркуш згори, гортається все вікно */
 @media (max-width: 820px) {
     .adopt-buy { padding: 0; }

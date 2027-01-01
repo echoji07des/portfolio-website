@@ -200,7 +200,7 @@
 })();
 
 /* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус.
-   Клік: відкритий адопт — вікно купівлі (adopt-buy.js), проданий — весь аркуш (lightbox.js).
+   Клік по картці — вікно адопту (adopt-buy.js); увесь аркуш відкривається вже з нього (lightbox.js).
    Фільтр за типом і сортування за ціною; знята галочка — усі адопти в порядку з adopts-data.js ---------- */
 
 (function () {
@@ -257,16 +257,12 @@
         info.append(title, line);
 
         const item = el("li", "character-card");
-        if (!hidden && !adopt.sold) {
-            // Ще не продано — відкриваємо вікно купівлі (adopt-buy.js)
+        if (!hidden) {
+            // Вікно адопту (adopt-buy.js): у проданих замість форми напис
             item.addEventListener("click", event => {
                 event.preventDefault();
                 window.AdoptBuy.open(adopt, item.querySelector(".character-link"));
             });
-        } else if (!hidden) {
-            item.dataset.lb = "adopts";
-            item.dataset.src = adopt.src;
-            item.dataset.alt = name;
         }
         item.append(photo, info);
         return item;

@@ -1,5 +1,6 @@
 /* ==========================================================
-   Вікно купівлі адопту (shop.html → Адопти). Відкривається кліком по картці адопту, який ще не продано (shop.js).
+   Вікно купівлі адопту (shop.html → Адопти). Відкривається кліком по картці будь-якого адопту (shop.js).
+   У проданих замість форми лише ціна й напис «Цей адопт уже продано».
    Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, спосіб оплати, чайові, контакт і сума.
 
    Сайт грошей не приймає: кнопка надсилає запит на пошту (сервіс Web3Forms, ключ той самий, що у форми комішенів),
@@ -127,6 +128,24 @@
             form.append(files);
         }
 
+        // Проданий: місце форми займають ціна й напис
+        if (adopt.sold) {
+            const cost = el("dl", "adopt-buy-sum");
+            const row = el("div");
+            const value = el("dd");
+            row.append(el("dt", "", "shop.adopt.price"), value);
+            cost.append(row);
+            form.append(cost, el("p", "adopt-buy-sold", "adopt.buy.sold"));
+            root.repaint = () => {
+                paintTexts();
+                cost.classList.toggle("is-pending", prices.region() === "pending");
+                value.textContent = prices.money(prices.fromUsd(adopt.price));
+            };
+            form.addEventListener("submit", event => event.preventDefault());
+            show();
+            return;
+        }
+
         const pay = choice("adopt.buy.pay", "pay", PAY);
         const nick = field("nick", "shop.form.nick");
         const where = choice("adopt.buy.where", "channel", CHANNELS);
@@ -224,12 +243,7 @@
         root.repaint = regionChanged => {
             if (regionChanged) { tip = 0; own.value = ""; }   // сума чайових була в іншій валюті
             paintTips();
-            root.querySelectorAll("[data-key]").forEach(node => { node.textContent = node.dataset.key ? t(node.dataset.key) : ""; });
-            root.querySelectorAll("[data-placeholder]").forEach(node => {
-                node.placeholder = t(node.dataset.placeholder);
-                node.setAttribute("aria-label", node.placeholder);
-            });
-            root.querySelectorAll("[data-aria]").forEach(node => node.setAttribute("aria-label", t(node.dataset.aria)));
+            paintTexts();
             paintTotal();
         };
 
@@ -293,11 +307,28 @@
             }
         });
 
-        box.append(shut, photo, form);
-        root.append(box);
-        root.addEventListener("mousedown", event => { if (event.target === root) close(); });
-        root.repaint(false);
+        show();
 
+        function show() {
+            box.append(shut, photo, form);
+            root.append(box);
+            root.addEventListener("mousedown", event => { if (event.target === root) close(); });
+            root.repaint(false);
+            place(shut);
+        }
+    }
+
+    // Усі написи вікна мовою сайту
+    function paintTexts() {
+        root.querySelectorAll("[data-key]").forEach(node => { node.textContent = node.dataset.key ? t(node.dataset.key) : ""; });
+        root.querySelectorAll("[data-placeholder]").forEach(node => {
+            node.placeholder = t(node.dataset.placeholder);
+            node.setAttribute("aria-label", node.placeholder);
+        });
+        root.querySelectorAll("[data-aria]").forEach(node => node.setAttribute("aria-label", t(node.dataset.aria)));
+    }
+
+    function place(shut) {
         // Решта сторінки недоступна, поки відкрите вікно
         behind = Array.from(document.body.children).filter(node => !node.inert && !/^(SCRIPT|svg)$/i.test(node.tagName) && !node.matches(".lb"));
         behind.forEach(node => { node.inert = true; });
