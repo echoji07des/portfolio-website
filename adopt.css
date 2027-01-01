@@ -107,8 +107,6 @@
     border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
 }
 
-.design-page .adopt-buy .adopt-buy-lead { margin: 24px 0 0; }
-
 /* Заявка на пошту */
 .design-page .adopt-buy-subtitle {
     margin: 0;
@@ -126,8 +124,7 @@
 
 .adopt-buy-sum {
     margin: 24px 0 0;
-    padding-top: 16px;
-    border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
+    padding-top: 17px;
 }
 
 .adopt-buy-sum > div {

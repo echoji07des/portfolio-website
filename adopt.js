@@ -214,7 +214,7 @@
         };
 
         ask.append(mail, consent, send, status, el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
-        form.append(sum, el("p", "adopt-buy-lead", "adopt.buy.choose"), vgen, el("p", "adopt-buy-note", "adopt.buy.vgennote"), or, ask);
+        form.append(sum, vgen, or, ask);
 
         // Підказка «Заповніть поля» зникає, щойно людина щось вводить
         ["input", "change"].forEach(type => form.addEventListener(type, () => {
