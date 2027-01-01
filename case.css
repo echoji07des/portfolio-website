@@ -732,6 +732,12 @@
     max-width: 100%;
 }
 
+/* Ноутбуки: картка наступного проєкту менша (280px замість 360px), щоб не сперечалася з кейсом */
+@media (min-width: 901px) and (max-width: 1600px) {
+    .design-page .urban-story .urban-next,
+    .design-page .case-next-row .urban-next { width: 280px; }
+}
+
 /* Graphic Design: відступ 60px від проєкту до карток Next / Previous */
 .design-page .gfx-case > :has(+ .case-next-row) { margin-bottom: 60px; }
 
