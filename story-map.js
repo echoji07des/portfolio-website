@@ -144,7 +144,7 @@ window.StoryMap = (function () {
             const text = el("p");
             text.append(el("span", "story-map-title", TEXT[now].title + ": "), stops.map(stop => stop.name[now]).join(" → "));
             const last = stops[stops.length - 1];
-            if (last.where) text.append(el("span", "story-map-title", ", " + last.where[now]));
+            if (last.where) text.append(", " + last.where[now]);
             const link = el("a", "", TEXT[now].all);
             link.href = "art.html#locations";
             caption.replaceChildren(text, link);

@@ -621,26 +621,12 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     box-shadow: 0 0 0 1px #131032;
 }
 
-/* Де сторінка закінчується: більша синя точка, від неї розходиться кільце */
+/* Де сторінка закінчується: більша синя точка (без анімації: вона відволікає від тексту) */
 .story-map-pin.is-now {
     width: 14px;
     height: 14px;
     background: #131032;
     box-shadow: 0 0 0 3px #FFFCF9, 0 0 0 4px #131032;
-}
-
-.story-map-pin.is-now::before {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border: 2px solid var(--ink);
-    border-radius: 50%;
-    animation: story-map-pulse 2.4s ease-out infinite;
-}
-
-@keyframes story-map-pulse {
-    from { transform: scale(1); opacity: 0.7; }
-    to { transform: scale(3); opacity: 0; }
 }
 
 .story-map-name,
@@ -675,8 +661,9 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
     color: var(--ink);
 }
 
-.story-map-caption p { margin: 0; }
-.story-map-title { color: rgb(var(--ink-rgb) / 0.6); }
+/* «Місце дії» — 100%, самі місця — 60% */
+.story-map-caption p { margin: 0; color: rgb(var(--ink-rgb) / 0.6); }
+.story-map-title { color: var(--ink); }
 
 .story-map-caption a {
     flex: none;
@@ -687,8 +674,4 @@ html[data-theme="dark"] .atlas-popup { background: var(--paper); }
 
 @media (max-width: 640px) {
     .story-map-frame { aspect-ratio: 4 / 3; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .story-map-pin.is-now::before { animation: none; }
 }
