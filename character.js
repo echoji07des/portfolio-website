@@ -555,13 +555,14 @@
             return (forms[new Intl.PluralRules(lang()).select(n)] || forms.many).replace("{n}", n);
         }
 
-        // Каркас сталий: кнопка «Зміст», список, що згортається, і прогрес під ним. Оновлюється лише вміст,
+        // Каркас сталий: кнопка «Зміст» зі списком, що згортається, і прогрес під гортанням сторінок. Оновлюється лише вміст,
         // тому індикатор наповнюється плавно
         const tocToggle = el("button", "char-toc-toggle");
         const tocNow = el("span", "char-toc-now");
         const tocList = el("ol", "char-toc-list");
         const tocRead = el("p", "char-toc-read");
         const tocBar = el("div", "char-toc-bar");
+        const progress = el("div", "char-progress");
         const tocRestart = el("button", "char-toc-restart", t("restart"));
         const beside = () => getComputedStyle(toc).position === "absolute";   // широка сторінка: «Зміст» збоку від тексту
 
@@ -589,12 +590,10 @@
                 showPage(0, true, true);
             });
             tocBar.setAttribute("role", "progressbar");
-            tocBar.setAttribute("aria-label", t("contents"));
             const fold = el("div", "char-toc-fold");
             fold.append(tocList);
-            const foot = el("div", "char-toc-foot");
-            foot.append(tocRead, tocBar, tocRestart);
-            toc.append(tocToggle, fold, foot);
+            progress.append(tocRead, tocRestart, tocBar);
+            toc.append(tocToggle, fold);
             new ResizeObserver(foldToc).observe(toc);
         }
 
@@ -608,6 +607,7 @@
             tocRead.textContent = t("readAll").replace("{n}", percent);
             tocBar.style.setProperty("--read", percent + "%");
             tocBar.setAttribute("aria-valuenow", percent);
+            tocBar.setAttribute("aria-label", tocRead.textContent);
             tocRestart.hidden = !done;
 
             tocList.replaceChildren(...sections.map((item, i) => {
@@ -835,7 +835,7 @@
         if (notes.children.length) head.append(notes);
         main.append(box, pagers[0]);
         if (own && !isStory) main.append(pdfButton());   // короткий опис із дошки PDF не має
-        if (parts) main.append(nextPart);
+        if (parts) main.append(progress, nextPart);
         if (storyMap) main.append(storyMap.node);
         layout.append(head, main, side);
         if (parts) layout.append(toc);

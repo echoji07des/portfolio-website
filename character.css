@@ -1103,12 +1103,14 @@ html[data-theme="dark"] .character-page .char-portrait {
     list-style: none;
 }
 
-/* Прогрес під лінією: не згортається разом зі списком */
-.story-page .char-toc-foot {
+/* Прогрес під номерами сторінок, на ширину тексту: відсоток ліворуч, «Почати спочатку» праворуч, під ними смужка */
+.story-page .char-progress {
     display: grid;
-    gap: 10px;
-    padding: 24px 16px 16px;
-    border-top: 1px solid var(--ink);
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
 }
 
 .story-page .char-toc-read {
@@ -1117,6 +1119,7 @@ html[data-theme="dark"] .character-page .char-portrait {
 }
 
 .story-page .char-toc-bar {
+    grid-column: 1 / -1;
     overflow: hidden;
     height: 4px;
     border-radius: 4px;
@@ -1222,8 +1225,6 @@ html[data-theme="dark"] .character-page .char-portrait {
 }
 
 .story-page .char-toc-restart {
-    justify-self: end;   /* під смужкою прогресу, праворуч */
-    margin-top: 2px;
     padding: 0;
     border: 0;
     background: none;
@@ -1250,7 +1251,7 @@ html[data-theme="dark"] .character-page .char-portrait {
         top: 0;                                           /* «Зміст» — на рівні першого рядка тексту */
         left: calc(-1 * (var(--char-portrait) + 40px));   /* колонка під обкладинкою */
         width: max(var(--char-portrait) - 44px, 284px);   /* до тексту 84px, на ноутбуці 52px */
-        border: 0;                                        /* як у меню: лише лінії, без рамки */
+        border-width: 0 0 1px;                            /* як у меню: лише лінії, без рамки */
         border-radius: 0;
     }
 
