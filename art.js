@@ -278,6 +278,7 @@
 
     const toggle = document.getElementById("character-sort");
     const menu = document.getElementById("character-sort-menu");
+    const reset = document.getElementById("character-reset");
 
     function render() {
         list.replaceChildren(...data.filter(matches).sort(compare).map(person => card(person, true)));
@@ -285,7 +286,16 @@
             const checked = btn.dataset.sort ? btn.dataset.sort === state.sort : btn.dataset.sex === state.sex;
             btn.setAttribute("aria-checked", checked ? "true" : "false");
         });
+        reset.hidden = state.sort === "az" && !state.sex;
     }
+
+    // «Скинути фільтри»: знову всі персонажі за алфавітом
+    reset.addEventListener("click", () => {
+        state.sort = "az";
+        state.sex = "";
+        render();
+        toggle.focus();   // кнопка зникла — фокус переходить на стрілки
+    });
 
     function setMenu(open) {
         menu.hidden = !open;

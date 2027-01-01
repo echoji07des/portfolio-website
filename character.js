@@ -615,12 +615,10 @@
                 const go = el("button", "char-toc-go");
                 go.type = "button";
                 if (i === now) { li.classList.add("is-now"); go.setAttribute("aria-current", "true"); }
-                // Під назвою: сторінки, а через відступ — годинник і час читання
+                // Під назвою: сторінки, а через відступ — час читання
                 const info = el("span", "char-toc-info");
                 info.append(el("span", "", pagesText(item.count)));
-                const time = el("span", "char-toc-time", t("minutes").replace("{n}", item.minutes));
-                time.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11ZM6 3v3l2 1.25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-                info.append(time);
+                info.append(el("span", "char-toc-time", t("minutes").replace("{n}", item.minutes)));
                 const text = el("span", "char-toc-text");
                 text.append(el("span", "char-toc-name", partTitle(i)), info);
                 go.append(text);

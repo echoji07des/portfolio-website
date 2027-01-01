@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=0102">
-    <link rel="stylesheet" href="art.css?v=0102">
+    <link rel="stylesheet" href="art.css?v=0103">
     <link rel="stylesheet" href="theme.css?v=0102">
     <link rel="stylesheet" href="relations.css?v=81">
     <link rel="stylesheet" href="universe-map.css?v=42">
@@ -197,6 +197,8 @@
                     <!-- Сортування і стать персонажів в одному меню (art.js), видно лише у вкладці Characters.
                          Повторний клік по Female / Male знімає вибір -->
                     <div class="portfolio-filter-row" id="character-filters">
+                        <!-- З'являється, коли вибрано стать або сортування, відмінне від «А–Я» -->
+                        <button type="button" class="character-reset" id="character-reset" data-i18n="gallery.reset" hidden>Reset filters</button>
                         <div class="portfolio-sort-control">
                             <button type="button" class="portfolio-sort" id="character-sort" aria-label="Sort characters" title="Sort characters" aria-haspopup="menu" aria-expanded="false" aria-controls="character-sort-menu" data-i18n-aria="character.sort" data-i18n-title="character.sort">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19V5m0 0L3.5 8.5M7 5l3.5 3.5M17 5v14m0 0 3.5-3.5M17 19l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -243,7 +245,7 @@
     <script src="settings.js"></script>
     <script src="characters-data.js?v=0101slash"></script>
     <script src="stories-data.js?v=5"></script>
-    <script src="art.js?v=0102"></script>
+    <script src="art.js?v=0103"></script>
     <script src="gallery-data.js?v=0101slash"></script>
     <script src="locations-data.js?v=30"></script>
     <script src="map-art.js?v=1"></script>

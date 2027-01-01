@@ -291,6 +291,7 @@ body.design-page.universe-page .universe-story {
     position: relative;
     z-index: 2;   /* випадні списки — над картками */
     grid-area: 6 / 1 / 7 / 3;
+    width: 100%;   /* стрілки біля правого краю за будь-якої ширини */
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -320,6 +321,7 @@ body.design-page.universe-page .universe-story {
 /* Меню сортування і статі — як у Gallery */
 .universe-page .portfolio-filter-row {
     flex: none;
+    margin-left: auto;   /* стрілки завжди біля правого краю, і «Скинути фільтри» їх не зсуває */
     flex-wrap: nowrap;
     min-height: 35px;
 }
@@ -327,6 +329,23 @@ body.design-page.universe-page .universe-story {
 .universe-page .portfolio-filter-row[hidden] {
     display: none;
 }
+
+/* «Скинути фільтри» ліворуч від стрілок: як у галереї */
+.universe-page .character-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.universe-page .character-reset[hidden] { display: none; }
 
 .universe-page .portfolio-sort-option {
     padding: 16px;

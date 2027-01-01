@@ -1187,18 +1187,8 @@ html[data-theme="dark"] .character-page .char-portrait {
 }
 
 .story-page .char-toc-time {
-    display: inline-flex;
     flex: none;
-    box-sizing: border-box;
     white-space: nowrap;
-    align-items: center;
-    gap: 6px;
-}
-
-.story-page .char-toc-time svg {
-    flex: none;
-    width: 12px;
-    height: 12px;
 }
 
 /* Поточний розділ: увесь рядок темно-синій, як при наведенні */
