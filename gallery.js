@@ -1,12 +1,13 @@
 /* ==========================================================
    Сторінка Gallery (gallery.html). Дані — у gallery-data.js.
    1) розділи: «OC Content» (лише свої роботи, з фільтром за типом), «Концепти» (refs),
-      «Комішени» (теги кадру й фону замість імен, теж із типом), «Адопти» (дані — adopts-data.js, спільні з магазином;
-      теги — тип адопту, тумблер ховає делікатні), «Від аудиторії»;
-      рік і сортування працюють у кожному розділі, персонажі (можна кілька) — в усіх, крім комішенів та адоптів
+      «Комерція» (комішени й адопти разом: замість імен — теги «Адопт», кадру й фону; типи — лише в комішенів;
+      дані адоптів — adopts-data.js, спільні з магазином; тумблер ховає делікатні), «Від аудиторії»;
+      рік і сортування працюють у кожному розділі, персонажі (можна кілька) — в усіх, крім «Комерції»
    2) реф вибраного персонажа закріплений на початку стрічки
    3) стрічка «як у Pinterest»: кожен фрейм стає в найкоротшу колонку
-   4) вибір зберігається в адресі: gallery.html?type=sketch&char=kashi&year=2025, розділи — ?tab=refs, ?tab=commissions, ?tab=adopts, ?tab=audience
+   4) вибір зберігається в адресі: gallery.html?type=sketch&char=kashi&year=2025, розділи — ?tab=refs, ?tab=commerce, ?tab=audience;
+      старі посилання ?tab=commissions і ?tab=adopts теж працюють
    5) підпис і кредит під час перегляду на весь екран (подія lbshow з lightbox.js)
    ========================================================== */
 
@@ -35,27 +36,31 @@
     const works = data.works.map((w, i) => Object.assign({}, w, { key: "w" + i }));
     const commissions = (data.commissions || []).map((c, i) => Object.assign({}, c, { key: "c" + i, chars: [], client: true }));
     // Адопти: ті самі, що в магазині. sensitive — не тег, а позначка для тумблера «Ховати делікатне»
-    const adoptTags = [
-        { id: "full",  group: "adopt", uk: "На повний зріст", en: "Full body" },
-        { id: "chibi", group: "adopt", uk: "Чібі",            en: "Chibi" }
-    ];
+    // Тег «На повний зріст» у них спільний із комішенами (full-body), «Чібі» є лише в адоптів
+    const frameTags = (data.commissionTags || []).filter(tag => tag.group === "frame");
+    const bgTags = (data.commissionTags || []).filter(tag => tag.group !== "frame");
+    const chibiTag = { id: "chibi", group: "frame", uk: "Чібі", en: "Chibi" };
+    const adoptTag = { id: "adopt", group: "adopt", uk: "Адопт", en: "Adopt" };   // завжди перший; поки вибраний — лише адопти
+    const adoptTags = [adoptTag].concat(frameTags.filter(tag => tag.id === "full-body"), chibiTag);
     const adopts = (window.ADOPTS || []).filter(a => a.date).map(a => {
         const name = "ADOPT #" + a.number + (a.name ? " - " + a.name : "");
         const types = a.types || [];
         return { key: "a" + a.number, type: "adopt", number: a.number, chars: [], date: a.date, src: a.src, thumb: a.preview, w: a.w, h: a.h,
-            title: { uk: name, en: name }, tags: types.filter(id => id !== "sensitive"), sensitive: types.includes("sensitive") };
+            title: { uk: name, en: name }, tags: types.filter(id => id !== "sensitive").map(id => id === "full" ? "full-body" : id), sensitive: types.includes("sensitive") };
     });
-    const tagById = new Map((data.commissionTags || []).concat(adoptTags).map(tag => [tag.id, tag]));
+    const tagById = new Map(frameTags.concat(bgTags, chibiTag, adoptTag).map(tag => [tag.id, tag]));
     const years = Array.from(new Set(works.concat(refs, commissions, adopts).map(i => i.date.slice(0, 4)))).sort().reverse();
 
     /* ---------- Стан і адреса сторінки ---------- */
 
     const state = { tab: "mine", kind: "", chars: [], tags: [], year: "", sort: "new", together: false };
-    const isCommissions = () => state.tab === "commissions";
+    const isCommerce = () => state.tab === "commerce";
     const isRefs = () => state.tab === "refs";
-    const isAdopts = () => state.tab === "adopts";
-    const hasTags = () => isCommissions() || isAdopts();              // розділи з тегами замість імен
-    const tagsHere = () => isAdopts() ? adoptTags : isCommissions() ? data.commissionTags : [];
+    const hasTags = isCommerce;              // розділ із тегами замість імен
+    const onlyAdopts = () => isCommerce() && state.tags.includes("adopt");
+    // Теги під вибір: в адоптів немає тегів фону, у комішенів — «Чібі»
+    const tagsHere = () => !isCommerce() ? [] : onlyAdopts() ? adoptTags
+        : [adoptTag].concat(frameTags, state.kind ? [] : chibiTag, bgTags);
 
     // Тумблер «Ховати делікатне» спільний із магазином (shop.js): увімкнений, доки людина сама не вимкне
     const HIDE_KEY = "echoji07-adopts-sensitive";
@@ -65,9 +70,9 @@
     const isHidden = item => Boolean(item.sensitive) && hideSensitive;
     // Які типи пропонує список у кожному розділі (немає розділу — немає списку)
     const KINDS = {
-        mine: ["art", "sketch", "trad", "anim", "location"],
+        mine: ["art", "sketch", "trad", "anim"],   // локації окремим типом не показуємо: вони лише в «Усі типи»
         refs: ["character", "location"],   // «Персонажі» (рефи) і «Локація» (концепти локацій)
-        commissions: ["art", "sketch", "trad", "request"]
+        commerce: ["commission", "art", "sketch", "trad", "request"]   // «Комішени» — усі разом, далі за типом
     };
     // «Анімація» з'являється у списку, щойно в gallery-data.js є хоч одна
     if (!works.some(w => w.type === "anim")) KINDS.mine = KINDS.mine.filter(kind => kind !== "anim");
@@ -87,7 +92,13 @@
         if (tabs.some(tab => tab.dataset.tab === q.get("tab"))) state.tab = q.get("tab");
         if (Object.values(KINDS).flat().includes(q.get("type"))) state.kind = q.get("type");
         state.chars = (q.get("char") || "").split(",").filter(id => charById.has(id));
-        state.tags = (q.get("tags") || "").split(",").filter(id => tagById.has(id));
+        state.tags = (q.get("tags") || "").split(",").map(id => id === "full" ? "full-body" : id).filter(id => tagById.has(id));
+        // Старі розділи: «Комішени» й «Адопти» тепер у «Комерції»: тип і тег
+        if (q.get("tab") === "commissions" || q.get("tab") === "adopts") {
+            state.tab = "commerce";
+            if (q.get("tab") === "adopts") { state.kind = ""; state.tags.unshift("adopt"); }
+            else if (!state.kind) state.kind = "commission";
+        }
         if (years.includes(q.get("year"))) state.year = q.get("year");
         if (q.get("sort") === "old") state.sort = "old";
         state.together = q.get("together") === "1";
@@ -121,7 +132,7 @@
             // У межах групи — будь-який із тегів, між групами — обидва: «Фул боді» + «Простий фон» = фул боді на простому фоні
             const groups = new Set(state.tags.map(id => tagById.get(id).group));
             return Array.from(groups).every(group =>
-                state.tags.some(id => tagById.get(id).group === group && item.tags.includes(id)));
+                state.tags.some(id => tagById.get(id).group === group && (id === "adopt" ? item.type === "adopt" : item.tags.includes(id))));
         }
         if (!state.chars.length) return true;
         const has = id => item.chars.includes(id);
@@ -132,10 +143,10 @@
     function select() {
         // «ОС контент» — лише свої роботи; тип (фул рендер / скетч) діє тут і в комішенах
         const pool = isRefs() ? refs.filter(r => !state.kind || r.type === (state.kind === "location" ? "concept" : "ref"))
-            : isCommissions() ? commissions.filter(c => !state.kind || c.type === state.kind)
-            : isAdopts() ? adopts
+            : isCommerce() ? (state.kind === "commission" ? commissions
+                : state.kind ? commissions.filter(c => c.type === state.kind) : commissions.concat(adopts))
             : state.tab === "audience" ? works.filter(w => w.type === "audience")
-            : works.filter(w => KINDS.mine.includes(w.type) && (!state.kind || w.type === state.kind));
+            : works.filter(w => w.type !== "audience" && (!state.kind || w.type === state.kind));
         const found = pool.filter(matches).sort(byDate);
         // Концепти з вибраним імʼям, «Усі типи»: спершу реф персонажа, за ним його локації
         if (isRefs() && state.chars.length) found.sort((a, b) => (a.type === "concept") - (b.type === "concept"));
@@ -336,7 +347,7 @@
             if (on) grid.parentElement.setAttribute("aria-labelledby", tab.id);
         });
         if (charBox.dataset.mode !== tagMode()) buildTags();
-        hideBox.hidden = !isAdopts();
+        hideBox.hidden = !(isCommerce() && !state.kind);   // є адопти — є й тумблер
         hideSwitch.setAttribute("aria-checked", hideSensitive ? "true" : "false");
         charBox.querySelectorAll("button").forEach(btn => {
             btn.setAttribute("aria-pressed", state[picked()].includes(btn.dataset.id) ? "true" : "false");
@@ -365,10 +376,10 @@
     }
 
     // Імена за алфавітом поточної мови; у комішенах — теги кадру й фону в порядку з gallery-data.js
-    const tagMode = () => hasTags() ? state.tab : "chars";
+    const tagMode = () => hasTags() ? tagsHere().map(tag => tag.id).join(" ") : "chars";
     function buildTags() {
         charBox.dataset.mode = tagMode();
-        const ariaKey = isCommissions() ? "gallery.tags" : isAdopts() ? "shop.adopt.type" : "gallery.characters";
+        const ariaKey = isCommerce() ? "gallery.tags" : "gallery.characters";
         charBox.dataset.i18nAria = ariaKey;
         charBox.setAttribute("aria-label", t(ariaKey));
         const list = hasTags() ? tagsHere()
@@ -416,7 +427,9 @@
         const btn = e.target.closest("button");
         if (!btn) return;
         const id = btn.dataset.id, key = picked(), now = state[key];
-        change({ [key]: now.includes(id) ? now.filter(c => c !== id) : now.concat(id) });
+        const patch = { [key]: now.includes(id) ? now.filter(c => c !== id) : now.concat(id) };
+        if (key === "tags" && id === "adopt") patch.kind = "";   // типи є лише в комішенів
+        change(patch);
     });
 
     hideBox.addEventListener("click", () => {
@@ -446,7 +459,9 @@
         menu.addEventListener("click", e => {
             const btn = e.target.closest("button");
             if (!btn) return;
-            change({ [key]: btn.dataset[key] });
+            const patch = { [key]: btn.dataset[key] };
+            if (patch.kind) patch.tags = state.tags.filter(id => id !== "adopt");   // вибрали тип комішенів — адопти ховаються
+            change(patch);
             setMenu(toggle, menu, false);
             toggle.focus();
         });

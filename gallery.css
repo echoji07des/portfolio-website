@@ -564,6 +564,12 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     min-height: 35px;
 }
 
+/* Телефон: «Ховати делікатне» окремим рядком, інакше фільтри виходять за край */
+@media (max-width: 560px) {
+    .gallery-page .portfolio-filter-row { flex-wrap: wrap; justify-content: flex-start; max-width: 100%; }
+    .gallery-page #gallery-hide-box:not([hidden]) { flex: 1 0 100%; }
+}
+
 .gallery-page .portfolio-type-option,
 .gallery-page .portfolio-sort-option {
     padding: 16px;
