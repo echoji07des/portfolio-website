@@ -1,8 +1,10 @@
 /* ==========================================================
    Сторінка адопту (adopt.html?id=14, номер — з adopts-data.js). Сюди ведуть картки з магазину (shop.js).
    Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, ціна, кнопка на VGen і маленька заявка.
-   VGen — основний спосіб купити, там ціна в доларах. Посилання — поле vgen у adopts-data.js, без нього веде на весь магазин VGen.
-   Заявка — для тих, хто хоче заплатити в гривнях або євро: на пошту приходять адопт, валюта, країна, мова сайту й пошта для відповіді.
+   Два рівні варіанти, як зручніше людині:
+   1) VGen, ціна в доларах. Посилання — поле vgen у adopts-data.js, без нього веде на весь магазин VGen;
+   2) заявка на пошту: приходять адопт, країна, валюта, мова сайту й пошта для відповіді.
+   Валюта — за країною відвідувача, як і ціни на сайті (prefs.js → SiteRegion): Україна — гривня, країни з євро — євро, решта — долар.
    У проданих замість кнопки й заявки лише ціна й напис «Цей адопт уже продано».
    Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»:
    тумблер є і тут, вибір спільний із магазином і галереєю.
@@ -21,7 +23,7 @@
     "use strict";
 
     const VGEN = "https://vgen.co/echoji07/shop";   // коли в адопту немає свого посилання vgen
-    const CURRENCIES = { uah: "гривня", eur: "євро" };
+    const CURRENCIES = { ua: "гривня", euro: "євро" };   // решта країн — долар
     const TIMEOUT = 40000;
 
     const HIDE_KEY = "echoji07-adopts-sensitive";   // той самий, що в shop.js і gallery.js
@@ -65,7 +67,6 @@
     }
 
     function build(adopt) {
-        let touched = false;   // валюту заявки вибрала сама людина
         const name = "ADOPT #" + adopt.number + (adopt.name ? " - " + adopt.name : "");
         document.title = name + " — echoji07";
 
@@ -175,26 +176,11 @@
         vgen.target = "_blank";
         vgen.rel = "noopener noreferrer";
 
-        // Заявка: гривні або євро
+        // Або заявка на пошту
+        const or = el("p", "adopt-buy-or", "adopt.buy.or");
         const ask = el("section", "adopt-buy-ask");
-        ask.append(el("h2", "adopt-buy-subtitle", "adopt.buy.ask"));
-        const pay = el("fieldset", "adopt-buy-choice");
-        pay.append(el("legend", "", "adopt.buy.currency"));
-        const row = el("div", "adopt-buy-options");
-        const inputs = Object.keys(CURRENCIES).map(code => {
-            const label = el("label", "adopt-buy-option");
-            const input = el("input");
-            input.type = "radio";
-            input.name = "currency";
-            input.value = code;
-            input.addEventListener("change", () => { touched = true; pay.classList.remove("is-invalid"); });
-            label.append(input, el("span", "", "adopt.buy." + code));
-            row.append(label);
-            return input;
-        });
-        pay.append(row);
-        // Валюта країни вже вибрана, доки людина сама не змінила (touched)
-        const guess = () => ({ ua: "uah", euro: "eur" }[prices.region()] || "");
+        const about = el("p", "adopt-buy-note");
+        ask.append(el("h2", "adopt-buy-subtitle", "adopt.buy.ask"), about);
 
         const mail = field("email", "adopt.buy.email");
         mail.type = "email";
@@ -227,8 +213,8 @@
             status.textContent = key ? t(key) : "";
         };
 
-        ask.append(pay, mail, consent, send, status, el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
-        form.append(sum, vgen, el("p", "adopt-buy-note", "adopt.buy.vgennote"), ask);
+        ask.append(mail, consent, send, status, el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
+        form.append(sum, el("p", "adopt-buy-lead", "adopt.buy.choose"), vgen, el("p", "adopt-buy-note", "adopt.buy.vgennote"), or, ask);
 
         // Підказка «Заповніть поля» зникає, щойно людина щось вводить
         ["input", "change"].forEach(type => form.addEventListener(type, () => {
@@ -241,14 +227,13 @@
             sum.classList.toggle("is-pending", prices.region() === "pending");
             cost.textContent = shownPrice();
             vgen.textContent = t("adopt.buy.vgen").replace("{price}", "$" + (Number.isInteger(usd) ? usd : usd.toFixed(2)));
-            if (!touched) inputs.forEach(input => { input.checked = input.value === guess(); });
+            about.textContent = t("adopt.buy.about." + ({ ua: "uah", euro: "eur" }[prices.region()] || "usd"));
         };
 
         form.addEventListener("submit", async event => {
             event.preventDefault();
             const address = mail.value.trim();
-            const picked = inputs.find(input => input.checked);
-            const bad = [[pay, !picked], [mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [consent, !agree.checked]];
+            const bad = [[mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [consent, !agree.checked]];
             bad.forEach(([node, wrong]) => node.classList.toggle("is-invalid", wrong));
             window.FormHelp.hide();
             const first = bad.find(item => item[1]);
@@ -261,8 +246,8 @@
             const region = window.SiteRegion || {};
             const fields = {
                 "Адопт": name,
-                "Валюта": CURRENCIES[picked.value],
-                "Ціна, яку бачили": shownPrice(),
+                "Валюта": CURRENCIES[prices.region()] || "долар",
+                "Ціна": shownPrice(),
                 "Ціна на VGen": "$" + usd,
                 "Пошта для відповіді": address,
                 "Країна": countryName(region.country),
@@ -284,8 +269,9 @@
                 const done = el("div", "adopt-buy-done");
                 const thanks = el("h2", "adopt-buy-subtitle", "adopt.buy.sent");
                 thanks.tabIndex = -1;
-                done.append(thanks, el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.cleared"));
+                done.append(thanks, el("p", "adopt-buy-note", "adopt.buy.reply"), el("p", "adopt-buy-note", "adopt.buy.cleared"));
                 form.reset();
+                or.remove();
                 ask.replaceWith(done);
                 thanks.focus();
             } catch (error) {
@@ -305,7 +291,6 @@
             // Йдуть зі сторінки — введене стираємо, щоб воно не повернулося кнопкою «Назад»
             window.addEventListener("pagehide", () => {
                 form.reset();
-                touched = false;
                 repaint();
             });
         }

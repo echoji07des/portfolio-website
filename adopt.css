@@ -79,22 +79,6 @@
     height: 32px;
 }
 
-.adopt-buy-choice {
-    min-width: 0;
-    margin: 24px 0 0;
-    padding: 0;
-    border: 0;
-}
-
-.adopt-buy-choice legend { padding: 0; }
-
-.adopt-buy-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
-}
-
 /* Делікатний адопт, поки «Ховати делікатне» увімкнено: той самий блюр, що на картці */
 .adopt-buy-photo.is-hidden { background: #131032; cursor: default; }
 
@@ -107,49 +91,25 @@
 .design-page .adopt-buy-photo .adopt-hidden-note { padding: 24px 15%; }
 .design-page .adopt-buy-hide { width: fit-content; margin-top: 12px; padding: 4px 0; }
 
-/* Вибір одного з кількох: вигляд — як теги на сайті */
-.adopt-buy-option {
-    position: relative;
-    cursor: pointer;
-}
-
-.adopt-buy-option input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.adopt-buy-option span {
-    display: block;
-    padding: 8px 16px;
-    border: 1px solid rgb(var(--ink-rgb) / 0.32);
-    border-radius: 999px;
+/* «або» між двома варіантами, з лініями обабіч */
+.design-page .adopt-buy .adopt-buy-or {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0;
     color: rgb(var(--ink-rgb) / 0.6);
-    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.adopt-buy-option input:checked + span {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-}
-
-.adopt-buy-option input:focus-visible + span {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-}
-
-.adopt-buy-choice.is-invalid .adopt-buy-option span { border-color: var(--ink); color: var(--ink); }
-
-/* Заявка на оплату в гривнях або євро */
-.adopt-buy-ask {
-    margin-top: 40px;
-    padding-top: 32px;
+.adopt-buy-or::before,
+.adopt-buy-or::after {
+    content: "";
+    flex: 1;
     border-top: 1px solid rgb(var(--ink-rgb) / 0.16);
 }
 
+.design-page .adopt-buy .adopt-buy-lead { margin: 24px 0 0; }
+
+/* Заявка на пошту */
 .design-page .adopt-buy-subtitle {
     margin: 0;
     font-size: 22px;
@@ -159,7 +119,6 @@
     outline: 0;
 }
 
-.adopt-buy-ask .adopt-buy-choice { margin-top: 16px; }
 .adopt-buy-done { margin-top: 40px; }
 
 .design-page .adopt-buy .order-field { padding-top: 24px; padding-bottom: 12px; }
