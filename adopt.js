@@ -193,7 +193,7 @@
             toggle.setAttribute("aria-labelledby", text.id);
             toggle.append(el("span", "switch-knob"));
             row.append(text, toggle);
-            form.append(row);
+            document.querySelector(".adopt-top").append(row);
 
             const paintHidden = () => {
                 const on = hiding;
@@ -402,7 +402,7 @@
 
     // Усі написи сторінки мовою сайту
     function paintTexts() {
-        root.querySelectorAll("[data-key]").forEach(node => { node.textContent = node.dataset.key ? t(node.dataset.key) : ""; });
+        document.querySelectorAll(".adopt-top [data-key], #adopt [data-key]").forEach(node => { node.textContent = node.dataset.key ? t(node.dataset.key) : ""; });
         root.querySelectorAll("[data-placeholder]").forEach(node => {
             node.placeholder = t(node.dataset.placeholder);
             node.setAttribute("aria-label", node.placeholder);

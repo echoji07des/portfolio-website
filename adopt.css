@@ -3,12 +3,19 @@
    ========================================================== */
 
 /* «Назад» до адоптів */
+.adopt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 40px 0 24px;
+}
+
 .design-page .adopt-back {
     display: flex;
     align-items: center;
     gap: 8px;
     width: fit-content;
-    margin: 40px 0 24px;
     font-size: 16px;
     font-weight: 300;
     line-height: 22px;
@@ -81,8 +88,7 @@
     align-self: stretch;
 }
 
-/* order: на телефоні gallery.css пересуває .adopt-hide у фільтрах магазину, тут не треба */
-.design-page .adopt-buy-form > * { order: 0; flex: none; }
+.design-page .adopt-buy-form > * { flex: none; }
 
 .design-page .adopt-buy-form > .adopt-buy-ask {
     flex: 1 0 auto;
@@ -100,13 +106,9 @@
 }
 
 .adopt-buy-where > * { flex: 1 1 200px; min-width: 0; }
+.design-page .adopt-buy-where > [hidden] { display: none; }   /* нік — лише після вибору месенджера */
 
-.adopt-buy-notes {
-    margin-top: auto;
-    text-align: center;
-}
-
-.design-page .adopt-buy .adopt-buy-notes .adopt-buy-note { text-wrap: balance; }   /* рівні рядки, без самотнього слова внизу */
+.adopt-buy-notes { margin-top: auto; }
 
 .design-page .adopt-buy-title {
     margin: 0;
@@ -147,7 +149,8 @@
 }
 
 .design-page .adopt-buy-photo .adopt-hidden-note { padding: 24px 15%; }
-.design-page .adopt-buy-hide { width: fit-content; margin-top: 12px; padding: 4px 0; }
+/* Від’ємні поля: вищий за «Назад» перемикач не зсуває сторінку */
+.design-page .adopt-buy-hide { order: 0; flex: none; margin: -4px 0; padding: 4px 0; }
 
 /* «або» між двома варіантами, з лініями обабіч */
 .design-page .adopt-buy .adopt-buy-or {
@@ -181,8 +184,7 @@
 .design-page .adopt-buy-consent { margin-top: 20px; }
 
 .adopt-buy-sum {
-    margin: 24px 0 0;
-    padding-top: 17px;
+    margin: 14px 0 0;
 }
 
 .adopt-buy-sum > div {
@@ -228,5 +230,5 @@
 }
 
 @media (max-width: 560px) {
-    .design-page .adopt-back { margin: 24px 0 16px; }
+    .adopt-top { margin: 24px 0 16px; }
 }
