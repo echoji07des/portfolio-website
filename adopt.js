@@ -1,12 +1,12 @@
 /* ==========================================================
    Сторінка адопту (adopt.html?id=14, номер — з adopts-data.js). Сюди ведуть картки з магазину (shop.js).
-   Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, спосіб оплати, чайові, контакт і сума.
+   Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, оплата (лише Monobank), чайові, пошта для файлів і сума.
    У проданих замість форми лише ціна й напис «Цей адопт уже продано».
    Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»:
    тумблер є і тут, вибір спільний із магазином і галереєю.
 
    Сайт грошей не приймає: кнопка надсилає запит на пошту (сервіс Web3Forms, ключ — data-key в adopt.html),
-   а реквізити авторка надсилає сама. Якщо запит не пішов, form-help.js показує лист і Telegram.
+   а посилання для оплати й файли авторка надсилає на пошту покупця сама. Якщо запит не пішов, form-help.js показує лист і Telegram.
 
    Приватність: введене живе лише на відкритій сторінці. Після надсилання форма видаляється разом із даними,
    а коли людина йде зі сторінки — очищується; у браузері нічого не записується. Про це сказано в adopt.buy.safe (site.js):
@@ -18,8 +18,7 @@
 (function () {
     "use strict";
 
-    const PAY = ["PayPal", "Payoneer", "Monobank", "Privat24"];   // ті самі, що для комішенів
-    const CHANNELS = ["Telegram", "Discord", "Instagram"];
+    const PAY = "Monobank";   // єдиний спосіб оплати адоптів
     const TIPS = { usd: [0, 3, 5, 10], eur: [0, 3, 5, 10], uah: [0, 50, 100, 200] };   // готові суми чайових
     const MAX_TIP = { usd: 1000, eur: 1000, uah: 50000 };
     const TIMEOUT = 40000;
@@ -44,26 +43,6 @@
             node.textContent = t(key);
         }
         return node;
-    }
-
-    // Група кнопок, з яких вибрано одну
-    function choice(key, name, items) {
-        const box = el("fieldset", "adopt-buy-choice");
-        box.append(el("legend", "", key));
-        const row = el("div", "adopt-buy-options");
-        items.forEach(item => {
-            const label = el("label", "adopt-buy-option");
-            const input = el("input");
-            input.type = "radio";
-            input.name = name;
-            input.value = item;
-            const text = el("span");
-            text.textContent = item;
-            label.append(input, text);
-            row.append(label);
-        });
-        box.append(row);
-        return box;
     }
 
     function field(name, key) {
@@ -182,10 +161,12 @@
             return;
         }
 
-        const pay = choice("adopt.buy.pay", "pay", PAY);
-        const nick = field("nick", "shop.form.nick");
-        const where = choice("adopt.buy.where", "channel", CHANNELS);
-        const handle = field("handle", "shop.form.handle");
+        const pay = el("div", "adopt-buy-choice");
+        pay.append(el("p", "", "adopt.buy.pay"), el("p", "adopt-buy-pay", "adopt.buy.card"));
+        const mail = field("email", "adopt.buy.email");
+        mail.type = "email";
+        mail.autocomplete = "email";
+        mail.maxLength = 254;
 
         // Чайові: готові суми або своя
         const tips = el("fieldset", "adopt-buy-choice");
@@ -266,13 +247,12 @@
             status.textContent = key ? t(key) : "";
         };
 
-        form.append(pay, tips, nick, where, handle, consent, sum, send, status,
+        form.append(pay, tips, mail, consent, sum, send, status,
             el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
-        [pay, where].forEach(group => group.addEventListener("change", () => group.classList.remove("is-invalid")));
 
         // Підказка «Заповніть поля» зникає, щойно людина щось вводить
         ["input", "change"].forEach(type => form.addEventListener(type, () => {
-            if (status.dataset.key === "adopt.buy.required") setStatus("");
+            if (/^(adopt\.buy\.required|order\.status\.email)$/.test(status.dataset.key)) setStatus("");
         }));
 
         // Мова або валюта змінилась, поки сторінка відкрита
@@ -285,14 +265,13 @@
 
         form.addEventListener("submit", async event => {
             event.preventDefault();
-            const picked = name => (form.querySelector("input[name=" + name + "]:checked") || {}).value || "";
-            const bad = [[pay, !picked("pay")], [nick, !nick.value.trim()], [where, !picked("channel")],
-                [handle, !handle.value.trim()], [consent, !agree.checked]];
+            const address = mail.value.trim();
+            const bad = [[mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [consent, !agree.checked]];
             bad.forEach(([node, wrong]) => node.classList.toggle("is-invalid", wrong));
             window.FormHelp.hide();
             const first = bad.find(item => item[1]);
             if (first) {
-                setStatus("adopt.buy.required");
+                setStatus(first[0] === mail && address ? "order.status.email" : "adopt.buy.required");
                 (first[0].matches("input") ? first[0] : first[0].querySelector("input")).focus();
                 return;
             }
@@ -303,10 +282,8 @@
                 "Ціна": money(price()),
                 "Чайові": money(tip),
                 "Разом": money(price() + tip),
-                "Спосіб оплати": picked("pay"),
-                "Як звертатись": nick.value.trim(),
-                "Де відповісти": picked("channel"),
-                "Нік": handle.value.trim(),
+                "Спосіб оплати": PAY,
+                "Пошта для файлів": address,
                 "Країна": countryName(region.country),
                 "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська"
             };
@@ -317,7 +294,7 @@
                 const res = await fetch(root.dataset.endpoint, {
                     method: "POST",
                     headers: { "Content-Type": "application/json", Accept: "application/json" },
-                    body: JSON.stringify(Object.assign({ access_key: root.dataset.key, subject: subject, from_name: "echoji07 — адопти" }, fields)),
+                    body: JSON.stringify(Object.assign({ access_key: root.dataset.key, subject: subject, from_name: "echoji07 — адопти", replyto: address }, fields)),
                     signal: AbortSignal.timeout(TIMEOUT)
                 });
                 const result = await res.json();

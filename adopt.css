@@ -107,6 +107,8 @@
 .design-page .adopt-buy-photo .adopt-hidden-note { padding: 24px 15%; }
 .design-page .adopt-buy-hide { width: fit-content; margin-top: 12px; padding: 4px 0; }
 
+.design-page .adopt-buy .adopt-buy-pay { margin-top: 4px; color: rgb(var(--ink-rgb) / 0.6); }
+
 /* Вибір одного з кількох: вигляд — як теги на сайті */
 .adopt-buy-option {
     position: relative;
@@ -141,8 +143,6 @@
     outline: 2px solid var(--ink);
     outline-offset: 2px;
 }
-
-.adopt-buy-choice.is-invalid .adopt-buy-option span { border-color: var(--ink); color: var(--ink); }
 
 .design-page .adopt-buy-own {
     width: 124px;
