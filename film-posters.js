@@ -1,9 +1,5 @@
 /* ==========================================================
    Кейс Film Posters (portfolio-film-posters.html)
-   - .fp-crop: вирізи з однієї довгої презентації 1400 × 10595 (як на Behance).
-     data-crop="x y ширина висота" — у пікселях цієї картинки.
-     Спершу шукаємо локальну копію (images/film-posters/presentation.webp),
-     якщо її немає — беремо картинку з Behance.
    - Слайди отримують клас is-in, коли з'являються у фреймі (анімація появи).
    - Фрейм гортається всередині: текст розділу праворуч (.fp-chapter) і кнопка в .fp-nav
      міняються за data-chapter слайда, що зараз по центру фрейму; внизу — смужка прогресу.
@@ -12,32 +8,6 @@
 
 (function () {
     "use strict";
-
-    const SHEET_W = 1400;
-    const SHEET_H = 10595;
-    const LOCAL = "images/film-posters/presentation.webp";
-    const REMOTE = "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/669cb4226942693.683726fce0d82.png";
-
-    const crops = Array.from(document.querySelectorAll(".fp-crop[data-crop]"));
-
-    // Розмір і положення фону для кожного вирізу
-    crops.forEach(el => {
-        const [x, y, w, h] = el.dataset.crop.trim().split(/\s+/).map(Number);
-        el.style.aspectRatio = w + " / " + h;
-        el.style.backgroundSize = (SHEET_W / w * 100) + "% auto";
-        const px = w >= SHEET_W ? 0 : x / (SHEET_W - w) * 100;
-        const py = y / (SHEET_H - h) * 100;
-        el.style.backgroundPosition = px + "% " + py + "%";
-    });
-
-    function useSheet(src) {
-        crops.forEach(el => { el.style.backgroundImage = "url(\"" + src + "\")"; });
-    }
-
-    const probe = new Image();
-    probe.onload = () => useSheet(LOCAL);
-    probe.onerror = () => useSheet(REMOTE);
-    probe.src = LOCAL;
 
     // Поява слайдів
     const slides = document.querySelectorAll(".fp-slide");

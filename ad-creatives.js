@@ -2,7 +2,7 @@
    Кейс Ad Creatives (portfolio-ad-creatives.html)
    Презентація з Behance (одна картинка 1400 × 22688, як фрейм у Figma) зібрана на полотні .ac-canvas
    з окремих вирізів (.ac-el): data-box="x y ширина висота" — у пікселях картинки. Дизайн не змінюється, лише оживає:
-   - спершу шукаємо локальну копію (images/ad-creatives/ad-creatives.png), якщо її немає — беремо картинку з Behance;
+   - картинка береться з Behance;
    - елемент з'являється, коли доходить до фрейму (вид анімації — data-anim, стилі .ac-* у case.css);
    - банери після появи нахиляються за курсором;
    - текст праворуч (.fp-chapter), назва в куті фрейму й номери розділів змінюються разом із прокруткою
@@ -19,7 +19,6 @@
 
     const SHEET_W = 1400;
     const SHEET_H = 22688;
-    const LOCAL = "images/ad-creatives/ad-creatives.png";
     const REMOTE = "https://mir-s3-cdn-cf.behance.net/project_modules/1400/0f920f240873315.6948a1f552db0.png";
     // Верх кожного розділу в пікселях картинки; порядок = абзаци .fp-chapter праворуч
     const CHAPTERS = [0, 960, 3500, 6280, 9050, 11760, 14440, 19380, 21340];
@@ -52,10 +51,7 @@
         };
         img.src = src;
     }
-    const probe = new Image();
-    probe.onload = () => useSheet(LOCAL);
-    probe.onerror = () => useSheet(REMOTE);
-    probe.src = LOCAL;
+    useSheet(REMOTE);
 
     // ---------- Поява ----------
     function reveal(it, delay) {
