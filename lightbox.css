@@ -77,10 +77,8 @@ video.lb__media{background:#000; outline:none}
 .lb__zoom{
   position:absolute; left:50%; bottom:16px; z-index:3; transform:translateX(-50%);
   display:flex; align-items:center; gap:2px; padding:4px;
-  border:1px solid rgba(255,255,255,.22); border-radius:40px;
-  background:rgba(20,20,20,.6);
-  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
-  color:#fff;
+  border-radius:40px;
+  color:#FFFCF9;   /* скло — нижче, разом із «Завантажити» */
 }
 .lb.is-video .lb__zoom{display:none}
 .lb__zoom-btn,
@@ -102,25 +100,38 @@ video.lb__media{background:#000; outline:none}
 .lb__zoom-btn[disabled]{opacity:.3; cursor:default; background:none}
 .lb__zoom-val[disabled]{cursor:default; background:none}
 
-/* «Завантажити»: іконка праворуч згори, при наведенні — підказка ліворуч від неї */
+/* «Завантажити»: кругла кнопка праворуч від масштабу, при наведенні — підказка над нею */
 .lb__save{
-  position:absolute; top:12px; right:40px; z-index:4;
-  display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
-  color:#fff; opacity:.9; filter:drop-shadow(0 0 6px rgba(0,0,0,.55)); transition:opacity .2s, background .2s;
+  position:absolute; left:calc(50% + 84px); bottom:16px; z-index:4;
+  display:grid; place-items:center; box-sizing:border-box; width:50px; height:50px; border-radius:50%; color:#FFFCF9;
 }
+.lb.is-video .lb__save{left:calc(50% - 25px)}   /* у відео масштабу немає — кнопка по центру */
 .lb__save[hidden]{display:none}
-.lb__save svg{width:24px; height:24px}
+.lb__save svg{width:20px; height:20px}
 .lb__save path{fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
-.lb__save:hover{opacity:1; background:rgba(255,255,255,.12)}
-.lb__save:focus-visible{opacity:1; outline:2px solid rgba(255,255,255,.7); outline-offset:-2px}
+.lb__save:focus-visible{outline:2px solid rgba(255,255,255,.7); outline-offset:2px}
 .lb__tip{
-  position:absolute; right:calc(100% + 8px); top:50%; transform:translate(4px,-50%);
+  position:absolute; left:50%; bottom:calc(100% + 8px); transform:translate(-50%,4px);
   padding:6px 12px; border-radius:40px; background:rgba(20,20,20,.85); color:#fff;
   font-size:16px; line-height:22px; letter-spacing:-.02em; white-space:nowrap;
   opacity:0; pointer-events:none; transition:opacity .2s, transform .2s var(--lb-ease);
 }
-.lb__save:focus-visible .lb__tip{opacity:1; transform:translate(0,-50%)}
-@media (hover:hover){ .lb__save:hover .lb__tip{opacity:1; transform:translate(0,-50%)} }
+.lb__save:focus-visible .lb__tip{opacity:1; transform:translate(-50%,0)}
+@media (hover:hover){ .lb__save:hover .lb__tip{opacity:1; transform:translate(-50%,0)} }
+
+/* Скло для обох: легке затемнення, відблиск згори ліворуч і тонкий блиск по краю; крізь нього видно картинку */
+.lb__zoom,
+.lb__save{
+  border:1px solid rgba(255,252,249,.34);
+  background:linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.03) 50%, rgba(255,255,255,.1)), rgba(20,20,20,.22);
+  -webkit-backdrop-filter:blur(6px) saturate(1.5); backdrop-filter:blur(6px) saturate(1.5);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35), 0 4px 16px rgba(0,0,0,.22);
+  transition:background-color .2s;
+}
+.lb__save:hover{background-color:rgba(255,255,255,.14)}
+/* Тінь під знаками — щоб читалися й над білим артом, коли його наближено */
+.lb__zoom svg,.lb__save svg{filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+.lb__zoom-val{text-shadow:0 0 4px rgba(0,0,0,.6)}
 
 /* Поява / перехід між слайдами */
 .lb__frame.is-enter{opacity:0; transform:translateX(var(--lb-dx,0)) scale(.97)}
@@ -131,7 +142,9 @@ video.lb__media{background:#000; outline:none}
   .lb{--lb-side:12px; --lb-pad-y:64px; --lb-arrow-w:16px; --lb-arrow-h:32px; --lb-arrow-x:0px}
   .lb__arrow{top:auto; bottom:8px; margin-top:0}
   .lb__zoom{bottom:12px}
-  .lb__save{top:8px; right:4px}
+  /* Між стрілками: масштаб трохи ліворуч, щоб обидві кнопки стояли по центру разом */
+  .lb.has-save:not(.is-video) .lb__zoom{left:calc(50% - 29px)}
+  .lb__save{left:calc(50% + 55px); bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .lb,.lb__media,.lb__frame.is-anim,.lb__arrow{transition:none!important}

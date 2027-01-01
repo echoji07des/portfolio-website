@@ -18,7 +18,7 @@
  * Клікабельні прототипи просто не позначайте data-lb (або дайте data-lb-ignore) —
  * вони працюють як звичайні посилання. Елементи з <iframe> всередині пропускаються автоматично.
  *
- * data-lb-download="імʼя-файлу.webp" — у переглядачі праворуч згори з'являється іконка «Завантажити»
+ * data-lb-download="імʼя-файлу.webp" — у переглядачі праворуч від масштабу з'являється іконка «Завантажити»
  * (лише там, де цей атрибут є: адоптам його не даємо).
  *
  * Керування: → та ↓ — далі, ← та ↑ — назад, Esc або клік по фону — закрити.
@@ -309,6 +309,7 @@
   function updateSave(it) {
     var name = it.el.dataset.lbDownload;
     saveLink.hidden = !name;
+    root.classList.toggle('has-save', !!name);
     if (!name) return;
     var label = window.SiteI18n ? window.SiteI18n.t('lb.download') : 'Download';
     saveLink.href = it.src;
