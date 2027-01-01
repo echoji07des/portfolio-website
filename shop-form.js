@@ -163,8 +163,8 @@
         if (form.elements._honey.value) return;   // пастка для ботів
 
         const region = window.SiteRegion || {};
-        const data = new FormData();
-        Object.entries({
+        // Саме JSON: у FormData сервіс псує кирилицю в назвах полів
+        const data = JSON.stringify({
             access_key: form.dataset.key,
             subject: "Комішен — " + nick.value.trim(),
             from_name: "echoji07 — магазин",
@@ -175,7 +175,7 @@
             "Країна": countryName(region.country),
             "Ціни, які бачили": { ua: "гривня", euro: "євро" }[region.value] || "долар",
             "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська"
-        }).forEach(([name, value]) => data.append(name, value));
+        });
         window.FormHelp.hide();
         submit.disabled = true;
         startTimer();
@@ -185,7 +185,7 @@
         const stop = new AbortController();
         const limit = setTimeout(() => stop.abort(), TIMEOUT * 1000);
         try {
-            const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: stop.signal,
+            const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: data, signal: stop.signal,
                 // Запит доходить, навіть якщо сторінку оновлять чи закриють (браузер дозволяє це до 64 КБ)
                 keepalive: task.value.length < 15000 });
             const result = await res.json();
