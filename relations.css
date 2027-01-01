@@ -321,7 +321,7 @@ p:not(.relations-kind) + .relations-kind { margin-top: 12px; }   /* комент
 .relations-scene.is-person {
     --w: min(340px, 40cqw, (100cqh - 64px - 112px) / 1.125);
     display: flex;
-    align-items: flex-start;   /* заголовок — від верхнього краю картки */
+    align-items: center;   /* опис — по середині висоти картки */
     gap: 40px;
 }
 
@@ -336,7 +336,7 @@ p:not(.relations-kind) + .relations-kind { margin-top: 12px; }   /* комент
 }
 
 body.universe-page .relations-side .relations-side-title {
-    margin-top: -0.13em;       /* верх літер — врівень із верхом картки */
+    margin-top: -0.13em;       /* без порожнього місця над літерами: інакше опис стояв би нижче середини */
     font-size: clamp(36px, 7.8cqw, 80px);
     font-weight: 300 !important;   /* на щабель тонше за інші заголовки (400) */
     line-height: 1;
