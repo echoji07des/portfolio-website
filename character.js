@@ -76,7 +76,7 @@
             refDownload: "Download PNG", noRef: "The reference sheet will appear here soon.",
             arts: "Art", noArts: "No art yet.", noMatch: "Nothing here yet. Try another year.", whose: "Whose art", mine: "By the author", all: "All", by: "Art by",
             pdf: "Download PDF",
-            noLinks: "No relationships on the board yet."
+            noLinks: "This character isn’t part of the main story, so they have no relationships with other characters."
         },
         uk: {
             bio: "Біографія", gallery: "Галерея", relations: "Взаємини", tabs: "Розділи персонажа",
@@ -95,7 +95,7 @@
             refDownload: "Завантажити PNG", noRef: "Тут незабаром з'явиться референс.",
             arts: "Арти", noArts: "Артів поки немає.", noMatch: "Тут поки порожньо. Спробуйте інший рік.", whose: "Чиї арти", mine: "Від автора", all: "Усі", by: "Автор арту",
             pdf: "Завантажити PDF",
-            noLinks: "Взаємин на дошці поки немає."
+            noLinks: "Цей персонаж не входить до основного сюжету, тому не має взаємин з іншими персонажами."
         }
     };
     // Інші підписи на сторінці історії
