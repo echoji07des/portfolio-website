@@ -5,16 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Velox — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="base.css?v=0101">
-    <link rel="stylesheet" href="controls.css?v=0101">
-    <link rel="stylesheet" href="settings.css?v=0101">
-    <link rel="stylesheet" href="design-base.css?v=0101">
-    <link rel="stylesheet" href="portfolio.css?v=0101">
-    <link rel="stylesheet" href="shared-actions.css?v=0101">
-    <link rel="stylesheet" href="text.css?v=0101">
-    <link rel="stylesheet" href="typography.css?v=0101">
-    <link rel="stylesheet" href="theme-dark.css?v=0101">
-    <link rel="stylesheet" href="mobile.css?v=0101">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=0102">
+    <link rel="stylesheet" href="theme.css?v=0102">
     <!-- ?v=… — щоб браузер не брав старі файли з кешу після оновлень (міняйте цифру після правок) -->
     <link rel="stylesheet" href="case.css?v=1215f">
     <link rel="stylesheet" href="lightbox.css?v=1215d">
@@ -226,9 +219,9 @@
                          data-mob-media — що в телефоні на кожному кроці слайдера: 1 прототип, 2 мобільна анімація (кнопка Play),
                          3 статичний мокап дешборда, 4 його меню. Четвертий крок — лише для телефона (десктоп лишається на 3-му кадрі).
                          Приховані span — статичні картинки мобільного дешборда й меню для галереї (lightbox.js) -->
-                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;" data-mob-media="proto, images/velox/dashboard-mob-2.mp4, images/velox/dashboard-mob-3.jpg, images/velox/dashboard-mob-menu.jpg" data-mob-lb="-, -, images/velox/dashboard-mob.jpg, images/velox/dashboard-mob-menu.jpg" data-alt="Velox dashboard, mobile version">
+                    <div class="velox-mob velox-proto velox-proto--mobile" style="--proto-w: 360;" data-mob-media="proto, images/velox/dashboard-mob-2.mp4, images/velox/dashboard-mob-3.webp, images/velox/dashboard-mob-menu.jpg" data-mob-lb="-, -, images/velox/dashboard-mob.webp, images/velox/dashboard-mob-menu.jpg" data-alt="Velox dashboard, mobile version">
                         <iframe src="velox/dashboard-mobile/index.html" title="Velox dashboard prototype, mobile" loading="lazy"></iframe>
-                        <span hidden data-lb-src="images/velox/dashboard-mob.jpg" data-lb-alt="Velox dashboard, mobile version"></span>
+                        <span hidden data-lb-src="images/velox/dashboard-mob.webp" data-lb-alt="Velox dashboard, mobile version"></span>
                         <span hidden data-lb-src="images/velox/dashboard-mob-menu.jpg" data-lb-alt="Velox dashboard menu, mobile version"></span>
                     </div>
                     <div class="velox-arrows">
@@ -244,7 +237,7 @@
                  Далі файли images/velox/login-1 … login-6 (data-first="1": нумерація файлів з одиниці).
                  Телефон показує мобільну реєстрацію (data-mob).
                  data-proto-stills — статичні картинки прототипу (десктоп і мобілка) для переглядача фото. -->
-            <section class="velox-row" data-slides="login" data-max="6" data-first="1" data-proto="velox/signup/index.html" data-proto-stills="images/velox/signup-desktop.jpg images/velox/signup-mobile.png" data-proto-w="1600" data-proto-title="Velox sign up prototype" data-alt="Velox sign in screen with an input error" style="--w: 1185; --h: 800;">
+            <section class="velox-row" data-slides="login" data-max="6" data-first="1" data-proto="velox/signup/index.html" data-proto-stills="images/velox/signup-desktop.webp images/velox/signup-mobile.webp" data-proto-w="1600" data-proto-title="Velox sign up prototype" data-alt="Velox sign in screen with an input error" style="--w: 1185; --h: 800;">
                 <div class="velox-frame"></div>
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.velox.login">Sign up and sign in share one screen with a simple switch. Errors appear right next to the field, so people fix them without guessing.</p>
@@ -268,9 +261,9 @@
                 <div class="velox-side">
                     <p class="velox-text" data-i18n="case.velox.e404">A broken link doesn’t break trust. The 404 page keeps the brand’s look, explains what happened and leads back with one button.</p>
                     <!-- Телефон — статичне фото мобільної 404 (images/velox/error404-mob), гортається всередині -->
-                    <div class="velox-mob velox-mob--404" data-src="images/velox/error404-mob" data-alt="Velox 404 page, mobile" data-lb-ignore data-lb-open="images/velox/error404-mob-full.jpg"></div>
+                    <div class="velox-mob velox-mob--404" data-src="images/velox/error404-mob" data-alt="Velox 404 page, mobile" data-lb-ignore data-lb-open="images/velox/error404-mob-full.webp"></div>
                     <!-- Для галереї: вся мобільна 404 однією картинкою (два макети, склеєні в один) -->
-                    <span hidden data-lb-src="images/velox/error404-mob-full.jpg" data-lb-alt="Velox 404 page, mobile version"></span>
+                    <span hidden data-lb-src="images/velox/error404-mob-full.webp" data-lb-alt="Velox 404 page, mobile version"></span>
                     <div class="velox-arrows">
                         <button type="button" class="velox-arrow velox-arrow--prev" data-step="-1" aria-label="Previous slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
                         <button type="button" class="velox-arrow" data-step="1" aria-label="Next slide" disabled><svg class="icon" aria-hidden="true"><use href="#i-slide-arrow"/></svg></button>
@@ -286,7 +279,7 @@
                 <div class="urban-next">
                     <p class="caption" data-i18n="case.prev">Previous project</p>
                     <article class="portfolio-card">
-                        <img class="portfolio-card-image" src="images/gd-cashmere.png?v=3" alt="GD Cashmere website shown on a laptop and phone" loading="lazy">
+                        <img class="portfolio-card-image" src="images/gd-cashmere.webp?v=3" alt="GD Cashmere website shown on a laptop and phone" loading="lazy">
                         <div class="portfolio-card-content">
                             <div class="portfolio-card-heading">
                                 <h2>GD Cashmere</h2>
@@ -316,7 +309,7 @@
     <script src="design.js?v=1228a"></script>
     <script src="case.js"></script>
     <script src="lightbox.js?v=1215c"></script>
-    <script src="velox.js?v=1215c"></script>
+    <script src="velox.js?v=0102"></script>
     <script src="next-project.js?v=1"></script>
 </body>
 </html>

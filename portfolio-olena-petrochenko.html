@@ -5,16 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Olena Petrochenko — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="base.css?v=0101">
-    <link rel="stylesheet" href="controls.css?v=0101">
-    <link rel="stylesheet" href="settings.css?v=0101">
-    <link rel="stylesheet" href="design-base.css?v=0101">
-    <link rel="stylesheet" href="portfolio.css?v=0101">
-    <link rel="stylesheet" href="shared-actions.css?v=0101">
-    <link rel="stylesheet" href="text.css?v=0101">
-    <link rel="stylesheet" href="typography.css?v=0101">
-    <link rel="stylesheet" href="theme-dark.css?v=0101">
-    <link rel="stylesheet" href="mobile.css?v=0101">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=0102">
+    <link rel="stylesheet" href="theme.css?v=0102">
     <link rel="stylesheet" href="case.css">
     <link rel="stylesheet" href="lightbox.css">
     <script src="prefs.js"></script>
@@ -157,18 +150,18 @@
                 <figure class="case-media">
                     <div class="case-preview">
                         <div class="case-scroll" tabindex="0">
-                            <img src="images/portfolio-op-frame1.jpg" alt="Olena Petrochenko personal website"
-                                 onerror="this.onerror=null; this.src='images/olena-petrochenko.png';">
-                            <img src="images/portfolio-op-frame2.jpg" alt="" onerror="this.remove();">
-                            <img src="images/portfolio-op-frame3.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame1.webp" alt="Olena Petrochenko personal website"
+                                 onerror="this.onerror=null; this.src='images/olena-petrochenko.webp';">
+                            <img src="images/portfolio-op-frame2.webp" alt="" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame3.webp" data-dark alt="" loading="lazy" onerror="this.remove();">
                             <img src="images/portfolio-op-frame4.jpg" alt="" loading="lazy" onerror="this.remove();">
                             <div class="case-gap" aria-hidden="true"></div>
-                            <img src="images/portfolio-op-frame5.jpg" alt="" loading="lazy" onerror="this.remove();">
-                            <img src="images/portfolio-op-frame6.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
-                            <img src="images/portfolio-op-frame7.jpg" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame5.webp" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame6.webp" data-dark alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame7.webp" alt="" loading="lazy" onerror="this.remove();">
                             <img src="images/portfolio-op-frame8.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
-                            <img src="images/portfolio-op-frame9.jpg" alt="" loading="lazy" onerror="this.remove();">
-                            <img src="images/portfolio-op-frame10.jpg" data-dark alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame9.webp" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-frame10.webp" data-dark alt="" loading="lazy" onerror="this.remove();">
                         </div>
                         <a class="pill case-shipped" href="https://olenapetrochenko.com/" target="_blank" rel="noopener noreferrer">
                             <span data-i18n="case.shipped">Shipped Website</span>
@@ -218,14 +211,14 @@
                         <!-- Мобільна версія: кадри Mob1–Mob10 з Figma (360 → 720 px) один під одним, гортаються в телефоні.
                              Якщо жодної картинки немає, у телефоні видно заглушку. -->
                         <div class="urban-phone velox-phone op-phone" tabindex="0">
-                            <img src="images/portfolio-op-mob1.jpg" width="720" height="1614" alt="Olena Petrochenko personal website, mobile version"
+                            <img src="images/portfolio-op-mob1.webp" width="720" height="1614" alt="Olena Petrochenko personal website, mobile version"
                                  onerror="this.closest('.op-phone').classList.add('is-empty'); this.remove();">
                             <img src="images/portfolio-op-mob2.jpg" width="720" height="1430" alt="" onerror="this.remove();">
                             <img src="images/portfolio-op-mob3.jpg" width="720" height="1898" alt="" loading="lazy" onerror="this.remove();">
                             <img src="images/portfolio-op-mob4.jpg" width="720" height="2138" alt="" loading="lazy" onerror="this.remove();">
                             <img src="images/portfolio-op-mob5.jpg" width="720" height="3242" alt="" loading="lazy" onerror="this.remove();">
-                            <img src="images/portfolio-op-mob6.jpg" width="720" height="1274" alt="" loading="lazy" onerror="this.remove();">
-                            <img src="images/portfolio-op-mob7.jpg" width="720" height="2638" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob6.webp" width="720" height="1274" alt="" loading="lazy" onerror="this.remove();">
+                            <img src="images/portfolio-op-mob7.webp" width="720" height="2638" alt="" loading="lazy" onerror="this.remove();">
                             <img src="images/portfolio-op-mob8.jpg" width="720" height="1588" alt="" loading="lazy" onerror="this.remove();">
                             <img src="images/portfolio-op-mob9.jpg" width="720" height="2584" alt="" loading="lazy" onerror="this.remove();">
                             <img src="images/portfolio-op-mob10.jpg" width="720" height="2430" alt="" loading="lazy" onerror="this.remove();">
@@ -241,7 +234,7 @@
                 <div class="urban-next">
                     <p class="caption" data-i18n="case.next">Next project</p>
                     <article class="portfolio-card">
-                        <img class="portfolio-card-image" src="images/gd-cashmere.png?v=3" alt="GD Cashmere website shown on a laptop and phone" loading="lazy">
+                        <img class="portfolio-card-image" src="images/gd-cashmere.webp?v=3" alt="GD Cashmere website shown on a laptop and phone" loading="lazy">
                         <div class="portfolio-card-content">
                             <div class="portfolio-card-heading">
                                 <h2>GD Cashmere</h2>

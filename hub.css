@@ -30,13 +30,13 @@ body.hub-page::after {
 }
 
 .design-side {
-    background: var(--red-bg) url("./images/redbg.png") center / cover no-repeat;
-    background-image: image-set(url("./images/redbg-2x.jpg") 2x, url("./images/redbg.png") 4x);
+    background: var(--red-bg) url("./images/redbg.webp") center / cover no-repeat;
+    background-image: image-set(url("./images/redbg-2x.webp") 2x, url("./images/redbg.webp") 4x);
 }
 
 .art-side {
-    background: var(--blue-bg) url("./images/bluebg.png") center / cover no-repeat;
-    background-image: image-set(url("./images/bluebg-2x.jpg") 2x, url("./images/bluebg.png") 4x);
+    background: var(--blue-bg) url("./images/bluebg.webp") center / cover no-repeat;
+    background-image: image-set(url("./images/bluebg-2x.webp") 2x, url("./images/bluebg.webp") 4x);
     --btn-text: var(--blue-ink);
 }
 

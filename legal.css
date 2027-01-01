@@ -59,7 +59,7 @@
     grid-area: article;
     margin-left: var(--legal-article-x, min(16vw, 200px));
     min-width: 0;
-    max-width: 760px;
+    max-width: 740px;
 }
 
 .design-page #copyright-dmca-policy {

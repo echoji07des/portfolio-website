@@ -29,7 +29,7 @@
     const VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
     const DIR_EXT = [
         ["video", "mp4"], ["video", "webm"],
-        ["image", "png"], ["image", "jpg"], ["image", "webp"]
+        ["image", "webp"], ["image", "png"], ["image", "jpg"]
     ];
 
     const t = key => (window.SiteI18n ? window.SiteI18n.t(key) : key);
@@ -45,7 +45,7 @@
                 video.defaultMuted = true;
                 video.playsInline = true;
                 video.loop = true;
-                video.preload = "auto";
+                video.preload = "metadata";   // решта відео — лише після Play
                 video.setAttribute("muted", "");
                 video.setAttribute("playsinline", "");
                 video.addEventListener("loadedmetadata", () => resolve(video), { once: true });
@@ -62,13 +62,17 @@
         });
     }
 
-    // Перевіряємо всі розширення паралельно, беремо перше за пріоритетом
+    // Чи є файл на сервері: самі заголовки, без завантаження
+    function exists(url) {
+        return fetch(url, { method: "HEAD" }).then(r => r.ok, () => false);
+    }
+
+    // Дізнаємося, які розширення є, і завантажуємо лише перше за пріоритетом
     function find(base) {
-        return Promise.all(DIR_EXT.map(([kind, ext]) => probe(kind, base + "." + ext)))
+        return Promise.all(DIR_EXT.map(([, ext]) => exists(base + "." + ext)))
             .then(found => {
-                const hit = found.find(Boolean) || null;
-                found.forEach(el => { if (el && el !== hit && el.tagName === "VIDEO") el.removeAttribute("src"); });
-                return hit;
+                const i = found.indexOf(true);
+                return i < 0 ? null : probe(DIR_EXT[i][0], base + "." + DIR_EXT[i][1]);
             });
     }
 

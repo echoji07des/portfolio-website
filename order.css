@@ -794,6 +794,27 @@ body.design-page:not(.menu-open) .order-layout {
     color: var(--ink);
 }
 
+/* ---------- Ширші блоки тексту (як на макеті): текст заповнює свою колонку ---------- */
+
+.design-page .row-main,
+.design-page .portfolio-intro,
+.design-page .order-intro,
+.design-page .section-text,
+.design-page .order-intro .section-text,
+.design-page .row-main[aria-labelledby="about"] .section-text,
+.design-page .section-text--muted,
+.design-page .acc-body,
+.design-page .order-acc .acc-body > p,
+.design-page .order-acc .order-flow-block,
+.design-page .legal-article,
+.design-page .price-note,
+.design-page .price-nda-text,
+.design-page .pay-copy,
+.design-page .cal-legend li,
+.design-page .cal-notes {
+    max-width: 740px;
+}
+
 /* Вузька область: Price list і Payment method одне під одним */
 @container about (max-width: 900px) {
     .design-page .order-pricing {
