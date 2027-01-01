@@ -1,0 +1,280 @@
+/* ==========================================================
+   ТЕЛЕФОН І ПЛАНШЕТ (до 900px): таблетка внизу замість шапки
+   Стрілка на головну, налаштування, меню; поруч — кнопка «згорнути».
+   Згорнута таблетка — напівпрозорий кружечок праворуч унизу.
+   Меню й налаштування відкриваються карткою над таблеткою.
+   Елементи збирає й переставляє design.js (initDock).
+   ========================================================== */
+
+@media (max-width: 900px) {
+    body.design-page {
+        --dock-w: min(100vw - 32px, 440px);
+        --dock-x: calc((100vw - var(--dock-w)) / 2);
+        --dock-y: calc(16px + env(safe-area-inset-bottom, 0px));
+        --dock-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));   /* щоб таблетка не закривала кінець сторінки */
+    }
+
+    /* Шапка порожня: від неї лишається тільки відступ зверху */
+    body.design-page .topbar { height: 24px; }
+    body.design-page .topbar > * { display: none; }
+
+    .dock {
+        position: fixed;
+        z-index: 30;
+        bottom: var(--dock-y);
+        left: var(--dock-x);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: var(--dock-w);
+        pointer-events: none;
+    }
+
+    .dock-bar {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 4px;                /* кнопки стоять щільно, разом */
+        height: 64px;
+        padding: 0 7px;
+        border: 1px solid var(--ink);
+        border-radius: 32px;
+        background: var(--paper);
+        box-shadow: var(--dock-shadow);
+        pointer-events: auto;
+        transform-origin: 100% 50%;
+        transition: transform var(--ease), opacity 0.25s ease, visibility 0s;
+    }
+
+    body.design-page .dock-btn,
+    body.design-page.has-dock .dock .menu-toggle.menu-toggle {
+        position: relative;
+        inset: auto;
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+    }
+
+    body.design-page.has-dock .dock .menu-toggle .icon { inset: 11px; }
+    body.design-page .dock .dock-home { border-color: var(--ink); }
+
+    /* Відкриті налаштування: шестерня зафарбована, бургер лишається бургером */
+    body.design-page.dock-settings .dock .dock-gear {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    body.design-page.dock-settings .menu-toggle .icon-close { opacity: 0; }
+    body.design-page.dock-settings .menu-toggle .icon-burger { opacity: 1; transform: none; }
+
+    body.design-page .dock .dock-fold {
+        border-color: var(--ink);
+        background: var(--paper);
+        box-shadow: var(--dock-shadow);
+        pointer-events: auto;
+        transition: transform var(--ease), opacity 0.25s ease;
+    }
+
+    .dock-fold .icon { transition: transform var(--ease); }
+
+    .dock-folded .dock-bar {
+        transform: translateX(56px) scaleX(0.2);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform var(--ease), opacity 0.2s ease, visibility 0s linear 0.35s;
+    }
+
+    /* Згорнута: кружечок від'їжджає до правого краю (224 = таблетка 168 + проміжок 8 + кнопка 48) */
+    body.design-page.dock-folded .dock .dock-fold {
+        opacity: 0.5;
+        transform: translateX(calc((var(--dock-w) - 224px) / 2));
+    }
+    .dock-folded .dock-fold .icon { transform: rotate(180deg); }
+
+    /* ---------- Картка меню над таблеткою ---------- */
+
+    body.design-page .menu {
+        --s-ink: var(--ink);
+        --s-bg: var(--paper);
+        --s-btn: var(--ink);
+        top: auto;
+        bottom: calc(var(--dock-y) + 72px);
+        left: var(--dock-x);
+        width: var(--dock-w);
+        max-height: calc(100vh - 104px - env(safe-area-inset-bottom, 0px));
+        max-height: calc(100dvh - 104px - env(safe-area-inset-bottom, 0px));
+        border: 1px solid var(--ink);
+        border-radius: 24px;
+        box-shadow: var(--dock-shadow);
+        transform: translateY(16px);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform var(--ease), opacity 0.25s ease, visibility 0s linear 0.35s;
+    }
+
+    body.design-page.has-dock.menu-open .menu {
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        transition: transform var(--ease), opacity 0.25s ease, visibility 0s;
+    }
+
+    /* Settings і мова — лише в картці налаштувань (шестерня), у меню їх немає */
+    .dock-head { display: none; }
+
+    .dock-settings .dock-head {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 24px;   /* разом із висотою кнопок (44) дає 24px від тексту до ліній */
+    }
+
+    .dock-title {
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 300;
+        line-height: 22px;
+        letter-spacing: -0.02em;
+    }
+
+    .dock-head .lang-btn {
+        min-height: 44px;
+        padding: 0;
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .dock-head .lang { gap: 4px; }
+
+    .dock-head .lang-btn {
+        min-width: 40px;
+        border: 0;
+        text-underline-offset: 4px;
+    }
+
+    .dock-head .lang-btn.is-active { text-decoration: underline; }
+
+    body.design-page .menu .search {
+        width: auto;
+        margin: 24px;
+    }
+
+    body.design-page .menu-nav { margin-top: 0; }
+    body.design-page .menu-link { padding: 18px 24px; }
+
+    .dock-foot {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 24px;
+    }
+
+    body.design-page .menu-handle,
+    body.design-page .menu-art { margin: 0; }
+
+    /* Налаштування: ті самі рядки з тумблерами, на місці пошуку й розділів */
+    body.design-page .menu .settings-panel {
+        display: none;
+        flex: none;
+        width: auto;
+        max-width: none;
+        height: auto;
+        border: 0;
+        border-top: 1px solid var(--ink);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    body.design-page .menu .settings-row {
+        flex: none;
+        min-height: 60px;
+        padding: 0 24px;
+    }
+
+    body.design-page.dock-settings .menu .settings-panel { display: flex; }
+    body.design-page.dock-settings .menu > :is(.search, .menu-nav, .dock-foot) { display: none; }
+}
+
+/* ---------- About me на телефоні ----------
+   Зверху вниз: час і доступність по центру, фото, резюме й Columns, Open to work, заголовок.
+   На комп'ютері все як було. */
+
+@media (max-width: 900px) {
+    .design-page main:has(> .photo) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .design-page main > .meta-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        order: -1;
+        margin: 0 0 16px;
+        text-align: center;
+    }
+
+    .design-page main > .photo { flex: none; }
+
+    .design-page main > .photo ~ .row:has(#about) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 60px;
+        margin-top: 44px;   /* від фото до резюме */
+    }
+
+    .design-page .row:has(#about) > .row-side {
+        order: -1;
+        padding-top: 0;
+    }
+
+    .design-page .row-main[aria-labelledby="about"] .status { margin-bottom: 16px; }
+}
+
+/* Телефон: кнопка резюме на всю ширину, Columns під нею рядком по центру (щоб блок не був високим) */
+@media (max-width: 640px) {
+    .design-page .row-side--split { row-gap: 60px; }   /* від кнопки до Columns */
+    .design-page .cta:has(> .caption + [href="order.html"]) { gap: 12px; }   /* від напису до Order Service */
+
+    .design-page #cv {
+        flex: 1 0 100%;
+        gap: 12px;   /* від напису до кнопки */
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        max-width: none;
+    }
+
+    .design-page #cv .pill {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .design-page .row-side--split .columns {
+        flex: 1 0 100%;
+        width: 100%;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .design-page .row-side--split .columns ul {
+        flex-flow: row wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+}

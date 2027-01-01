@@ -1,3 +1,9 @@
+/* Усі стилі разом, у правильному порядку. Сторінки підключають потрібні файли самі;
+   цей файл лишився для перевірки GitHub Pages і старих посилань. */
+@import "./base.css";
+@import "./controls.css";
+@import "./settings.css";
+@import "./hub.css";
 @import "./subpage.css";
 @import "./design-base.css";
 @import "./portfolio.css";
@@ -5,5 +11,8 @@
 @import "./products.css";
 @import "./legal.css";
 @import "./order.css";
+@import "./text.css";
 @import "./art.css";
-
+@import "./typography.css";
+@import "./theme-dark.css";
+@import "./mobile.css";

@@ -1,0 +1,197 @@
+/* ==========================================================
+   Спільне для всіх сторінок: місцевий час, перемикач мови й пошук
+   ========================================================== */
+
+/* ---------- Локальний час (лівий верхній кут) ---------- */
+
+.local-time {
+    position: absolute;
+    z-index: 3;
+    top: max(14px, calc(24 * var(--u)));
+    left: var(--edge);
+    font-weight: 300;
+    font-size: max(11px, calc(14 * var(--u)));
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255, 252, 249, 0.32);
+    cursor: default;
+}
+
+/* ---------- Перемикач мови EN / UA (правий верхній кут) ---------- */
+
+.lang {
+    position: absolute;
+    z-index: 3;
+    top: max(14px, calc(24 * var(--u)));
+    right: var(--edge);
+    display: flex;
+    align-items: center;
+    gap: max(10px, calc(14 * var(--u)));
+}
+
+.lang-btn {
+    padding: 2px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 300;
+    font-size: max(11px, calc(14 * var(--u)));
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: rgba(255, 252, 249, 0.24);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-btn:hover {
+    color: rgba(255, 252, 249, 0.6);
+}
+
+.lang-btn.is-active {
+    color: var(--cream);
+    border-bottom-color: var(--cream);
+    cursor: default;
+}
+
+/* ---------- Пошук (по центру зверху, через обидві половини) ---------- */
+
+.search {
+    position: fixed;
+    z-index: 5;
+    left: 50%;
+    top: clamp(16px, calc(50 * var(--u)), 50px);
+    transform: translateX(-50%);
+    width: 280px;
+    background: var(--cream);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Рядок вводу: 280 x 48, відступи 12 / 24 */
+.search-field {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 12px 24px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 24px;
+    height: 24px;
+    letter-spacing: -0.02em;
+    color: #000;
+}
+
+.search input::placeholder {
+    color: rgba(0, 0, 0, 0.32);
+}
+
+.search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.search-icon {
+    flex: none;
+    display: block;
+    width: 24px;
+    height: 24px;
+    opacity: 0.32;
+    transition: opacity 0.2s ease;
+}
+
+.search-icon:hover {
+    opacity: 0.6;
+}
+
+/* Хрестик очищення: контейнер 24, сам хрестик усередині 16 (як у макеті);
+   з'являється, коли є текст; відступ 12px до лупи */
+.search-clear {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.search-clear[hidden] {
+    display: none;
+}
+
+.search-clear svg {
+    width: 24px;
+    height: 24px;
+    color: #000;
+    opacity: 0.32;
+    transition: opacity 0.2s ease;
+}
+
+.search-clear:hover svg {
+    opacity: 0.6;
+}
+
+/* Випадаючі підказки (Variant3) */
+.search-results {
+    display: none;
+    padding: 0 24px;
+}
+
+.search.is-open .search-results {
+    display: block;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 0;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+    color: #000;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.search-result-title {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-side {
+    flex: none;
+    font-size: 14px;
+    text-align: right;
+    color: rgba(0, 0, 0, 0.12);
+    white-space: nowrap;
+}
+
+.search-result-arrow {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    opacity: 0.5;
+}
+
+.search-result:hover .search-result-side {
+    color: rgba(0, 0, 0, 0.4);
+}

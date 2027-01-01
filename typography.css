@@ -1,0 +1,113 @@
+/* ==========================================================
+   ТИПОГРАФІКА САЙТУ (зразок — kateriis.github.io)
+   Inter 500 — текст і заголовки, Inter 700 — виділення,
+   Inter Tight 500 — дрібні підписи та кнопки.
+   Розміри й кольори не змінюються: тут лише насиченість, трекінг, інтерліньяж і регістр.
+   Бічне меню (.menu) не чіпаємо — там усе як було.
+   Блок стоїть у кінці файлу й має !important, бо перебиває старі значення по всьому сайту
+   (і в case.css). Щоб повернути стару типографіку — достатньо видалити цей блок.
+   ========================================================== */
+
+/* 1. Увесь текст: Inter Medium, трекінг −5% */
+body :not(.menu, .menu *, svg, svg *) {
+    font-weight: 500 !important;
+    letter-spacing: -0.05em !important;
+}
+
+/* 2. Виділення в тексті — Bold */
+body :is(strong, b, .acc-name):not(.menu *) {
+    font-weight: 700 !important;
+}
+
+/* 3. Описовий текст (абзаци, списки, текст у списках, що розкриваються) — легший, Regular 400.
+      Інтерліньяж тексту лишається старий (16 / 22), тому блоки мають таку саму висоту, як раніше.
+      Дрібні підписи, кнопки й виділення Bold сюди не належать. */
+body :is(p, li, dd, td, .acc-body):not(.menu *, .local-time, .availability, .caption, .portfolio-card-tag-row, .status),
+body :is(p, li, dd, td, .acc-body):not(.menu *, .local-time, .availability, .caption, .portfolio-card-tag-row, .status) :not(strong, b, .acc-name, .pill, .pill *, .chip, .chip *, .btn, .btn *) {
+    font-weight: 400 !important;
+}
+
+/* Заголовки всіх рівнів (ABOUT ME, підзаголовки, назви списків) — Regular 400 */
+body :is(h1, h2, h3, h4, .hero-title, .section-title, .case-title, .legal-policy-title):not(.menu *),
+body :is(h1, h2, h3, h4):not(.menu *) :not(strong, b) {
+    font-weight: 400 !important;
+}
+
+/* 4. Великі заголовки: щільні, інтерліньяж 0.9 */
+body :is(.hero-title, .section-title, .case-title, .legal-policy-title) {
+    line-height: 0.9 !important;
+}
+
+/* Найбільший заголовок головної — ще трохи щільніший */
+body .hero-title {
+    letter-spacing: -0.06em !important;
+}
+
+/* 5. Підзаголовки (18–32px): інтерліньяж 1.1 */
+body :is(h2, h3, h4):not(.section-title, .case-title, .legal-policy-title, .acc-heading, .visually-hidden, .menu *) {
+    line-height: 1.1 !important;
+}
+
+/* 6. Дрібні підписи (час, доступність, caption, Settings, EN/UA, дати, теги):
+      Inter Tight, трекінг −3%, інтерліньяж 1.1 */
+body :is(.local-time, .availability, .caption, .settings-btn, .lang-btn, .kyiv-time-copy, .cal-wd, .cal-badge, .portfolio-card-tag-row, .portfolio-card-heading time):not(.menu *),
+body :is(.local-time, .availability, .caption, .portfolio-card-tag-row):not(.menu *) * {
+    letter-spacing: -0.03em !important;
+    line-height: 1.1 !important;
+}
+
+/* 7. Кнопки (Home Page, Download CV, чіпи і EXPLORE на головній): Inter Tight, великі літери, трекінг +2%.
+      Кнопка в меню (Art Side / Design Side) лишається як була */
+body :is(.pill, .chip, .btn):not(.menu *),
+body :is(.pill, .chip, .btn):not(.menu *) * {
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase !important;
+}
+
+/* Шрифт Inter Tight для пунктів 6 і 7 (крім режиму Accessible Font — там свій шрифт на весь сайт) */
+html:not(.font-accessible) body :is(.local-time, .availability, .caption, .settings-btn, .lang-btn, .kyiv-time-copy, .cal-wd, .cal-badge, .portfolio-card-tag-row, .portfolio-card-heading time, .pill, .chip, .btn):not(.menu *),
+html:not(.font-accessible) body :is(.local-time, .availability, .caption, .portfolio-card-tag-row, .pill, .chip, .btn):not(.menu *) * {
+    font-family: "Inter Tight", "Inter", Arial, sans-serif !important;
+}
+
+/* Portfolio: теги-фільтри (FinTech… і Shipped…) — дрібніше: текст 14px, відступи пропорційно менші (було 16px, 12 / 24) */
+body.design-page .portfolio-case-filter,
+body.design-page .portfolio-industry-filter {
+    padding: 10px 20px;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.02em;
+}
+
+/* Portfolio: від категорій (All…) до тегів — 24px, ліві й праві теги на одній лінії, від тегів до карток — 32px.
+   Рядок фільтрів праворуч має ту ж висоту, що й вкладки (35px), тож однаковий проміжок ставить теги порівно */
+.design-page.portfolio-page .portfolio-category-controls,
+.design-page.portfolio-page .portfolio-tools { gap: 24px; }
+.design-page.portfolio-page .portfolio-filter-row { min-height: 35px; }
+.design-page.portfolio-page .portfolio-grid { margin-top: 32px; }
+
+/* Кількість робіт і «Скинути фільтри» під тегами, ліворуч — як у Gallery */
+.design-page .portfolio-status {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 0 24px;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+}
+
+.design-page .portfolio-reset {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.design-page .portfolio-reset[hidden] { display: none; }
