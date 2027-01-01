@@ -230,20 +230,19 @@
         img.loading = "lazy";
         photo.append(img);
 
-        // Прихований тумблером: малюнок заблюрений, картка не відкривається
+        // Прихований тумблером: малюнок заблюрений
         const hidden = state.hide && (adopt.types || []).includes("sensitive");
-        const title = el("h2", "adopt-title", hidden ? name : undefined);
+        const title = el("h2", "adopt-title");
         if (hidden) {
             photo.classList.add("is-hidden");
             const note = el("div", "adopt-hidden-note");
             note.innerHTML = '<svg aria-hidden="true"><use href="#i-eye-off"/></svg>';
             note.append(el("p", "", t("shop.adopt.hidden")));
             photo.append(note);
-        } else {
-            const link = el("a", "character-link", name);
-            link.href = "#adopts";   // не на файл: адресу картинки посиланням не даємо
-            title.append(link);
         }
+        const link = el("a", "character-link", name);
+        link.href = "#adopts";   // не на файл: адресу картинки посиланням не даємо
+        title.append(link);
 
         const price = el("span", "adopt-price", prices.money(prices.fromUsd(adopt.price)));
         price.prepend(el("span", "visually-hidden", t("shop.adopt.price") + ": "));
@@ -257,13 +256,12 @@
         info.append(title, line);
 
         const item = el("li", "character-card");
-        if (!hidden) {
-            // Вікно адопту (adopt-buy.js): у проданих замість форми напис
-            item.addEventListener("click", event => {
-                event.preventDefault();
-                window.AdoptBuy.open(adopt, item.querySelector(".character-link"));
-            });
-        }
+        // Вікно адопту (adopt-buy.js): у проданих замість форми напис, делікатні там теж заблюрені
+        item.dataset.adopt = adopt.number;
+        item.addEventListener("click", event => {
+            event.preventDefault();
+            window.AdoptBuy.open(adopt);
+        });
         item.append(photo, info);
         return item;
     }
@@ -294,11 +292,15 @@
         [document.getElementById("adopt-sort"), sortMenu, "sort"]
     ];
 
-    hideSwitch.parentElement.addEventListener("click", () => {
+    function toggleHide() {
         state.hide = !state.hide;
         try { localStorage.setItem(HIDE_KEY, state.hide ? "hide" : "show"); } catch (e) { /* приватний режим */ }
         render();
-    });
+    }
+    hideSwitch.parentElement.addEventListener("click", toggleHide);
+
+    // Такий самий тумблер є у вікні делікатного адопту (adopt-buy.js): вибір спільний
+    window.AdoptHide = { isOn: () => state.hide, toggle: toggleHide };
 
     function setMenu(toggle, menu, open) {
         menu.hidden = !open;

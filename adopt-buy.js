@@ -1,6 +1,7 @@
 /* ==========================================================
    Вікно купівлі адопту (shop.html → Адопти). Відкривається кліком по картці будь-якого адопту (shop.js).
    У проданих замість форми лише ціна й напис «Цей адопт уже продано».
+   Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»: тумблер є і тут, спільний зі сторінкою.
    Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, спосіб оплати, чайові, контакт і сума.
 
    Сайт грошей не приймає: кнопка надсилає запит на пошту (сервіс Web3Forms, ключ той самий, що у форми комішенів),
@@ -30,7 +31,7 @@
     const currency = () => ({ ua: "uah", euro: "eur" }[prices.region()] || "usd");
     const money = value => prices.money({ usd: value, eur: value, uah: value });
 
-    let root = null, opener = null, behind = [];
+    let root = null, opened = null, behind = [];
 
     function el(tag, className, key) {
         const node = document.createElement(tag);
@@ -77,9 +78,9 @@
         try { return new Intl.DisplayNames(["uk"], { type: "region" }).of(code) + " (" + code + ")"; } catch (e) { return code; }
     }
 
-    function open(adopt, from) {
+    function open(adopt) {
         close();
-        opener = from || null;
+        opened = adopt.number;
         const name = "ADOPT #" + adopt.number + (adopt.name ? " - " + adopt.name : "");
 
         root = el("div", "adopt-buy");
@@ -115,6 +116,37 @@
         title.id = "adopt-buy-title";
         title.textContent = name;
         form.append(title);
+
+        if ((adopt.types || []).includes("sensitive") && window.AdoptHide) {
+            const veil = el("span", "adopt-hidden-note");
+            veil.innerHTML = '<svg aria-hidden="true"><use href="#i-eye-off"/></svg>';
+            veil.append(el("span", "", "shop.adopt.hidden"));
+            const row = el("div", "adopt-hide adopt-buy-hide");
+            const text = el("span", "", "shop.adopt.hide");
+            text.id = "adopt-buy-hide-label";
+            const toggle = el("button", "switch");
+            toggle.type = "button";
+            toggle.setAttribute("role", "switch");
+            toggle.setAttribute("aria-labelledby", text.id);
+            toggle.append(el("span", "switch-knob"));
+            row.append(text, toggle);
+            form.append(row);
+
+            const paintHidden = () => {
+                const on = window.AdoptHide.isOn();
+                toggle.setAttribute("aria-checked", on ? "true" : "false");
+                photo.classList.toggle("is-hidden", on);
+                photo.disabled = on;   // заблюрене не збільшується
+                if (on) photo.append(veil);
+                else veil.remove();
+            };
+            row.addEventListener("click", () => {
+                window.AdoptHide.toggle();
+                paintHidden();
+                paintTexts();
+            });
+            paintHidden();
+        }
 
         // Що входить: лише якщо файли вказано в adopts-data.js
         if (adopt.files && adopt.files.length) {
@@ -344,8 +376,10 @@
         root = null;
         behind.forEach(node => { node.inert = false; });
         document.documentElement.classList.remove("has-adopt-buy");
-        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
-        opener = null;
+        // Картки могли перемалюватися, тому шукаємо ту саму за номером
+        const link = document.querySelector('.character-card[data-adopt="' + opened + '"] .character-link');
+        if (link) link.focus({ preventScroll: true });
+        opened = null;
     }
 
     document.addEventListener("keydown", event => {

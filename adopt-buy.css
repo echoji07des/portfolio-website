@@ -113,6 +113,19 @@
     margin-top: 10px;
 }
 
+/* Делікатний адопт, поки «Ховати делікатне» увімкнено: той самий блюр, що на картці */
+.adopt-buy-photo { position: relative; overflow: hidden; }
+.adopt-buy-photo.is-hidden { padding: 0; background: #131032; cursor: default; }
+
+.adopt-buy-photo.is-hidden img {
+    object-fit: cover;
+    filter: blur(36px) brightness(0.6);
+    transform: scale(1.3);
+}
+
+.design-page .adopt-buy-photo .adopt-hidden-note { padding: 24px 15%; }
+.design-page .adopt-buy-hide { width: fit-content; margin-top: 12px; padding: 4px 0; }
+
 /* Вибір одного з кількох: вигляд — як теги на сайті */
 .adopt-buy-option {
     position: relative;
