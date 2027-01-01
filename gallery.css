@@ -201,7 +201,7 @@ html[lang="en"] .shop-page .shop-price {
 /* Примітка над прайсом комішенів: ліворуч, на одній лінії із заголовком цін */
 .shop-page .shop-open-note {
     max-width: 660px;
-    padding-top: 20px;   /* разом із відступом стрічки 52 від тегів */
+    padding-top: 28px;   /* разом із відступом стрічки 60 від тегів */
     margin: 0 0 -16px var(--start);   /* прайс має свої 48 зверху, разом 32 до заголовка */
     color: rgb(var(--ink-rgb) / 0.32);
     text-wrap: pretty;
