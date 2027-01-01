@@ -280,5 +280,12 @@
     <script src="site.js?v=1229g"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
+    <!-- Зі спліт-сторінки Art чи Design Side завжди відкривається з розгорнутим меню: згорнутий стан (design.js) тут забувається.
+         pageshow — щоб спрацювало й після кнопки «Назад» у браузері -->
+    <script>
+        window.addEventListener("pageshow", function () {
+            try { localStorage.removeItem("echoji07-menu"); } catch (e) { /* приватний режим */ }
+        });
+    </script>
 </body>
 </html>
