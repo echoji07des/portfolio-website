@@ -87,7 +87,7 @@ body.hub-page::after {
 
 /* Опис: 16 / 22 / -2%, як основний текст на всьому сайті. Не залежить від масштабу сцени */
 body.hub-page .hero-desc {
-    width: min(660px, 50vw - 48px);   /* 2 рядки для EN і UA */
+    width: min(710px, 50vw - 48px);   /* 2 рядки для EN і UA */
     text-align: center;
     text-wrap: balance;
     font-family: "Inter", Arial, sans-serif;
@@ -105,9 +105,11 @@ body.hub-page .hero-desc {
         font-size: 14px;
         line-height: 18px;
     }
+
+    .hub-page .hero-text { top: calc(100 * var(--u) - 16px); }
 }
 
-/* Половини одна під одною. На телефоні опис займає 4–5 рядків, тому половина вища на --more:
+/* Половини одна під одною. На телефоні опис займає 4–6 рядків, тому половина вища на --more:
    зірка (вона на тлі, по центру) опускається на половину цього, кнопки — на все */
 @media (max-width: 768px) {
     body.hub-page { --more: 0px; }
@@ -118,7 +120,8 @@ body.hub-page .hero-desc {
 }
 
 @media (max-width: 460px) { body.hub-page { --more: 72px; } }
-@media (max-width: 359px) { body.hub-page { --more: 128px; } }
+@media (max-width: 410px) { body.hub-page { --more: 112px; } }
+@media (max-width: 359px) { body.hub-page { --more: 176px; } }
 
 /* ---------- Кнопка EXPLORE (текст 24, відступи 18 / 32, відступ до стрілки 14) ---------- */
 

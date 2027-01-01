@@ -12,9 +12,9 @@
     const I18N = {
         en: {
             "design.title": "Design Side",
-            "design.desc": "Hi! I’m Anhelina, a Brand Designer & Design Engineer. I don’t just design interfaces — I bring them to life with code, creating digital products from idea to launch.",
+            "design.desc": "A portfolio of commercial and product work. Explore my branding, interfaces and front-end development — from the first idea to a finished digital product.",
             "art.title": "Artist Side",
-            "art.desc": "Hi! I’m Anhelina, an artist who specializes in digital 2D illustration with original characters. I also write stories about them.",
+            "art.desc": "A personal creative space. Digital 2D illustration, original characters and the stories that reveal their world.",
             "explore": "explore",
             "chip.order": "Order Service",
             "chip.about": "About Me",
@@ -758,9 +758,9 @@
         },
         uk: {
             "design.title": "Дизайн",
-            "design.desc": "Привіт! Я Ангеліна, бренд-дизайнерка й дизайн-інженерка. Я не просто створюю інтерфейси, а оживляю їх кодом і веду цифрові продукти від ідеї до запуску.",
+            "design.desc": "Портфоліо комерційних та продуктових рішень. Ознайомлення з роботою над брендингом, інтерфейсами та фронтенд-розробкою — від першої ідеї до готового цифрового продукту.",
             "art.title": "Арт",
-            "art.desc": "Привіт! Я Ангеліна, художниця, що спеціалізується на цифровій 2D-ілюстрації з авторськими персонажами. Також пишу історії про них.",
+            "art.desc": "Особистий творчий простір. Цифрова 2D-ілюстрація, розробка авторських персонажів та історії, що розкривають їхній світ.",
             "explore": "відкрити",
             "chip.order": "Замовити послугу",
             "chip.about": "Про мене",
