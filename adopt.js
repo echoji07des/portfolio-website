@@ -170,7 +170,7 @@
         sum.append(line);
         const shownPrice = () => prices.money(prices.fromUsd(adopt.price));
 
-        const usd = adopt.price.usd;
+        const usd = adopt.price.usd;   // на кнопці завжди точна ціна в доларах, однакова для всіх країн
         const vgen = el("a", "pill pill--lg pill--primary adopt-buy-send");
         vgen.href = adopt.vgen || VGEN;
         vgen.target = "_blank";
