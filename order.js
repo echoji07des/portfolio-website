@@ -1,6 +1,6 @@
 /* ==========================================================
    Сторінка Order Service:
-   1) маска телефону +380 (XX) XXX XX XX
+   1) спадний список «Бажаний спосіб зв’язку»
    2) поле «Description of Task» росте разом з текстом
    3) перевірка контактної форми та відправлення
    Меню, Settings і список послуг, що розкривається, — у design.js / settings.js.
@@ -18,7 +18,6 @@
 
     const nameEl    = document.getElementById("order-name");
     const emailEl   = document.getElementById("order-email");
-    const phoneEl   = document.getElementById("order-phone");
     const taskEl    = document.getElementById("order-task");
     const consentEl = document.getElementById("order-consent");
     const submitBtn = document.getElementById("order-submit");
@@ -30,98 +29,6 @@
         const i18n = window.SiteI18n;
         return i18n && i18n.t ? i18n.t(key) : key;
     }
-
-    /* ---------- 1. Телефон ---------- */
-
-    // Шаблон збігається з placeholder: при кліку поле не змінює вигляд, цифри лише заповнюють «_»
-    const PHONE_TEMPLATE = "+380 (__) ___ __ __";
-
-    // Лишає тільки 9 цифр після коду країни (вставлений номер +380…, 380… або 0… теж підходить)
-    function localDigits(value) {
-        let d = value.replace(/\D/g, "");
-        if (d.startsWith("380")) d = d.slice(3);
-        if (d.startsWith("0")) d = d.slice(1);
-        return d.slice(0, 9);
-    }
-
-    // Підставляє цифри замість «_» у шаблоні
-    function formatPhone(d) {
-        let i = 0;
-        return PHONE_TEMPLATE.replace(/_/g, () => d[i++] || "_");
-    }
-
-    // Курсор — на першому вільному місці (або в кінці, якщо номер заповнено)
-    function caretToFree() {
-        const pos = phoneEl.value.indexOf("_");
-        const at = pos === -1 ? phoneEl.value.length : pos;
-        phoneEl.setSelectionRange(at, at);
-    }
-
-    // Введені цифри й фіксована частина — 100%, незаповнені «_» і все після них — 32%.
-    // У самому <input> різним кольором фарбувати частину тексту не можна, тому поверх нього
-    // рисується дзеркало (CSS: .order-phone-wrap), а текст самого поля прозорий.
-    const phoneWrap = document.createElement("div");
-    phoneWrap.className = "order-phone-wrap";
-    phoneEl.parentNode.insertBefore(phoneWrap, phoneEl);
-    phoneWrap.appendChild(phoneEl);
-
-    const phoneMirror = document.createElement("div");
-    phoneMirror.className = "order-phone-mirror";
-    phoneMirror.setAttribute("aria-hidden", "true");
-    phoneWrap.appendChild(phoneMirror);
-
-    function paintMirror() {
-        const v = phoneEl.value;
-        const i = localDigits(v) ? v.indexOf("_") : 0;   // жодної цифри — увесь шаблон блідий
-        const filled = document.createElement("span");
-        const free = document.createElement("span");
-        free.className = "is-free";
-        filled.textContent = i === -1 ? v : v.slice(0, i);
-        free.textContent = i === -1 ? "" : v.slice(i);
-        phoneMirror.replaceChildren(filled, free);
-    }
-
-    let lastPhone = "";
-
-    phoneEl.addEventListener("focus", () => {
-        if (!phoneEl.value) {
-            phoneEl.value = PHONE_TEMPLATE;
-            lastPhone = PHONE_TEMPLATE;
-        }
-        // Після кліку браузер ставить курсор куди завгодно — переносимо на перший «_»
-        paintMirror();
-        setTimeout(caretToFree, 0);
-    });
-
-    phoneEl.addEventListener("click", () => {
-        if (!localDigits(phoneEl.value)) caretToFree();
-    });
-
-    phoneEl.addEventListener("input", e => {
-        let d = localDigits(phoneEl.value);
-        let next = formatPhone(d);
-
-        // Backspace на роздільнику («)» чи пробіл) мав би нічого не змінити — тоді видаляємо ще й цифру
-        const deleting = e.inputType && e.inputType.startsWith("delete");
-        if (deleting && next === lastPhone && d) {
-            d = d.slice(0, -1);
-            next = formatPhone(d);
-        }
-
-        phoneEl.value = next;
-        lastPhone = next;
-        paintMirror();
-        caretToFree();
-    });
-
-    phoneEl.addEventListener("blur", () => {
-        // Нічого не введено — повертаємо порожнє поле з placeholder
-        if (!localDigits(phoneEl.value)) {
-            phoneEl.value = "";
-            lastPhone = "";
-        }
-        paintMirror();
-    });
 
     /* ---------- 2. Поле опису росте разом з текстом ---------- */
 
@@ -226,7 +133,7 @@
         else el.removeAttribute("aria-invalid");
     }
 
-    [nameEl, emailEl, phoneEl, taskEl, consentEl].forEach(el => {
+    [nameEl, emailEl, taskEl, consentEl].forEach(el => {
         el.addEventListener(el === consentEl ? "change" : "input", () => setInvalid(el, false));
     });
 
@@ -234,7 +141,6 @@
         const name  = nameEl.value.trim();
         const email = emailEl.value.trim();
         const task  = taskEl.value.trim();
-        const phoneDigits = localDigits(phoneEl.value);
 
         const missing = {
             name:    name.length < 2,
@@ -244,11 +150,9 @@
             consent: !consentEl.checked
         };
         const badEmail = !missing.email && !EMAIL_RE.test(email);
-        const badPhone = phoneDigits.length > 0 && phoneDigits.length < 9;
 
         setInvalid(nameEl, missing.name);
         setInvalid(emailEl, missing.email || badEmail);
-        setInvalid(phoneEl, badPhone);
         setInvalid(selectToggle, missing.contact);
         setInvalid(taskEl, missing.task);
         setInvalid(consentEl, missing.consent);
@@ -256,13 +160,12 @@
         let key = "";
         if (missing.name || missing.email || missing.task || missing.contact || missing.consent) key = "order.status.required";
         else if (badEmail) key = "order.status.email";
-        else if (badPhone) key = "order.status.phone";
 
         if (!key) return true;
 
         // Підказки під кнопкою немає: незаповнені поля просто підсвічуються лінією
         setStatus("");
-        const firstBad = [nameEl, emailEl, phoneEl, selectToggle, taskEl, consentEl].find(el => el.getAttribute("aria-invalid") === "true");
+        const firstBad = [nameEl, emailEl, selectToggle, taskEl, consentEl].find(el => el.getAttribute("aria-invalid") === "true");
         if (firstBad) firstBad.focus();
         return false;
     }
@@ -271,8 +174,6 @@
         form.reset();
         contactKey = "";
         paintSelect();
-        lastPhone = "";
-        paintMirror();
         autosize();
     }
 
@@ -284,11 +185,9 @@
         const honey = document.getElementById("order-honey");
         if (honey && honey.value) return;
 
-        const phoneDigits = localDigits(phoneEl.value);
         const data = {
             name:  nameEl.value.trim(),
             email: emailEl.value.trim(),
-            phone: phoneDigits ? "+380" + phoneDigits : "",
             contact: (selectOptions.find(o => o.dataset.value === contactKey) || {}).dataset.label,
             task:  taskEl.value.trim()
         };
@@ -297,7 +196,7 @@
         const letter = {
             subject: "Order service — " + data.name,
             lines: ["Name: " + data.name, "E-mail: " + data.email, "Preferred way to contact: " + data.contact,
-                ...(data.phone ? ["Phone: " + data.phone] : []), "", data.task]
+                "", data.task]
         };
         window.FormHelp.hide();
 

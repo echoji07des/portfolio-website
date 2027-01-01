@@ -2475,8 +2475,7 @@ body.design-page .legal-copy {
 
 /* Поля форми: рядок 22px, відступи 33 / 17, щоб висота лишилась 73px
    і лінії полів далі збігались із лініями списку послуг */
-body.design-page .order-field,
-body.design-page .order-phone-mirror {
+body.design-page .order-field {
     line-height: 22px;
     letter-spacing: -0.02em;
     padding-top: 33px;

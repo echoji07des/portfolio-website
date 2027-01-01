@@ -6,8 +6,8 @@
     <title>Order Service — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=0102">
-    <link rel="stylesheet" href="order.css?v=0103">
+    <link rel="stylesheet" href="style.css?v=0201">
+    <link rel="stylesheet" href="order.css?v=0201">
     <link rel="stylesheet" href="theme.css?v=0102">
     <script src="prefs.js"></script>
 </head>
@@ -304,7 +304,6 @@
                         <input type="text" name="_honey" id="order-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                         <input class="order-field" id="order-name" name="name" type="text" autocomplete="name" required placeholder="Name*" data-i18n-placeholder="order.form.name" aria-label="Name*" data-i18n-aria="order.form.name">
                         <input class="order-field" id="order-email" name="email" type="email" autocomplete="email" required placeholder="E-mail*" data-i18n-placeholder="order.form.email" aria-label="E-mail*" data-i18n-aria="order.form.email">
-                        <input class="order-field" id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380 (__) ___ __ __" data-i18n-placeholder="order.form.phone" aria-label="+380 (__) ___ __ __" data-i18n-aria="order.form.phone">
                         <!-- Бажане місце переписки: спадний список у стилі фільтра Design type на Portfolio (логіка — у order.js).
                              Обране значення зберігається в прихованому input. -->
                         <div class="order-select" id="order-select">
@@ -320,7 +319,7 @@
                             </div>
                             <input type="hidden" name="contact" id="order-contact-value">
                         </div>
-                        <textarea class="order-field order-field--area" id="order-task" name="task" rows="1" required placeholder="Description of Task*" data-i18n-placeholder="order.form.task" aria-label="Description of Task*" data-i18n-aria="order.form.task"></textarea>
+                        <textarea class="order-field order-field--area" id="order-task" name="task" rows="1" required placeholder="Short task description*" data-i18n-placeholder="order.form.task" aria-label="Short task description*" data-i18n-aria="order.form.task"></textarea>
 
                         <div class="order-consent">
                             <label class="order-check">
@@ -393,10 +392,10 @@
                         </table>
                         <p class="price-dev-note" data-i18n="price.dev.note">If professional development is required, once the design is planned, I can connect you with a team of professional developers.</p>
                     </div>
+                </section>
 
-                    <h3 class="price-nda" data-i18n="price.nda">NDA / Confidentiality Fee: +40% to the total project cost.</h3>
-                    <p class="price-nda-text" data-i18n="price.nda.text">By default, I reserve the right to showcase completed work in my portfolio. If you require strict confidentiality and prohibit publishing the project, a 40% fee applies as compensation for lost marketing value.</p>
-
+                <!-- Правки: під прайсом і блоком «Додатково» -->
+                <section class="order-rev">
                     <h3 class="price-rev" data-i18n="price.rev.title">Revisions</h3>
                     <div class="price-rev-text">
                         <p data-i18n="price.rev.p1">The base price includes 3 rounds of minor revisions (replacing text or photos, adjusting details within the established style).</p>
@@ -488,6 +487,12 @@
                             </div>
 
                         </div>
+                    </div>
+
+                    <!-- NDA: внизу колонки, низ — урівень із низом блоку «Додатково» -->
+                    <div class="order-nda">
+                        <h3 class="price-nda" data-i18n="price.nda">NDA / Confidentiality Fee: +40% to the total project cost.</h3>
+                        <p class="price-nda-text" data-i18n="price.nda.text">By default, I reserve the right to showcase completed work in my portfolio. If you require strict confidentiality and prohibit publishing the project, a 40% fee applies as compensation for lost marketing value.</p>
                     </div>
                 </section>
 
@@ -585,13 +590,13 @@
         </main>
     </div>
 
-    <script src="site.js?v=0105"></script>
+    <script src="site.js?v=0201"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1228a"></script>
     <script src="form-help.js?v=0101"></script>
-    <script src="order.js?v=0101"></script>
-    <script src="price.js?v=price7"></script>
+    <script src="order.js?v=0201"></script>
+    <script src="price.js?v=0201"></script>
     <script src="calendar.js?v=cal1"></script>
 </body>
 </html>

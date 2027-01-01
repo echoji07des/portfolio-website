@@ -573,7 +573,7 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
 .gallery-page .tab:not([aria-selected="true"]),
 .gallery-page .portfolio-industry-filter[aria-pressed="false"] {
     opacity: 1;
-    color: rgb(var(--ink-rgb) / 0.6);
+    color: var(--ink-soft);
 }
 
 .gallery-page .portfolio-filter-row {

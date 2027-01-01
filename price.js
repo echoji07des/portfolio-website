@@ -556,38 +556,4 @@
 
     render();
 
-    /* ---------- FAQ: нижня лінія на одному рівні з нижньою лінією основної таблиці ---------- */
-
-    const faq     = root.querySelector(".order-faq");
-    const payCopy = root.querySelector(".pay-copy");
-    const priceCol = root.querySelector(".order-price");
-    const payCol  = root.querySelector(".order-pay");
-
-    function alignFaq() {
-        if (!faq || !payCopy || !priceCol || !payCol) return;
-
-        // Одна колонка (вузький екран) або таблиці немає: звичайний відступ із CSS
-        const stacked = payCol.getBoundingClientRect().left <= priceCol.getBoundingClientRect().left + 1;
-        // Для Graphic Design основною вважається перша таблиця групи
-        const anchor = table.hidden ? groupsEl.querySelector(".price-table") : table;
-        if (stacked || !anchor) {
-            faq.style.marginTop = "";
-            return;
-        }
-
-        // Висота FAQ у закритому стані: відкриті відповіді не рахуємо, тому вони розкриваються вниз
-        let height = faq.getBoundingClientRect().height;
-        faq.querySelectorAll(".acc-panel").forEach(p => { height -= p.getBoundingClientRect().height; });
-
-        const gap = anchor.getBoundingClientRect().bottom - payCopy.getBoundingClientRect().bottom - height;
-        faq.style.marginTop = Math.max(16, gap) + "px";
-    }
-
-    if (window.ResizeObserver) {
-        const observer = new ResizeObserver(alignFaq);
-        [root, priceCol, table, groupsEl, payCopy].forEach(node => { if (node) observer.observe(node); });
-    }
-    window.addEventListener("resize", alignFaq);
-    if (document.fonts) document.fonts.ready.then(alignFaq);
-    alignFaq();
 })();

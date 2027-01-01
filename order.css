@@ -38,7 +38,7 @@ body.design-page:not(.menu-open) .order-layout {
 }
 
 /* Список послуг починається на рівні першого поля форми: висота заголовка «Contact Form» (32px × 1.2) + його нижній відступ 18px.
-   Тоді лінія під UI/UX = Name, під Graphic Design = E-mail, під Illustration = телефон. */
+   Тоді лінія під UI/UX = Name, під Graphic Design = E-mail, під Illustration = спосіб зв’язку. */
 .design-page .order-services {
     grid-column: 2;
     grid-row: 1;
@@ -193,33 +193,6 @@ body.design-page:not(.menu-open) .order-layout {
 .design-page .order-field:focus-visible {
     outline: 0;
     border-bottom-color: var(--ink);
-}
-
-/* Телефон: текст поля прозорий, а поверх нього — дзеркало (order.js), де введені цифри 100%,
-   а незаповнені «_» та решта шаблону — 32%. Курсор залишається видимим. */
-.design-page .order-phone-wrap {
-    position: relative;
-}
-
-.design-page .order-phone-wrap .order-field {
-    color: transparent;
-    caret-color: var(--ink);
-}
-
-.design-page .order-phone-mirror {
-    position: absolute;
-    inset: 0;
-    padding: 32px 0 16px;
-    font: 300 16px/24px "Inter", Arial, sans-serif;
-    letter-spacing: -0.02em;
-    white-space: pre;
-    overflow: hidden;
-    color: var(--ink);
-    pointer-events: none;
-}
-
-.design-page .order-phone-mirror .is-free {
-    color: rgb(var(--ink-rgb) / 0.32);
 }
 
 /* Спадний список «Бажаний спосіб зв’язку»: кнопка виглядає як інші поля, панель — та сама,
@@ -446,11 +419,21 @@ body.design-page:not(.menu-open) .order-layout {
     grid-template-columns: minmax(0, 860px) minmax(0, 558px);
 }
 
+/* Права колонка на висоту прайсу разом із «Додатково»: оплата, через 60 — запитання, NDA притиснута до низу */
 .design-page .order-pay {
     grid-column: 2;
     grid-row: 1;
     min-width: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
 }
+
+.design-page .order-nda { margin-top: auto; padding-top: 60px; }
+.design-page .order-nda .price-nda { margin-top: 0; }
+
+/* Правки — під прайсом */
+.design-page .order-rev { grid-column: 1; grid-row: 2; min-width: 0; }
 
 .design-page .order-block-title {
     margin: 0 0 18px;
@@ -687,8 +670,11 @@ body.design-page:not(.menu-open) .order-layout {
     color: var(--ink);
 }
 
+/* Рядки «Додатково» щільніші, ніж у прайсі, і ближче до свого заголовка */
+.design-page .price-table--plain td { padding-top: 16px; }
+
 .design-page .price-sub-note {
-    margin: 0 0 16px;
+    margin: 0;
     font-size: 16px;
     font-weight: 300;
     line-height: 22px;
@@ -782,7 +768,7 @@ body.design-page:not(.menu-open) .order-layout {
 /* ---------- FAQ (той самий список, що розкривається, що й Services) ---------- */
 
 .design-page .order-faq {
-    margin-top: 80px;
+    margin-top: 60px;
 }
 
 /* Між заголовком FAQ і першим питанням — 12px */
@@ -831,10 +817,13 @@ body.design-page:not(.menu-open) .order-layout {
     }
 
     .design-page .order-price,
+    .design-page .order-rev,
     .design-page .order-pay {
         grid-column: auto;
         grid-row: auto;
     }
+
+    .design-page .order-rev { margin-top: -20px; }   /* 44 від «Додатково», як на широкому екрані */
 }
 
 /* Телефон: рядки таблиці стають картками */
@@ -854,6 +843,9 @@ body.design-page:not(.menu-open) .order-layout {
         padding: 32px 16px 16px;
         border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     }
+
+    .design-page .price-table--plain tr { padding-top: 16px; }
+    .design-page .price-table--plain td:nth-child(n) { width: auto; padding-top: 0; }
 
     .design-page .price-table td {
         padding: 0;
@@ -887,6 +879,9 @@ body.design-page:not(.menu-open) .order-layout {
         padding: 32px 16px 16px;
         border-bottom: 1px solid rgb(var(--ink-rgb) / 0.12);
     }
+
+    .design-page .price-table--plain tr { padding-top: 16px; }
+    .design-page .price-table--plain td:nth-child(n) { width: auto; padding-top: 0; }
 
     .design-page .price-table td {
         width: auto;
