@@ -3,7 +3,7 @@
    Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, ціна, кнопка на VGen і маленька заявка.
    Два рівні варіанти, як зручніше людині:
    1) VGen, ціна в доларах. Посилання — поле vgen у adopts-data.js, без нього веде на весь магазин VGen;
-   2) заявка на пошту: приходять адопт, країна, валюта, мова сайту й пошта для відповіді.
+   2) заявка: на пошту приходять адопт, країна, валюта, мова сайту, пошта людини й месенджер (CHANNELS), де їй написати.
    Валюта — за країною відвідувача, як і ціни на сайті (prefs.js → SiteRegion): Україна — гривня, країни з євро — євро, решта — долар.
    У проданих замість кнопки й заявки лише ціна й напис «Цей адопт уже продано».
    Делікатні (types: "sensitive") заблюрені, доки людина не вимкне «Ховати делікатне»:
@@ -29,6 +29,7 @@
     const HIDE_KEY = "echoji07-adopts-sensitive";   // той самий, що в shop.js і gallery.js
 
     const root = document.getElementById("adopt");   // тут ключ сервісу, пошта й нік Telegram
+    const CHANNELS = ["Telegram", "Discord", "Instagram", "E-mail"];   // де написати людині
     const prices = window.ShopPrices;
     if (!root || !prices) return;
 
@@ -54,6 +55,72 @@
         input.dataset.placeholder = key;
         input.addEventListener("input", () => input.classList.remove("is-invalid"));
         return input;
+    }
+
+    // Список «Де вам написати?», як у формі магазину (shop-form.js). onPick(назва) — після вибору
+    function channelSelect(onPick) {
+        const box = el("div", "order-select");
+        const toggle = el("button", "order-field order-select-toggle");
+        toggle.type = "button";
+        toggle.setAttribute("aria-haspopup", "listbox");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-controls", "adopt-channel-menu");
+        toggle.innerHTML = '<span class="order-select-label"></span><svg class="portfolio-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const menu = el("div", "portfolio-type-menu order-select-menu");
+        menu.id = "adopt-channel-menu";
+        menu.hidden = true;
+        menu.setAttribute("role", "listbox");
+        menu.dataset.aria = "adopt.buy.where";
+        const options = CHANNELS.map(name => {
+            const option = el("button", "portfolio-type-option");
+            option.type = "button";
+            option.setAttribute("role", "option");
+            option.innerHTML = '<span></span><svg class="portfolio-check" aria-hidden="true"><use href="#i-select-tick"/></svg>';
+            option.firstChild.textContent = name;
+            option.addEventListener("click", () => {
+                pick(name);
+                setOpen(false);
+                toggle.focus();
+            });
+            menu.append(option);
+            return option;
+        });
+        box.append(toggle, menu);
+
+        const state = { box, toggle, value: "", pick, paint };
+        function paint() {
+            toggle.firstChild.textContent = state.value || t("adopt.buy.where");
+            toggle.setAttribute("aria-label", t("adopt.buy.where") + " " + state.value);
+        }
+        function pick(name) {
+            state.value = name;
+            toggle.classList.toggle("has-value", !!name);
+            toggle.classList.remove("is-invalid");
+            options.forEach((option, i) => option.setAttribute("aria-selected", CHANNELS[i] === name ? "true" : "false"));
+            paint();
+            onPick(name);
+        }
+        function setOpen(open) {
+            menu.hidden = !open;
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        toggle.addEventListener("click", () => setOpen(menu.hidden));
+        // Стрілки ходять по списку, Escape і клік повз — закривають
+        box.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !menu.hidden) {
+                setOpen(false);
+                toggle.focus();
+                return;
+            }
+            const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+            if (!step) return;
+            event.preventDefault();
+            const at = options.indexOf(document.activeElement);
+            setOpen(true);
+            options[at < 0 ? 0 : (at + step + options.length) % options.length].focus();
+        });
+        document.addEventListener("click", event => { if (!box.contains(event.target)) setOpen(false); });
+        return state;
     }
 
     function countryName(code) {
@@ -200,6 +267,18 @@
         mail.autocomplete = "email";
         mail.maxLength = 254;
 
+        // Де написати людині; нік питаємо лише для месенджерів
+        const nick = field("handle", "shop.form.handle");
+        nick.maxLength = 100;
+        nick.autocapitalize = "off";
+        nick.spellcheck = false;
+        const channel = channelSelect(name => {
+            nick.hidden = !name || name === "E-mail";
+            nick.value = "";
+            nick.classList.remove("is-invalid");
+            clearHint();
+        });
+
         const consent = el("label", "order-check adopt-buy-consent");
         const agree = el("input");
         agree.type = "checkbox";
@@ -229,19 +308,24 @@
         // Примітки стоять біля нижнього краю аркуша
         const notes = el("div", "adopt-buy-notes");
         notes.append(el("p", "adopt-buy-note", "adopt.buy.next"), el("p", "adopt-buy-note", "adopt.buy.safe"));
-        ask.append(mail, consent, send, status, notes);
+        const where = el("div", "adopt-buy-where");   // месенджер і нік в один рядок
+        where.append(channel.box, nick);
+        ask.append(mail, where, consent, send, status, notes);
         form.append(sum, vgen, or, ask);
 
         // Підказка «Заповніть поля» зникає, щойно людина щось вводить
-        ["input", "change"].forEach(type => form.addEventListener(type, () => {
+        function clearHint() {
             if (/^(adopt\.buy\.required|order\.status\.email)$/.test(status.dataset.key)) setStatus("");
-        }));
+        }
+        ["input", "change"].forEach(type => form.addEventListener(type, clearHint));
+        channel.pick("");
 
         // Мова або країна змінилась, поки сторінка відкрита
         repaint = () => {
             paintTexts();
             sum.classList.toggle("is-pending", prices.region() === "pending");
             cost.textContent = shownPrice();
+            channel.paint();
             vgen.textContent = t("adopt.buy.vgen").replace("{price}", "$" + (Number.isInteger(usd) ? usd : usd.toFixed(2)));
             about.textContent = t("adopt.buy.about." + ({ ua: "uah", euro: "eur" }[prices.region()] || "usd"));
         };
@@ -249,13 +333,14 @@
         form.addEventListener("submit", async event => {
             event.preventDefault();
             const address = mail.value.trim();
-            const bad = [[mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [consent, !agree.checked]];
+            const bad = [[mail, !address || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)], [channel.toggle, !channel.value],
+                [nick, !nick.hidden && !nick.value.trim()], [consent, !agree.checked]];
             bad.forEach(([node, wrong]) => node.classList.toggle("is-invalid", wrong));
             window.FormHelp.hide();
             const first = bad.find(item => item[1]);
             if (first) {
                 setStatus(first[0] === mail && address ? "order.status.email" : "adopt.buy.required");
-                (first[0].matches("input") ? first[0] : first[0].querySelector("input")).focus();
+                (first[0].matches("input, button") ? first[0] : first[0].querySelector("input")).focus();
                 return;
             }
 
@@ -265,7 +350,8 @@
                 "Валюта": CURRENCIES[prices.region()] || "долар",
                 "Ціна": shownPrice(),
                 "Ціна на VGen": "$" + usd,
-                "Пошта для відповіді": address,
+                "Пошта": address,
+                "Де написати": channel.value + (nick.hidden ? "" : " — " + nick.value.trim()),
                 "Країна": countryName(region.country),
                 "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська"
             };
@@ -287,6 +373,7 @@
                 thanks.tabIndex = -1;
                 done.append(thanks, el("p", "adopt-buy-note", "adopt.buy.reply"), el("p", "adopt-buy-note", "adopt.buy.cleared"));
                 form.reset();
+                channel.pick("");
                 or.remove();
                 ask.replaceWith(done);
                 thanks.focus();
@@ -299,14 +386,15 @@
             }
         });
 
-        show();
+        show(() => channel.pick(""));
 
-        function show() {
+        function show(clear) {
             root.replaceChildren(photo, form);
             repaint();
             // Йдуть зі сторінки — введене стираємо, щоб воно не повернулося кнопкою «Назад»
             window.addEventListener("pagehide", () => {
                 form.reset();
+                if (clear) clear();
                 repaint();
             });
         }

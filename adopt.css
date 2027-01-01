@@ -92,6 +92,15 @@
 
 .adopt-buy-ask > * { flex: none; }
 
+/* Месенджер і нік в один рядок, щоб форма не росла після вибору; на телефоні — одне під одним */
+.adopt-buy-where {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+}
+
+.adopt-buy-where > * { flex: 1 1 200px; min-width: 0; }
+
 .adopt-buy-notes {
     margin-top: auto;
     text-align: center;
@@ -145,7 +154,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    margin: 28px 0;
+    margin: 20px 0;
     color: rgb(var(--ink-rgb) / 0.6);
 }
 
