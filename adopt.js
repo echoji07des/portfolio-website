@@ -224,14 +224,16 @@
             form.append(files);
         }
 
-        // Проданий: місце форми займають ціна й напис
+        // Проданий: бліда ціна, напис і кнопка назад до адоптів
         if (adopt.sold) {
             const cost = el("dl", "adopt-buy-sum");
-            const row = el("div");
+            const row = el("div", "is-total is-sold");
             const value = el("dd");
             row.append(el("dt", "", "shop.adopt.price"), value);
             cost.append(row);
-            form.append(cost, el("p", "adopt-buy-sold", "adopt.buy.sold"));
+            const back = el("a", "pill pill--lg pill--primary adopt-buy-send", "adopt.buy.back");
+            back.href = "shop.html#adopts";
+            form.append(cost, el("h2", "adopt-buy-sold", "adopt.buy.sold"), el("p", "adopt-buy-note", "adopt.buy.soldnote"), back);
             repaint = () => {
                 paintTexts();
                 cost.classList.toggle("is-pending", prices.region() === "pending");
