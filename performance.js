@@ -3,7 +3,9 @@
 
     function optimizeImages(root) {
         root.querySelectorAll("img").forEach(function (img) {
-            if (!img.getAttribute("loading")) img.loading = "lazy";
+            // Картинки з data-src підвантажує скрипт самої сторінки (my-art.js). До появи вони сховані clip-path,
+            // тож із loading="lazy" браузер вважав би їх невидимими й не завантажив ніколи
+            if (!img.getAttribute("loading") && !img.dataset.src && !img.classList.contains("ma-el")) img.loading = "lazy";
             if (!img.getAttribute("decoding")) img.decoding = "async";
         });
     }

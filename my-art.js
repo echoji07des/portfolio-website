@@ -73,6 +73,7 @@
         pending = pending.filter(it => {
             // підвантаження: на півтора екрана наперед
             if (!it.loaded && it.top < viewBottom + viewH * 1.5 && it.bottom > viewTop - viewH) {
+                it.el.loading = "eager";   // не lazy: сховане clip-path фото браузер інакше не завантажить
                 it.el.src = it.el.dataset.src;
                 it.el.removeAttribute("data-src");
                 it.loaded = true;

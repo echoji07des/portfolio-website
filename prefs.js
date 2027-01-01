@@ -174,7 +174,7 @@
 
 (function () {
     var script = document.createElement("script");
-    script.src = "performance.js?v=1";
+    script.src = "performance.js?v=0101";
     script.defer = true;
     document.head.appendChild(script);
 })();
