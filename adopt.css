@@ -192,6 +192,8 @@
     cursor: pointer;
 }
 
+.adopt-buy-send .icon { margin: -1px 0; }   /* іконка VGen не робить кнопку вищою за сусідню */
+
 .design-page .adopt-buy-send:disabled { opacity: 0.4; cursor: default; }
 
 .design-page .adopt-buy .adopt-buy-note {

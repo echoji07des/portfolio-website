@@ -2,7 +2,7 @@
    Сторінка адопту (adopt.html?id=14, номер — з adopts-data.js). Сюди ведуть картки з магазину (shop.js).
    Ліворуч аркуш (клік збільшує, lightbox.js), праворуч: назва, файли, ціна, кнопка на VGen і маленька заявка.
    Два рівні варіанти, як зручніше людині:
-   1) VGen, ціна в доларах. Посилання — поле vgen у adopts-data.js, без нього веде на весь магазин VGen;
+   1) VGen. Посилання — поле vgen у adopts-data.js, без нього веде на весь магазин VGen;
    2) заявка: на пошту приходять адопт, країна, валюта, мова сайту й де написати людині: месенджер (CHANNELS) і нік там.
    Валюта — за країною відвідувача, як і ціни на сайті (prefs.js → SiteRegion): Україна — гривня, країни з євро — євро, решта — долар.
    У проданих замість кнопки й заявки лише ціна й напис «Цей адопт уже продано».
@@ -252,11 +252,13 @@
         sum.append(line);
         const shownPrice = () => prices.money(prices.fromUsd(adopt.price));
 
-        const usd = adopt.price.usd;   // на кнопці завжди точна ціна в доларах, однакова для всіх країн
+        const usd = adopt.price.usd;
         const vgen = el("a", "pill pill--lg pill--primary adopt-buy-send");
         vgen.href = adopt.vgen || VGEN;
         vgen.target = "_blank";
         vgen.rel = "noopener noreferrer";
+        vgen.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-vgen"/></svg>';
+        vgen.prepend(el("span", "", "adopt.buy.vgen"));
 
         // Або заявка на пошту
         const or = el("p", "adopt-buy-or", "adopt.buy.or");
@@ -325,7 +327,6 @@
             sum.classList.toggle("is-pending", prices.region() === "pending");
             cost.textContent = shownPrice();
             channel.paint();
-            vgen.textContent = t("adopt.buy.vgen").replace("{price}", "$" + (Number.isInteger(usd) ? usd : usd.toFixed(2)));
             about.textContent = t("adopt.buy.about." + ({ ua: "uah", euro: "eur" }[prices.region()] || "usd"));
         };
 
