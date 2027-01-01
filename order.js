@@ -6,9 +6,8 @@
    Меню, Settings і список послуг, що розкривається, — у design.js / settings.js.
 
    Відправлення:
-   - якщо в <form> є data-endpoint="https://..." (Formspree, Getform тощо),
-     дані надсилаються туди через fetch (JSON);
-   - інакше відкривається лист у поштовій програмі на адресу з data-mailto.
+   - дані йдуть через fetch на data-endpoint (сервіс Web3Forms, ключ форми — data-key);
+   - якщо не вийшло, form-help.js показує кнопки «Написати листом» і «Написати в Telegram».
    ========================================================== */
 
 (function () {
@@ -294,61 +293,51 @@
             task:  taskEl.value.trim()
         };
 
+        // Готовий текст для листа чи Telegram, якщо форма не спрацює
+        const letter = {
+            subject: "Order service — " + data.name,
+            lines: ["Name: " + data.name, "E-mail: " + data.email, "Preferred way to contact: " + data.contact,
+                ...(data.phone ? ["Phone: " + data.phone] : []), "", data.task]
+        };
+        window.FormHelp.hide();
+
         const endpoint = form.dataset.endpoint;
 
         if (endpoint) {
             submitBtn.disabled = true;
             try {
-                const payload = new URLSearchParams(Object.entries({
-                    ...data,
-                    _replyto: data.email,
-                    _subject: "Order service — " + data.name,
-                    _template: "table"
-                }));
+                const payload = new FormData();
+                Object.entries({
+                    access_key: form.dataset.key,
+                    subject: letter.subject,
+                    from_name: "echoji07des — сайт",
+                    ...data
+                }).forEach(([name, value]) => payload.append(name, value));
                 const res = await fetch(endpoint, {
                     method: "POST",
                     headers: { "Accept": "application/json" },
-                    body: payload
+                    body: payload,
+                    signal: AbortSignal.timeout(30000)   // довше 30 с не чекаємо
                 });
                 if (!res.ok) throw new Error("HTTP " + res.status);
                 const result = await res.json();
                 if (result.success === false || result.success === "false") {
-                    throw new Error(result.message || "FormSubmit rejected the submission");
+                    throw new Error(result.message || "Web3Forms rejected the submission");
                 }
                 resetForm();
                 setStatus("order.status.sent", false);
             } catch (err) {
-                const lines = [
-                    "Name: " + data.name,
-                    "E-mail: " + data.email,
-                    "Preferred way to contact: " + data.contact
-                ];
-                if (data.phone) lines.push("Phone: " + data.phone);
-                lines.push("", data.task);
-
-                const subject = encodeURIComponent("Order service — " + data.name);
-                const body = encodeURIComponent(lines.join("\r\n"));
-                window.location.href = "mailto:" + (form.dataset.mailto || "echoji07@gmail.com") + "?subject=" + subject + "&body=" + body;
-                setStatus("order.status.mailto", false);
+                console.warn(err);
+                setStatus("order.status.failed", true);
+                window.FormHelp.show(form, statusEl, letter);
             } finally {
                 submitBtn.disabled = false;
             }
             return;
         }
 
-        // Запасний варіант без сервера: готовий лист у поштовій програмі
-        const to = form.dataset.mailto || "";
-        const lines = [
-            "Name: " + data.name,
-            "E-mail: " + data.email,
-            "Preferred way to contact: " + data.contact
-        ];
-        if (data.phone) lines.push("Phone: " + data.phone);
-        lines.push("", data.task);
-
-        const subject = encodeURIComponent("Order service — " + data.name);
-        const body = encodeURIComponent(lines.join("\r\n"));
-        window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
-        setStatus("order.status.mailto", false);
+        // Надсилати нікуди: одразу пропонуємо лист або Telegram
+        setStatus("order.status.failed", true);
+        window.FormHelp.show(form, statusEl, letter);
     });
 })();

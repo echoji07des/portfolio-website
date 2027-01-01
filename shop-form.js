@@ -163,17 +163,20 @@
         if (form.elements._honey.value) return;   // пастка для ботів
 
         const region = window.SiteRegion || {};
-        const data = new URLSearchParams({
+        const data = new FormData();
+        Object.entries({
+            access_key: form.dataset.key,
+            subject: "Комішен — " + nick.value.trim(),
+            from_name: "echoji07 — магазин",
             "Як звертатись": nick.value.trim(),
             "Де відповісти": channel,
             "Нік": handle.value.trim(),
             "Опис": task.value.trim(),
             "Країна": countryName(region.country),
             "Ціни, які бачили": { ua: "гривня", euro: "євро" }[region.value] || "долар",
-            "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська",
-            _subject: "Комішен — " + nick.value.trim(),
-            _template: "table"
-        });
+            "Мова сайту": window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "українська" : "англійська"
+        }).forEach(([name, value]) => data.append(name, value));
+        window.FormHelp.hide();
         submit.disabled = true;
         startTimer();
         // Помітка праворуч від форми (shop-log.js) з'являється одразу: якщо сторінку оновлять посеред надсилання, вона лишиться
@@ -184,7 +187,7 @@
         try {
             const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { Accept: "application/json" }, body: data, signal: stop.signal,
                 // Запит доходить, навіть якщо сторінку оновлять чи закриють (браузер дозволяє це до 64 КБ)
-                keepalive: String(data).length < 60000 });
+                keepalive: task.value.length < 15000 });
             const result = await res.json();
             if (!res.ok || String(result.success) === "false") throw new Error(result.message || res.status);
             stopTimer(true);
@@ -197,20 +200,12 @@
             console.warn(error);
             stopTimer(false);
             mark(stop.signal.aborted ? "unsure" : "failed");
-
-            const lines = [
-                "Як звертатись: " + nick.value.trim(),
-                "Де відповісти: " + channel,
-                "Нік: " + handle.value.trim(),
-                "Країна: " + countryName(region.country),
-                "Ціни, які бачили: " + ({ ua: "гривня", euro: "євро" }[region.value] || "долар"),
-                "",
-                task.value.trim()
-            ];
-            const subject = encodeURIComponent("Комішен — " + nick.value.trim());
-            const body = encodeURIComponent(lines.join("\r\n"));
-            window.location.href = "mailto:" + (form.dataset.mailto || "echoji07@gmail.com") + "?subject=" + subject + "&body=" + body;
-            setStatus("order.status.mailto");
+            setStatus(stop.signal.aborted ? "shop.form.timeout" : "order.status.failed");
+            window.FormHelp.show(form, status, {
+                subject: "Комішен — " + nick.value.trim(),
+                lines: ["Як звертатись: " + nick.value.trim(), "Де відповісти: " + channel, "Нік: " + handle.value.trim(),
+                    "Країна: " + countryName(region.country), "", task.value.trim()]
+            });
         } finally {
             clearTimeout(limit);
             submit.disabled = false;

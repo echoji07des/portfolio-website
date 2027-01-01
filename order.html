@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=0102">
-    <link rel="stylesheet" href="order.css?v=0102">
+    <link rel="stylesheet" href="order.css?v=0103">
     <link rel="stylesheet" href="theme.css?v=0102">
     <script src="prefs.js"></script>
 </head>
@@ -293,13 +293,13 @@
                 </section>
 
                 <!-- ===== Контактна форма =====
-                     Заявки надходять на пошту через сервіс FormSubmit (data-endpoint). Перший раз він надішле лист
-                     з кнопкою Activate — її треба натиснути одноразово. Якщо data-endpoint прибрати,
-                     форма відкриватиме лист у поштовій програмі відвідувача (data-mailto). -->
+                     Заявки надходять на пошту через сервіс Web3Forms (data-endpoint). data-key — публічний ключ форми,
+                     він прив'язаний до пошти echoji07@gmail.com; щоб змінити пошту, треба новий ключ на web3forms.com.
+                     Якщо заявка не надіслалась, form-help.js показує кнопки листа й Telegram (data-mailto, data-telegram). -->
                 <section class="order-contact" aria-labelledby="order-form-title">
                     <h2 class="order-form-title" id="order-form-title" data-i18n="order.form.title">Contact Form</h2>
 
-                    <form class="order-form" id="order-form" novalidate data-endpoint="https://formsubmit.co/ajax/echoji07@gmail.com" data-mailto="echoji07@gmail.com">
+                    <form class="order-form" id="order-form" novalidate data-endpoint="https://api.web3forms.com/submit" data-key="fe507880-f000-46fb-8d6d-272df3cb878b" data-mailto="echoji07@gmail.com" data-telegram="w_echoart">
                         <!-- Пастка для ботів: людина її не бачить і не заповнює -->
                         <input type="text" name="_honey" id="order-honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
                         <input class="order-field" id="order-name" name="name" type="text" autocomplete="name" required placeholder="Name*" data-i18n-placeholder="order.form.name" aria-label="Name*" data-i18n-aria="order.form.name">
@@ -585,11 +585,12 @@
         </main>
     </div>
 
-    <script src="site.js?v=1231n"></script>
+    <script src="site.js?v=0105"></script>
     <script src="search.js"></script>
     <script src="settings.js"></script>
     <script src="design.js?v=1228a"></script>
-    <script src="order.js?v=1231n"></script>
+    <script src="form-help.js?v=0101"></script>
+    <script src="order.js?v=0101"></script>
     <script src="price.js?v=price7"></script>
     <script src="calendar.js?v=cal1"></script>
 </body>

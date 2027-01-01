@@ -355,6 +355,15 @@ body.design-page:not(.menu-open) .order-layout {
     color: var(--ink);
 }
 
+/* Форма не спрацювала: кнопки «Написати листом» і «Написати в Telegram» (form-help.js) */
+.design-page .form-help {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
 .design-page .order-or {
     margin: 24px 0 0;
     text-align: center;
