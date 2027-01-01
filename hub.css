@@ -85,39 +85,40 @@ body.hub-page::after {
     margin: 0;
 }
 
-/* Inter Light, 14 / 18, letter-spacing 0.04em, колір #FFFCF9 */
-.hero-desc {
-    width: calc(526 * var(--u));
-    max-width: 100%;
+/* Опис: 16 / 22 / -2%, як основний текст на всьому сайті. Не залежить від масштабу сцени */
+body.hub-page .hero-desc {
+    width: min(660px, 50vw - 48px);   /* 2 рядки для EN і UA */
     text-align: center;
+    text-wrap: balance;
     font-family: "Inter", Arial, sans-serif;
-    font-weight: 200;
-    font-size: max(10px, calc(14 * var(--u)));
-    line-height: calc(18 * var(--u));
-    letter-spacing: 0.04em;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em !important;
     color: var(--cream);
 }
 
-/* Розміри блоку з описом задані ОКРЕМО для кожної сторони — вони не залежать один від одного,
-   тому змінювати їх можна незалежно. Текст у 2 рядки для EN і UA. */
-
-/* Design side */
-.design-side .hero-text {
-    width: calc(780 * var(--u));
+/* Вузьке вікно з двома половинами: трохи менший текст, щоб не заходив на зірку й соцмережі */
+@media (min-width: 768.02px) and (max-width: 1200px) {
+    body.hub-page .hero-desc {
+        width: calc(50vw - 100px);
+        font-size: 14px;
+        line-height: 18px;
+    }
 }
 
-.design-side .hero-desc {
-    width: calc(760 * var(--u));
+/* Половини одна під одною. На телефоні опис займає 4–5 рядків, тому половина вища на --more:
+   зірка (вона на тлі, по центру) опускається на половину цього, кнопки — на все */
+@media (max-width: 768px) {
+    body.hub-page { --more: 0px; }
+    body.hub-page .hero-desc { width: min(560px, 100vw - 32px); }
+    .hub-page .split-side { height: calc(1080 * var(--u) + var(--more)); }
+    .hub-page .btn { top: calc(795 * var(--u) + var(--more)); }
+    .hub-page .nav-chips { top: calc(914 * var(--u) + var(--more)); }
 }
 
-/* Artist side */
-.art-side .hero-text {
-    width: calc(760 * var(--u));
-}
-
-.art-side .hero-desc {
-    width: calc(740 * var(--u));
-}
+@media (max-width: 460px) { body.hub-page { --more: 72px; } }
+@media (max-width: 359px) { body.hub-page { --more: 128px; } }
 
 /* ---------- Кнопка EXPLORE (текст 24, відступи 18 / 32, відступ до стрілки 14) ---------- */
 
