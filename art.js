@@ -263,13 +263,12 @@
     // Без статі (sex не вказано) персонаж є і серед жінок, і серед чоловіків
     const matches = person => !state.sex || !person.sex || person.sex === state.sex;
 
-    // А–Я: маскот перший, далі за алфавітом поточної мови; Я–А — навпаки.
-    // За віком: хто без віку або з «??», ті в кінці
-    function byName(a, b) {
-        return (b.first ? 1 : 0) - (a.first ? 1 : 0) || a.name[lang()].localeCompare(b.name[lang()], lang());
-    }
+    // Маскот (first у characters-data.js) завжди перший, хоч яке сортування вибрано.
+    // Решта — за алфавітом поточної мови або за віком: хто без віку або з «??», ті в кінці
+    const byName = (a, b) => a.name[lang()].localeCompare(b.name[lang()], lang());
 
     function compare(a, b) {
+        if (!a.first !== !b.first) return a.first ? -1 : 1;
         if (state.sort === "az") return byName(a, b);
         if (state.sort === "za") return byName(b, a);
         const known = person => typeof person.age === "number";
