@@ -744,7 +744,7 @@
 
             "exp4.title": "Graphic Designer - Print House (Nov 2026 - Present)",
             "exp4.a": "Preparing layouts for print, designing custom print materials on request, and producing branded merchandise, from artwork setup to the finished item. I also take photos for clients and work in CorelDRAW.",
-            "exp1.title": "Freelance - Brand Designer & Design Engineer (May 2026 - Present)",
+            "exp1.title": "Freelance - UI/UX Designer (May 2026 - Present)",
             "exp1.a.name": "Garden Prostir",
             "exp1.a.text": "— end-to-end mobile website for an event agency, streamlining service discovery and boosting consultation bookings.",
             "exp1.b.name": "GD Cashmere",
@@ -1495,7 +1495,7 @@
 
             "exp4.title": "Графічна дизайнерка — поліграфія (листопад 2026 — дотепер)",
             "exp4.a": "Підготовка макетів до друку, дизайн поліграфічної продукції на замовлення та виготовлення сувенірної продукції: від підготовки макета до готового виробу. Також роблю фото для клієнтів і працюю в CorelDRAW.",
-            "exp1.title": "Фріланс — бренд-дизайнерка й дизайн-інженерка (травень 2026 — дотепер)",
+            "exp1.title": "Фріланс — UI/UX дизайнерка (травень 2026 — дотепер)",
             "exp1.a.name": "Garden Prostir",
             "exp1.a.text": "— мобільний вебсайт «під ключ» для івент-агенції, що спрощує пошук послуг і збільшує кількість записів на консультацію.",
             "exp1.b.name": "GD Cashmere",
