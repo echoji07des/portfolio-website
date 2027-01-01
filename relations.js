@@ -49,7 +49,7 @@
     // Сторінка персонажа (character.js): дошка закріплена на ньому, вибрати іншого не можна
     const LOCK = root.dataset.person || "";
     const CENTER = LOCK || "echo";
-    const mainName = person => person.name[lang()].split(" \\ ")[0];
+    const mainName = person => person.name[lang()].split(" / ")[0];
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 

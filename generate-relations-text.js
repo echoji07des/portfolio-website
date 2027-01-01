@@ -26,7 +26,7 @@ function displayName(id, language) {
     const name = relations.names && relations.names[id]
         ? relations.names[id][language]
         : person.name[language];
-    return name.split(" \\\\ ")[0];
+    return name.split(" / ")[0];
 }
 
 const pairs = relations.links

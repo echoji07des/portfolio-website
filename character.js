@@ -124,8 +124,8 @@
         return node;
     }
 
-    // «Кай Вей \\ Кеджин» → основне ім'я і кличка окремо
-    const nameOf = item => item.name[lang()].split(" \\ ");
+    // «Кай Вей / Кеджин» → основне ім'я і кличка окремо
+    const nameOf = item => item.name[lang()].split(" / ");
     const mainName = item => nameOf(item)[0];
 
     function paragraphs(target, text) {

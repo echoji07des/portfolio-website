@@ -489,7 +489,7 @@
         if (persons.length > 1) {
             const names = el("div", "atlas-persons");
             persons.forEach((item, index) => {
-                const name = button("atlas-person-name", item.name[lang()].split(" \\ ")[0], () => {
+                const name = button("atlas-person-name", item.name[lang()].split(" / ")[0], () => {
                     state.person = index;
                     renderPopup();
                     popup.querySelector("[aria-pressed=true]").focus({ preventScroll: true });

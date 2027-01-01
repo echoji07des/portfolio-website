@@ -29,9 +29,9 @@
 
 window.GALLERY = {
     // Порядок тут неважливий: на сторінці імена йдуть за алфавітом поточної мови.
-    // first: true — тег стоїть перед усіма іменами (подвійний \\ у коді = один \ на сторінці)
+    // first: true — тег стоїть перед усіма іменами
     characters: [
-        { id: "fear",    uk: 'Маскот \\ "Страх"', en: 'Mascot \\ "Fear"', first: true },
+        { id: "fear",    uk: 'Маскот / "Страх"', en: 'Mascot / "Fear"', first: true },
         { id: "gagan",   uk: "Гаган",       en: "Gagan" },
         { id: "echo",    uk: "Ехо",         en: "Echo" },
         { id: "ikari",   uk: "Ікарі",       en: "Ikari" },

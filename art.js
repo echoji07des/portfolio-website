@@ -230,8 +230,8 @@
             return row;
         }
 
-        // «Кай Вей \\ Кеджин»: основне ім'я велике, кличка після \\ — дрібніша
-        const [mainName, alias] = name.split(" \\ ");
+        // «Кай Вей / Кеджин»: основне ім'я велике, кличка після / — дрібніша
+        const [mainName, alias] = name.split(" / ");
         const title = el("h2", "character-name", linked ? undefined : mainName);
         if (linked) {
             // Ім'я — посилання на сторінку персонажа; клікабельна вся картка (character-link::after)

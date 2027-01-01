@@ -15,7 +15,7 @@
         const displayName = relations.names && relations.names[personId]
             ? relations.names[personId][language]
             : person.name[language];
-        return displayName.split(" \\\\ ")[0];
+        return displayName.split(" / ")[0];
     }
 
     const items = relations.links

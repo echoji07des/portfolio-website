@@ -19,7 +19,7 @@
    ========================================================== */
 
 window.CHARACTERS = [
-    { id: "fear", name: { uk: '"Страх" \\ Маскот', en: '"Fear" \\ Mascot' }, first: true, age: "??", height: { uk: "?? см", en: "?? cm" }, birthday: "??", type: "ENTP",
+    { id: "fear", name: { uk: '"Страх" / Маскот', en: '"Fear" / Mascot' }, first: true, age: "??", height: { uk: "?? см", en: "?? cm" }, birthday: "??", type: "ENTP",
       species: { uk: "??", en: "??" } },
     { id: "echo", name: { uk: "Ехо", en: "Echo" }, sex: "f", age: 32, height: 210, dragonSize: { uk: "3,5×15 м", en: "3.5×15 m" }, birthday: "12-30", type: "ISFJ",
       species: { uk: "Дракон • Вітряний • Йокай", en: "Dragon • Wind • Yokai" } },
@@ -33,7 +33,7 @@ window.CHARACTERS = [
       species: { uk: "Йокай", en: "Yokai" } },
     { id: "ikari", name: { uk: "Ікарі", en: "Ikari" }, sex: "m", age: 26, height: { uk: "2,8×12 м", en: "2.8×12 m" }, birthday: "01-17", type: "ISFP",
       species: { uk: "Дракон • Морський", en: "Dragon • Marine" } },
-    { id: "kai-wei", name: { uk: "Кеджин \\ Кай Вей", en: "Kyojin \\ Kai Wei" }, sex: "m", age: 27, height: 205, birthday: "05-09", type: "ESTJ",
+    { id: "kai-wei", name: { uk: "Кеджин / Кай Вей", en: "Kyojin / Kai Wei" }, sex: "m", age: 27, height: 205, birthday: "05-09", type: "ESTJ",
       species: { uk: "Людина", en: "Human" } },
     { id: "kai-wen", name: { uk: "Кай Вен", en: "Kai Wen" }, sex: "f", age: 14, height: 173, birthday: "02-05", type: "ENFP",
       species: { uk: "Людина", en: "Human" } },
