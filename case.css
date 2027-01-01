@@ -741,6 +741,12 @@
 /* Graphic Design: відступ 60px від проєкту до карток Next / Previous */
 .design-page .gfx-case > :has(+ .case-next-row) { margin-bottom: 60px; }
 
+/* Graphic Design: картки Next і Previous однакової висоти, назва в один рядок (розмір добирає next-project.js) */
+.design-page .gfx-case .case-next-row { align-items: stretch; }
+.design-page .gfx-case .case-next-row .portfolio-card { flex: 1; }
+.design-page .gfx-case .case-next-row .portfolio-card-heading { align-items: center; height: 32px; }
+.design-page .gfx-case .case-next-row .portfolio-card-heading h2 { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
 /* Graphic Design: «Previous project» — біля правого краю; у вузькій області картки стоять одна під одною */
 @container about (min-width: 901px) {
     .design-page .case-next-row .urban-next--prev { margin-left: auto; }

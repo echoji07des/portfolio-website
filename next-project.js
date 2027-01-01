@@ -27,6 +27,18 @@
     const page = (location.pathname.split("/").pop() || "").toLowerCase();
     const fileOf = href => (href || "").split(/[?#]/)[0].split("/").pop().toLowerCase();
 
+    // Обидві картки однакові: назви — в один рядок і одного розміру, за довшою (від 28px до 18px)
+    function fitTitles() {
+        const titles = [...row.querySelectorAll(".portfolio-card-heading h2")];
+        let size = 28;
+        const apply = () => titles.forEach(title => { title.style.fontSize = size + "px"; });
+        apply();
+        while (size > 18 && titles.some(title => title.scrollWidth > title.clientWidth)) {
+            size -= 1;
+            apply();
+        }
+    }
+
     fetch("portfolio.html", { cache: "no-cache" })
         .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
         .then(html => {
@@ -81,6 +93,9 @@
                 }
                 row.setAttribute("aria-label", newer && older ? "Next and previous projects" : newer ? "Next project" : "Previous project");
                 gfxMain.append(row);
+                fitTitles();
+                new ResizeObserver(fitTitles).observe(row);
+                if (document.fonts) document.fonts.ready.then(fitTitles);
             } else {
                 fillSlot(slot, newer || older, !!newer);
                 row.setAttribute("aria-label", label.textContent);
