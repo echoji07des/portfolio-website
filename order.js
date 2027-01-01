@@ -318,7 +318,18 @@
                 resetForm();
                 setStatus("order.status.sent", false);
             } catch (err) {
-                setStatus("order.status.failed", true);
+                const lines = [
+                    "Name: " + data.name,
+                    "E-mail: " + data.email,
+                    "Preferred way to contact: " + data.contact
+                ];
+                if (data.phone) lines.push("Phone: " + data.phone);
+                lines.push("", data.task);
+
+                const subject = encodeURIComponent("Order service — " + data.name);
+                const body = encodeURIComponent(lines.join("\r\n"));
+                window.location.href = "mailto:" + (form.dataset.mailto || "echoji07@gmail.com") + "?subject=" + subject + "&body=" + body;
+                setStatus("order.status.mailto", false);
             } finally {
                 submitBtn.disabled = false;
             }

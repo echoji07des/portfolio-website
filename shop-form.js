@@ -197,7 +197,20 @@
             console.warn(error);
             stopTimer(false);
             mark(stop.signal.aborted ? "unsure" : "failed");
-            setStatus(stop.signal.aborted ? "shop.form.timeout" : "order.status.failed");
+
+            const lines = [
+                "Як звертатись: " + nick.value.trim(),
+                "Де відповісти: " + channel,
+                "Нік: " + handle.value.trim(),
+                "Країна: " + countryName(region.country),
+                "Ціни, які бачили: " + ({ ua: "гривня", euro: "євро" }[region.value] || "долар"),
+                "",
+                task.value.trim()
+            ];
+            const subject = encodeURIComponent("Комішен — " + nick.value.trim());
+            const body = encodeURIComponent(lines.join("\r\n"));
+            window.location.href = "mailto:" + (form.dataset.mailto || "echoji07@gmail.com") + "?subject=" + subject + "&body=" + body;
+            setStatus("order.status.mailto");
         } finally {
             clearTimeout(limit);
             submit.disabled = false;
