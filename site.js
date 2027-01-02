@@ -12,7 +12,7 @@
     const I18N = {
         en: {
             "design.title": "Design Side",
-            "design.desc": "A portfolio of commercial and product work. Explore my branding, interfaces and front-end development — from the first idea to a finished digital product.",
+            "design.desc": "A portfolio of commercial projects. Branding, interfaces and web development that solve business problems.",
             "art.title": "Artist Side",
             "art.desc": "A personal creative space. Digital 2D illustration, original characters and the stories that reveal their world.",
             "explore": "explore",
@@ -812,7 +812,7 @@
         },
         uk: {
             "design.title": "Дизайн",
-            "design.desc": "Портфоліо комерційних та продуктових рішень. Ознайомлення з роботою над брендингом, інтерфейсами та фронтенд-розробкою — від першої ідеї до готового цифрового продукту.",
+            "design.desc": "Портфоліо комерційних проєктів. Брендинг, інтерфейси та веброзробка, що розв’язують завдання бізнесу.",
             "art.title": "Арт",
             "art.desc": "Особистий творчий простір. Цифрова 2D-ілюстрація, розробка авторських персонажів та історії, що розкривають їхній світ.",
             "explore": "відкрити",
