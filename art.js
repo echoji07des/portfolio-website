@@ -157,6 +157,50 @@
     render();
 })();
 
+/* ---------- Картки видів (дані — species-data.js): малюнок, назва й короткий опис, якщо він є ---------- */
+
+(function () {
+    "use strict";
+
+    const list = document.getElementById("species-cards");
+    const data = window.SPECIES;
+    if (!list || !data) return;
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function card(kind, lang) {
+        const photo = el("div", "character-photo");
+        if (kind.src) {
+            const img = el("img");
+            img.src = kind.src;
+            img.alt = "";   // назва є поруч
+            img.loading = "lazy";
+            photo.append(img);
+        }
+
+        const info = el("div", "character-info species-info");
+        info.append(el("h2", "character-name", kind.name[lang]));
+        if (kind.text) info.append(el("p", "species-text", kind.text[lang]));
+
+        const item = el("li", "character-card species-card");
+        item.append(photo, info);
+        return item;
+    }
+
+    function render() {
+        const lang = window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
+        list.replaceChildren(...data.map(kind => card(kind, lang)));
+    }
+
+    document.addEventListener("sitelanguagechange", render);
+    render();
+})();
+
 /* ---------- Картки персонажів (дані — characters-data.js) ---------- */
 
 (function () {

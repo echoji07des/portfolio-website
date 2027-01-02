@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=0244">
-    <link rel="stylesheet" href="art.css?v=0242">
+    <link rel="stylesheet" href="art.css?v=0102species">
     <link rel="stylesheet" href="theme.css?v=0102">
     <link rel="stylesheet" href="relations.css?v=0208">
     <link rel="stylesheet" href="universe-map.css?v=0210">
@@ -222,7 +222,8 @@
 
             </section>
             <section class="tab-panel" role="tabpanel" id="panel-species" aria-labelledby="tab-species" tabindex="0" hidden>
-                <p class="universe-empty" data-i18n="universe.empty">This section is still in the works.</p>
+                <!-- Картки видів: малює art.js, дані — species-data.js -->
+                <ul class="character-cards" id="species-cards"></ul>
             </section>
             <section class="tab-panel" role="tabpanel" id="panel-locations" aria-labelledby="tab-locations" tabindex="0" hidden>
                 <!-- Карта континенту: малює universe-map.js, дані — locations-data.js -->
@@ -246,8 +247,9 @@
     <script src="search.js?v=0216"></script>
     <script src="settings.js?v=0235"></script>
     <script src="characters-data.js?v=0101slash"></script>
+    <script src="species-data.js?v=1"></script>
     <script src="stories-data.js?v=5"></script>
-    <script src="art.js?v=0232"></script>
+    <script src="art.js?v=0102species"></script>
     <script src="gallery-data.js?v=0103"></script>
     <script src="locations-data.js?v=30"></script>
     <script src="map-art.js?v=1"></script>
