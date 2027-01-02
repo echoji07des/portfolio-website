@@ -87,7 +87,7 @@ window.ATLAS = {
                 {
                     id: "outskirts", label: { x: 205, y: 190 },
                     name: { uk: "Околиця", en: "Outskirts" },
-                    population: 320000,
+                    population: 55000,
                     text: {
                         uk: "Передмістя, що огортає місто з півночі й заходу. Тут народився й досі живе Лай Шен, бо гамір міста йому не до смаку. Є тут і безкоштовна школа, де навчаються Каші та Кай Вен.",
                         en: "The suburbs that wrap around the city from the north and west. Lai Sheng was born here and still lives here, as the noise of the city is not to his taste. There is also a free school, attended by Kashi and Kai Wen."
