@@ -1558,7 +1558,8 @@ html.font-accessible.font-accessible body [data-dys] {
 }
 
 /* Тексти для читання: повні значення з досліджень, висота росте вільно.
-   - кегль 18pt = 24px: Rello та ін. 2013 (люди з дислексією) і 2016 (усі читачі);
+   - кегль 20px: дослідження радять 18pt = 24px (Rello та ін. 2013, 2016), але разом із розрядкою це завелико
+     для довгих біографій, тому крок між звичайними 16px і 24px;
    - простір між літерами: Zorzi та ін. 2012; між словами — 3.5 від нього, бо самі літери без цього сповільнюють
      (Galliussi та ін. 2020, British Dyslexia Association); міжрядковий 1.5;
    - рядок коротший (виходить до 55 знаків): Schneps та ін. 2013;
@@ -1576,21 +1577,23 @@ html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :i
     color: var(--ink);
 }
 
-html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li)) { font-size: 24px !important; }
-html.font-accessible.font-accessible body .char-bio-page { gap: 28px; }
+html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li)) { font-size: 20px !important; }
+html.font-accessible.font-accessible body .char-bio-page { gap: 24px; }
 html.font-accessible.font-accessible body .legal-copy :is(p, ul, ol) { max-width: 740px; }
 html.font-accessible.font-accessible body .legal-copy p + p { margin-top: 24px; }
 html.font-accessible.font-accessible body .legal-copy li + li { margin-top: 12px; }
 
 @media (max-width: 900px) {
-    html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li)) { font-size: 20px !important; }
+    html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li)) { font-size: 18px !important; }
 }
 
 /* Хвостики літер заголовка («р», «у», «ф») не торкаються тексту під ним */
 html.font-accessible.font-accessible body main :is(h1, .section-title, .case-title, .gfx-title) { padding-bottom: 0.16em; }
 
-/* Теплий кремовий фон — лише у світлій темі */
-html.font-accessible:not([data-theme="dark"]) body.design-page { --paper: #FBEFDC; }
+/* Теплий кремовий фон, трохи тепліший за звичайний #FFFCF9, — лише у світлій темі. Білі картки — того самого кольору */
+html.font-accessible:not([data-theme="dark"]) body.design-page { --paper: #FDF6EA; }
+html.font-accessible:not([data-theme="dark"]) body.design-page :is(.character-card, .char-portrait) { background-color: var(--paper); }
+html.font-accessible:not([data-theme="dark"]) body.design-page .settings-panel { --s-bg: var(--paper); }
 
 /* Запас для розрядки: з проміжку під абзацом і з бічних полів кнопок — зовнішній розмір не змінюється */
 html.font-accessible.font-accessible body [data-dys-mb] { margin-bottom: var(--dys-mb) !important; }
