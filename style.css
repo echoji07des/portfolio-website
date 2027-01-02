@@ -1558,17 +1558,17 @@ html.font-accessible.font-accessible body [data-dys] {
 }
 
 /* Тексти для читання: повні значення з досліджень, висота росте вільно.
-   - кегль 16px, як на всьому сайті: дослідження радять більший (18pt, Rello та ін. 2013, 2016), але так вигляд ближчий
-     до решти сайту, а хто хоче більше — збільшує масштаб сторінки;
+   - кегль 18px, на телефоні 16px: дослідження радять 18pt = 24px (Rello та ін. 2013, 2016), але разом із розрядкою
+     це завелико для довгих біографій; головне тут — відступи;
    - простір між літерами: Zorzi та ін. 2012; між словами — 3.5 від нього, бо самі літери без цього сповільнюють
      (Galliussi та ін. 2020, British Dyslexia Association); міжрядковий 1.5;
-   - рядок коротший (виходить до 70 знаків): Schneps та ін. 2013;
+   - рядок коротший (виходить до 60 знаків): Schneps та ін. 2013;
    - лівий край рівний, правий вільний, без переносів: British Dyslexia Association;
    - теплий світлий фон: Rello і Bigham 2017. */
 html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li), .acc-body :is(p, li), .section-text p) {
     --dys-ls: 0.12em;
     --dys-ws: 0.2em;    /* разом із самим пробілом виходить близько 0.6em, тобто більше за 3.5 × 0.12 */
-    font-size: 16px !important;
+    font-size: 18px !important;
     line-height: 1.5 !important;
     text-align: left !important;
     text-align-last: auto !important;
@@ -1581,6 +1581,10 @@ html.font-accessible.font-accessible body .char-bio-page { gap: 24px; }
 html.font-accessible.font-accessible body .legal-copy :is(p, ul, ol) { max-width: 740px; }
 html.font-accessible.font-accessible body .legal-copy p + p { margin-top: 24px; }
 html.font-accessible.font-accessible body .legal-copy li + li { margin-top: 12px; }
+
+@media (max-width: 900px) {
+    html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li), .acc-body :is(p, li), .section-text p) { font-size: 16px !important; }
+}
 
 /* Хвостики літер заголовка («р», «у», «ф») не торкаються тексту під ним */
 html.font-accessible.font-accessible body main :is(h1, .section-title, .case-title, .gfx-title) { padding-bottom: 0.16em; }
