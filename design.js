@@ -11,6 +11,9 @@
 (function () {
     "use strict";
 
+    // Рік у рядку внизу сторінки — завжди поточний
+    document.querySelectorAll("[data-year]").forEach(node => { node.textContent = new Date().getFullYear(); });
+
     const body    = document.body;
     const mobile  = window.matchMedia("(max-width: 900px)");
 

@@ -794,6 +794,23 @@ body,
     transition: margin-left var(--ease);
 }
 
+/* Тихий рядок у кінці кожної сторінки: нік і правова інформація. Посередині, щоб не ховався під кнопкою меню */
+.design-page .site-end {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 24px 0;
+    border-top: 1px solid rgb(var(--ink-rgb) / 0.12);
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: rgb(var(--ink-rgb) / 0.6);
+}
+
+.design-page .site-end a { color: inherit; text-decoration: none; }
+.design-page .site-end a:is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
 /* Під час завантаження сторінки меню стає у збережений стан одразу, без анімації (клас ставить design.js) */
 .design-page.menu-no-anim .menu,
 .design-page.menu-no-anim .page,
