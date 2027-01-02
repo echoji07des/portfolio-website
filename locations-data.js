@@ -72,7 +72,7 @@ window.ATLAS = {
             id: "heiwa",
             name: { uk: "Хейва", en: "Heiwa" },
             where: { uk: "м. Хейва", en: "Heiwa" },
-            population: 2180000,
+            population: 2458600,
             text: {
                 uk: "Місто біля моря, поділене на чотири райони: північно-західний, північно-східний, південно-західний і південно-східний. На південному заході бідно, там тісняться нетрі. Південний схід, ближче до портів, значно багатший.",
                 en: "A city by the sea, divided into four districts: northwestern, northeastern, southwestern and southeastern. The southwest is poor and crowded with slums. The southeast, closer to the ports, is far wealthier."
@@ -137,7 +137,7 @@ window.ATLAS = {
             id: "snowy-mountains",
             name: { uk: "Засніжені Гори", en: "Snowy Mountains" },
             where: { uk: "Засніжені Гори", en: "Snowy Mountains" },
-            population: 14000,
+            population: 400,
             text: {
                 uk: "Закритий високогірний край, куди пускають лише за дозволом. Колись потяг доходив тільки до підніжжя, а далі йшли ще дві-три доби пішки. Гаган пройшов увесь шлях із Хейви сам, приблизно за п’ятнадцять днів.",
                 en: "A closed land high in the mountains, open only to those with a permit. The train once went no further than the foothills, with two or three more days on foot from there. Gagan walked the whole way from Heiwa alone, in about fifteen days."
