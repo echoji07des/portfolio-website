@@ -766,7 +766,9 @@
             }
         }
 
-        let cleared = null;   // щойно очищені помітки: поки нових немає, їх можна повернути
+        // Щойно очищені помітки: стрілкою їх можна повернути протягом 30 секунд або доки не з'явиться нова
+        const UNDO_TIME = 30000;
+        let cleared = null, undoTimer = 0;
 
         function update() {
             const marks = readMarks()
@@ -798,6 +800,8 @@
                 clear.insertAdjacentHTML("beforeend", '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 12.5h10L18 7M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
                 clear.addEventListener("click", () => {
                     cleared = readMarks();
+                    clearTimeout(undoTimer);
+                    undoTimer = setTimeout(() => { cleared = null; side.querySelector(".char-saved-undo")?.remove(); }, UNDO_TIME);
                     saveMarks([]);
                     activeMark = null;
                     update();
@@ -807,8 +811,10 @@
             }
             if (marks.length) cleared = null;
             if (cleared) {
-                const undo = el("button", "char-saved-undo", t("undo"));
+                const undo = el("button", "char-saved-undo");
                 undo.type = "button";
+                undo.setAttribute("aria-label", t("undo"));
+                undo.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 undo.addEventListener("click", () => { saveMarks(cleared); update(); });
                 head.append(undo);
             }

@@ -541,8 +541,8 @@ html[data-theme="dark"] .character-page .char-portrait {
     gap: 12px;
 }
 
-/* Смітник «Очистити все»: над хрестиками */
-.character-page .char-saved-clear {
+/* Смітник «Очистити все» над хрестиками; після очищення на його місці — стрілка «Повернути» */
+.character-page :is(.char-saved-clear, .char-saved-undo) {
     display: flex;
     align-items: center;
     align-self: center;
@@ -558,22 +558,18 @@ html[data-theme="dark"] .character-page .char-portrait {
     cursor: pointer;
 }
 
-.character-page .char-saved-clear .icon {
+.character-page :is(.char-saved-clear, .char-saved-undo) .icon {
     box-sizing: content-box;
     width: 20px;
     height: 20px;
     padding: 4px;
 }
 
-.character-page .char-saved-clear:is(:hover, :focus-visible) {
+.character-page :is(.char-saved-clear, .char-saved-undo):is(:hover, :focus-visible) {
     color: var(--ink);
 }
 
-.character-page .char-saved-undo {
-    margin-left: auto;
-}
-
-.character-page :is(.char-saved-undo, .char-saved-toggle) {
+.character-page .char-saved-toggle {
     padding: 0;
     border: 0;
     background: none;
