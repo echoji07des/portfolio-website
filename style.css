@@ -419,28 +419,23 @@ body.design-page .settings-panel {
 }
 
 /* «?» з підказкою: на чорному напівпрозорому тлі, білим. Показує settings.js */
-.hint-btn {
-    display: grid;
-    place-items: center;
+.hint-btn,
+.universe-page .read-hint-btn {
+    display: block;
     flex: none;
-    box-sizing: border-box;
     width: 24px;
     height: 24px;
-    margin-left: auto;
     padding: 0;
-    border: 2px solid currentColor;
+    border: 0;
     border-radius: 50%;
     background: none;
-    font: inherit;
-    font-size: 14px;
-    line-height: 1;
-    letter-spacing: 0;
     color: inherit;
     cursor: help;
 }
 
-/* Жирніший за решту тексту: перебиває загальну типографіку (theme.css) */
-html body .settings-panel .hint-btn.hint-btn { font-weight: 700 !important; }
+.hint-btn { margin-left: auto; }
+.hint-btn svg,
+.read-hint-btn svg { display: block; width: 100%; height: 100%; }
 
 .settings-row .switch { margin-right: 20px; }
 
@@ -840,9 +835,8 @@ body,
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 0 8px;
+    gap: 0 16px;
     padding: 24px 0;
-    border-top: 1px solid rgb(var(--ink-rgb) / 0.12);
     font-size: 14px;
     line-height: 22px;
     letter-spacing: -0.02em;
@@ -1592,7 +1586,8 @@ html.font-accessible.font-accessible body .legal-copy li + li { margin-top: 12px
     html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li)) { font-size: 20px !important; }
 }
 
-html.font-accessible.font-accessible body .section-text { padding-top: 12px; }   /* хвостики літер заголовка не торкаються тексту */
+/* Хвостики літер заголовка («р», «у», «ф») не торкаються тексту під ним */
+html.font-accessible.font-accessible body main :is(h1, .section-title, .case-title, .gfx-title) { padding-bottom: 0.16em; }
 
 /* Теплий кремовий фон — лише у світлій темі */
 html.font-accessible:not([data-theme="dark"]) body.design-page { --paper: #FBEFDC; }
