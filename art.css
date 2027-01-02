@@ -324,6 +324,84 @@ body.design-page.universe-page .universe-story {
     display: none;
 }
 
+/* «?» перед фільтрами персонажів: у якій послідовності читати. Наведення, фокус або дотик (art.js) */
+.universe-page .read-hint {
+    position: relative;
+    flex: none;
+}
+
+.universe-page .read-hint-btn {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--ink);
+    cursor: help;
+}
+
+.universe-page .read-hint-tip {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 12px);
+    right: -12px;
+    display: grid;
+    gap: 12px;
+    box-sizing: border-box;
+    width: min(320px, 100vw - 32px);
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    text-align: left;
+    color: #FFFFFF;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+/* Невидимий місток: підказка не зникає, поки курсор іде до неї від «?» */
+.universe-page .read-hint-tip::before {
+    content: "";
+    position: absolute;
+    inset: -12px 0 auto;
+    height: 12px;
+}
+
+.universe-page .read-hint-tip ol {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding-left: 18px;
+}
+
+.universe-page .read-hint-tip p { margin: 0; }
+
+.universe-page .read-hint.is-open .read-hint-tip,
+.universe-page .read-hint-btn:focus-visible + .read-hint-tip {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (hover: hover) {
+    .universe-page .read-hint:hover .read-hint-tip {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
 /* «Скинути фільтри» ліворуч від стрілок: як у галереї */
 .universe-page .character-reset {
     padding: 0;

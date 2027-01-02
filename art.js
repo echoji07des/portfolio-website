@@ -276,6 +276,17 @@
         return (a.age - b.age) * (state.sort === "old" ? -1 : 1) || byName(a, b);
     }
 
+    // «?» з порядком читання: на телефоні наведення немає, тому відкривається дотиком
+    const hint = document.getElementById("read-hint");
+    const hintBtn = hint.querySelector("button");
+    const openHint = open => {
+        hint.classList.toggle("is-open", open);
+        hintBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    hintBtn.addEventListener("click", () => openHint(!hint.classList.contains("is-open")));
+    document.addEventListener("click", event => { if (!hint.contains(event.target)) openHint(false); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") { openHint(false); hintBtn.blur(); } });
+
     const toggle = document.getElementById("character-sort");
     const menu = document.getElementById("character-sort-menu");
     const reset = document.getElementById("character-reset");

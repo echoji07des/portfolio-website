@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=0231">
-    <link rel="stylesheet" href="art.css?v=0218">
+    <link rel="stylesheet" href="art.css?v=0232">
     <link rel="stylesheet" href="theme.css?v=0102">
     <link rel="stylesheet" href="relations.css?v=0208">
     <link rel="stylesheet" href="universe-map.css?v=0210">
@@ -190,6 +190,20 @@
                     <div class="portfolio-filter-row" id="character-filters">
                         <!-- З'являється, коли вибрано стать або сортування, відмінне від «А–Я» -->
                         <button type="button" class="character-reset" id="character-reset" data-i18n="gallery.reset" hidden>Reset filters</button>
+                        <!-- Підказка «?»: порядок читання. Той самий порядок — у about.html (artabout.uni2a–uni3), міняти разом -->
+                        <div class="read-hint" id="read-hint">
+                            <button type="button" class="read-hint-btn" aria-label="Which order to read in" data-i18n-aria="character.order" aria-describedby="read-hint-tip" aria-expanded="false">?</button>
+                            <div class="read-hint-tip" id="read-hint-tip" role="tooltip">
+                                <p data-i18n="character.order">Which order to read in</p>
+                                <ol>
+                                    <li data-i18n="character.order.1">Echo</li>
+                                    <li data-i18n="character.order.2">Hiroshi, Shugo, Ikari, Kashi</li>
+                                    <li data-i18n="character.order.3">Toko and Tenshi, Kyojin and Kai Wen</li>
+                                    <li data-i18n="character.order.4">Lai Sheng, Gagan, Miran, Hokka, Wang Mo and Fuyo</li>
+                                </ol>
+                                <p data-i18n="character.order.note">You can read in any order, but this way the story unfolds gradually.</p>
+                            </div>
+                        </div>
                         <div class="portfolio-sort-control">
                             <button type="button" class="portfolio-sort" id="character-sort" aria-label="Sort characters" title="Sort characters" aria-haspopup="menu" aria-expanded="false" aria-controls="character-sort-menu" data-i18n-aria="character.sort" data-i18n-title="character.sort">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19V5m0 0L3.5 8.5M7 5l3.5 3.5M17 5v14m0 0 3.5-3.5M17 19l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -238,12 +252,12 @@
         </footer>
     </div>
 
-    <script src="site.js?v=0230"></script>
+    <script src="site.js?v=0232"></script>
     <script src="search.js?v=0216"></script>
     <script src="settings.js"></script>
     <script src="characters-data.js?v=0101slash"></script>
     <script src="stories-data.js?v=5"></script>
-    <script src="art.js?v=0103"></script>
+    <script src="art.js?v=0232"></script>
     <script src="gallery-data.js?v=0103"></script>
     <script src="locations-data.js?v=30"></script>
     <script src="map-art.js?v=1"></script>
