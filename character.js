@@ -664,10 +664,14 @@
             pageEnd.observe(pagers[0]);
         }
 
+        // Попередження і примітка про спільну біографію: лише на першій сторінці
+        const notes = el("div", "char-bio-notes");
+
         // toStart — і догори, і донизу: перехід зі змісту завжди показує початок сторінки
         function showPage(next, scrollUp, toStart) {
             page = Math.max(0, Math.min(pageCount - 1, next));
             savePage(page);
+            notes.hidden = page > 0;
             const gate = closedGate(page);
             gateLayer.remove();
             pages.forEach((node, i) => {
@@ -859,7 +863,6 @@
         if (parts) head.classList.add("is-part");
         head.append(...(parts ? [partLabel, titleNode] : [titleNode]));
         // Попередження про важкі сцени й позначка, що біографія спільна
-        const notes = el("div", "char-bio-notes");
         const pair = own && people.find(item => item.id === bios[person.id].pair);
         if (own && bios[person.id].warning) notes.append(el("p", "", bios[person.id].warning[lang()]));
         if (pair) {

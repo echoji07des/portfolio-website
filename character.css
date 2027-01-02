@@ -447,6 +447,7 @@ html[data-theme="dark"] .character-page .char-portrait {
     gap: 16px;
 }
 
+.character-page .char-bio-notes[hidden],
 .character-page .char-bio-page[hidden] {
     display: none;
 }
