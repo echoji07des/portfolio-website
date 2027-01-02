@@ -337,11 +337,12 @@ body.design-page.universe-page .universe-story {
     width: 24px;
     height: 24px;
     padding: 0;
-    border: 1px solid var(--ink);
+    border: 2px solid var(--ink);
     border-radius: 50%;
     background: none;
     font: inherit;
     font-size: 14px;
+    font-weight: 700 !important;
     line-height: 1;
     letter-spacing: 0;
     color: var(--ink);

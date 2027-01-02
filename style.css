@@ -428,7 +428,7 @@ body.design-page .settings-panel {
     height: 24px;
     margin-left: auto;
     padding: 0;
-    border: 1px solid currentColor;
+    border: 2px solid currentColor;
     border-radius: 50%;
     background: none;
     font: inherit;
@@ -438,6 +438,9 @@ body.design-page .settings-panel {
     color: inherit;
     cursor: help;
 }
+
+/* Жирніший за решту тексту: перебиває загальну типографіку (theme.css) */
+html body .settings-panel .hint-btn.hint-btn { font-weight: 700 !important; }
 
 .settings-row .switch { margin-right: 20px; }
 
