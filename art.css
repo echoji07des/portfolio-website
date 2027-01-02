@@ -524,7 +524,7 @@ html[data-theme="dark"] :is(.universe-page, .shop-page) .story-status.is-active:
     overflow: hidden;
     border: 1px solid var(--ink);
     border-radius: 12px;
-    background: #FFFFFF;
+    background: var(--paper);
 }
 
 html[data-theme="dark"] :is(.universe-page, .shop-page) .character-card {

@@ -62,7 +62,7 @@
     overflow: hidden;
     border: 1px solid var(--ink);
     border-radius: 12px;
-    background: #FFFFFF;
+    background: var(--paper);
 }
 
 html[data-theme="dark"] .character-page .char-portrait {
