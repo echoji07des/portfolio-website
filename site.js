@@ -303,7 +303,7 @@
             "settings.title": "Settings",
             "settings.font": "Easy reading",
             "settings.theme": "Light / Dark theme",
-            "settings.font.hint": "For dyslexia, weak eyesight or tired eyes. Dyslexia makes it harder to recognise letters and words. Here long texts are larger, with more space between letters, words and lines, even left alignment and a warm background.",
+            "settings.font.hint": "For dyslexia, weak eyesight or tired eyes. Dyslexia makes it harder to recognise letters and words. Here long texts have more space between letters, words and lines, even left alignment and a warm background.",
             "settings.theme.hint": "Most people read long texts more easily in the light theme. For dyslexia, it’s also worth starting with it together with “Easy reading”. The dark theme can suit you better with cataracts or if bright screens are uncomfortable. Choose what feels easier for you.",
 
             "about.open": "Open to work",
@@ -1103,7 +1103,7 @@
             "settings.title": "Налаштування",
             "settings.font": "Зручне читання",
             "settings.theme": "Світла / темна тема",
-            "settings.font.hint": "Для дислексії, слабкого зору чи втомлених очей. Дислексія — це коли важче розпізнавати літери й слова. Тут довгі тексти більші, з простором між літерами, словами й рядками, рівним лівим краєм і теплим фоном.",
+            "settings.font.hint": "Для дислексії, слабкого зору чи втомлених очей. Дислексія — це коли важче розпізнавати літери й слова. Тут у довгих текстах більше простору між літерами, словами й рядками, рівний лівий край і теплий фон.",
             "settings.theme.hint": "Більшості людей довгі тексти легше читати у світлій темі. За дислексії теж варто почати з неї разом із «Зручним читанням». Темна може бути зручнішою при катаракті або якщо яскравий екран ріже очі. Обирайте, як легше саме вам.",
 
             "about.open": "Відкрита до роботи",
