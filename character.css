@@ -541,7 +541,7 @@ html[data-theme="dark"] .character-page .char-portrait {
     gap: 12px;
 }
 
-/* Смітник «Очистити все»: над хрестиками, підпис ліворуч від іконки лише при наведенні */
+/* Смітник «Очистити все»: над хрестиками */
 .character-page .char-saved-clear {
     display: flex;
     align-items: center;
@@ -565,18 +565,8 @@ html[data-theme="dark"] .character-page .char-portrait {
     padding: 4px;
 }
 
-.character-page .char-saved-tip {
-    opacity: 0;
-    white-space: nowrap;
-    transition: opacity 0.2s ease;
-}
-
 .character-page .char-saved-clear:is(:hover, :focus-visible) {
     color: var(--ink);
-}
-
-.character-page .char-saved-clear:is(:hover, :focus-visible) .char-saved-tip {
-    opacity: 1;
 }
 
 .character-page .char-saved-undo {

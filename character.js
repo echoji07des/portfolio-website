@@ -790,12 +790,11 @@
             toggle.addEventListener("click", () => { savedOpen = !savedOpen; update(); });
             const head = el("div", "char-saved-head");
             head.append(title);
-            // Помічено більше двох речень — праворуч смітник; підпис «Очистити все» з'являється при наведенні
+            // Помічено більше двох речень — праворуч смітник без підпису (назва — лише для програм читання з екрана)
             if (marks.length > 2) {
                 const clear = el("button", "char-saved-clear");
                 clear.type = "button";
                 clear.setAttribute("aria-label", t("clear"));
-                clear.append(el("span", "char-saved-tip", t("clear")));
                 clear.insertAdjacentHTML("beforeend", '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 12.5h10L18 7M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
                 clear.addEventListener("click", () => {
                     cleared = readMarks();
