@@ -363,7 +363,7 @@ body.design-page .settings {
 .settings-panel {
     display: flex;
     flex-direction: column;
-    width: 360px;
+    width: max-content;
     height: 136px;
     max-width: calc(100vw - 32px);
     overflow: hidden;
@@ -418,13 +418,51 @@ body.design-page .settings-panel {
     white-space: nowrap;
 }
 
-.settings-go {
-    display: block;
+/* «?» з підказкою: на чорному напівпрозорому тлі, білим. Показує settings.js */
+.hint-btn {
+    display: grid;
+    place-items: center;
     flex: none;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
     margin-left: auto;
-    padding-left: 12px;
-    color: var(--s-ink);
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: inherit;
+    cursor: help;
 }
+
+.settings-row .switch { margin-right: 20px; }
+
+.hint-tip {
+    position: fixed;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(360px, 100vw - 32px);
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);   /* щоб не зливалася з темною темою */
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+    color: #FFFFFF;
+    pointer-events: none;
+}
+
+.hint-tip[hidden] { display: none; }
 
 .switch {
     position: relative;

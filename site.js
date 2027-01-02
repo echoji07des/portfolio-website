@@ -303,6 +303,8 @@
             "settings.title": "Settings",
             "settings.font": "Dyslexia",
             "settings.theme": "Light / Dark theme",
+            "settings.font.hint": "Dyslexia makes it harder to recognise letters and words. It has nothing to do with intelligence. This mode adds more space between letters and lines and turns on the clear Andika typeface: it can make reading easier.",
+            "settings.theme.hint": "Most people read long texts more easily in the light theme. For dyslexia, a warm light background is also worth trying first. The dark theme can suit you better with cataracts or if bright screens are uncomfortable. Choose what feels easier for you.",
 
             "about.open": "Open to work",
             "about.available": "Available: Mon-fri (10AM - 6PM)",
@@ -1101,6 +1103,8 @@
             "settings.title": "Налаштування",
             "settings.font": "Дислексія",
             "settings.theme": "Світла / темна тема",
+            "settings.font.hint": "Дислексія — це коли важче розпізнавати літери й слова. З інтелектом вона не пов’язана. Цей режим додає простору між літерами й рядками та вмикає чіткий шрифт Andika: так читати може бути легше.",
+            "settings.theme.hint": "Більшості людей довгі тексти легше читати у світлій темі. За дислексії теж варто почати зі світлого теплого фону. Темна може бути зручнішою при катаракті або якщо яскравий екран ріже очі. Обирайте, як легше саме вам.",
 
             "about.open": "Відкрита до роботи",
             "about.available": "Доступна: пн–пт (10:00 – 18:00)",

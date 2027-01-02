@@ -6,7 +6,7 @@
     <title>GD Cashmere — echoji07</title>
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=0231">
+    <link rel="stylesheet" href="style.css?v=0235">
     <link rel="stylesheet" href="theme.css?v=0102">
     <link rel="stylesheet" href="case.css?v=0104">
     <script src="prefs.js"></script>
@@ -112,13 +112,13 @@
                             <span class="settings-icon settings-icon--text" aria-hidden="true">Aa</span>
                             <span class="settings-label" id="label-font" data-i18n="settings.font">Dyslexia</span>
                             <button type="button" class="switch" id="switch-font" role="switch" aria-checked="false" aria-labelledby="label-font"><span class="switch-knob"></span></button>
-                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                            <button type="button" class="hint-btn" data-hint="settings.font.hint" aria-label="Dyslexia makes it harder to recognise letters and words. It has nothing to do with intelligence. This mode adds more space between letters and lines and turns on the clear Andika typeface: it can make reading easier." data-i18n-aria="settings.font.hint">?</button>
                         </div>
                         <div class="settings-row">
                             <svg class="icon settings-icon" aria-hidden="true"><use href="#i-contrast"/></svg>
                             <span class="settings-label" id="label-theme" data-i18n="settings.theme">Light / Dark theme</span>
                             <button type="button" class="switch" id="switch-theme" role="switch" aria-checked="false" aria-labelledby="label-theme"><span class="switch-knob"></span></button>
-                            <span class="settings-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                            <button type="button" class="hint-btn" data-hint="settings.theme.hint" aria-label="Most people read long texts more easily in the light theme. For dyslexia, a warm light background is also worth trying first. The dark theme can suit you better with cataracts or if bright screens are uncomfortable. Choose what feels easier for you." data-i18n-aria="settings.theme.hint">?</button>
                         </div>
                     </div>
                 </div>
@@ -370,9 +370,9 @@
         </footer>
     </div>
 
-    <script src="site.js?v=0233"></script>
+    <script src="site.js?v=0235"></script>
     <script src="search.js?v=0216"></script>
-    <script src="settings.js"></script>
+    <script src="settings.js?v=0235"></script>
     <script src="design.js?v=0231"></script>
     <script src="case.js"></script>
     <script src="velox.js?v=0102"></script>
