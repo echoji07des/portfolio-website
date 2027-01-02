@@ -645,7 +645,7 @@ html[data-theme="dark"] :is(.universe-page, .shop-page) .character-card {
     vertical-align: 1.5px;   /* крапка лишається посередині рядка */
 }
 
-/* Режим Dyslexia: у шрифті Andika крапка стоїть вище, тому опускаємо */
+/* Режим «Зручне читання»: у шрифті Andika крапка стоїть вище, тому опускаємо */
 html.font-accessible :is(.universe-page, .shop-page) .character-dot {
     vertical-align: 0;
 }

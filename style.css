@@ -1539,7 +1539,7 @@ html[lang="uk"] .design-page .skills {
     }
 }
 
-/* ---------- Режим «Dyslexia / Дислексія» (тумблер у Settings) ----------
+/* ---------- Режим «Зручне читання / Easy reading» (тумблер у Settings) ----------
    Andika — шрифт для тих, кому важко читати: літери не схожі одна на одну, є латиниця й кирилиця.
    Кернінг, проміжки між словами й міжрядковий — свої, не залежать від основного шрифту сайту. Точні значення
    для кожного тексту ставить dyslexia.js (--dys-*), щоб блоки лишалися того самого розміру; тут — запасні.
@@ -1559,6 +1559,40 @@ html.font-accessible.font-accessible body [data-dys] {
     font-size: var(--dys-fs) !important;
     line-height: var(--dys-lh) !important;
 }
+
+/* Тексти для читання: повні значення з досліджень, висота росте вільно.
+   - кегль 18pt = 24px: Rello та ін. 2013 (люди з дислексією) і 2016 (усі читачі);
+   - простір між літерами: Zorzi та ін. 2012; між словами — 3.5 від нього, бо самі літери без цього сповільнюють
+     (Galliussi та ін. 2020, British Dyslexia Association); міжрядковий 1.5;
+   - рядок коротший (виходить до 55 знаків): Schneps та ін. 2013;
+   - лівий край рівний, правий вільний, без переносів: British Dyslexia Association;
+   - теплий світлий фон: Rello і Bigham 2017. */
+html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li), .acc-body :is(p, li), .section-text p) {
+    --dys-ls: 0.12em;
+    --dys-ws: 0.2em;    /* разом із самим пробілом виходить близько 0.6em, тобто більше за 3.5 × 0.12 */
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    text-align-last: auto !important;
+    hyphens: manual !important;
+    -webkit-hyphens: manual !important;
+    color: var(--ink);
+}
+
+html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li)) { font-size: 24px !important; }
+html.font-accessible.font-accessible body .char-bio-page { gap: 28px; }
+html.font-accessible.font-accessible body .legal-copy :is(p, ul, ol) { max-width: 740px; }
+html.font-accessible.font-accessible body .legal-copy p + p { margin-top: 24px; }
+html.font-accessible.font-accessible body .legal-copy li + li { margin-top: 12px; }
+
+@media (max-width: 900px) {
+    html.font-accessible.font-accessible body :is(.char-bio-page > p, .legal-copy :is(p, li)) { font-size: 20px !important; }
+}
+
+html.font-accessible.font-accessible body .section-text { padding-top: 12px; }   /* хвостики літер заголовка не торкаються тексту */
+
+/* Теплий кремовий фон — лише у світлій темі */
+html.font-accessible:not([data-theme="dark"]) body.design-page { --paper: #FBEFDC; }
 
 /* Запас для розрядки: з проміжку під абзацом і з бічних полів кнопок — зовнішній розмір не змінюється */
 html.font-accessible.font-accessible body [data-dys-mb] { margin-bottom: var(--dys-mb) !important; }

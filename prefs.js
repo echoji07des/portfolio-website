@@ -1,6 +1,6 @@
 /* ==========================================================
    Налаштування відвідувача (зберігаються в браузері):
-   1) Dyslexia — шрифт Andika зі своїм кернінгом і міжрядковим (стилі — style.css, підгін під блоки — dyslexia.js)
+   1) «Зручне читання» — шрифт Andika, більші відступи й тексти, теплий фон (стилі — style.css, підгін під блоки — dyslexia.js)
    2) Light / Dark theme — ставить data-theme="light" або "dark" на <html>.
       Стилі темної теми — у theme.css і case.css:
           html[data-theme="dark"] { ... }
@@ -131,7 +131,7 @@
         // Скрипт підгону міряє текст вже готовим шрифтом, тому чекаємо на стилі (або помилку — тоді з Verdana)
         link.onload = link.onerror = function () {
             var script = document.createElement("script");
-            script.src = "dyslexia.js?v=2";
+            script.src = "dyslexia.js?v=0236";
             document.head.appendChild(script);
         };
         document.head.appendChild(link);
