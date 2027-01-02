@@ -72,7 +72,7 @@ window.ATLAS = {
             id: "heiwa",
             name: { uk: "Хейва", en: "Heiwa" },
             where: { uk: "м. Хейва", en: "Heiwa" },
-            population: 2458600,
+            population: 2200000,
             text: {
                 uk: "Місто біля моря, поділене на чотири райони: північно-західний, північно-східний, південно-західний і південно-східний. На південному заході бідно, там тісняться нетрі. Південний схід, ближче до портів, значно багатший.",
                 en: "A city by the sea, divided into four districts: northwestern, northeastern, southwestern and southeastern. The southwest is poor and crowded with slums. The southeast, closer to the ports, is far wealthier."
