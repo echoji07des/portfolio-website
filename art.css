@@ -372,6 +372,8 @@ body.design-page.universe-page .universe-story {
     transition: opacity 0.2s ease, visibility 0.2s;
 }
 
+html[lang="en"] .universe-page .read-hint-tip { max-width: min(480px, 100vw - 72px); }   /* англійський текст довший */
+
 /* Невидимий місток: підказка не зникає, поки курсор іде до неї від «?» */
 .universe-page .read-hint-tip::before {
     content: "";
