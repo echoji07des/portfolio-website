@@ -201,7 +201,8 @@
 
 /* ---------- Картки адоптів (дані — adopts-data.js): «ADOPT #номер - назва», ціна й статус.
    Картка веде на сторінку адопту (adopt.html, adopt.js).
-   Фільтр за типом і сортування за ціною; знята галочка — усі адопти в порядку з adopts-data.js ---------- */
+   Фільтр за типом і сортування за ціною; знята галочка — усі адопти в порядку з adopts-data.js.
+   На сторінці PAGE карток, далі — гортання під ними ---------- */
 
 (function () {
     "use strict";
@@ -264,7 +265,10 @@
         list.classList.toggle("is-region-pending", prices.region() === "pending");
         const shown = adopts.filter(adopt => !state.type || (adopt.types || []).includes(state.type));
         if (state.sort) shown.sort((a, b) => (a.price.usd - b.price.usd) * (state.sort === "desc" ? -1 : 1));
-        list.replaceChildren(...shown.map(card));
+        const pages = Math.max(1, Math.ceil(shown.length / PAGE));
+        state.page = Math.min(state.page, pages - 1);
+        list.replaceChildren(...shown.slice(state.page * PAGE, (state.page + 1) * PAGE).map(card));
+        drawPager(pages);
 
         hideSwitch.setAttribute("aria-checked", state.hide ? "true" : "false");
         label.textContent = t("shop.adopt." + (state.type || "all"));
@@ -272,10 +276,51 @@
         sortMenu.querySelectorAll("button").forEach(btn => btn.setAttribute("aria-checked", btn.dataset.sort === state.sort ? "true" : "false"));
     }
 
+    // Гортання: ← · 1 2 · →, як у біографіях. Одна сторінка — гортання не видно
+    function drawPager(pages) {
+        pager.hidden = pages < 2;
+        const button = (className, go) => {
+            const btn = el("button", className);
+            btn.type = "button";
+            btn.addEventListener("click", () => openPage(go));
+            return btn;
+        };
+        const arrow = (way, key) => {
+            const btn = button("adopt-pager-btn", state.page + way);
+            btn.setAttribute("aria-label", t(key));
+            btn.innerHTML = '<svg class="icon' + (way < 0 ? " icon-back" : "") + '" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
+            btn.disabled = state.page + way < 0 || state.page + way >= pages;
+            return btn;
+        };
+        const nums = el("div", "adopt-pager-nums");
+        for (let i = 0; i < pages; i++) {
+            const num = button("adopt-pager-num", i);
+            num.textContent = i + 1;
+            num.setAttribute("aria-label", t("shop.adopt.page").replace("{n}", i + 1));
+            if (i === state.page) num.setAttribute("aria-current", "page");
+            nums.append(num);
+        }
+        pager.replaceChildren(arrow(-1, "shop.adopt.prev"), nums, arrow(1, "shop.adopt.next"));
+    }
+
+    function openPage(next) {
+        state.page = next;
+        // Щоб після перегляду адопту повернутися на ту саму сторінку
+        try { sessionStorage.setItem(PAGE_KEY, next); } catch (e) { /* приватний режим */ }
+        render();
+        pager.querySelector('[aria-current="page"]').focus({ preventScroll: true });
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: list.getBoundingClientRect().top + window.scrollY - 24, behavior: calm ? "auto" : "smooth" });
+    }
+
     // Повторний клік по вибраному пункту знімає галочку
     // hide — тумблер «Ховати делікатне»: увімкнений, доки людина сама не вимкне; вибір пам'ятає браузер
     const HIDE_KEY = "echoji07-adopts-sensitive";
-    const state = { type: "", sort: "", hide: true };
+    const PAGE = 16;   // карток на сторінці: чотири ряди по чотири
+    const PAGE_KEY = "echoji07-adopts-page";
+    const pager = document.getElementById("adopt-pager");
+    const state = { type: "", sort: "", hide: true, page: 0 };
+    try { state.page = Number(sessionStorage.getItem(PAGE_KEY)) || 0; } catch (e) { /* приватний режим */ }
     try { state.hide = localStorage.getItem(HIDE_KEY) !== "show"; } catch (e) { /* приватний режим */ }
     const hideSwitch = document.getElementById("adopt-hide");
     const label = document.getElementById("adopt-type-label");
@@ -309,6 +354,7 @@
             const btn = event.target.closest("button");
             if (!btn) return;
             state[key] = state[key] === btn.dataset[key] ? "" : btn.dataset[key];
+            state.page = 0;
             render();
             setMenu(toggle, menu, false);
             toggle.focus();

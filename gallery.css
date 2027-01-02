@@ -676,6 +676,69 @@ body.shop-page .shop-faq .acc-body .shop-acc-lead {
     display: none;
 }
 
+/* Сторінки адоптів: вигляд як у гортання біографій (character.css, .char-pager) */
+.shop-page .adopt-pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgb(var(--ink-rgb) / 0.12);
+}
+
+.shop-page .adopt-pager[hidden],
+.shop-page .adopt-cards[hidden] + .adopt-pager {
+    display: none;
+}
+
+.shop-page .adopt-pager button {
+    padding: 4px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.shop-page .adopt-pager .adopt-pager-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0 -8px;
+    padding: 0;
+}
+
+.shop-page .adopt-pager .adopt-pager-btn:disabled {
+    opacity: 0.24;
+    cursor: default;
+}
+
+.shop-page .adopt-pager-nums {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+}
+
+.shop-page .adopt-pager .adopt-pager-num {
+    min-width: 28px;
+    color: rgb(var(--ink-rgb) / 0.4);
+}
+
+.shop-page .adopt-pager .adopt-pager-num:is(:hover, [aria-current="page"]) {
+    color: var(--ink);
+}
+
+.shop-page .adopt-pager .adopt-pager-num[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
 /* Лінія між малюнком і підписом */
 .shop-page .adopt-cards .character-info {
     border-top: 1px solid var(--ink);
