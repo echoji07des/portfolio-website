@@ -20,6 +20,8 @@
    regions       зони, на які можна натиснути: zone — контур, view — що видно зблизька, lines — межі районів,
                  districts — частини міста з власним описом. Контури й межі видно лише після натискання;
                  label — де стоїть невидима кнопка для клавіатури
+                 population — скільки жителів, приблизно (і в regions, і в districts; за бажанням). Звідки числа — у species-data.js.
+                 Хейва — лише чотири райони, без околиці
    marks         підписи без картки: племена, порт
    places        точки. region — у якій зоні; people — чиї картки показати (id з characters-data.js), [] — лише опис;
                  kind — чий це дім або що це; where — адреса внизу картки (без неї береться where зони); text — про місце; event — важлива подія (за бажанням);
@@ -70,6 +72,7 @@ window.ATLAS = {
             id: "heiwa",
             name: { uk: "Хейва", en: "Heiwa" },
             where: { uk: "м. Хейва", en: "Heiwa" },
+            population: 2180000,
             text: {
                 uk: "Місто біля моря, поділене на чотири райони: північно-західний, північно-східний, південно-західний і південно-східний. На південному заході бідно, там тісняться нетрі. Південний схід, ближче до портів, значно багатший.",
                 en: "A city by the sea, divided into four districts: northwestern, northeastern, southwestern and southeastern. The southwest is poor and crowded with slums. The southeast, closer to the ports, is far wealthier."
@@ -84,6 +87,7 @@ window.ATLAS = {
                 {
                     id: "outskirts", label: { x: 205, y: 190 },
                     name: { uk: "Околиця", en: "Outskirts" },
+                    population: 320000,
                     text: {
                         uk: "Передмістя, що огортає місто з півночі й заходу. Тут народився й досі живе Лай Шен, бо гамір міста йому не до смаку. Є тут і безкоштовна школа, де навчаються Каші та Кай Вен.",
                         en: "The suburbs that wrap around the city from the north and west. Lai Sheng was born here and still lives here, as the noise of the city is not to his taste. There is also a free school, attended by Kashi and Kai Wen."
@@ -133,6 +137,7 @@ window.ATLAS = {
             id: "snowy-mountains",
             name: { uk: "Засніжені Гори", en: "Snowy Mountains" },
             where: { uk: "Засніжені Гори", en: "Snowy Mountains" },
+            population: 14000,
             text: {
                 uk: "Закритий високогірний край, куди пускають лише за дозволом. Колись потяг доходив тільки до підніжжя, а далі йшли ще дві-три доби пішки. Гаган пройшов увесь шлях із Хейви сам, приблизно за п’ятнадцять днів.",
                 en: "A closed land high in the mountains, open only to those with a permit. The train once went no further than the foothills, with two or three more days on foot from there. Gagan walked the whole way from Heiwa alone, in about fifteen days."

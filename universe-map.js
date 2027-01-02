@@ -23,8 +23,8 @@
     const CARD_Y = 0.42, PIN_LOW = 0.88;   // центр картки — на рівні очей, трохи вище середини карти; нижче PIN_LOW точка під нею не опускається
     const lang = () => window.SiteI18n && window.SiteI18n.getLang() === "uk" ? "uk" : "en";
     const TEXT = {
-        uk: { places: "Запропоновані локації", arts: "Арти", noArts: "Артів із цього місця ще немає.", prev: "Попередні", next: "Наступні", gallery: "Галерея", bio: "Біографія", close: "Закрити", km: "км", zoom: "Масштаб", zoomIn: "Наблизити", zoomOut: "Віддалити", zoomFit: "Повернути 100%", map: "Карта континенту", days: "днів пішки", scale: "Масштаб", measure: "Виміряти відстань", steps: ["Натисніть першу точку", "Тепер натисніть другу", "Натисніть ще раз, щоб виміряти знову"], walk: { one: "день пішки", few: "дні пішки", many: "днів пішки", other: "дня пішки" }, hours: "год пішки", minutes: "хв пішки", n: "Пн", e: "Сх", s: "Пд", w: "Зх" },
-        en: { places: "Suggested locations", arts: "Artworks", noArts: "No artworks of this place yet.", prev: "Previous", next: "Next", gallery: "Gallery", bio: "Biography", close: "Close", km: "km", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", zoomFit: "Back to 100%", map: "Map of the continent", days: "days on foot", scale: "Scale", measure: "Measure distance", steps: ["Click the first point", "Now click the second one", "Click again to measure anew"], walk: { one: "day on foot", other: "days on foot" }, hours: "h on foot", minutes: "min on foot", n: "N", e: "E", s: "S", w: "W" }
+        uk: { places: "Запропоновані локації", population: "Населення", arts: "Арти", noArts: "Артів із цього місця ще немає.", prev: "Попередні", next: "Наступні", gallery: "Галерея", bio: "Біографія", close: "Закрити", km: "км", zoom: "Масштаб", zoomIn: "Наблизити", zoomOut: "Віддалити", zoomFit: "Повернути 100%", map: "Карта континенту", days: "днів пішки", scale: "Масштаб", measure: "Виміряти відстань", steps: ["Натисніть першу точку", "Тепер натисніть другу", "Натисніть ще раз, щоб виміряти знову"], walk: { one: "день пішки", few: "дні пішки", many: "днів пішки", other: "дня пішки" }, hours: "год пішки", minutes: "хв пішки", n: "Пн", e: "Сх", s: "Пд", w: "Зх" },
+        en: { places: "Suggested locations", population: "Population", arts: "Artworks", noArts: "No artworks of this place yet.", prev: "Previous", next: "Next", gallery: "Gallery", bio: "Biography", close: "Close", km: "km", zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", zoomFit: "Back to 100%", map: "Map of the continent", days: "days on foot", scale: "Scale", measure: "Measure distance", steps: ["Click the first point", "Now click the second one", "Click again to measure anew"], walk: { one: "day on foot", other: "days on foot" }, hours: "h on foot", minutes: "min on foot", n: "N", e: "E", s: "S", w: "W" }
     };
     const t = key => TEXT[lang()][key];
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -566,6 +566,8 @@
         text.append(el("h2", "atlas-title", about.name[lang()]));
         if (part) text.append(el("h3", "atlas-part", part.name[lang()]));
         text.append(el("p", "atlas-text", (part || about).text[lang()]));
+        const population = !state.place && (part || about).population;
+        if (population) text.append(el("p", "atlas-population", t("population") + ": ≈\u00A0" + population.toLocaleString(lang() === "uk" ? "uk-UA" : "en-US")));
 
         const items = state.place ? artsOf(state.place).map(artThumb)
             : (region ? data.places.filter(place => place.region === region.id) : shuffled).map(placeThumb);
