@@ -567,7 +567,7 @@
         if (part) text.append(el("h3", "atlas-part", part.name[lang()]));
         text.append(el("p", "atlas-text", (part || about).text[lang()]));
         const population = !state.place && (part || about).population;
-        if (population) text.append(el("p", "atlas-population", t("population") + ": ≈\u00A0" + population.toLocaleString(lang() === "uk" ? "uk-UA" : "en-US")));
+        if (population) text.append(el("p", "atlas-population", t("population") + ": " + new Intl.NumberFormat(lang() === "uk" ? "uk-UA" : "en-US", { notation: "compact", maximumFractionDigits: 1 }).format(population)));
 
         const items = state.place ? artsOf(state.place).map(artThumb)
             : (region ? data.places.filter(place => place.region === region.id) : shuffled).map(placeThumb);

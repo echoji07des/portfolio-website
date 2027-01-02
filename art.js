@@ -188,9 +188,9 @@
         head.append(el("h2", "character-name", kind.name[lang]));
         if (kind.count) {
             const count = typeof kind.count === "number"
-                ? "≈\u00A0" + kind.count.toLocaleString(lang === "uk" ? "uk-UA" : "en-US")
+                ? new Intl.NumberFormat(lang === "uk" ? "uk-UA" : "en-US", { notation: "compact", maximumFractionDigits: 1 }).format(kind.count)   // 2480000 → «2,5 млн» / "2.5M"
                 : kind.count[lang];
-            const number = el("span", "character-age species-count", count);
+            const number = el("span", "species-count", count);
             number.prepend(el("span", "visually-hidden", (lang === "uk" ? "Населення" : "Population") + ": "));
             head.append(number);
         }
