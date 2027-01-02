@@ -186,10 +186,11 @@
         const info = el("div", "character-info species-info");
         const head = el("div", "character-line character-head species-head");
         head.append(el("h2", "character-name", kind.name[lang]));
-        if (kind.share && window.POPULATION) {
-            // Кількість: частка від усього населення, округлена до тисяч
-            const count = Math.round(window.POPULATION * kind.share / 100 / 1000) * 1000;
-            const number = el("span", "character-age species-count", "≈\u00A0" + count.toLocaleString(lang === "uk" ? "uk-UA" : "en-US"));
+        if (kind.count) {
+            const count = typeof kind.count === "number"
+                ? "≈\u00A0" + kind.count.toLocaleString(lang === "uk" ? "uk-UA" : "en-US")
+                : kind.count[lang];
+            const number = el("span", "character-age species-count", count);
             number.prepend(el("span", "visually-hidden", (lang === "uk" ? "Населення" : "Population") + ": "));
             head.append(number);
         }
