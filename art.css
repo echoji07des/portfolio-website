@@ -457,6 +457,23 @@ html[lang="en"] .universe-page .read-hint-tip { max-width: min(520px, 100vw - 72
     scale: none !important;
 }
 
+.universe-page .species-info .species-head {
+    margin-bottom: 0;
+}
+
+.universe-page .species-count {
+    white-space: nowrap;
+}
+
+/* Вузька картка: кількість під назвою, в усіх чотирьох однаково */
+@container character (max-width: 260px) {
+    .universe-page .species-info .species-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+}
+
 .universe-page .species-text {
     margin: 0;
     font-size: 16px;

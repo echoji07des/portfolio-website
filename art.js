@@ -157,7 +157,7 @@
     render();
 })();
 
-/* ---------- Картки видів (дані — species-data.js): малюнок, назва й короткий опис, якщо він є ---------- */
+/* ---------- Картки видів (дані — species-data.js): малюнок, назва, кількість населення й короткий опис, якщо він є ---------- */
 
 (function () {
     "use strict";
@@ -184,7 +184,16 @@
         }
 
         const info = el("div", "character-info species-info");
-        info.append(el("h2", "character-name", kind.name[lang]));
+        const head = el("div", "character-line character-head species-head");
+        head.append(el("h2", "character-name", kind.name[lang]));
+        if (kind.share && window.POPULATION) {
+            // Кількість: частка від усього населення, округлена до тисяч
+            const count = Math.round(window.POPULATION * kind.share / 100 / 1000) * 1000;
+            const number = el("span", "character-age species-count", "≈\u00A0" + count.toLocaleString(lang === "uk" ? "uk-UA" : "en-US"));
+            number.prepend(el("span", "visually-hidden", (lang === "uk" ? "Населення" : "Population") + ": "));
+            head.append(number);
+        }
+        info.append(head);
         if (kind.text) info.append(el("p", "species-text", kind.text[lang]));
 
         const item = el("li", "character-card species-card");
